@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIミーティング 議事録（2026年12月1日） - AIミーティング議事録</title><style>
+:root {
+  --main: #2CB596; --sub: #189B7D; --deep: #0B7564;
+  --bg: #F0FAF8; --bg-top: #F7FCFB; --ink: #243B36; --ink-soft: #5B726B;
+  --line: #D7ECE5; --card: #FFFFFF;
+  --accent-gradient: linear-gradient(135deg, #49D7B4 0%, var(--main) 48%, var(--deep) 100%);
+  --surface-shadow: 0 18px 55px rgba(21, 102, 83, 0.09); --surface-radius: 22px;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+@media (max-width: 720px) { html { font-size: 16.5px; } }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0; color: var(--ink); line-height: 1.9; letter-spacing: 0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  background: radial-gradient(circle at 88% -8%, rgba(73, 215, 180, 0.17), transparent 32rem), linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--sub); text-decoration: none; word-break: normal; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 3px solid rgba(44,181,150,0.34); outline-offset: 3px; border-radius: 8px; }
+.article { background: var(--card); border-radius: var(--surface-radius); padding: clamp(2.2rem, 4vw, 3.35rem) clamp(1.8rem, 4.5vw, 3.5rem) 3.6rem; box-shadow: var(--surface-shadow); border: 1px solid var(--line); font-size: 1.03rem; }
+.article h1 { font-size: clamp(1.6rem, 2.3vw, 1.9rem); font-weight: 800; line-height: 1.5; margin: 0 0 2rem; padding: 0 0 1.2rem; color: var(--ink); border-bottom: 1px solid var(--line); position: relative; }
+.article h1::before { content: ""; display: inline-block; width: 64px; height: 5px; background: var(--accent-gradient); border-radius: 6px; position: absolute; left: 0; bottom: -4.5px; }
+.article h2 { font-size: 1.32rem; font-weight: 700; color: var(--sub); margin: 2.8rem 0 1.1rem; padding: 0.55rem 0 0.55rem 1rem; border-left: 4px solid var(--main); background: linear-gradient(90deg, rgba(73,215,180,0.12), rgba(73,215,180,0)); border-radius: 0 12px 12px 0; }
+.article h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin: 2rem 0 0.7rem; padding-left: 0.85rem; border-left: 4px solid var(--line); }
+.article h3.callout-h { border-left: none; padding: 0.6rem 1rem; border-radius: 10px; background: var(--bg); display: flex; align-items: center; gap: 0.5rem; box-shadow: inset 5px 0 0 var(--bar); }
+.article h4 { font-size: 1rem; font-weight: 700; color: var(--ink-soft); margin: 1.4rem 0 0.5rem; }
+.article p { margin: 1.15rem 0; max-width: 42em; }
+.article ul, .article ol { padding-left: 1.4rem; margin: 0.9rem 0; max-width: 42em; }
+.article li { margin: 0.5rem 0; } .article li::marker { color: var(--main); }
+.article strong { color: var(--sub); font-weight: 700; }
+.article hr { border: none; border-top: 1px dashed var(--line); margin: 2.4rem 0; }
+.article img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+.article blockquote { margin: 1.4rem 0; padding: 1rem 1.2rem; background: #F7FBFA; border-left: 4px solid var(--main); border-radius: 0 12px 12px 0; color: var(--ink); }
+.article blockquote p { margin: 0.4rem 0; }
+.step { display: flex; align-items: center; gap: 0.75rem; margin: 1.6rem 0 0.4rem; padding: 0.6rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px rgba(24,155,125,0.06); }
+.step-no { flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-gradient); color: #fff; font-weight: 800; border-radius: 9px; }
+.step-name { flex: 1 1 auto; font-weight: 700; }
+.eval { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.7rem; padding: 0 0.6rem; border-radius: 999px; font-weight: 800; }
+.eval-ok { background: #E0F4EE; color: #1B8F70; } .eval-warn { background: #FCF0D9; color: #B07A14; } .eval-ng { background: #F7DEDB; color: #B0463B; }
+.grade { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9px; color: #fff; font-weight: 800; }
+.article table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.3rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.95rem; }
+.article thead th { background: linear-gradient(135deg, var(--sub), var(--deep)); color: #fff; font-weight: 700; text-align: left; padding: 0.8rem 0.95rem; border: none; }
+.article tbody td { padding: 0.7rem 0.95rem; border-top: 1px solid var(--line); vertical-align: top; }
+.article tbody tr:nth-child(even) { background: rgba(44,181,150,0.045); }
+.badge { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.callout-box { background: #FCF3E6 !important; border-left-color: #E0973E !important; }
+.article code { background: #E6F6F1; color: var(--sub); padding: 0.12rem 0.45rem; border-radius: 5px; font-size: 0.9em; }
+.article pre { background: #1f3b35; color: #e7f5f0; padding: 1rem 1.2rem; border-radius: 12px; overflow-x: auto; }
+.article pre code { background: none; color: inherit; padding: 0; }
+.sidebar-item--cross { margin-top: 0.4rem; border-left: 3px solid var(--line); }
+.article a.ref-link { background: #E6F6F1; padding: 0.1rem 0.5rem; border-radius: 6px; border-bottom: 1px solid var(--main); }
+.article .glossary { margin: 2.6rem 0 0; padding: 0.4rem 1.2rem; background: #F7FBFA; border: 1px solid var(--line); border-radius: 12px; }
+.article .glossary summary { cursor: pointer; font-weight: 700; color: var(--sub); padding: 0.7rem 0; }
+.article .glossary dd { margin: 0.15rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+.article .verdict { margin: 0 0 1.8rem; padding: 1.1rem 1.3rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.article .src-cite { font-size: 0.72em; color: #9FB1AB; font-weight: 400; line-height: 1.5; }
+.library-overview { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.75rem; margin:1.4rem 0 2rem; }
+.library-stat { min-width:0; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg, #fff, #F4FBF9); }
+.library-stat strong { display:block; font-size:1.45rem; line-height:1.2; color:var(--sub); }
+.library-stat span { display:block; margin-top:.35rem; color:var(--ink-soft); font-size:.82rem; font-weight:650; }
+.workflow-flow { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.75rem; margin:1.4rem 0 2rem; counter-reset:workflow; }
+.workflow-node { position:relative; min-width:0; padding:1rem .9rem .95rem; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 5px 16px rgba(21,102,83,.06); }
+.workflow-node:not(:last-child)::after { content:""; position:absolute; top:1.55rem; right:-.79rem; width:.8rem; height:2px; background:var(--main); z-index:2; }
+.workflow-id { display:inline-flex; align-items:center; min-height:1.55rem; padding:0 .55rem; border-radius:999px; background:#E7F7F2; color:var(--sub); font-size:.72rem; font-weight:850; letter-spacing:.04em; }
+.workflow-node strong { display:block; margin:.68rem 0 .2rem; color:var(--ink); font-size:.95rem; line-height:1.5; }
+.workflow-node p { margin:0; color:var(--ink-soft); font-size:.78rem; line-height:1.55; }
+.funnel-map { margin:1.4rem 0 2.2rem; padding:1.4rem; border:1px solid var(--line); border-radius:18px; background:#F7FCFA; }
+.funnel-map-entry { display:grid; grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr); gap:.45rem; align-items:stretch; }
+.funnel-map-arrow { align-self:center; justify-self:center; color:var(--sub); font-size:1.6rem; font-weight:800; line-height:1; }
+.funnel-map-step { display:block; min-width:0; padding:1rem 1.1rem; border:1px solid #C8E5DC; border-radius:13px; background:#fff; color:var(--ink); text-decoration:none; box-shadow:0 4px 14px rgba(21,102,83,.045); }
+.funnel-map-step small { display:block; margin-bottom:.25rem; color:var(--sub); font-size:.76rem; font-weight:850; letter-spacing:.06em; }
+.funnel-map-step strong { display:block; color:var(--ink); font-size:1.02rem; line-height:1.5; }
+.funnel-map-step span { display:block; margin-top:.35rem; color:var(--ink-soft); font-size:.9rem; line-height:1.65; }
+.funnel-map-step:hover { border-color:var(--main); text-decoration:none; }
+.funnel-map-split { margin:.7rem auto .85rem; text-align:center; color:var(--sub); font-size:.88rem; font-weight:800; }
+.funnel-map-lanes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.funnel-map-lane { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:15px; background:#fff; }
+.funnel-map-lane--buyer { border-color:#D8DFC7; background:#FFFEFA; }
+.funnel-map-lane-title { margin:0 0 .85rem; padding-bottom:.65rem; border-bottom:1px solid var(--line); color:var(--sub); font-size:.93rem; font-weight:850; line-height:1.5; }
+.funnel-map-lane--buyer .funnel-map-lane-title { color:#80692C; border-color:#E8E1C8; }
+.funnel-map-lane .funnel-map-step { box-shadow:none; }
+.funnel-map-down { margin:.28rem 0; text-align:center; color:var(--sub); font-size:1.1rem; font-weight:800; line-height:1.2; }
+.funnel-map-note { margin:.65rem 0 0; color:var(--ink-soft); font-size:.86rem; line-height:1.65; }
+.funnel-map-end { margin:1rem auto 0; max-width:34rem; padding:.95rem 1.1rem; border-radius:13px; background:#E6F6F1; text-align:center; color:var(--sub); font-weight:800; line-height:1.6; }
+.funnel-map-end small { display:block; font-size:.75rem; font-weight:600; color:var(--ink-soft); }
+.material-flow-panel { margin:1.4rem 0 2.2rem; padding:1.2rem; border:1px solid var(--line); border-radius:18px; background:#F7FCFA; overflow:hidden; }
+.material-flow-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,.7fr); gap:1rem; align-items:end; margin-bottom:1rem; }
+.material-flow-heading h2 { margin:.2rem 0 0; }
+.material-flow-heading p { margin:0; color:var(--ink-soft); font-size:.86rem; line-height:1.7; }
+.material-flow-scroll { overflow-x:auto; padding:.2rem .1rem 1rem; }
+.material-flow-grid { display:flex; align-items:flex-start; min-width:max-content; gap:.65rem; }
+.material-flow-stage { width:18rem; min-width:18rem; }
+.material-flow-stage > header { display:flex; align-items:center; gap:.55rem; margin-bottom:.6rem; }
+.material-flow-stage > header span { display:grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:6px; color:#fff; background:var(--sub); font-size:.78rem; font-weight:800; }
+.material-flow-stage > header strong { font-size:.92rem; line-height:1.35; }
+.material-flow-arrow { align-self:center; color:var(--sub); font-size:1.45rem; font-weight:850; }
+.material-flow-pages { display:grid; gap:.7rem; }
+.material-flow-page { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 6px 18px rgba(19,76,65,.06); }
+.material-flow-preview { display:block; aspect-ratio:4/3; overflow:hidden; background:#eef4f1; border-bottom:1px solid var(--line); text-decoration:none; }
+.material-flow-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.material-flow-preview-fallback { display:flex; flex-direction:column; justify-content:center; min-height:100%; padding:1rem; color:var(--ink); background:linear-gradient(155deg,#fff 0 55%,#e8f5f0 55%); }
+.material-flow-preview-fallback span { color:var(--sub); font-size:.7rem; font-weight:800; }
+.material-flow-preview-fallback strong { margin:.45rem 0; font-size:1rem; line-height:1.45; }
+.material-flow-preview-fallback small { color:var(--ink-soft); line-height:1.5; }
+.material-flow-page-body { padding:.75rem .8rem; }
+.material-flow-page-body > strong { display:block; font-size:.9rem; line-height:1.5; }
+.material-flow-page-body p { margin:.3rem 0; color:var(--ink-soft); font-size:.75rem; line-height:1.55; }
+.material-flow-page-body a { display:inline-block; margin-top:.35rem; font-size:.78rem; }
+.material-flow-frame { padding:.75rem; border:2px solid #06C755; border-radius:16px; background:#F1FBF4; }
+.material-flow-frame > header { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; margin-bottom:.75rem; }
+.material-flow-frame > header strong { padding:.2rem .7rem; border-radius:999px; color:#fff; background:#06C755; font-size:.78rem; font-weight:800; }
+.material-flow-frame > header small { color:var(--ink-soft); font-size:.74rem; line-height:1.5; }
+.material-flow-frame .material-flow-stage { width:auto; min-width:0; }
+.material-flow-frame .material-flow-pages { grid-template-columns:repeat(2, 16.5rem); align-items:start; }
+.material-flow-related,.material-flow-unassigned { margin-top:.55rem; padding:.55rem; border:1px solid var(--line); border-radius:9px; background:#edf7f3; }
+.material-flow-related > summary,.material-flow-unassigned > summary { display:block; color:var(--ink); font-size:.72rem; font-weight:750; line-height:1.45; cursor:pointer; }
+.material-flow-support { display:block; margin-top:.38rem; padding:.45rem .5rem; border-radius:7px; color:var(--ink); background:#fff; text-decoration:none; }
+.material-flow-support span { display:block; color:var(--sub); font-size:.72rem; font-weight:750; }
+.material-flow-support strong { display:block; margin-top:.1rem; font-size:.72rem; line-height:1.45; }
+@media (max-width: 1000px) { .material-flow-heading { grid-template-columns:1fr; } }
+.workflow-status { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .62rem; border-radius:999px; font-size:.76rem; font-weight:800; white-space:nowrap; }
+.workflow-status::before { content:""; width:.43rem; height:.43rem; border-radius:50%; background:currentColor; opacity:.8; }
+.workflow-status.complete { color:#13795D; background:#E1F5EE; }
+.workflow-status.current { color:#996515; background:#FFF1CF; }
+.workflow-status.next { color:#426D84; background:#E8F2F7; }
+.workflow-status.pending { color:#6B7773; background:#EEF2F1; }
+.workflow-table td:first-child { color:var(--sub); font-weight:850; white-space:nowrap; }
+.workflow-table td:last-child { white-space:nowrap; }
+.toc { margin: 1.2rem 0 2.2rem; padding: 1rem 1.15rem; background: linear-gradient(135deg, #F7FCFA, #EEF9F6); border: 1px solid var(--line); border-radius: 14px; }
+.toc-title { font-weight: 800; font-size: 0.92rem; color: var(--sub); margin-bottom: 0.45rem; }
+.toc ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+.toc li { margin: 0.2rem 0; line-height: 1.55; } .toc li.toc-sub { padding-left: 1.1rem; font-size: 0.92rem; }
+.toc a { color: var(--ink); } h2[id], h3[id] { scroll-margin-top: 1.2rem; }
+
+.layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { width: 264px; min-width: 0; height: 100vh; position: sticky; top: 0; background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,250,248,0.90)); backdrop-filter: blur(18px); border-right: 1px solid var(--line); padding: 1.65rem 1rem 2rem; overflow-y: auto; }
+.sidebar .brand { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em; color: var(--sub); text-transform: uppercase; margin: 0 0.35rem 0.45rem; }
+.sidebar h3 { margin: 0 0.35rem 1.35rem; font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.sidebar-item { display: block; padding: 0.72rem 0.78rem; margin-bottom: 5px; color: var(--ink); border-radius: 12px; font-size: 0.86rem; line-height: 1.55; border: 1px solid transparent; word-break: normal; overflow-wrap: anywhere; transition: .16s ease; }
+.sidebar-item:hover { background: rgba(255,255,255,0.88); border-color: var(--line); text-decoration: none; transform: translateX(2px); }
+.sidebar-item.active { background: var(--accent-gradient); color: #fff; box-shadow: 0 10px 24px rgba(17,126,103,0.23); }
+.sidebar .date { display: block; font-size: 0.69rem; color: var(--ink-soft); margin-bottom: 2px; }
+.sidebar-item.active .date { color: rgba(255,255,255,0.85); }
+.sidebar-section { display:flex; align-items:center; gap:.55rem; margin:1.35rem .45rem .4rem; color:var(--sub); font-size:.69rem; font-weight:850; letter-spacing:.11em; }
+.sidebar-section::after { content:""; flex:1; height:1px; background:var(--line); }
+.sidebar-subsection { margin:.8rem .35rem .25rem .9rem; padding:.32rem .55rem; border-left:3px solid var(--main); background:rgba(232,247,242,.72); color:var(--ink); font-size:.76rem; font-weight:800; line-height:1.45; }
+.sidebar-item.is-nested { display:flex; align-items:flex-start; gap:.58rem; margin-left:.2rem; padding:.58rem .68rem; font-size:.82rem; }
+.sidebar-item.is-deep { margin-left:1rem; padding:.46rem .56rem; font-size:.78rem; line-height:1.45; }
+.sidebar-item-mark { flex:0 0 auto; width:5px; height:5px; margin-top:.58rem; border-radius:50%; background:#9CCFC2; }
+.sidebar-item.is-nested.active .sidebar-item-mark { background:#fff; }
+.content { width: 100%; max-width: 1080px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.7rem); overflow-wrap: anywhere; }
+.mobile-back { display: none; position: sticky; top: 0; z-index: 200; background: var(--card); border-bottom: 1px solid var(--line); padding: 0.6rem 1rem; }
+.mobile-back a { font-size: 0.9rem; font-weight: 700; color: var(--sub); }
+@media (max-width: 1080px) and (min-width: 681px) { .sidebar { width: 208px; padding: 1.2rem .7rem 1.5rem; font-size: .92em; } }
+@media (max-width: 680px) { .layout { display: block; } .sidebar { display: none; } .mobile-back { display: block; } .content { padding: 1rem; max-width: 100%; } .article { padding: 1.45rem 1.1rem 2.2rem; border-radius: 18px; } .article h1 { font-size: 1.4rem; } .article h2 { font-size: 1.15rem; } .article table { display: block; overflow-x: auto; } .library-overview { grid-template-columns:1fr; } .workflow-flow { grid-template-columns:1fr; } .workflow-node:not(:last-child)::after { top:auto; right:auto; left:1.55rem; bottom:-.79rem; width:2px; height:.8rem; } .funnel-map { padding:.85rem; } .funnel-map-entry { grid-template-columns:1fr; } .funnel-map-entry .funnel-map-arrow { transform:rotate(90deg); } .funnel-map-lanes { grid-template-columns:1fr; } .funnel-map-step { padding:.9rem; } .material-flow-scroll { overflow:visible; } .material-flow-grid { display:grid; min-width:0; } .material-flow-stage { width:auto; min-width:0; } .material-flow-arrow { justify-self:center; transform:rotate(90deg); } .material-flow-frame .material-flow-pages { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .sidebar-item { transition: none; } }
+</style></head><body><div class="mobile-back"><a href="index.html">← 一覧に戻る</a></div>
+<div class="layout"><nav class="sidebar" aria-label="記事一覧"><div class="brand">MEETING NOTES</div><h3>AIミーティング議事録</h3><a href="20261201.html" class="sidebar-item active"><span class="date">2026年12月01日</span> AIミーティング 議事録（2026年12月1日）</a>
+<a href="20261124.html" class="sidebar-item"><span class="date">2026年11月24日</span> AIミーティング 議事録（2026年11月24日）</a>
+<a href="20261117.html" class="sidebar-item"><span class="date">2026年11月17日</span> AIミーティング 議事録（2026年11月17日）</a>
+<a href="20261103.html" class="sidebar-item"><span class="date">2026年11月03日</span> AIミーティング 議事録（2026年11月3日）</a>
+<a href="20261027.html" class="sidebar-item"><span class="date">2026年10月27日</span> AIミーティング 議事録（2026年10月27日）</a>
+<a href="20261006.html" class="sidebar-item"><span class="date">2026年10月06日</span> AIミーティング 議事録（2026年10月6日）</a>
+<a href="20260915.html" class="sidebar-item"><span class="date">2026年09月15日</span> AIミーティング 議事録（2026年9月15日）</a>
+<a href="20260908.html" class="sidebar-item"><span class="date">2026年09月08日</span> AIミーティング 議事録（2026年9月8日）</a>
+<a href="20260609.html" class="sidebar-item"><span class="date">2026年06月09日</span> AIミーティング 議事録（2026年6月9日）</a></nav>
+<main class="content"><article class="article"><h1>AIミーティング 議事録（2026年12月1日）</h1>
+<section class="recording-embed" style="margin:1rem 0 1.5rem"><h2>録画</h2><video controls playsinline preload="metadata" src="https://thelead-zoom-share.thelead-video-archive.workers.dev/s/d60bd3c4-2f52-4ce0-a36a-22dd2485af45/file/bWVkaWEvMjAyNi8xMi8wMS8wNDA0X-eUsOS4reelkOS4gOWAi-S6uk1UR-ODquODs-OCr19mMTEwNTZkMTk0L01QNF8yNTVjYTU1Yy1jMjc0LTRjZGQtYjA2Yy0xYTM1M2E4NWI5ZGUubXA0#t=0.001" aria-label="録画（スピーカービュー）" style="display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:8px;background:#000"></video><p style="margin:.5rem 0 0;font-size:.9rem;color:#5e6870">この録画の公開期限は <strong>2028年11月30日 14:19（日本時間）</strong> までです。期限を過ぎると、このページからも見られなくなります。</p></section>
+<h2 id="サマリー">サマリー</h2>
+<p>今回は田中祐一、カレン、山岸さんの3名で、案件横断の数値管理の仕組み「PALMO」の作り込みを中心に話した。冒頭で田中が、PLC会員向けの田中祐一AIと、プロモーションの関係者が使うPALMOは別物だと整理し、案件の登録の流れと、ファネルの数字はスプレッドシートに吐き出して読ませる考え方を説明した。<br />
+あわせて、問い合わせ返信などの定型業務をGrok Botに任せている運用を紹介した。<br />
+PALMOの画面については、重複リストを含むか外すかの切り替え、案件をカード状に並べる一覧、余計な説明を省くこと、案件の中の閲覧権限などの要望を出し、ピグマリオンさん・安心安定・AIコンサル・坪田さんの4案件で比較して、今月のPPまでに完成させる目標を立てた。<br />
+後半は、セールスの記録をPALMOに集めて広告担当がAIに聞ける形にする構想を話し、購入後のコーチングの記録は後回しにして12月中旬まではファネル分析を先に整えるとした。<br />
+次回は12月8日13時の仮決めで、12月15日に田中とカレンで画面の最終確認をする。</p>
+<h2 id="概要">概要</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会議名</td>
+<td>AIミーティング（田中祐一・山岸さん・カレンによる定例MTG。動画編集・広告レポートなどのスキル開発と、数値管理の仕組み「PALMO」の作り直し。11/24議事録に続く回）</td>
+</tr>
+<tr>
+<td>日時</td>
+<td>2026年12月1日 13時04分頃開始（JST。Zoom開始時刻 04:04:43 UTC）</td>
+</tr>
+<tr>
+<td>形式</td>
+<td>Zoom（トピック名は「田中祐一個人MTGリンク」で、別の会議と共用。参加者と話題が定例と同じためAIミーティングと判断）</td>
+</tr>
+<tr>
+<td>長さ</td>
+<td>35分（Zoom表記。書き起こしは00:00:30から00:35:24まで）</td>
+</tr>
+<tr>
+<td>参加者</td>
+<td>田中祐一、カレン、山岸さん（山岸さんの発言は00:19:57から記録されている）</td>
+</tr>
+<tr>
+<td>録画URL</td>
+<td><a href="https://thelead-zoom-share.thelead-video-archive.workers.dev/s/d60bd3c4-2f52-4ce0-a36a-22dd2485af45" target="_blank" rel="noopener noreferrer">https://thelead-zoom-share.thelead-video-archive.workers.dev/s/d60bd3c4-2f52-4ce0-a36a-22dd2485af45</a></td>
+</tr>
+<tr>
+<td>データ原本</td>
+<td><code>0_データ原本/2026年/12月/1日/Zoom/202612011304_Zoom_田中祐一個人MTGリンク.md</code>（Zoomトピック名は個人MTGリンクだが、内容はAIミーティング）</td>
+</tr>
+<tr>
+<td>書き起こし原本</td>
+<td><code>97_ザ・リード事業/ザ・リード社内ミーティング/AIミーティング/ミーティング履歴/20261201_AIミーティング_書き起こし原本.md</code></td>
+</tr>
+<tr>
+<td>Zoom字幕の生データ（無加工）</td>
+<td><code>97_ザ・リード事業/ザ・リード社内ミーティング/AIミーティング/ミーティング履歴/20261201_AIミーティング_生書き起こし.md</code>（Zoom TRANSCRIPT VTT原文）</td>
+</tr>
+<tr>
+<td>話者同定</td>
+<td><code>97_ザ・リード事業/ザ・リード社内ミーティング/AIミーティング/ミーティング履歴/20261201_AIミーティング_話者同定.md</code>（話者同定ゲート合格）</td>
+</tr>
+<tr>
+<td>Zoomチャットログ</td>
+<td>なし</td>
+</tr>
+<tr>
+<td>話者ラベルの確認</td>
+<td>Zoom側が参加者ごとの音声から付与した「田中 祐一」「カレン」と英字の表示名を使用。英字の表示名は固有名詞辞書に登録済みの山岸さん。発言内容と話者の食い違いは見つからなかった。PALMO・ファネル・田中祐一AI・Grok Bot・UTAGE・Codex・Claude Code・MCP・LTV・VTTファイルの各語は、聞き違いを文脈から補正した（推定）。聞き取りが崩れた人名・数字・画面名は断定せず「要確認」と書くか、本文に載せていない</td>
+</tr>
+</tbody>
+</table>
+<nav class="toc"><div class="toc-title">目次</div><ul><li class="toc-main"><a href="#サマリー">サマリー</a></li><li class="toc-main"><a href="#概要">概要</a></li><li class="toc-main"><a href="#議論の流れ・背景">議論の流れ・背景</a></li><li class="toc-sub"><a href="#1.-田中祐一AIとPALMOは別物という整理（冒頭〜約2分）">1. 田中祐一AIとPALMOは別物という整理（冒頭〜約2分）</a></li><li class="toc-sub"><a href="#2.-案件の登録の流れ（約2分〜3分）">2. 案件の登録の流れ（約2分〜3分）</a></li><li class="toc-sub"><a href="#3.-ファネルが複雑な案件と、スプレッドシートに吐き出す考え方（約3分〜6分）">3. ファネルが複雑な案件と、スプレッドシートに吐き出す考え方（約3分〜6分）</a></li><li class="toc-sub"><a href="#4.-問い合わせ返信と定型業務をGrok-Botに任せる（約6分〜10分）">4. 問い合わせ返信と定型業務をGrok Botに任せる（約6分〜10分）</a></li><li class="toc-sub"><a href="#5.-ファネルの数字報告と、重複リストの切り替え（約10分〜12分）">5. ファネルの数字報告と、重複リストの切り替え（約10分〜12分）</a></li><li class="toc-sub"><a href="#6.-PALMOの画面への要望（約12分〜17分）">6. PALMOの画面への要望（約12分〜17分）</a></li><li class="toc-sub"><a href="#7.-複数ファネルの扱いと、4案件の比較テスト（約17分〜20分）">7. 複数ファネルの扱いと、4案件の比較テスト（約17分〜20分）</a></li><li class="toc-sub"><a href="#8.-案件の中の閲覧権限（約21分〜22分）">8. 案件の中の閲覧権限（約21分〜22分）</a></li><li class="toc-sub"><a href="#9.-今月の目標と、広告アカウントの分け方（約22分〜25分）">9. 今月の目標と、広告アカウントの分け方（約22分〜25分）</a></li><li class="toc-sub"><a href="#10.-セールスレポートをPALMOに入れる（約25分〜30分）">10. セールスレポートをPALMOに入れる（約25分〜30分）</a></li><li class="toc-sub"><a href="#11.-どこまでを先に作るか（約31分〜33分）">11. どこまでを先に作るか（約31分〜33分）</a></li><li class="toc-sub"><a href="#12.-次の予定（約34分〜35分）">12. 次の予定（約34分〜35分）</a></li><li class="toc-main"><a href="#考え方・マインドセット">考え方・マインドセット</a></li><li class="toc-main"><a href="#前回（11月24日）の宿題との対応">前回（11月24日）の宿題との対応</a></li><li class="toc-main"><a href="#決まったこと">決まったこと</a></li><li class="toc-main"><a href="#やること">やること</a></li><li class="toc-sub"><a href="#田中">田中</a></li><li class="toc-sub"><a href="#カレン">カレン</a></li><li class="toc-sub"><a href="#山岸さん">山岸さん</a></li><li class="toc-main"><a href="#検討中・方針">検討中・方針</a></li></ul></nav><h2 id="議論の流れ・背景">議論の流れ・背景</h2>
+<h3 id="1.-田中祐一AIとPALMOは別物という整理（冒頭〜約2分）">1. 田中祐一AIとPALMOは別物という整理（冒頭〜約2分）</h3>
+<p>田中は、PALMOを自動運転にして全W3案件を引き継げる状態にし、カレンと次の新しい取り組みへ移りたい、という目標を話した。カレンは、田中祐一AIとPALMOがごっちゃになっていたと打ち明けた。</p>
+<p>田中の整理は次のとおり。</p>
+<ul>
+<li>田中祐一AIは、PLCメンバーや体験版で入る人向けのもので、PLC会員サイトに紐付いている</li>
+<li>PALMOはそれより上の層で、プロモーションのメンバーが見るもの。最終的にはコンテンツホルダー（植木さんたちと推定）、セールスチーム、広告チーム、広告代理店も見る想定</li>
+<li>アカウント情報を共有してもよいかとは思ったが、手間がかかるので分けて考えている</li>
+<li>全案件を見られるのは、PALMO上では田中とカレンだけ。ほかの人は案件ごとに登録する</li>
+</ul>
+<h3 id="2.-案件の登録の流れ（約2分〜3分）">2. 案件の登録の流れ（約2分〜3分）</h3>
+<p>田中は、案件の「箱」をこちらで作れば、MCP連携した人が自分で中身を入れていく形でよいのではないか、と話した。流れは次のとおり。</p>
+<ul>
+<li>基本はこちらで案件の箱を作る</li>
+<li>箱の権限を持つアカウントのURLを発行し、利用者がログイン登録する</li>
+<li>MCPの接続設定を取り出して設定する</li>
+<li>参照するディレクトリ（シート）の一覧を登録する</li>
+<li>その先は自動で監視させる（聞き取り不明瞭・推定）</li>
+</ul>
+<p>ディレクトリの一覧は後から都度追加すればよく、完璧にそろわないと始められない形にすると混乱する、という考えも述べた。</p>
+<h3 id="3.-ファネルが複雑な案件と、スプレッドシートに吐き出す考え方（約3分〜6分）">3. ファネルが複雑な案件と、スプレッドシートに吐き出す考え方（約3分〜6分）</h3>
+<p>田中は、テストとしてもう1案件をPALMOに増やそうとしていると話した。カレンは、坪田さんの案件がPALMOに入っていたのを見たと応じ、田中は「そう」と認めた。この案件は今日から広告が回る段階で、クリエイティブの一覧はまだ作っていない。</p>
+<ul>
+<li>通常の説明会モデルではなく、途中のページからも個別診断の申し込みが入る。ウェビナーを見た人など、ルートごとに販売価格が変わる</li>
+<li>それを全部吐き出すシートの形になる。こうした複雑なファネルをPALMOの画面で登録させようとしたから、前回のPALMOは行き詰まった。Webhookもうまくつながらなかった</li>
+<li>UTAGEの数字はスプレッドシートに出して少し確認すればよい、という発想に切り替えている</li>
+</ul>
+<p>カレンは、田中が見せたようなシートを各案件で用意できればよいのか、と確かめた。</p>
+<ul>
+<li>田中は、天野さんの案件のシートがとても見やすく、完成形ができたと思っていたため、最近出てきたものは見づらく感じた、と伝えた</li>
+<li>素材集（セールスのスライドなど）と、数字を吐き出すシートが一緒になる発想は自分にはなかったので、それでよいと評価した。素材集まであれば、なぜその数値になったのか、何が悪いのかを解析しやすい</li>
+<li>カレンも、こちらの形が書き出しには一番見やすいと述べた</li>
+</ul>
+<p>カレンは、書き出しシートの一部は、タブの名前がURLではないためPALMOが読み込めず、少し改善が必要かもしれないと報告した。田中は、クリックして開く形にすればよいのではないかと返した。</p>
+<h3 id="4.-問い合わせ返信と定型業務をGrok-Botに任せる（約6分〜10分）">4. 問い合わせ返信と定型業務をGrok Botに任せる（約6分〜10分）</h3>
+<p>田中は、ある案件のUTAGEの実装は手伝ってもらった部分があるものの（相手は聞き取り不明瞭）、ページ、フォーム、ステップメール、LINEは最後に自分で全部用意した、と話したうえで、運用の形を紹介した。</p>
+<ul>
+<li>監視する担当者がいないため、受信メールも決済の通知もGrok Botに届くようにしていて、問い合わせが来たらボットが返信する。ボット用のメールアドレスは、メールのシステム担当に頼んで用意した</li>
+<li>返し方がわからないときはボットが手を上げる。そこで毎日「こう返して」と教えていくと育ち、次第に「次はこう返してよいですか」と聞いてくるようになる</li>
+<li>航空券の手配まで任せた例もある</li>
+<li>AIコンサルの特典の配布も、ほとんど任せている。SNSを確認して一致したので送った、と報告してくる</li>
+</ul>
+<p>カレンは問い合わせ返信まで任せていることに驚き、毎日たくさん連絡が来るのでとてもよい、と述べた。田中は、安心安定の返信対応も、いまの担当の代わりにGrok Botに移してみる手があると提案し、カレンは「やろう」と乗り気だった。</p>
+<p>チームプランについて田中は、チームで使うと皆が自分と同じ秘書を持つことになるので、多分あまり使う気はない、と述べた。カレンの秘書がそういう形に育っていけばよく、ボットが何を返したかを確認したいときはメールのシステムに入れば見られる。気にならなければ、ボットが「今日は5件返した」のように報告してくるだけになる、という説明だった。</p>
+<p>関連して田中は、次の点も話した。</p>
+<ul>
+<li>Orcaは、Grok Botとの違いがまだわからず、設定していない。今は8つのボットとだけ話す形にしていて、マーケティング担当のボットに頼むと、Claude CodeとCodexに振り分けて書き、広告の台本なども上がってくる。そのため、今Orcaを入れる理由がよくわからない</li>
+<li>Grok Botは消費が大きいので、違いが出るとすればそこだと予想している</li>
+<li>ルーティンは、回数や時間帯を設定していくとどんどん増える</li>
+<li>SNSの運用は、ThreadsだけでなくInstagramにも広げていきたい</li>
+</ul>
+<h3 id="5.-ファネルの数字報告と、重複リストの切り替え（約10分〜12分）">5. ファネルの数字報告と、重複リストの切り替え（約10分〜12分）</h3>
+<p>田中は、広告の情報がもうすぐ山岸さんから入ってくるので、登録すれば週1回コタロウ（社内で使うAI担当の呼び名）が数値を報告してくれるようになる、と話した。広告には担当者がいるので田中の側で自動化する必要はないが、ファネルの数字（登録数やコンバージョン）の報告は欲しい。</p>
+<p>続けて、カレンへの仕様の要望を出した。</p>
+<ul>
+<li>リスト数は、重複を含む数と、分けた数を区別できるようにする</li>
+<li>広告担当をまたいでリストが重複することがあるため、全体で見るのか、その案件単独で重複を除いて見るのかを、ボタンで切り替えられるようにする</li>
+</ul>
+<h3 id="6.-PALMOの画面への要望（約12分〜17分）">6. PALMOの画面への要望（約12分〜17分）</h3>
+<p>田中は、AIで管理する形の弱点は人が見たときの見づらさだと述べた。データの登録はすべてAIがMCP経由で行う前提である。</p>
+<p>ファネルの画面とシート一覧について。</p>
+<ul>
+<li>画面の切り替わりが遅いので、反応をよくしたい</li>
+<li>いまの表示は、先ほどのシンプルな縦型のスプレッドシートのようになっていない</li>
+<li>AIに作らせると説明をたくさん足してくる。台本でも余計なものが増える</li>
+<li>シート一覧に情報が登録されていれば連動して数字が入る。未登録のシートは週次で広告の通知が出るが、シート一覧の画面では気にしなくてよい。ただし今は分かりづらいので見やすくしたい</li>
+<li>ファネルの画面では、広告費、オプトイン数、成約数、1リストあたりのLTVが一目で出て、期間どうしの比較や、1か月・1週間などの絞り込みを自由にできるようにしたい。情報が多いので、ここから画面の調整になる</li>
+</ul>
+<p>案件の一覧について。</p>
+<ul>
+<li>カレンダー表示は見やすいが、案件全体を見る画面は見づらく、見る気がしない。30案件ほど並ぶことを考える必要がある</li>
+<li>ワインセラーや不動産のポータルサイトのように並ぶと綺麗だと考えている。以前見た、他の人が開発していた画面の投稿が発想のもとになっている（聞き取り不明瞭）</li>
+<li>案件はカードで登録されるようにしたい。稼働中の案件を種類（単発のプロモーションか、エバーグリーンか）で絞り込み、コンテンツホルダーとプロデューサーの顔写真が出るカードを押すと、詳細のファネルに移る形で十分</li>
+<li>余計な文字や説明は入れないでほしい</li>
+<li>全体の画面は、案件数、今月の総獲得数、総販売数、入金ベースの総額（聞き取り不明瞭・推定）があればよい。個別の数字はファネルの画面で見る</li>
+<li>期間を絞る・広げる、エバーグリーンだけ・W3だけを出す、といった操作のために、案件にタグの情報が必要</li>
+</ul>
+<p>カレンは「イメージは湧きました」と応じた。</p>
+<h3 id="7.-複数ファネルの扱いと、4案件の比較テスト（約17分〜20分）">7. 複数ファネルの扱いと、4案件の比較テスト（約17分〜20分）</h3>
+<p>田中は、グローバルキッズや安心安定のように、ダウンセルなど別のファネルが走る案件では、ファネルA・B・Cと追加していくイメージだと説明した。A・B・Cを直列につないだときの1リストあたりのLTVや、期間ごとにファネル別のオプトイン数と売上を並べて比べる画面が欲しい。数値計算の設計はできているが、画面の調整に時間がかかるのが悩みである。</p>
+<p>そのうえで、次はピグマリオンさんの案件、安心安定、AIコンサル、坪田さんの案件の4案件で比較テストをすると述べた。天野さんの案件は、オプトインのページの後の流れがほかと違い、ファネルの形がすべて違うため、形をきれいにそろえるのは無理があるのではないか、という疑問も出た。カレンは「そうですね」と同意した。</p>
+<p>山岸さんが、本多さんのパートナーシップ・アカデミーも入れるのかと尋ね、田中は「全案件を入れるつもりで、案件ごと・会社ごとのシートも全部作る」と答えた。田中は、AIコンサルで成約者が出たときに、広告のどのクリエイティブから来た人かがすぐに出るようにする必要があるとも述べた。PALMOを開くのが面倒なら、MCP連携をしておけばAIに聞いて引き出せる、という構想である。</p>
+<p>田中はカレンに、返ってきたものが複雑になっているのでシンプルにしてほしいと依頼し、カレンは「改善します」と答えた。</p>
+<h3 id="8.-案件の中の閲覧権限（約21分〜22分）">8. 案件の中の閲覧権限（約21分〜22分）</h3>
+<p>田中は、数字のシートを丸ごと共有することはできないと指摘した。</p>
+<ul>
+<li>シートにはコストもすべて載っているので、案件の管理者は全部見てよくても、広告担当やセールス担当には見せたくない部分がある</li>
+<li>そのため、案件ごとに「案件管理者」と「案件担当者」のような権限の段階が必要かもしれない。たとえば山岸さんは、広告を担当するすべての案件を見られる案件担当者という位置づけになる</li>
+<li>売上や入金は見えてよいが、利益の分配やコストまで多くの担当者が見る必要はない</li>
+</ul>
+<h3 id="9.-今月の目標と、広告アカウントの分け方（約22分〜25分）">9. 今月の目標と、広告アカウントの分け方（約22分〜25分）</h3>
+<p>田中は、坪田さんの案件を含めた4案件が画面にきれいに出て、1リストあたりの利益が分かる状態を、今月のPPまでに完成させる目標だと述べた。カレンが今月のPPの日を尋ねると、田中は「あと2週間ぐらい」と答えた。</p>
+<p>続けて田中は、自分の案件ではファネルを5つ作っていると話し、どのアカウントで広告を回すのか、新しいアカウントが必要なのかを考えてほしいと相談した（呼びかけ先は聞き取りが崩れているが、直後に応答した山岸さんと推定）。予算は1つに大きくかけるのではなく、ファネルごとに少額ずつ配る想定である。</p>
+<ul>
+<li>山岸さん: 広告アカウントも分ける必要があるのか、キャンペーンを分けるだけではだめなのか</li>
+<li>田中: アカウントは分けなくてよい。キャンペーンを分けるだけでもよい。ただ、広告シートの数字の報告はファネルごとに分けてほしい。PALMOでファネルごとの広告費を算出したい</li>
+<li>山岸さん: キャンペーンを分けておけばできると思う</li>
+</ul>
+<p>クリエイティブの一覧は全案件まとめたものでもよい、とも述べた。広告会社から受け取った全クリエイティブとパラメータの一覧は案件ごとの区分けがなかったため、案件で絞れる形でデータ化して自社に保管し、決済が入れば紐付くようにする。誰がどこをクリックしてたどったかが、時刻と一緒に記録されていく構想である。</p>
+<h3 id="10.-セールスレポートをPALMOに入れる（約25分〜30分）">10. セールスレポートをPALMOに入れる（約25分〜30分）</h3>
+<p>田中は、今いちばん時間がかかってうまくいっていない作業として、AIに任せても途中で止まる問題を挙げた。Claude Codeは止まらないが、Codex（聞き取りから推定）は「調べました」で終わることが多く、止まらないようにプロンプトやルールで何度指示しても止まることがある、という話である。</p>
+<p>そのうえで、セールスの分析は全案件を入れて独立して動いているが、PALMOにどう入れるかが一番難しいと述べた。</p>
+<ul>
+<li>11月の評価や書き起こしなどを分かりやすく出したいが、案件を作るたびに形がばらばらになる</li>
+<li>説明会に来た人は常に分類していく。グローバルキッズでは、セールス担当への月ごとのフィードバックも付けている</li>
+<li>どれも面談の録画から作っているので、PALMOに格納してそこでも見られるようにしたい</li>
+<li>流入元は広告だけとは限らず、ハウスリストの場合もある。その情報とセールスをどう紐付けるかも課題</li>
+<li>一度入れてみたら、とても見づらくてやる気がなくなった。それでも「頑張って入れてみる」と述べた。最初からPALMOに入れてしまう方がよいかもしれない、とも話した</li>
+</ul>
+<p>使い方の想定は、広告担当がMCP経由でAIに「このクリエイティブから成約した人は、どんなトークの流れで、何が刺さったのか」と聞くと、その人のニーズや人物像と成約の理由が返ってくる、というものである。件数の多い案件なら、契約した人の年齢の一覧や、特定の人のトークも引き出せるようにし、セールス担当だけが持っている情報をPALMOに集約する。</p>
+<p>山岸さんが、PALMOの画面上で聞くのかと尋ねると、田中は、データはPALMOに貯め、聞くのはClaude Code上というイメージだと答えた。案件のMCP連携ができていれば聞けるが、MCPを設定する画面がまだないので作る必要がある。カレンが、AIで分析するボタンのようなものが今の画面にあると示すと、田中はそれかもしれない、依頼した記憶があると応じた。カレンは、期間が最大90日のように見えると指摘し、田中は理由が分からない様子だった（仕様は要確認）。</p>
+<h3 id="11.-どこまでを先に作るか（約31分〜33分）">11. どこまでを先に作るか（約31分〜33分）</h3>
+<p>田中は、カレンには手順書も含めて今日の会議から作業がたくさん出ると述べ、最終的に広告担当がMCPでセールスのデータを引き出せるところまで持っていきたいとした。</p>
+<ul>
+<li>安心安定は、セールスの情報がないので難しい</li>
+<li>AIコンサルはできるはず</li>
+<li>購入後にコーチングを行う案件では、セールス情報の位置にコーチングの記録が入ってくる。書き起こしまで入れれば、その人がどう変化し、どんな成果を出したかまで追える</li>
+</ul>
+<p>山岸さんは電話の録音なのかと尋ね、田中はZoomでの記録だと答えた。カレンが、片岡さんの案件のスタートダッシュコンサルのコーチングは入れないのかと聞くと、田中は将来的には入れたいが、12月の中旬までは、まずファネル分析をきちんとできるようにする方がよいと答えた。カレンも同意した。</p>
+<p>田中は、今日の会議の書き起こしから実装用のプロンプトを作るので、それをもとに実装してほしいとカレンに頼み、カレンは「わかりました」と答えた。</p>
+<h3 id="12.-次の予定（約34分〜35分）">12. 次の予定（約34分〜35分）</h3>
+<p>田中が次回を12月8日の13時で仮決めしたいと言い、カレンは大丈夫と答えた。</p>
+<p>12月15日のセミナーについては、山岸さんが行きたい意向と空いていることを伝えた。田中は、同行者を募ったところカレンが行くつもりだと答えていたことを思い出したと説明した。山岸さんが参加するかは、この場では決まらなかった（山岸さんの発言の日付と時刻の聞き取りは要確認）。</p>
+<p>田中は、12月15日はPPの前日（聞き取りから推定）なので、その日にカレンとPALMOの画面の最終チェックができると話し、カレンは了解した。</p>
+<h2 id="考え方・マインドセット">考え方・マインドセット</h2>
+<ul>
+<li>そろってから始めるのではなく、箱を先に作って、中身は都度足していく</li>
+<li>画面で複雑なファネルを入力させるより、数字はシートに吐き出し、AIに読ませて聞く</li>
+<li>画面は説明を足さず、一覧では要点だけを見せ、詳しい数字は案件ごとの画面で見る</li>
+<li>見せる情報は役割で分ける。売上や入金と、利益の分配やコストは別の扱いにする</li>
+<li>ボットは、答えられないときに手を上げさせ、毎日返し方を教えて育てる</li>
+</ul>
+<h2 id="前回（11月24日）の宿題との対応">前回（11月24日）の宿題との対応</h2>
+<p>11/24議事録の「やること」について、今回の会話の範囲で触れられた状況を並べる。触れられなかった項目は「今回は話題に出ていない」と書き、進んでいる・いないは判断しない。</p>
+<table>
+<thead>
+<tr>
+<th>前回の宿題</th>
+<th>担当</th>
+<th>今回の会話で分かったこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>セールス周りを整理する</td>
+<td>田中</td>
+<td>セールスレポートをPALMOに入れる件を相談。案件ごとに形がばらばらで、試しに入れると見づらく、「頑張って入れてみる」という段階</td>
+</tr>
+<tr>
+<td>1Passwordなどパスワード・鍵の保管を整理し直す</td>
+<td>田中</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>Grok Botのチームプランを使うかの判断</td>
+<td>田中</td>
+<td>「多分あまり使う気はない」と述べた。確定とは言っていない</td>
+</tr>
+<tr>
+<td>北村さんの業務をカレンが引き取るか、北村さんに教え込むかの調整</td>
+<td>田中</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>書き起こし用のVTTファイルの入手方法の検討</td>
+<td>田中</td>
+<td>入手方法の検討としては話題に出ていない。コーチングの記録を入れる文脈でVTTファイルに触れた</td>
+</tr>
+<tr>
+<td>山岸さんの非属人YouTube動画を見る</td>
+<td>田中</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>10ミニッツのLP実装を待つ（11/27予定）</td>
+<td>田中</td>
+<td>LPの完成そのものには触れていない。坪田さんの案件は今日から広告が回ると話した</td>
+</tr>
+<tr>
+<td>PALMOのUI修正</td>
+<td>カレン</td>
+<td>画面を確認し、重複リストの切り替え、案件カード、表示速度、シンプル化などの要望が追加された</td>
+</tr>
+<tr>
+<td>ファネル周りの整理</td>
+<td>カレン</td>
+<td>複数ファネルの見せ方と、比較する案件を話し合った。完了の確認はしていない</td>
+</tr>
+<tr>
+<td>坂本さんの長尺動画を仕上げる</td>
+<td>カレン</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>早川清江さん・石津さんがClaude Codeで動画を作れるようにする</td>
+<td>山岸さん</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>非属人YouTubeの動画を田中に見せる</td>
+<td>山岸さん</td>
+<td>今回は話題に出ていない</td>
+</tr>
+<tr>
+<td>動画生成のコストを踏まえた作り方の切り替えの検討</td>
+<td>山岸さん</td>
+<td>今回は話題に出ていない</td>
+</tr>
+</tbody>
+</table>
+<p>前回は「最初に整える案件はAIコンサルと安心安定の2案件」だったが、今回は比較テストの対象がピグマリオンさんの案件と坪田さんの案件を加えた4案件になった。</p>
+<h2 id="決まったこと">決まったこと</h2>
+<ul>
+<li>PALMOの比較テストは、ピグマリオンさんの案件、安心安定、AIコンサル、坪田さんの案件の4案件で行う</li>
+<li>4案件が画面にきれいに出て、1リストあたりの利益が分かる状態を、今月のPPまでに完成させる目標とする</li>
+<li>購入後のコーチングの記録は将来の対象とし、12月中旬まではファネル分析を先に整える</li>
+<li>田中の案件の広告アカウントは分けなくてよい。広告シートの数字の報告はファネルごとに分ける（山岸さんは、キャンペーンを分ければできると思うと回答）</li>
+<li>田中が今日の会議の書き起こしから実装用のプロンプトを作り、カレンが実装する</li>
+<li>次回のAIミーティングは12月8日13時（仮決め）</li>
+<li>12月15日に、田中とカレンでPALMOの画面の最終チェックをする</li>
+</ul>
+<h2 id="やること">やること</h2>
+<h3 id="田中">田中</h3>
+<ul>
+<li>[ ] 今日の会議の書き起こしから実装用のプロンプトを作り、カレンに渡す</li>
+<li>[ ] セールスレポートをPALMOに入れてみる</li>
+<li>[ ] 12月15日にカレンとPALMOの画面の最終チェックをする</li>
+</ul>
+<h3 id="カレン">カレン</h3>
+<ul>
+<li>[ ] リスト数を、重複を含む全体と、案件単独で重複を除いた数で切り替えられるようにする</li>
+<li>[ ] PALMOの画面をシンプルに改善する（案件カード、タグでの絞り込み、表示速度、余計な説明を省くなど、今回の要望）</li>
+<li>[ ] 田中の実装用プロンプトをもとに実装する</li>
+<li>[ ] 12月15日の画面の最終チェック</li>
+</ul>
+<h3 id="山岸さん">山岸さん</h3>
+<ul>
+<li>[ ] 田中の案件の広告の数字を、ファネルごとに分けて報告できるようにする（キャンペーン分けで対応する想定）</li>
+</ul>
+<h2 id="検討中・方針">検討中・方針</h2>
+<ul>
+<li>書き出しシートのタブ名が原因で、PALMOが読み込めない箇所の直し方</li>
+<li>案件の中の閲覧権限の段階（案件管理者と案件担当者など）</li>
+<li>MCPを設定する画面（まだないので作る必要がある。担当と時期は話されていない）</li>
+<li>安心安定の返信対応をGrok Botに移すか（田中が提案し、カレンは前向き。担当と時期は決まっていない）</li>
+<li>田中の案件の複数ファネルを、どのアカウントで動かすか</li>
+<li>形の違うファネルを、PALMOでどう扱うか</li>
+<li>案件ごとに形がばらばらになるセールスレポートの整え方</li>
+</ul>
+<hr />
+<p>Produced by KATSUO MARKETING<br />
+Version: 1.0 (2026-12-01)<br />
+Licensed to: KATSUO MARKETING Community Member<br />
+Security Trace ID: 2CV3LZD2<br />
+Generated by: 田中祐一（Claude Code）</p>
+<hr /></article></main></div></body></html>
