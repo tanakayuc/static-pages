@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ザ・ギルド 会員サイトとポイントの設計（確認用）</title>
+<style>
+:root{--ink:#1f2933;--sub:#5b6773;--line:#e3e7ec;--bg:#f6f7f9;--main:#1d6f5f;--main2:#e6f2ef;--gold:#c58a12;--gold2:#fdf3dc;--red:#b9452f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
+header{background:var(--main);color:#fff;padding:36px 20px 30px}
+header .in,main{max-width:1080px;margin:0 auto}
+header h1{font-size:26px;margin:0 0 6px;line-height:1.4}
+header p{margin:0;opacity:.9;font-size:15px}
+main{padding:24px 20px 60px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 22px}
+h2{font-size:21px;margin:0 0 14px;line-height:1.45}
+h2 .no{display:inline-block;background:var(--main);color:#fff;border-radius:6px;font-size:14px;padding:1px 9px;margin-right:8px;vertical-align:3px}
+h3{font-size:17px;margin:18px 0 8px}
+p{margin:0 0 10px}
+.note{color:var(--sub);font-size:14px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.tag.d{background:var(--main2);color:var(--main)}
+.tag.c{background:var(--gold2);color:#8a5d00}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{background:#fafbfc;font-weight:600;white-space:nowrap}
+tr>:first-child{min-width:5.5em}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span{background:var(--main2);color:var(--main);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
+.flow b{color:var(--sub)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px}
+.step.rec{border:2px solid var(--main)}
+.step h4{margin:0 0 6px;font-size:16px}
+.step ul{margin:0;padding-left:18px;font-size:14px}
+/* 画面のイメージ */
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.phone{background:#11161c;border-radius:30px;padding:12px;max-width:330px;margin:0 auto;width:100%}
+.scr{background:#fff;border-radius:20px;overflow:hidden;min-height:560px;font-size:13px;line-height:1.55}
+.cap{text-align:center;font-weight:600;margin:10px 0 0;font-size:15px}
+.bar{background:var(--main);color:#fff;padding:12px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.pad{padding:12px 14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.big{font-size:24px;font-weight:700;color:var(--main);line-height:1.2}
+.lbl{color:var(--sub);font-size:12px}
+.rank{display:inline-block;background:var(--gold2);color:#8a5d00;border-radius:6px;padding:0 8px;font-weight:700;font-size:12px}
+.meter{height:8px;background:#eef1f4;border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:0}
+.pos{color:var(--main);font-weight:700;white-space:nowrap}
+.g{display:flex;gap:6px;margin-bottom:10px}
+.g span{flex:1;text-align:center;border-radius:8px;padding:6px 4px;background:#eef1f4;font-size:12px}
+.g span.on{background:var(--main);color:#fff}
+.btn{display:block;text-align:center;background:var(--main);color:#fff;border-radius:8px;padding:12px 8px;font-weight:600;margin-top:8px}
+.btn.o{background:#fff;color:var(--main);border:1px solid var(--main)}
+.chk{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.chk i{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--main);margin-top:2px}
+.chk.done i{background:var(--main)}
+.chk.done span{color:var(--sub);text-decoration:line-through}
+.dc{background:#2b2d31;color:#dbdee1;min-height:560px;display:flex}
+.dc .side{width:42%;background:#232428;padding:10px 8px;font-size:12px}
+.dc .side p{margin:8px 0 2px;color:#949ba4;font-size:11px;font-weight:700}
+.dc .side div{padding:3px 6px;border-radius:4px}
+.dc .side div.on{background:#404249;color:#fff}
+.dc .chat{flex:1;padding:10px;font-size:12px}
+.msg{margin-bottom:10px}
+.msg b{color:#fff}
+.msg .who{color:#f0b232}
+.react{display:inline-block;background:#3b3d44;border:1px solid #5865f2;border-radius:6px;padding:0 6px;margin-top:3px;font-size:11px}
+.q{counter-reset:q}
+.q li{margin-bottom:10px}
+.warn{background:#fff7f5;border:1px solid #f1d3cc;border-radius:10px;padding:12px 14px;font-size:14px}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
+@media (max-width:640px){header h1{font-size:21px}section{padding:18px 14px}table{font-size:14px}th{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>AI社員研究会 ザ・ギルド<br>会員サイトとポイントの設計（初版）</h1>
+<p>田中さんの確認用。数字はすべてClaudeの案で、まだ決まっていません。<span class="tag d" style="background:#fff">決定</span>は田中さんが決めたことです。</p>
+</div></header>
+<main>
+
+<section>
+<h2><span class="no">1</span>全体の形</h2>
+<p>手本はスマホゲーム「トップロード」の同盟。話す場所・会員サイト・決済の3つで回します。</p>
+<table>
+<tr><th>場所</th><th>役目</th><th>最初の道具</th></tr>
+<tr><td>話す場所</td><td>ギルド内チャット・全体チャット・会員どうしのDM・リーダーからギルド全員への通知</td><td>Discord<span class="tag d">田中さんの構想</span></td></tr>
+<tr><td>会員サイト</td><td>マイページ（ランク・ポイント・次回の値引き見込み）、ギルドとランキング、イベント、教材、はじめの一歩、退会の連絡先</td><td>最初は「会員ガイド」1枚。後でログイン付きに</td></tr>
+<tr><td>決済</td><td>3か月ごと16,500円で自動で続く<span class="tag d">決定</span>。ポイントは次回の決済の値引きに使う</td><td>Stripe（Amexはオレンジセールス、JCBは日本法人への振込）</td></tr>
+</table>
+<h3>入会してからの流れ</h3>
+<div class="flow"><span>LINE公式</span><b>→</b><span>説明の動画</span><b>→</b><span>決済ページ</span><b>→</b><span>会員ガイドとDiscordの招待</span><b>→</b><span>先輩に30分相談</span><b>→</b><span>ギルドを選ぶ</span></div>
+</section>
+
+<section>
+<h2><span class="no">2</span>最初にどこまで作るか</h2>
+<p>「会員サイトは会員が集まってから」と「退会の連絡先は会員サイトに書く」の両方を守る案です。</p>
+<div class="steps">
+<div class="step rec"><h4>段階0（おすすめの出発点）</h4><ul><li>Stripeの決済ページ</li><li>LINE公式</li><li>Discordのサーバー</li><li>会員ガイド1枚（はじめの一歩・ギルドの選び方・ポイントの決まり・退会の連絡先と退会フォーム）</li><li>ポイントは運営が表計算で手付け。週1回Discordにランキングを貼る</li><li>チャットの「助かった」は段階0では数えない（ギルドマスターが週1回「一番助けてくれた人」を選ぶ）</li></ul></div>
+<div class="step"><h4>段階1</h4><p class="note">会員がおよそ50〜100人、または最初のシーズンが終わったら</p><ul><li>ログイン付きの会員サイト</li><li>Discordのポイント係のBot</li><li>Stripeと自動でつなぐ（値引きも自動）</li></ul></div>
+<div class="step"><h4>段階2</h4><p class="note">地域ギルドが複数回り始めたら</p><ul><li>ランクで開く教材</li><li>教材の自動の出し入れ</li><li>合宿などの追加の参加とランクの連動</li></ul></div>
+<div class="step"><h4>構想（今は作らない）</h4><p class="note">会員がおよそ1,000人を超えたら（田中さんの目安）</p><ul><li>起業カフェのようなリアル店舗</li><li>コワーキングのように集まれる場所</li></ul></div>
+</div>
+</section>
+
+<section>
+<h2><span class="no">3</span>画面のイメージ（段階1の会員サイト）</h2>
+<p class="note">スマホで見たときの見本です。名前・数字は見本用の架空のものです。</p>
+<div class="phones">
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>マイページ</span><span>ザ・ギルド</span></div>
+<div class="pad">
+<p style="margin:0 0 8px"><b>けんたさん</b>　<span class="rank">ベテラン</span></p>
+<div class="card"><div class="lbl">今シーズンのポイント（10〜12月）</div><div class="big">6,420</div>
+<div class="lbl">次回の決済（1月15日）の値引き見込み</div><div style="font-weight:700;color:var(--gold)">6,400円引き</div></div>
+<div class="card"><div class="lbl">累計ポイント</div><div class="big" style="font-size:20px">18,300</div>
+<div class="meter"><i style="width:83%"></i></div><div class="lbl">次のランク「マスター」まで：在籍あと2か月（累計15,000は達成）</div></div>
+<div class="card"><div class="lbl">所属</div>東京ギルド（地域）／AI動画ギルド（趣味）</div>
+<div class="card"><div class="lbl">最近ついたポイント</div>
+<div class="row"><span>渋谷の作業会を主幹事で開催</span><span class="pos">+2,000</span></div>
+<div class="row"><span>新人さんの30分相談</span><span class="pos">+500</span></div>
+<div class="row"><span>「助かった」×3</span><span class="pos">+30</span></div></div>
+</div></div></div><p class="cap">マイページ</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>ギルド対抗ランキング</span><span>10〜12月</span></div>
+<div class="pad">
+<div class="g"><span class="on">合計ポイント</span><span>1人あたり</span><span>個人</span></div>
+<div class="card">
+<div class="row"><span>🥇 東京ギルド <span class="lbl">86人</span></span><span class="pos">128,400</span></div>
+<div class="row"><span>🥈 AI動画ギルド <span class="lbl">54人</span></span><span class="pos">97,250</span></div>
+<div class="row"><span>🥉 大阪ギルド <span class="lbl">31人</span></span><span class="pos">61,800</span></div>
+<div class="row"><span>4 副業ギルド <span class="lbl">40人</span></span><span class="pos">52,100</span></div>
+<div class="row"><span>5 福岡ギルド <span class="lbl">12人</span></span><span class="pos">23,900</span></div>
+</div>
+<div class="card"><div class="lbl">シーズン終了まで</div><b>あと18日</b><div class="note" style="font-size:12px">ベストギルドは「合計」と「1人あたり」の2部門。小さいギルドにも勝ち目があります。</div></div>
+<div class="card"><div class="lbl">ポイントが高いこと</div>・地域イベントの主幹事 2,000<br>・全国交流会のサポート 2,000<br>・新人さんの主幹事は2倍</div>
+</div></div></div><p class="cap">ランキング（みんなが見られる）</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>東京ギルド</span><span>地域</span></div>
+<div class="pad">
+<div class="card"><div class="lbl">ギルドマスター</div>しょうたさん　<span class="lbl">リーダー：みかさん・りょうさん</span><div class="lbl" style="margin-top:4px">メンバー86人／今シーズン 128,400ポイント</div></div>
+<div class="card"><div class="lbl">リーダーからのお知らせ</div><b>12/14（土）渋谷で作業会をやります</b><br>自分のAI社員を1つ持ってきてください。<span class="btn">参加する</span></div>
+<div class="card"><div class="lbl">これからのイベント</div>
+<div class="row"><span>12/14 渋谷 作業会</span><span class="lbl">14人参加</span></div>
+<div class="row"><span>12/21 オンライン 見せ合い会</span><span class="lbl">22人参加</span></div></div>
+<span class="btn o">イベントを立ち上げる</span>
+<span class="btn o">ギルドのチャット（Discord）を開く</span>
+</div></div></div><p class="cap">ギルドのページ</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>はじめの一歩</span><span>2 / 6</span></div>
+<div class="pad">
+<p style="margin:0 0 6px">入会した最初の2週間で、上から順にやってみてください。</p>
+<div class="chk done"><i></i><span>Discordに入って自己紹介を書く</span></div>
+<div class="chk done"><i></i><span>会員ガイドを読む（5分）</span></div>
+<div class="chk"><i></i><span><b>先輩会員に30分相談する</b><br><span class="lbl">呼び名は未定（案：ギルドパイセン）</span></span></div>
+<div class="chk"><i></i><span>地域ギルドと趣味ギルドを1つずつ選ぶ</span></div>
+<div class="chk"><i></i><span>次のオンライン定期共有会に出る</span></div>
+<div class="chk"><i></i><span>自分のAI社員を1つ作って、ギルドで見せる</span></div>
+<span class="btn">30分相談を予約する</span>
+<p class="lbl" style="margin-top:12px">退会の連絡先：会員ガイドの一番下にあります（決済日の3日前まで）</p>
+</div></div></div><p class="cap">はじめの一歩（オリエンテーション）</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>教材</span><span>ベテラン</span></div>
+<div class="pad">
+<div class="g"><span class="on">定番</span><span>最新</span><span>ランク</span><span>Q&amp;A</span></div>
+<div class="card"><b>AI社員ってなに？（定番）</b><div class="lbl">ずっと置く基本</div></div>
+<div class="card"><b>12月の全国オンライン共有会（録画）</b><div class="lbl">最新：3月末で非公開になります</div></div>
+<div class="card"><b>今週のベストQ&amp;A</b><div class="lbl">各ギルドの質問から選んだもの</div></div>
+<div class="card" style="opacity:.55"><b>🔒 実際のAI社員の設定の解説</b><div class="lbl">ベテラン以上で開きます</div></div>
+</div></div></div><p class="cap">教材（古いものは下げる）</p></div>
+
+<div><div class="phone"><div class="scr dc">
+<div class="side">
+<p>全体</p><div># お知らせ</div><div># 雑談</div><div># 今週のベストQ&amp;A</div>
+<p>東京ギルド</p><div># ギルドのお知らせ</div><div># ギルドのチャット</div><div class="on"># 質問</div><div># イベント</div>
+<p>AI動画ギルド</p><div># ギルドのチャット</div>
+</div>
+<div class="chat">
+<div class="msg"><b>ゆうき</b><br>会議の議事録をAI社員にまとめてもらうには、どう設定すればいいですか？</div>
+<div class="msg"><b>けんた</b><br>僕が使っている設定を貼っておきます。録音を入れると要点と次の予定に分けてくれます<br><span class="react">🙏 助かった 3</span></div>
+<div class="msg"><b>ゆうき</b><br>できました！朝の作業が半分になりました</div>
+</div></div></div><p class="cap">話す場所（Discord）</p><p class="note" style="text-align:center">質問への回答に「助かった」1つで10ポイント（段階1から）</p></div>
+
+</div>
+</section>
+
+<section>
+<h2><span class="no">4</span>ポイントの仕組み</h2>
+<h3>2つのポイント<span class="tag d">田中さんの構想：期間の貢献と累計がかみ合う</span></h3>
+<table>
+<tr><th>名前（仮）</th><th>使い道</th><th>区切り</th></tr>
+<tr><td>シーズンポイント</td><td>ギルド対抗のランキング、ベストギルド、次回の会費の値引き</td><td>3か月ごとに0に戻る</td></tr>
+<tr><td>累計ポイント</td><td>会員ランク（称号）、ランクで開く教材</td><td>0に戻らない</td></tr>
+</table>
+<p class="note">同じ行動で両方に同じだけ入ります。シーズンは暦の3か月（1〜3月など）。シーズン末に決まった値引きを、その人の次の決済に付けます。</p>
+
+<h3>何をすると何ポイントか<span class="tag c">Claudeの案</span></h3>
+<table>
+<tr><th>行動</th><th>ポイント</th><th>確かめ方</th></tr>
+<tr><td>地域イベントを主幹事で開き、開催報告を上げる（1シーズン4回まで）</td><td class="n">2,000</td><td>1週間前に告知し誰でも申し込める会。参加者5人以上。写真と参加者の名前を運営が確認</td></tr>
+<tr><td>全国交流会のサポート役</td><td class="n">2,000</td><td>運営が当日の担当を記録</td></tr>
+<tr><td>イベントの副幹事・運営の手伝い</td><td class="n">500</td><td>主幹事の報告に名前が載る</td></tr>
+<tr><td>新しく入った人の30分相談（1人分）</td><td class="n">500</td><td>段階0：先輩がDiscordに書き、新人がリアクションで確かめる／段階1：会員サイトで記録</td></tr>
+<tr><td>地域のリアルのイベントに参加</td><td class="n">300</td><td>主幹事の報告に名前が載る</td></tr>
+<tr><td>オンラインの定期共有会に参加</td><td class="n">100</td><td>参加の記録</td></tr>
+<tr><td>ギルドを立ち上げ、メンバーが10人集まる（立ち上げた人）</td><td class="n">2,000</td><td>1回だけ。運営がメンバー数を確認</td></tr>
+<tr><td>ギルドのリーダーを務める</td><td class="n">1シーズン1,000</td><td>ギルドでイベントを1回以上開いたら</td></tr>
+<tr><td>ベストギルド（各部門1位）のメンバー全員</td><td class="n">500</td><td>シーズン末に運営が付ける</td></tr>
+<tr><td>「今週のベストQ&amp;A」に選ばれる</td><td class="n">300</td><td>運営が選ぶ</td></tr>
+<tr><td>AIアプリのコンテストに出す／入賞</td><td class="n">300／3,000</td><td>運営が記録</td></tr>
+<tr><td>質問への回答に「助かった」をもらう（段階1から）</td><td class="n">1つ10</td><td>1日30ポイント（3つ分）まで。同じ相手からは1シーズン5回まで</td></tr>
+<tr><td>ギルドマスターが選ぶ「今週一番助けてくれた人」（段階0から）</td><td class="n">300</td><td>マスターがリーダーと相談して週1回1人選ぶ（マスター・リーダーは選べない。同じ人は1シーズン3回まで）</td></tr>
+<tr><td>新人ボーナス（新人が主幹事・最初の1回だけ）</td><td class="n">2倍</td><td>段階0：運営が台帳で計算／段階1：自動<span class="tag d">2倍は田中さんの構想</span><span class="tag c">新人＝入会3か月以内・最初の1回だけはClaudeの案</span></td></tr>
+</table>
+<p class="note">チャットは書き込んだ数ではなく、質問への回答で「助かった」をもらったときだけ付けます。チャットだけで取れるのは1シーズン最大2,700ポイント（値引き2,700円）と小さくし、押し合いで大きく得をしない形にしています。</p>
+
+<h3>会費への充当<span class="tag c">Claudeの案</span></h3>
+<table>
+<tr><th>1ポイントの重さ</th><td>1ポイント＝1円分の値引き。100ポイント単位で使う</td></tr>
+<tr><th>上限</th><td>1回の決済で会費の全額（16,500円）まで。半額ほど（8,000円）や1か月分（5,500円）までにする案もあり</td></tr>
+<tr><th>返金か減額か</th><td>次の決済の減額にする（返金は手数料と手間がかかるため）</td></tr>
+<tr><th>Stripeでのかけ方</th><td>次の更新1回だけ効く値引きクーポンを付ける。Amex・振込の人は運営が次回の請求額を手で減らす</td></tr>
+<tr><th>決まり</th><td>現金に換えられない・人に渡せない・退会で消える。値引きを使ってもランクは下がらない</td></tr>
+</table>
+<p class="note">1シーズンのめやす：イベントを2回主幹事、新人の相談を2人、質問への回答で毎日上限までもらった人は 2,000×2＋500×2＋30×90日＝7,700ポイント → 次の会費が7,700円引き。</p>
+<div class="warn">会計と税は税理士に確かめます。Stripeの資料では、残高に入れて充てる方式は「前払い」の扱いで税額が減らないため、値引きとして出るクーポン方式をおすすめにしています。主幹事など働いた分へのお礼を値引きとみなせるかも、消費税の扱いと一緒に確かめます（推測の段階です）。</div>
+</section>
+
+<section>
+<h2><span class="no">5</span>ギルドと会員ランク</h2>
+<table>
+<tr><th>所属</th><td>地域ギルド1つ＋趣味ギルド1つ<span class="tag d">田中さんの構想 12/2</span></td></tr>
+<tr><th>作り方</th><td>会員なら誰でも申請して作れる。運営は名前の重なりだけ見て承認</td></tr>
+<tr><th>役割</th><td>立ち上げ人（ギルドマスター）／リーダー（2〜3人）／お世話役の先輩／メンバー</td></tr>
+<tr><th>リーダーができること</th><td>ギルド全員への通知<span class="tag d">決定</span>、イベントの立ち上げ、案内文の更新</td></tr>
+<tr><th>移籍</th><td>シーズンの区切りでだけ移れる</td></tr>
+<tr><th>ベストギルド</th><td>シーズンごと。「合計」と「1人あたり」の2部門</td></tr>
+</table>
+<h3>会員ランク（呼び名は仮）</h3>
+<table>
+<tr><th>ランク</th><th>条件の案</th></tr>
+<tr><td>ルーキー</td><td>入会したら</td></tr>
+<tr><td>メンバー</td><td>在籍3か月、または累計1,000</td></tr>
+<tr><td>ベテラン</td><td>在籍6か月かつ累計5,000</td></tr>
+<tr><td>マスター</td><td>在籍1年かつ累計15,000</td></tr>
+<tr><td>レジェンド</td><td>在籍2年かつ累計40,000</td></tr>
+</table>
+<p class="note">合宿などの追加の参加をした人には、別に印（バッジ）とポイントを付けます。</p>
+</section>
+
+<section>
+<h2><span class="no">6</span>田中さんに決めてほしいこと</h2>
+<ol class="q">
+<li>最初はどこまで作るか（おすすめ：段階0）</li>
+<li>ポイントで値引きできる上限（全額まで／半額まで／1か月分まで）</li>
+<li>返金ではなく、次の決済の減額でよいか</li>
+<li>先輩会員の呼び名（ギルドパイセン／案内役／ナビ先輩 など）</li>
+<li>ランクの呼び名と、合宿などの参加でランクを飛ばして上げるか</li>
+<li>退会を「連絡（フォーム）」で受けるか、Stripeの画面で本人が止められるようにするか</li>
+<li>友だちを誘ったときのポイントを付けるか（付けるなら、誘った人が3か月続いたら1,000の案）</li>
+</ol>
+</section>
+
+</main>
+<footer>AI社員研究会 ザ・ギルド　会員サイトとポイントの設計（初版・2026-12-02）</footer>
+</body>
+</html>
+<!-- 確認ページを公開 20261202185646131469 -->
