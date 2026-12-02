@@ -51,6 +51,8 @@
   .tips li { margin-bottom: 8px; }
   details { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
   summary { cursor: pointer; font-weight: 700; color: var(--teal-dark); }
+  details.pick { margin-top: 18px; border: 1px dashed #bcccdc; border-radius: 10px; padding: 10px 14px; }
+  details.pick[open] summary { margin-bottom: 12px; }
   .examples p { margin: 6px 0; padding: 6px 10px; background: var(--bg); border-radius: 6px; white-space: pre-line; font-size: .92rem; }
   footer { color: var(--sub); font-size: .82rem; padding: 10px 0 40px; }
   [hidden] { display: none !important; }
@@ -67,16 +69,14 @@
 <main class="wrap">
   <section>
     <span class="step">STEP 1</span>
-    <h2>どの型で作りますか？</h2>
-    <div class="types" id="types"></div>
-  </section>
-
-  <section>
-    <span class="step">STEP 2</span>
-    <h2>ネタを入れてください</h2>
+    <h2>ネタを入れるだけ</h2>
+    <p class="hint" style="margin-top:-4px">型はAIが選んで、いちばんのおすすめを1つ先に出します。</p>
     <label for="keyword">キーワード・テーマ</label>
     <input type="text" id="keyword" placeholder="例：チラシ、AI、値上げ、梅雨、新しい靴">
     <p class="hint">投稿にしたい話題を1〜3語で。日常のできごとでも仕事の話でも大丈夫です。</p>
+
+    <label for="event">最近あったこと・見たもの<span class="opt">なくてもOK。あると本物の投稿になります</span></label>
+    <textarea id="event" rows="2" placeholder="例：AIに議事録を任せたら、会議より先にまとめが届いた"></textarea>
 
     <div class="row">
       <div>
@@ -107,17 +107,22 @@
       <option value="polite">ややていねい（です・ます。少しだけくだける）</option>
     </select>
 
+    <details class="pick">
+      <summary>型を自分で選びたい人だけ（選ばなければおまかせ）</summary>
+      <div class="types" id="types"></div>
+    </details>
+
     <button class="btn btn-main" id="make" type="button">依頼文を作る</button>
     <p class="error" id="err" hidden>キーワードを入れてください。</p>
   </section>
 
   <section id="out" hidden>
-    <span class="step">STEP 3</span>
+    <span class="step">STEP 2</span>
     <h2>コピーして、AIに貼ってください</h2>
     <ol class="how">
       <li>「依頼文をコピー」を押す</li>
       <li>ChatGPT・Claude・Gemini のどれかを開いて、貼って送る</li>
-      <li>投稿案と「みんなが書きそうな答え」がまとめて出ます。気に入ったものを選んで投稿</li>
+      <li>いちばん上に「★これを投稿」が1つ出ます。そのまま貼って投稿すればOKです</li>
     </ol>
     <textarea id="prompt" readonly aria-label="AIへの依頼文"></textarea>
     <div class="actions">
@@ -132,9 +137,15 @@
   </section>
 
   <section>
+    <h2>このページの仕組み（料金はかかりません）</h2>
+    <p style="margin:0">このページは、AIに渡す依頼文を組み立てるだけで、AIは入っていません。投稿案を作るのは、使う人が自分で開いたChatGPT・Claude・Geminiです（無料版でも使えます）。何回使っても、ページを配った人にお金はかかりません。</p>
+  </section>
+
+  <section>
     <h2>〇〇投稿のコツ（279件から分かったこと）</h2>
     <ul class="tips">
-      <li><b>短く。</b>長さの真ん中は31字で、9割が60字以下。1〜3行で終わります。</li>
+      <li><b>短く。でも何があったかは具体的に。</b>片岡さんの投稿は長さの真ん中が31字で、9割が60字以下です。文字だけで答えを考えてもらうなら、何があったかを1〜2行で具体的に書くと、答えを予想しやすくなります。</li>
+      <li><b>コメントが「〇〇の答え」になる投稿だけにする。</b>読んだ人が「わかる〜」と感想で終わりそうな投稿は、コメントの数が伸びません。</li>
       <li><b>伏せるのは1か所だけ。</b>伏せた言葉が1文字でも5文字でも、表記は「〇〇」の2文字です。</li>
       <li><b>答えは書かない。</b>説明・ハッシュタグ・告知のリンクもつけません。</li>
       <li><b>「なんとなく分かるけど、1つに決まらない」言葉を伏せる。</b>全く分からないとコメントしづらく、1つに決まりすぎると面白くありません。</li>
@@ -219,6 +230,7 @@ const TONES = {
 function buildPrompt() {
   const kw = document.getElementById("keyword").value.trim();
   const job = document.getElementById("job").value.trim();
+  const ev = document.getElementById("event").value.trim();
   const count = document.getElementById("count").value;
   const photo = document.querySelector('input[name="photo"]:checked').value;
   const photoText = document.getElementById("photoText").value.trim();
@@ -238,18 +250,26 @@ function buildPrompt() {
   return `あなたはFacebookの「〇〇投稿」を作る担当です。
 〇〇投稿とは、一言の中の大事な言葉を「〇〇」で伏せて、読んだ人が「たぶん○○でしょ」と答えをコメントしたくなる投稿です。
 
+## いちばん大事なこと
+読んだ人のコメントが「〇〇に入る言葉の予想」になる投稿だけを作ってください。
+「わかる〜」「すごい」「いいね」のような感想で終わってしまう投稿は失敗です。
+- 1〜2行目で、何があったかを具体的に書く（いつ・どこで・何が起きたか）。答えを推理できる手がかりを入れる
+- 〇〇は最後の行のオチに置く。読んだ人がいちばん気になるところを伏せる
+- 答えが3〜5通り考えられて、当てたくなる言葉にする
+
 ## 今回のネタ
 - キーワード・テーマ：${kw}
 - 投稿する人の仕事：${job || "（指定なし。日常の話として作る）"}
 - 作る数：${count}個
-
+${ev ? `\n## 本人に本当にあったこと（★と予備はこれで書く）\n${ev}\n★と予備2つの合わせて3つは、この出来事をそのまま話の中心にしてください。キーワードより、この出来事を優先します。\n` : ""}
 ## 型
 ${t.name}：${t.rule}
 
 ## 守ること
-1. 短く。30字前後をねらい、長くても60字まで。1〜3行で終える（改行で区切ってよい）。片岡さんの投稿は真ん中が31字、9割が60字以下
+1. 2〜4行、40〜80字くらい。長くても100字まで。改行で区切って、スマホで読みやすくする
 2. 伏せるのは1か所だけ。伏せた言葉が何文字でも、表記は「〇〇」の2文字にする
 3. 答えは本文に書かない。説明・ハッシュタグ・告知のリンクもつけない
+   半分くらいの投稿には、最後に「〇〇に入るの、なんだと思う？w」のような問いかけを1行つけてよい。言い回しは投稿ごとに変え、同じ言い回しを2回使わない。〇〇は何文字の言葉でも2文字で書くので、問いかけで文字数は言わない
 4. 伏せる言葉は「なんとなく分かるけど、1つに決まらない」ものにする。全く分からない言葉や、1つに決まりすぎる言葉は避ける
 5. キーワードは「話題」。キーワードそのものは伏せない（本文にそのまま出してよい）。伏せるのは、その話題についての「オチ」や「本音」の言葉
 6. 伏せる言葉（正解）は投稿ごとに変える。同じ正解は2回まで
@@ -257,22 +277,33 @@ ${t.name}：${t.rule}
 8. 言葉の一部だけを伏せるのもよい（例：「〇〇ナンバーカード」「A〇〇zon」）
 9. 口調：${TONES[tone]}
 10. 写真：${photoLine}
-11. 事実を盛らない。投稿する人に起きていないできごとや数字は作らない（金額や件数が要るときは「【金額】」のように空欄にして、本人が入れられるようにする）
+11. 作り話の体験を書かない。${ev ? "★と予備は「本人に本当にあったこと」で書く。ほかの案は、" : ""}誰にでも起きる「あるある」（〜しがち、〜あるよね）の形で書き、本人が体験したとは言い切らない。人に言われた・誰かが言い出した、という作り話も書かない
+12. 金額や件数が要るときは「【金額】」のように空欄にして、本人が入れられるようにする
 
 ## お手本（片岡守さんの実際の投稿）
 ${examples}
 
 ## 出力の形
-番号ごとに、次の3つを書いてください。
+いちばん最初に、次の形で「★これを投稿」を1つだけ出してください。迷わせないためです。${ev ? "★と予備2つの合わせて3つは、必ず「本人に本当にあったこと」で書いてください。" : ""}
+★これを投稿
+（投稿文。そのまま貼れる形。改行もそのまま）
+正解：〇〇に入る言葉
+選んだ理由：1行${photo === "idea" ? "\n写真の案：1行" : ""}
+
+次に「予備」を2つ、同じ形で出してください（予備には★をつけない）。
+
+そのあとに「ほかの案」として、残りを番号つきで出してください。★と予備の3つを含めて、全部で${count}個にします。それぞれ次を書きます。
 - 投稿文（そのまま貼れる形。改行もそのまま）
-- 伏せた言葉（正解）
+- 正解
 - コメントで出そうな答え3つ（正解以外も含めて）${photo === "idea" ? "\n- 写真の案（1行）" : ""}
 
-最後に、${count}個の中から「コメントがいちばん集まりそうなもの」を3つ選び、理由を1行ずつ書いてください。
-出す前に、全部の案を次の4つで点検し、1つでも当てはまれば作り直してから出してください。
+出す前に、全部の案を次の点検にかけ、1つでも当てはまれば作り直してから出してください。
+- 読んだ人のコメントが感想（わかる・すごい・いいね）で終わりそう
+- 正解が手がかりから推理できず、当てずっぽうでしか出ない（話の流れと関係のない言葉）
+- 本人に起きていない体験や、人の発言を作っている${ev ? "\n- ★と予備が「本人に本当にあったこと」の出来事を使っていない" : ""}
 - 正解がキーワード（${kw}）と同じ、または言い換えただけ
 - 同じ正解が3回以上ある
-- 投稿文が60字を超えている、または40字を超える案が半分以上ある
+- 投稿文が100字を超えている、または何があったかが書かれていない
 - 答えが1つに決まりすぎる、または誰も答えられない`;
 }
 
@@ -295,4 +326,4 @@ document.getElementById("copy").addEventListener("click", async () => {
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261202075730418543 -->
+<!-- 確認ページを公開 20261202083430033587 -->
