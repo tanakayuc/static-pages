@@ -6,62 +6,103 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ザ・ギルド 会員サイトとポイントの設計（確認用）</title>
 <style>
-:root{--ink:#1f2933;--sub:#5b6773;--line:#e3e7ec;--bg:#f6f7f9;--main:#1d6f5f;--main2:#e6f2ef;--gold:#c58a12;--gold2:#fdf3dc;--red:#b9452f}
+:root{--bg:#070a1f;--ink:#eef0ff;--sub:#b3b9dd;--line:rgba(255,255,255,.13);--glass:rgba(255,255,255,.055);--v:#a78bfa;--c:#22d3ee;--p:#f472b6;--gold:#fbbf24;
+--grad:linear-gradient(120deg,#a78bfa 0%,#22d3ee 50%,#f472b6 100%);--grad2:linear-gradient(120deg,#6d28d9 0%,#0e7490 60%,#be185d 100%)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:16px}
-header{background:var(--main);color:#fff;padding:36px 20px 30px}
-header .in,main{max-width:1080px;margin:0 auto}
-header h1{font-size:26px;margin:0 0 6px;line-height:1.4}
-header p{margin:0;opacity:.9;font-size:15px}
-main{padding:24px 20px 60px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin:0 0 22px}
-h2{font-size:21px;margin:0 0 14px;line-height:1.45}
-h2 .no{display:inline-block;background:var(--main);color:#fff;border-radius:6px;font-size:14px;padding:1px 9px;margin-right:8px;vertical-align:3px}
-h3{font-size:17px;margin:18px 0 8px}
+html{background:var(--bg)}
+body{margin:0;font-family:"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.8;font-size:16px;
+background:radial-gradient(1100px 700px at 5% -5%,rgba(139,92,246,.38),transparent 60%),radial-gradient(900px 600px at 100% 8%,rgba(34,211,238,.24),transparent 60%),radial-gradient(1000px 800px at 50% 105%,rgba(244,114,182,.2),transparent 60%),var(--bg);min-height:100vh;position:relative}
+body:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+background-image:radial-gradient(1.2px 1.2px at 23px 41px,#fff,transparent),radial-gradient(1px 1px at 151px 97px,#cfe9ff,transparent),radial-gradient(1.4px 1.4px at 87px 173px,#fff,transparent),radial-gradient(1px 1px at 201px 13px,#f5d0fe,transparent);background-size:240px 240px}
+header,main,footer{position:relative}
+header{padding:48px 20px 20px}
+header .in,main{max-width:1100px;margin:0 auto}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.12em;color:#c4b5fd;border:1px solid rgba(167,139,250,.5);border-radius:999px;padding:2px 12px;margin-bottom:12px}
+header h1{font-size:34px;margin:0 0 10px;line-height:1.35;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:0 0 8px;color:var(--sub);font-size:15px}
+.hall{margin:22px 0 0;border:1px solid var(--line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));overflow:hidden}
+.hall svg{display:block;width:100%;height:auto}
+.hall .tall{display:none}
+main{padding:16px 20px 60px}
+section{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:26px;margin:0 0 24px;box-shadow:0 14px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+h2{font-size:22px;margin:0 0 14px;line-height:1.45}
+h2 .no{display:inline-block;background:var(--grad2);color:#fff;border-radius:10px;font-size:14px;padding:2px 11px;margin-right:10px;vertical-align:3px;box-shadow:0 0 18px rgba(139,92,246,.55)}
+h3{font-size:17px;margin:20px 0 8px;color:#e0e7ff}
 p{margin:0 0 10px}
 .note{color:var(--sub);font-size:14px}
-.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
-.tag.d{background:var(--main2);color:var(--main)}
-.tag.c{background:var(--gold2);color:#8a5d00}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:2px;font-weight:600}
+.tag.d{background:rgba(34,211,238,.14);color:#67e8f9;border:1px solid rgba(34,211,238,.45)}
+.tag.c{background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.4)}
+.tag.n{background:rgba(244,114,182,.14);color:#f9a8d4;border:1px solid rgba(244,114,182,.45)}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
-th{background:#fafbfc;font-weight:600;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:10px 9px;text-align:left;vertical-align:top}
+th{background:rgba(255,255,255,.05);font-weight:700;white-space:nowrap;color:#e0e7ff}
 tr>:first-child{min-width:5.5em}
-td.n{text-align:right;white-space:nowrap;font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:800;color:#fde68a}
+td.ok{color:#6ee7b7;font-weight:700;white-space:nowrap}
+td.ng{color:#fda4af;font-weight:700;white-space:nowrap}
+td.mid{color:#fcd34d;font-weight:700;white-space:nowrap}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.flow span{background:var(--main2);color:var(--main);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
-.flow b{color:var(--sub)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
-.step{border:1px solid var(--line);border-radius:12px;padding:14px}
-.step.rec{border:2px solid var(--main)}
+.flow span{background:rgba(167,139,250,.14);border:1px solid rgba(167,139,250,.45);color:#ddd6fe;border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}
+.flow b{color:#67e8f9}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
+.step{border:1px solid var(--line);border-radius:16px;padding:16px;background:rgba(255,255,255,.03)}
+.step.rec{border:1px solid transparent;background:linear-gradient(#141738,#141738) padding-box,var(--grad) border-box;box-shadow:0 0 26px rgba(34,211,238,.25)}
 .step h4{margin:0 0 6px;font-size:16px}
 .step ul{margin:0;padding-left:18px;font-size:14px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(255,255,255,.04)}
+.tile b{display:block;font-size:16px;margin-bottom:4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile span{font-size:14px;color:var(--sub)}
 /* 画面のイメージ */
-.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
-.phone{background:#11161c;border-radius:30px;padding:12px;max-width:330px;margin:0 auto;width:100%}
-.scr{background:#fff;border-radius:20px;overflow:hidden;min-height:560px;font-size:13px;line-height:1.55}
-.cap{text-align:center;font-weight:600;margin:10px 0 0;font-size:15px}
-.bar{background:var(--main);color:#fff;padding:12px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between}
-.pad{padding:12px 14px}
-.card{border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
-.big{font-size:24px;font-weight:700;color:var(--main);line-height:1.2}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.phone{background:#04051a;border-radius:34px;padding:10px;max-width:330px;margin:0 auto;width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 22px 60px rgba(109,40,217,.45)}
+.scr{background:radial-gradient(400px 260px at 0% 0%,rgba(139,92,246,.35),transparent 70%),radial-gradient(360px 300px at 100% 100%,rgba(236,72,153,.22),transparent 70%),#0c0f2e;border-radius:26px;overflow:hidden;min-height:580px;font-size:13px;line-height:1.6;color:var(--ink)}
+.cap{text-align:center;font-weight:700;margin:12px 0 0;font-size:15px}
+.bar{background:var(--grad2);color:#fff;padding:13px 15px;font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.pad{padding:12px 13px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 11px;margin-bottom:10px}
+.big{font-size:28px;font-weight:800;line-height:1.2;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lbl{color:var(--sub);font-size:12px}
-.rank{display:inline-block;background:var(--gold2);color:#8a5d00;border-radius:6px;padding:0 8px;font-weight:700;font-size:12px}
-.meter{height:8px;background:#eef1f4;border-radius:99px;overflow:hidden;margin:6px 0 2px}
-.meter i{display:block;height:100%;background:var(--gold)}
-.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.rank{display:inline-block;background:linear-gradient(120deg,#f59e0b,#f472b6);color:#1c0a1a;border-radius:7px;padding:0 9px;font-weight:800;font-size:12px}
+.meter{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.meter i{display:block;height:100%;background:var(--grad);box-shadow:0 0 12px #22d3ee}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
 .row:last-child{border-bottom:0}
-.pos{color:var(--main);font-weight:700;white-space:nowrap}
+.pos{color:#fde68a;font-weight:800;white-space:nowrap}
 .g{display:flex;gap:6px;margin-bottom:10px}
-.g span{flex:1;text-align:center;border-radius:8px;padding:6px 4px;background:#eef1f4;font-size:12px}
-.g span.on{background:var(--main);color:#fff}
-.btn{display:block;text-align:center;background:var(--main);color:#fff;border-radius:8px;padding:12px 8px;font-weight:600;margin-top:8px}
-.btn.o{background:#fff;color:var(--main);border:1px solid var(--main)}
-.chk{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
-.chk i{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid var(--main);margin-top:2px}
-.chk.done i{background:var(--main)}
+.g span{flex:1;text-align:center;border-radius:10px;padding:6px 4px;background:rgba(255,255,255,.08);font-size:12px}
+.g span.on{background:var(--grad2);color:#fff;font-weight:700}
+.btn{display:block;text-align:center;background:var(--grad2);color:#fff;border-radius:12px;padding:12px 8px;font-weight:700;margin-top:8px;box-shadow:0 0 18px rgba(139,92,246,.45)}
+.btn.o{background:transparent;color:#ddd6fe;border:1px solid rgba(167,139,250,.6);box-shadow:none}
+.btn.s{display:inline-block;padding:5px 12px;font-size:12px;margin-top:0;border-radius:999px}
+.chk{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.chk i{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #67e8f9;margin-top:2px}
+.chk.done i{background:var(--grad);border-color:transparent}
 .chk.done span{color:var(--sub);text-decoration:line-through}
-.dc{background:#2b2d31;color:#dbdee1;min-height:560px;display:flex}
+.av{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,#7c3aed,#0891b2)}
+.av.b{background:linear-gradient(135deg,#db2777,#7c3aed)}
+.av.y{background:linear-gradient(135deg,#d97706,#db2777)}
+.av.gr{background:linear-gradient(135deg,#0891b2,#059669)}
+.av.l3{box-shadow:0 0 0 2px #0c0f2e,0 0 0 4px #22d3ee,0 0 18px 4px rgba(34,211,238,.75)}
+.av.l2{box-shadow:0 0 0 2px #0c0f2e,0 0 0 3px #a78bfa,0 0 12px 2px rgba(167,139,250,.6)}
+.av.l1{box-shadow:0 0 0 2px #0c0f2e,0 0 0 3px rgba(255,255,255,.35)}
+.av.dim{opacity:.6;box-shadow:0 0 0 2px #0c0f2e,0 0 0 3px rgba(255,255,255,.2)}
+.who{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
+.who:last-child{border-bottom:0}
+.who .t{flex:1;min-width:0}
+.why{display:inline-block;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.4);color:#a5f3fc;border-radius:8px;padding:1px 7px;font-size:11px;margin:3px 4px 0 0}
+.why.p{background:rgba(244,114,182,.13);border-color:rgba(244,114,182,.45);color:#fbcfe8}
+.why.v{background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.5);color:#ddd6fe}
+.ring{display:flex;justify-content:center;gap:6px;margin:4px 0 6px}
+.day{font-weight:800;font-size:12px;color:#a5f3fc;margin:10px 0 4px}
+.ev{display:flex;gap:9px;padding:7px 9px;border-radius:12px;background:rgba(255,255,255,.06);margin-bottom:6px;border-left:4px solid #a78bfa}
+.ev.t{border-left-color:#22d3ee}.ev.h{border-left-color:#f472b6}.ev.o{opacity:.55;border-left-color:rgba(255,255,255,.35)}
+.ev .tm{flex:0 0 42px;color:var(--sub);font-size:12px}
+.ev .k{font-size:11px;border-radius:6px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.k.a{background:rgba(167,139,250,.25);color:#ddd6fe}.k.t{background:rgba(34,211,238,.2);color:#a5f3fc}.k.h{background:rgba(244,114,182,.2);color:#fbcfe8}
+.field{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:9px 10px;color:var(--sub);min-height:70px}
+.dc{background:#2b2d31;color:#dbdee1;min-height:580px;display:flex}
 .dc .side{width:42%;background:#232428;padding:10px 8px;font-size:12px}
 .dc .side p{margin:8px 0 2px;color:#949ba4;font-size:11px;font-weight:700}
 .dc .side div{padding:3px 6px;border-radius:4px}
@@ -69,19 +110,71 @@ td.n{text-align:right;white-space:nowrap;font-weight:600}
 .dc .chat{flex:1;padding:10px;font-size:12px}
 .msg{margin-bottom:10px}
 .msg b{color:#fff}
-.msg .who{color:#f0b232}
 .react{display:inline-block;background:#3b3d44;border:1px solid #5865f2;border-radius:6px;padding:0 6px;margin-top:3px;font-size:11px}
-.q{counter-reset:q}
 .q li{margin-bottom:10px}
-.warn{background:#fff7f5;border:1px solid #f1d3cc;border-radius:10px;padding:12px 14px;font-size:14px}
+.warn{background:rgba(244,114,182,.08);border:1px solid rgba(244,114,182,.35);border-radius:14px;padding:12px 14px;font-size:14px}
 footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
-@media (max-width:640px){header h1{font-size:21px}section{padding:18px 14px}table{font-size:14px}th{white-space:normal}}
+@media (max-width:640px){header{padding-top:32px}.hall .wide{display:none}.hall .tall{display:block}header h1{font-size:25px}section{padding:18px 14px;border-radius:18px}table{font-size:14px}th{white-space:normal}td.ok,td.ng,td.mid{white-space:normal}}
 </style>
 </head>
 <body>
 <header><div class="in">
-<h1>AI社員研究会 ザ・ギルド<br>会員サイトとポイントの設計（初版）</h1>
-<p>田中さんの確認用。数字はすべてClaudeの案で、まだ決まっていません。<span class="tag d" style="background:#fff">決定</span>は田中さんが決めたことです。</p>
+<span class="eyebrow">AI社員研究会 ザ・ギルド</span>
+<h1>会員サイトとポイントの設計<br>（第2版・2026-12-03）</h1>
+<p>田中さんの確認用です。<span class="tag d">決定</span>は田中さんが決めたこと、<span class="tag c">Claudeの案</span>はまだ決まっていないことです。</p>
+<p>12/3に「段階0でよい」と決まったので、段階0の準備をまとめました。12/3の構想（つながり・カレンダー・運営の見守り・ご意見箱・見た目）も足しています。</p>
+<div class="hall" aria-label="ギルドのつながりのイメージ">
+<svg class="wide" viewBox="0 0 1060 300" role="img">
+<defs>
+<radialGradient id="o1" cx="35%" cy="30%"><stop offset="0" stop-color="#ddd6fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b0764"/></radialGradient>
+<radialGradient id="o2" cx="35%" cy="30%"><stop offset="0" stop-color="#cffafe"/><stop offset=".5" stop-color="#06b6d4"/><stop offset="1" stop-color="#083344"/></radialGradient>
+<radialGradient id="o3" cx="35%" cy="30%"><stop offset="0" stop-color="#fce7f3"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#500724"/></radialGradient>
+<linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<filter id="gl"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g stroke="url(#ln)" stroke-width="2" opacity=".75" fill="none">
+<path d="M530 150 L190 90"/><path d="M530 150 L170 225"/><path d="M530 150 L370 60"/><path d="M530 150 L700 60"/><path d="M530 150 L880 95"/><path d="M530 150 L870 225"/><path d="M530 150 L560 260"/>
+<path d="M190 90 L370 60" stroke-dasharray="4 6"/><path d="M700 60 L880 95" stroke-dasharray="4 6"/><path d="M170 225 L560 260" stroke-dasharray="4 6"/><path d="M880 95 L870 225" stroke-dasharray="4 6"/>
+</g>
+<circle cx="530" cy="150" r="58" fill="url(#o1)" filter="url(#gl)"/>
+<text x="530" y="146" text-anchor="middle" fill="#fff" font-size="18" font-weight="800">ザ・ギルド</text>
+<text x="530" y="170" text-anchor="middle" fill="#ede9fe" font-size="13">全体の会</text>
+<g font-size="15" font-weight="700" fill="#fff" text-anchor="middle">
+<circle cx="190" cy="90" r="34" fill="url(#o2)" filter="url(#gl)"/><text x="190" y="95">東京</text>
+<circle cx="170" cy="225" r="30" fill="url(#o2)" filter="url(#gl)"/><text x="170" y="230">大阪</text>
+<circle cx="370" cy="60" r="26" fill="url(#o2)" filter="url(#gl)"/><text x="370" y="65">福岡</text>
+<circle cx="560" cy="260" r="26" fill="url(#o2)" filter="url(#gl)"/><text x="560" y="265">名古屋</text>
+<circle cx="700" cy="60" r="30" fill="url(#o3)" filter="url(#gl)"/><text x="700" y="65">AI動画</text>
+<circle cx="880" cy="95" r="34" fill="url(#o3)" filter="url(#gl)"/><text x="880" y="100">副業</text>
+<circle cx="870" cy="225" r="30" fill="url(#o3)" filter="url(#gl)"/><text x="870" y="230">営業</text>
+</g>
+</svg>
+<svg class="tall" viewBox="0 0 360 400" role="img">
+<defs>
+<radialGradient id="mo1" cx="35%" cy="30%"><stop offset="0" stop-color="#ddd6fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b0764"/></radialGradient>
+<radialGradient id="mo2" cx="35%" cy="30%"><stop offset="0" stop-color="#cffafe"/><stop offset=".5" stop-color="#06b6d4"/><stop offset="1" stop-color="#083344"/></radialGradient>
+<radialGradient id="mo3" cx="35%" cy="30%"><stop offset="0" stop-color="#fce7f3"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#500724"/></radialGradient>
+<linearGradient id="mln" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="360" y2="400"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#22d3ee"/><stop offset="1" stop-color="#f472b6"/></linearGradient>
+<filter id="mgl"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g stroke="url(#mln)" stroke-width="2" opacity=".75" fill="none">
+<path d="M180 200 L70 70"/><path d="M180 200 L290 70"/><path d="M180 200 L60 200"/><path d="M180 200 L300 200"/><path d="M180 200 L80 330"/><path d="M180 200 L280 330"/>
+<path d="M70 70 L60 200" stroke-dasharray="4 6"/><path d="M290 70 L300 200" stroke-dasharray="4 6"/><path d="M80 330 L280 330" stroke-dasharray="4 6"/>
+</g>
+<circle cx="180" cy="200" r="54" fill="url(#mo1)" filter="url(#mgl)"/>
+<text x="180" y="196" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">ザ・ギルド</text>
+<text x="180" y="218" text-anchor="middle" fill="#ede9fe" font-size="13">全体の会</text>
+<g font-size="14" font-weight="700" fill="#fff" text-anchor="middle">
+<circle cx="70" cy="70" r="34" fill="url(#mo2)" filter="url(#mgl)"/><text x="70" y="75">東京</text>
+<circle cx="60" cy="200" r="30" fill="url(#mo2)" filter="url(#mgl)"/><text x="60" y="205">大阪</text>
+<circle cx="80" cy="330" r="30" fill="url(#mo2)" filter="url(#mgl)"/><text x="80" y="335">福岡</text>
+<circle cx="290" cy="70" r="34" fill="url(#mo3)" filter="url(#mgl)"/><text x="290" y="75">AI動画</text>
+<circle cx="300" cy="200" r="30" fill="url(#mo3)" filter="url(#mgl)"/><text x="300" y="205">副業</text>
+<circle cx="280" cy="330" r="30" fill="url(#mo3)" filter="url(#mgl)"/><text x="280" y="335">営業</text>
+</g>
+</svg>
+</div>
+<p class="note" style="margin-top:8px">地域ギルド（青）と趣味ギルド（桃）に1つずつ入り、点線のように別のギルドの人ともつながります（ギルドの名前は見本です）</p>
 </div></header>
 <main>
 
@@ -91,36 +184,54 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 <table>
 <tr><th>場所</th><th>役目</th><th>最初の道具</th></tr>
 <tr><td>話す場所</td><td>ギルド内チャット・全体チャット・会員どうしのDM・リーダーからギルド全員への通知</td><td>Discord<span class="tag d">田中さんの構想</span></td></tr>
-<tr><td>会員サイト</td><td>マイページ（ランク・ポイント・次回の値引き見込み）、ギルドとランキング、イベント、教材、はじめの一歩、退会の連絡先</td><td>最初は「会員ガイド」1枚。後でログイン付きに</td></tr>
+<tr><td>会員サイト</td><td>マイページ（ランク・ポイント・値引き見込み）、つながり、カレンダー、ギルドとランキング、教材、はじめの一歩、ご意見箱、退会の連絡先</td><td>段階0は「会員ガイド」1枚<span class="tag d">決定 12/3</span>。後でログイン付きに</td></tr>
 <tr><td>決済</td><td>3か月ごと16,500円で自動で続く<span class="tag d">決定</span>。ポイントは次回の決済の値引きに使う</td><td>Stripe（Amexはオレンジセールス、JCBは日本法人への振込）</td></tr>
 </table>
-<h3>入会してからの流れ</h3>
-<div class="flow"><span>LINE公式</span><b>→</b><span>説明の動画</span><b>→</b><span>決済ページ</span><b>→</b><span>会員ガイドとDiscordの招待</span><b>→</b><span>先輩に30分相談</span><b>→</b><span>ギルドを選ぶ</span></div>
+<h3>入会してからの流れ（段階0）</h3>
+<div class="flow"><span>LINE公式で説明</span><b>→</b><span>Stripeで決済</span><b>→</b><span>会員ガイドへ移る</span><b>→</b><span>運営がLINEでDiscordの招待を1対1で送る</span><b>→</b><span>ギルドを選ぶ</span><b>→</b><span>先輩に30分相談</span></div>
+<p class="note" style="margin-top:10px">Discordの招待は会員ガイドに書きません。ガイドのURLが外に出ても、会員でない人が入れないようにするためです。</p>
 </section>
 
 <section>
-<h2><span class="no">2</span>最初にどこまで作るか</h2>
-<p>「会員サイトは会員が集まってから」と「退会の連絡先は会員サイトに書く」の両方を守る案です。</p>
+<h2><span class="no">2</span>最初にどこまで作るか<span class="tag d">段階0から始める（決定 12/3）</span></h2>
 <div class="steps">
-<div class="step rec"><h4>段階0（おすすめの出発点）</h4><ul><li>Stripeの決済ページ</li><li>LINE公式</li><li>Discordのサーバー</li><li>会員ガイド1枚（はじめの一歩・ギルドの選び方・ポイントの決まり・退会の連絡先と退会フォーム）</li><li>ポイントは運営が表計算で手付け。週1回Discordにランキングを貼る</li><li>チャットの「助かった」は段階0では数えない（ギルドマスターが週1回「一番助けてくれた人」を選ぶ）</li></ul></div>
-<div class="step"><h4>段階1</h4><p class="note">会員がおよそ50〜100人、または最初のシーズンが終わったら</p><ul><li>ログイン付きの会員サイト</li><li>Discordのポイント係のBot</li><li>Stripeと自動でつなぐ（値引きも自動）</li></ul></div>
+<div class="step rec"><h4>段階0（決定）</h4><ul><li>Stripeの決済ページ</li><li>LINE公式</li><li>Discordのサーバー</li><li>会員ガイド1枚（はじめの一歩・ギルドの選び方・ポイントの決まり・ご意見箱・退会の連絡先）</li><li>ポイントは運営が台帳に手で付ける。週1回Discordにランキングを貼る</li><li>つながりは人の手で：先輩が相談の最後に「この人と話してみるといい」と紹介する</li></ul></div>
+<div class="step"><h4>段階1</h4><p class="note">会員がおよそ50人を超えるか、最初のシーズンが終わったら</p><ul><li>ログイン付きの会員サイト</li><li>Discordのポイント係のBot（つながり度も数える）</li><li>つながりのすすめ・自分のカレンダー</li><li>Stripeと自動でつなぐ（値引きも自動）</li></ul></div>
 <div class="step"><h4>段階2</h4><p class="note">地域ギルドが複数回り始めたら</p><ul><li>ランクで開く教材</li><li>教材の自動の出し入れ</li><li>合宿などの追加の参加とランクの連動</li></ul></div>
 <div class="step"><h4>構想（今は作らない）</h4><p class="note">会員がおよそ1,000人を超えたら（田中さんの目安）</p><ul><li>起業カフェのようなリアル店舗</li><li>コワーキングのように集まれる場所</li></ul></div>
 </div>
+<h3>段階0で用意するもの</h3>
+<div class="grid4">
+<div class="tile"><b>Stripe</b><span>商品「AI社員研究会 ザ・ギルド 参加費」16,500円・3か月ごと。支払い後に会員ガイドへ移す。シーズン末に1回だけ効く値引きクーポン</span></div>
+<div class="tile"><b>LINE公式</b><span>説明の動画を流す。決済した人に、Discordの招待と30分相談の案内を1対1で送る</span></div>
+<div class="tile"><b>Discord</b><span>役職（運営・会員・先輩・ギルド）と部屋（はじめに・全体・全体の会・ギルドごと・運営）。入室時の質問でギルドを選ぶ</span></div>
+<div class="tile"><b>会員ガイドと台帳</b><span>ガイドは検索に出ない1枚のページ。台帳は1行1回のポイントを足していく表（取り消しはマイナスの行）</span></div>
+</div>
+<h3>始めてからの運営の作業</h3>
+<table>
+<tr><th>いつ</th><th>やること</th></tr>
+<tr><td>入会のたび</td><td>決済を確かめる→LINEでDiscordの招待→会員の役職を付ける→先輩に相談をつなぐ</td></tr>
+<tr><td>毎日</td><td>全体とギルドの部屋を見る。気になる書き込みは、その人に1対1で伝える</td></tr>
+<tr><td>毎週</td><td>台帳を集計してランキングを貼る。「今週一番助けてくれた人」とベストQ&amp;Aを入れる。はじめて話した人どうしを紹介する</td></tr>
+<tr><td>イベントのあと</td><td>主幹事の開催報告を確かめて台帳に入れる</td></tr>
+<tr><td>シーズン末</td><td>合計を確定→ベストギルドを発表→値引きを計算→Stripeでクーポンを付ける</td></tr>
+<tr><td>毎月</td><td>ご意見箱で直したことを、お知らせの部屋に載せる</td></tr>
+</table>
+<p class="note">手作業で回るのは会員がおよそ50人まで（Claudeの見立て）。</p>
 </section>
 
 <section>
 <h2><span class="no">3</span>画面のイメージ（段階1の会員サイト）</h2>
-<p class="note">スマホで見たときの見本です。名前・数字は見本用の架空のものです。</p>
+<p class="note">スマホで見たときの見本です。名前・数字は見本用の架空のものです。段階0では、同じ中身を会員ガイドとDiscordで回します。</p>
 <div class="phones">
 
 <div><div class="phone"><div class="scr">
 <div class="bar"><span>マイページ</span><span>ザ・ギルド</span></div>
 <div class="pad">
-<p style="margin:0 0 8px"><b>けんたさん</b>　<span class="rank">ベテラン</span></p>
+<p style="margin:0 0 8px;display:flex;align-items:center;gap:10px"><span class="av l3">け</span><b>けんたさん</b><span class="rank">ベテラン</span></p>
 <div class="card"><div class="lbl">今シーズンのポイント（10〜12月）</div><div class="big">6,420</div>
-<div class="lbl">次回の決済（1月15日）の値引き見込み</div><div style="font-weight:700;color:var(--gold)">6,400円引き</div></div>
-<div class="card"><div class="lbl">累計ポイント</div><div class="big" style="font-size:20px">18,300</div>
+<div class="lbl">次回の決済（1月15日）の値引き見込み</div><div style="font-weight:800;color:#fde68a">6,400円引き</div></div>
+<div class="card"><div class="lbl">累計ポイント</div><div class="big" style="font-size:22px">18,300</div>
 <div class="meter"><i style="width:83%"></i></div><div class="lbl">次のランク「マスター」まで：在籍あと2か月（累計15,000は達成）</div></div>
 <div class="card"><div class="lbl">所属</div>東京ギルド（地域）／AI動画ギルド（趣味）</div>
 <div class="card"><div class="lbl">最近ついたポイント</div>
@@ -128,6 +239,54 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 <div class="row"><span>新人さんの30分相談</span><span class="pos">+500</span></div>
 <div class="row"><span>「助かった」×3</span><span class="pos">+30</span></div></div>
 </div></div></div><p class="cap">マイページ</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>つながり</span><span>自分だけに見えます</span></div>
+<div class="pad">
+<div class="card"><div class="lbl">よく話す仲間（光が強いほど、よくやり取りしています）</div>
+<div class="who"><span class="av l3">し</span><div class="t"><b>しょうたさん</b><div class="lbl">今月 14回・作業会で2回一緒</div></div></div>
+<div class="who"><span class="av b l2">み</span><div class="t"><b>みかさん</b><div class="lbl">今月 8回・相談をしてもらった</div></div></div>
+<div class="who"><span class="av gr l1">ゆ</span><div class="t"><b>ゆうきさん</b><div class="lbl">今月 3回・質問に答えた</div></div></div>
+</div>
+<div class="card"><div class="lbl">しばらく話していない仲間</div>
+<div class="who"><span class="av y dim">り</span><div class="t"><b>りょうさん</b><div class="lbl">前はよく話していました。35日やり取りがありません</div></div><span class="btn s">声をかける</span></div>
+</div>
+<div class="card"><div class="lbl">東京ギルドのつながりの輪</div>
+<div class="ring"><span class="av l1" style="width:26px;height:26px;font-size:11px">し</span><span class="av b l1" style="width:26px;height:26px;font-size:11px">み</span><span class="av gr l1" style="width:26px;height:26px;font-size:11px">ゆ</span><span class="av y l1" style="width:26px;height:26px;font-size:11px">り</span><span class="av l1" style="width:26px;height:26px;font-size:11px">け</span></div>
+<div class="lbl">今シーズン、1人あたり平均 6.2人とやり取り（先シーズンは4.1人）</div></div>
+</div></div></div><p class="cap">つながり（本人だけが見る）</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>つながると面白そうな人</span><span>今週の3人</span></div>
+<div class="pad">
+<div class="card"><div class="who" style="border:0;padding-top:0"><span class="av b l1">あ</span><div class="t"><b>あやさん</b>　<span class="lbl">大阪ギルド／AI動画ギルド</span></div></div>
+<span class="why p">同じAI動画ギルド</span><span class="why">やりたいこと：AIで副業（同じ）</span>
+<p class="lbl" style="margin:6px 0 0">あなたより3か月先輩。動画の台本づくりをAI社員に任せています</p><span class="btn s" style="margin-top:6px">あいさつを送る</span></div>
+<div class="card"><div class="who" style="border:0;padding-top:0"><span class="av gr l1">た</span><div class="t"><b>たくみさん</b>　<span class="lbl">東京ギルド／副業ギルド</span></div></div>
+<span class="why v">得意：デザイン</span><span class="why">あなたの困りごと：LPのデザイン</span>
+<p class="lbl" style="margin:6px 0 0">得意なことと、あなたの困りごとがかみ合っています</p><span class="btn s" style="margin-top:6px">あいさつを送る</span></div>
+<div class="card"><div class="who" style="border:0;padding-top:0"><span class="av y l1">さ</span><div class="t"><b>さきさん</b>　<span class="lbl">東京ギルド／営業ギルド</span></div></div>
+<span class="why">同じ東京で、まだ話していない</span><span class="why v">よく話す仲間3人とつながっている</span>
+<p class="lbl" style="margin:6px 0 0">12/14の渋谷の作業会に申し込んでいます</p></div>
+<p class="lbl">すすめられたくない人は、設定で止められます</p>
+</div></div></div><p class="cap">おすすめの人（理由つき）</p></div>
+
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>カレンダー</span><span>12月</span></div>
+<div class="pad">
+<div class="g"><span class="on">自分の予定</span><span>みんなの予定</span></div>
+<p class="lbl" style="margin:0 0 4px">全体の会＋東京ギルド＋AI動画ギルド＋申し込んだ予定だけが出ます</p>
+<div class="day">12/10（水）</div>
+<div class="ev"><span class="tm">20:00</span><span><b>全国オンライン定期共有会</b><span class="k a">全体</span><br><span class="lbl">オンライン・申し込み済み</span></span></div>
+<div class="day">12/14（土）</div>
+<div class="ev t"><span class="tm">13:00</span><span><b>渋谷 作業会</b><span class="k t">東京</span><br><span class="lbl">主幹事 しょうたさん・14人</span></span></div>
+<div class="day">12/18（木）</div>
+<div class="ev h"><span class="tm">21:00</span><span><b>AI動画の見せ合い会</b><span class="k h">AI動画</span><br><span class="lbl">オンライン・22人</span></span></div>
+<div class="day">12/21（日）</div>
+<div class="ev o"><span class="tm">14:00</span><span><b>大阪 もくもく会</b><br><span class="lbl">ほかのギルド（「みんなの予定」で見られます）</span></span></div>
+<span class="btn">スマホのカレンダーに入れる</span>
+<span class="btn o">イベントを立ち上げる</span>
+</div></div></div><p class="cap">自分のカレンダー</p></div>
 
 <div><div class="phone"><div class="scr">
 <div class="bar"><span>ギルド対抗ランキング</span><span>10〜12月</span></div>
@@ -140,19 +299,18 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 <div class="row"><span>4 副業ギルド <span class="lbl">40人</span></span><span class="pos">52,100</span></div>
 <div class="row"><span>5 福岡ギルド <span class="lbl">12人</span></span><span class="pos">23,900</span></div>
 </div>
-<div class="card"><div class="lbl">シーズン終了まで</div><b>あと18日</b><div class="note" style="font-size:12px">ベストギルドは「合計」と「1人あたり」の2部門。小さいギルドにも勝ち目があります。</div></div>
-<div class="card"><div class="lbl">ポイントが高いこと</div>・地域イベントの主幹事 2,000<br>・全国交流会のサポート 2,000<br>・新人さんの主幹事は2倍</div>
+<div class="card"><div class="lbl">シーズン終了まで</div><b style="font-size:18px">あと18日</b><div class="lbl">ベストギルドは「合計」と「1人あたり」の2部門。小さいギルドにも勝ち目があります。</div></div>
+<div class="card"><div class="lbl">ポイントが高いこと</div>・地域イベントの主幹事 2,000<br>・全国交流会のサポート 2,000<br>・新人さんの最初の主幹事は2倍</div>
 </div></div></div><p class="cap">ランキング（みんなが見られる）</p></div>
 
 <div><div class="phone"><div class="scr">
 <div class="bar"><span>東京ギルド</span><span>地域</span></div>
 <div class="pad">
-<div class="card"><div class="lbl">ギルドマスター</div>しょうたさん　<span class="lbl">リーダー：みかさん・りょうさん</span><div class="lbl" style="margin-top:4px">メンバー86人／今シーズン 128,400ポイント</div></div>
+<div class="card"><div class="lbl">ギルドマスター</div><span style="display:flex;align-items:center;gap:8px"><span class="av l2" style="width:30px;height:30px;font-size:12px">し</span>しょうたさん</span><div class="lbl" style="margin-top:4px">リーダー：みかさん・りょうさん／メンバー86人</div></div>
 <div class="card"><div class="lbl">リーダーからのお知らせ</div><b>12/14（土）渋谷で作業会をやります</b><br>自分のAI社員を1つ持ってきてください。<span class="btn">参加する</span></div>
 <div class="card"><div class="lbl">これからのイベント</div>
 <div class="row"><span>12/14 渋谷 作業会</span><span class="lbl">14人参加</span></div>
 <div class="row"><span>12/21 オンライン 見せ合い会</span><span class="lbl">22人参加</span></div></div>
-<span class="btn o">イベントを立ち上げる</span>
 <span class="btn o">ギルドのチャット（Discord）を開く</span>
 </div></div></div><p class="cap">ギルドのページ</p></div>
 
@@ -167,8 +325,7 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 <div class="chk"><i></i><span>次のオンライン定期共有会に出る</span></div>
 <div class="chk"><i></i><span>自分のAI社員を1つ作って、ギルドで見せる</span></div>
 <span class="btn">30分相談を予約する</span>
-<p class="lbl" style="margin-top:12px">退会の連絡先：会員ガイドの一番下にあります（決済日の3日前まで）</p>
-</div></div></div><p class="cap">はじめの一歩（オリエンテーション）</p></div>
+</div></div></div><p class="cap">はじめの一歩（オリエンテーション）</p><p class="note" style="text-align:center">自己紹介には「地域・やりたいこと・得意なこと・困っていること」を書きます。おすすめの人を選ぶ手がかりになります</p></div>
 
 <div><div class="phone"><div class="scr">
 <div class="bar"><span>教材</span><span>ベテラン</span></div>
@@ -180,23 +337,111 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 <div class="card" style="opacity:.55"><b>🔒 実際のAI社員の設定の解説</b><div class="lbl">ベテラン以上で開きます</div></div>
 </div></div></div><p class="cap">教材（古いものは下げる）</p></div>
 
+<div><div class="phone"><div class="scr">
+<div class="bar"><span>ご意見箱</span><span>運営へ</span></div>
+<div class="pad">
+<div class="lbl">どんなこと？</div>
+<div class="g" style="margin-top:4px"><span>うまく動かない</span><span class="on">改善してほしい</span><span>こんな仕組みが<br>ほしい</span></div>
+<div class="field">定期共有会の録画を、次の日には見られるようにしてほしいです</div>
+<p class="lbl" style="margin:6px 0 0">名前は書いても、書かなくてもかまいません</p>
+<span class="btn">送る</span>
+<div class="card" style="margin-top:12px"><div class="lbl">先月、みなさんの声で直したこと</div>
+<div class="row"><span>共有会の録画を翌日に出すようにしました</span></div>
+<div class="row"><span>大阪ギルドの部屋を2つに分けました</span></div>
+<div class="row"><span>はじめの一歩に「自己紹介の見本」を足しました</span></div></div>
+</div></div></div><p class="cap">ご意見箱</p></div>
+
 <div><div class="phone"><div class="scr dc">
 <div class="side">
-<p>全体</p><div># お知らせ</div><div># 雑談</div><div># 今週のベストQ&amp;A</div>
-<p>東京ギルド</p><div># ギルドのお知らせ</div><div># ギルドのチャット</div><div class="on"># 質問</div><div># イベント</div>
+<p>はじめに</p><div># お知らせ</div><div># 自己紹介</div>
+<p>全体</p><div># 雑談</div><div># 質問</div><div># イベントの告知</div>
+<p>東京ギルド</p><div># ギルドのお知らせ</div><div class="on"># ギルドのチャット</div><div>🔊 声の部屋</div>
 <p>AI動画ギルド</p><div># ギルドのチャット</div>
 </div>
 <div class="chat">
 <div class="msg"><b>ゆうき</b><br>会議の議事録をAI社員にまとめてもらうには、どう設定すればいいですか？</div>
 <div class="msg"><b>けんた</b><br>僕が使っている設定を貼っておきます。録音を入れると要点と次の予定に分けてくれます<br><span class="react">🙏 助かった 3</span></div>
 <div class="msg"><b>ゆうき</b><br>できました！朝の作業が半分になりました</div>
-</div></div></div><p class="cap">話す場所（Discord）</p><p class="note" style="text-align:center">質問への回答に「助かった」1つで10ポイント（段階1から）</p></div>
+</div></div></div><p class="cap">話す場所（Discord）</p><p class="note" style="text-align:center">左の列に部屋が並び、ギルドの部屋はその人にだけ見えます</p></div>
 
 </div>
 </section>
 
 <section>
-<h2><span class="no">4</span>ポイントの仕組み</h2>
+<h2><span class="no">4</span>つながりの仕組み<span class="tag n">田中さんの構想 12/3</span></h2>
+<p>田中さんの構想：一番大事なのは、つながりを意識して話すこと。続けてもらえるのは、周りのメンバーとつながったから。</p>
+<h3>つながり度の測り方<span class="tag c">Claudeの案・段階1から</span></h3>
+<table>
+<tr><th>数えるもの</th><th>重み</th><th>取り方</th></tr>
+<tr><td>同じイベントに一緒に出た</td><td class="n">5</td><td>イベントの参加の記録</td></tr>
+<tr><td>30分相談をした・受けた</td><td class="n">5</td><td>相談の記録</td></tr>
+<tr><td>相手の書き込みに返信した</td><td class="n">2</td><td>Discordの返信の記録</td></tr>
+<tr><td>相手の名前を呼んで（@で）書いた</td><td class="n">2</td><td>Discordの書き込みの記録</td></tr>
+<tr><td>相手の書き込みにリアクションした</td><td class="n">1</td><td>Discordのリアクションの記録</td></tr>
+</table>
+<p class="note">書き込みの中身は読みません。誰が誰に返信・リアクションしたかだけを数えます。会員どうしのDMは数えません（DiscordのBotはDMを読めません）。古いやり取りほど軽くし（例：90日で半分）、最近話していない人が分かるようにします。</p>
+<h3>見せ方</h3>
+<table>
+<tr><th>見せるもの</th><th>中身</th><th>見える人</th></tr>
+<tr><td>よく話す仲間</td><td>つながり度の高い順に5人</td><td>本人だけ</td></tr>
+<tr><td>しばらく話していない仲間</td><td>前はよく話していたのに、30日以上やり取りがない人。「声をかける」を出す</td><td>本人だけ</td></tr>
+<tr><td>つながると面白そうな人</td><td>まだあまり話していない会員から、理由つきで3人</td><td>本人だけ</td></tr>
+<tr><td>ギルドのつながりの輪</td><td>ギルドの中で、1人あたり何人とやり取りしたか</td><td>みんな</td></tr>
+</table>
+<p class="note">ポイントはみんなに見せます（決定）。つながり度は本人だけにしています。誰と誰が仲がよいかが人に見えると、輪に入りにくい人が出るためです（Claudeの案）。</p>
+<h3>「つながると面白そうな人」の選び方<span class="tag c">Claudeの案</span></h3>
+<p>入会のときに書いてもらう「地域・やりたいこと（レターの3種類の人）・得意なこと・困っていること」で選びます。</p>
+<ol>
+<li>同じ地域で、まだ話していない人（オフ会で会える）</li>
+<li>やりたいことが同じで、少し先に進んでいる人</li>
+<li>得意なことと困りごとがかみ合う人</li>
+<li>よく話す仲間が、よく話している人</li>
+</ol>
+<p class="note">段階0では、先輩が30分相談の最後に1〜2人紹介し、運営が週1回「今週はじめて話した人どうし」を紹介します。</p>
+</section>
+
+<section>
+<h2><span class="no">5</span>コミュニティのカレンダー<span class="tag n">田中さんの構想 12/3</span></h2>
+<table>
+<tr><th>予定の種類</th><th>立てる人</th><th>誰のカレンダーに出るか</th></tr>
+<tr><td>全体（オンライン定期共有会・全国交流会）</td><td>運営</td><td>全員</td></tr>
+<tr><td>全国のオンラインのイベント</td><td>会員なら誰でも</td><td>全員</td></tr>
+<tr><td>地域ギルドのイベント</td><td>そのギルドの人</td><td>そのギルドの人（ほかの人は「みんなの予定」で見られる）</td></tr>
+<tr><td>趣味ギルドのイベント</td><td>そのギルドの人</td><td>そのギルドの人（同上）</td></tr>
+</table>
+<p class="note">段階1：会員サイトに「自分の予定」と「みんなの予定」を置き、スマホのカレンダーにも入れられるようにします。段階0：Discordの「イベント」で立てます。ギルドの声の部屋で開くオンラインの予定は、そのギルドの人にだけ見えます。会場で集まる予定は全員に見えます。Discordはカレンダーの形ではなく、予定の一覧で出ます。</p>
+</section>
+
+<section>
+<h2><span class="no">6</span>運営の見守りと、ご意見箱<span class="tag n">田中さんの構想 12/3</span></h2>
+<div class="grid4">
+<div class="tile"><b>毎日見る</b><span>運営が全体とギルドの部屋を見る。気になる書き込みは、その人に1対1で伝える。消すのは決まりに反したときだけ</span></div>
+<div class="tile"><b>会員から知らせる</b><span>「この書き込みが気になる」を運営に送れる。段階1はボタン1つで</span></div>
+<div class="tile"><b>会員の決まり</b><span>売り込み・勧誘をしない／人を下げる書き方をしない／他人の情報を許可なく出さない<span class="tag c">Claudeの案</span></span></div>
+<div class="tile"><b>ご意見箱</b><span>「うまく動かない」「改善してほしい（運営のやり方も）」「こんな仕組みがほしい」の3種類。段階0はGoogleフォーム、段階1は会員サイトのボタン。直したことを月1回お知らせに載せる</span></div>
+</div>
+<p class="note" style="margin-top:10px">ご意見箱は、社内の共通の仕組み（フィードバックの受付と対応の管理）をそのまま使います。3つの種類もその仕組みの「バグ報告・改善要望・新機能リクエスト」に合わせています。</p>
+</section>
+
+<section>
+<h2><span class="no">7</span>Discordでできること・できないこと</h2>
+<p>田中さんの質問「Discordはタブ分けして自由自在に話せるのか」への答え：<b>できます。</b>1つのサーバーの中に話題ごとの部屋をいくつでも作れ、左の列に並びます。部屋はまとまりごとに分けられ、役職ごとに「この部屋はこのギルドの人だけ」と見える人を絞れます。</p>
+<table>
+<tr><th>やりたいこと</th><th>Discordだけで</th><th>補足</th></tr>
+<tr><td>ギルド内・全体のチャット、会員どうしのDM</td><td class="ok">できる</td><td>部屋と役職で分ける</td></tr>
+<tr><td>声で話す・画面を見せる</td><td class="ok">できる</td><td>声の部屋</td></tr>
+<tr><td>リーダーからギルド全員への通知</td><td class="ok">できる</td><td>ギルドのお知らせの部屋で、ギルドの役職に一斉に知らせる</td></tr>
+<tr><td>入室時にギルドを選ぶ</td><td class="ok">できる</td><td>入室時の質問で役職が付く</td></tr>
+<tr><td>イベントの予定</td><td class="mid">一部</td><td>一覧で出る。カレンダーの形の画面はない。会場の予定はギルドだけに絞れない</td></tr>
+<tr><td>書き込みの見守り</td><td class="mid">一部</td><td>決まった言葉を自動で止める機能はある。中身の判断は運営</td></tr>
+<tr><td>ポイントの集計・ランキング</td><td class="ng">できない</td><td>段階0は台帳で手作業、段階1でBotと会員サイト</td></tr>
+<tr><td>つながり度・おすすめの人</td><td class="ng">できない</td><td>段階1でBotと会員サイト</td></tr>
+<tr><td>会費の値引き</td><td class="ng">できない</td><td>Stripeで運営が付ける</td></tr>
+</table>
+</section>
+
+<section>
+<h2><span class="no">8</span>ポイントの仕組み</h2>
 <h3>2つのポイント<span class="tag d">田中さんの構想：期間の貢献と累計がかみ合う</span></h3>
 <table>
 <tr><th>名前（仮）</th><th>使い道</th><th>区切り</th></tr>
@@ -238,13 +483,13 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 </section>
 
 <section>
-<h2><span class="no">5</span>ギルドと会員ランク</h2>
+<h2><span class="no">9</span>ギルドと会員ランク</h2>
 <table>
 <tr><th>所属</th><td>地域ギルド1つ＋趣味ギルド1つ<span class="tag d">田中さんの構想 12/2</span></td></tr>
 <tr><th>作り方</th><td>会員なら誰でも申請して作れる。運営は名前の重なりだけ見て承認</td></tr>
 <tr><th>役割</th><td>立ち上げ人（ギルドマスター）／リーダー（2〜3人）／お世話役の先輩／メンバー</td></tr>
 <tr><th>リーダーができること</th><td>ギルド全員への通知<span class="tag d">決定</span>、イベントの立ち上げ、案内文の更新</td></tr>
-<tr><th>移籍</th><td>シーズンの区切りでだけ移れる</td></tr>
+<tr><th>移籍</th><td>ポイントはシーズンの初めに入っていたギルドで数える（途中で移っても、そのシーズンは元のギルドのまま）</td></tr>
 <tr><th>ベストギルド</th><td>シーズンごと。「合計」と「1人あたり」の2部門</td></tr>
 </table>
 <h3>会員ランク（呼び名は仮）</h3>
@@ -260,20 +505,23 @@ footer{text-align:center;color:var(--sub);font-size:13px;padding:10px 0 40px}
 </section>
 
 <section>
-<h2><span class="no">6</span>田中さんに決めてほしいこと</h2>
+<h2><span class="no">10</span>田中さんに決めてほしいこと</h2>
 <ol class="q">
-<li>最初はどこまで作るか（おすすめ：段階0）</li>
 <li>ポイントで値引きできる上限（全額まで／半額まで／1か月分まで）</li>
 <li>返金ではなく、次の決済の減額でよいか</li>
 <li>先輩会員の呼び名（ギルドパイセン／案内役／ナビ先輩 など）</li>
 <li>ランクの呼び名と、合宿などの参加でランクを飛ばして上げるか</li>
 <li>退会を「連絡（フォーム）」で受けるか、Stripeの画面で本人が止められるようにするか</li>
 <li>友だちを誘ったときのポイントを付けるか（付けるなら、誘った人が3か月続いたら1,000の案）</li>
+<li>つながり度を本人にだけ見せる形でよいか（ポイントはみんなに見せる）</li>
+<li>会員の決まり（売り込み・勧誘をしない、人を下げる書き方をしない、他人の情報を許可なく出さない）でよいか</li>
+<li>運営の作業（入会の対応・毎日の見守り・台帳）を誰が受け持つか</li>
+<li>運営への問い合わせ先（会員ガイドに書く窓口。LINE公式でよいか）</li>
 </ol>
 </section>
 
 </main>
-<footer>AI社員研究会 ザ・ギルド　会員サイトとポイントの設計（初版・2026-12-02）</footer>
+<footer>AI社員研究会 ザ・ギルド　会員サイトとポイントの設計（第2版・2026-12-03）</footer>
 </body>
 </html>
-<!-- 確認ページを公開 20261202185646131469 -->
+<!-- 確認ページを公開 20261203234003831000 -->
