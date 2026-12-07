@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>増田案件MTG 議事録（2026-12-07）報告の数値の誤りの確認と、数値管理の共通化 - 増田MTG議事録</title><style>
+:root {
+  --main: #2CB596; --sub: #189B7D; --deep: #0B7564;
+  --bg: #F0FAF8; --bg-top: #F7FCFB; --ink: #243B36; --ink-soft: #5B726B;
+  --line: #D7ECE5; --card: #FFFFFF;
+  --accent-gradient: linear-gradient(135deg, #49D7B4 0%, var(--main) 48%, var(--deep) 100%);
+  --surface-shadow: 0 18px 55px rgba(21, 102, 83, 0.09); --surface-radius: 22px;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+@media (max-width: 720px) { html { font-size: 16.5px; } }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0; color: var(--ink); line-height: 1.9; letter-spacing: 0.01em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  background: radial-gradient(circle at 88% -8%, rgba(73, 215, 180, 0.17), transparent 32rem), linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--sub); text-decoration: none; word-break: normal; overflow-wrap: anywhere; }
+a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 3px solid rgba(44,181,150,0.34); outline-offset: 3px; border-radius: 8px; }
+.article { background: var(--card); border-radius: var(--surface-radius); padding: clamp(2.2rem, 4vw, 3.35rem) clamp(1.8rem, 4.5vw, 3.5rem) 3.6rem; box-shadow: var(--surface-shadow); border: 1px solid var(--line); font-size: 1.03rem; }
+.article h1 { font-size: clamp(1.6rem, 2.3vw, 1.9rem); font-weight: 800; line-height: 1.5; margin: 0 0 2rem; padding: 0 0 1.2rem; color: var(--ink); border-bottom: 1px solid var(--line); position: relative; }
+.article h1::before { content: ""; display: inline-block; width: 64px; height: 5px; background: var(--accent-gradient); border-radius: 6px; position: absolute; left: 0; bottom: -4.5px; }
+.article h2 { font-size: 1.32rem; font-weight: 700; color: var(--sub); margin: 2.8rem 0 1.1rem; padding: 0.55rem 0 0.55rem 1rem; border-left: 4px solid var(--main); background: linear-gradient(90deg, rgba(73,215,180,0.12), rgba(73,215,180,0)); border-radius: 0 12px 12px 0; }
+.article h3 { font-size: 1.1rem; font-weight: 700; color: var(--ink); margin: 2rem 0 0.7rem; padding-left: 0.85rem; border-left: 4px solid var(--line); }
+.article h3.callout-h { border-left: none; padding: 0.6rem 1rem; border-radius: 10px; background: var(--bg); display: flex; align-items: center; gap: 0.5rem; box-shadow: inset 5px 0 0 var(--bar); }
+.article h4 { font-size: 1rem; font-weight: 700; color: var(--ink-soft); margin: 1.4rem 0 0.5rem; }
+.article p { margin: 1.15rem 0; max-width: 42em; }
+.article ul, .article ol { padding-left: 1.4rem; margin: 0.9rem 0; max-width: 42em; }
+.article li { margin: 0.5rem 0; } .article li::marker { color: var(--main); }
+.article strong { color: var(--sub); font-weight: 700; }
+.article hr { border: none; border-top: 1px dashed var(--line); margin: 2.4rem 0; }
+.article img { display: block; max-width: 100%; height: auto; border-radius: 14px; }
+.article blockquote { margin: 1.4rem 0; padding: 1rem 1.2rem; background: #F7FBFA; border-left: 4px solid var(--main); border-radius: 0 12px 12px 0; color: var(--ink); }
+.article blockquote p { margin: 0.4rem 0; }
+.step { display: flex; align-items: center; gap: 0.75rem; margin: 1.6rem 0 0.4rem; padding: 0.6rem 0.9rem; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px rgba(24,155,125,0.06); }
+.step-no { flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; background: var(--accent-gradient); color: #fff; font-weight: 800; border-radius: 9px; }
+.step-name { flex: 1 1 auto; font-weight: 700; }
+.eval { display: inline-flex; align-items: center; justify-content: center; min-width: 2rem; height: 1.7rem; padding: 0 0.6rem; border-radius: 999px; font-weight: 800; }
+.eval-ok { background: #E0F4EE; color: #1B8F70; } .eval-warn { background: #FCF0D9; color: #B07A14; } .eval-ng { background: #F7DEDB; color: #B0463B; }
+.grade { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9px; color: #fff; font-weight: 800; }
+.article table { border-collapse: separate; border-spacing: 0; width: 100%; margin: 1.3rem 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 0.95rem; }
+.article thead th { background: linear-gradient(135deg, var(--sub), var(--deep)); color: #fff; font-weight: 700; text-align: left; padding: 0.8rem 0.95rem; border: none; }
+.article tbody td { padding: 0.7rem 0.95rem; border-top: 1px solid var(--line); vertical-align: top; }
+.article tbody tr:nth-child(even) { background: rgba(44,181,150,0.045); }
+.badge { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+.callout-box { background: #FCF3E6 !important; border-left-color: #E0973E !important; }
+.article code { background: #E6F6F1; color: var(--sub); padding: 0.12rem 0.45rem; border-radius: 5px; font-size: 0.9em; }
+.article pre { background: #1f3b35; color: #e7f5f0; padding: 1rem 1.2rem; border-radius: 12px; overflow-x: auto; }
+.article pre code { background: none; color: inherit; padding: 0; }
+.sidebar-item--cross { margin-top: 0.4rem; border-left: 3px solid var(--line); }
+.article a.ref-link { background: #E6F6F1; padding: 0.1rem 0.5rem; border-radius: 6px; border-bottom: 1px solid var(--main); }
+.article .glossary { margin: 2.6rem 0 0; padding: 0.4rem 1.2rem; background: #F7FBFA; border: 1px solid var(--line); border-radius: 12px; }
+.article .glossary summary { cursor: pointer; font-weight: 700; color: var(--sub); padding: 0.7rem 0; }
+.article .glossary dd { margin: 0.15rem 0 0; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.7; }
+.article .verdict { margin: 0 0 1.8rem; padding: 1.1rem 1.3rem; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
+.article .src-cite { font-size: 0.72em; color: #9FB1AB; font-weight: 400; line-height: 1.5; }
+.library-overview { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.75rem; margin:1.4rem 0 2rem; }
+.library-stat { min-width:0; padding:1rem 1.05rem; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg, #fff, #F4FBF9); }
+.library-stat strong { display:block; font-size:1.45rem; line-height:1.2; color:var(--sub); }
+.library-stat span { display:block; margin-top:.35rem; color:var(--ink-soft); font-size:.82rem; font-weight:650; }
+.workflow-flow { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:.75rem; margin:1.4rem 0 2rem; counter-reset:workflow; }
+.workflow-node { position:relative; min-width:0; padding:1rem .9rem .95rem; border:1px solid var(--line); border-radius:14px; background:#fff; box-shadow:0 5px 16px rgba(21,102,83,.06); }
+.workflow-node:not(:last-child)::after { content:""; position:absolute; top:1.55rem; right:-.79rem; width:.8rem; height:2px; background:var(--main); z-index:2; }
+.workflow-id { display:inline-flex; align-items:center; min-height:1.55rem; padding:0 .55rem; border-radius:999px; background:#E7F7F2; color:var(--sub); font-size:.72rem; font-weight:850; letter-spacing:.04em; }
+.workflow-node strong { display:block; margin:.68rem 0 .2rem; color:var(--ink); font-size:.95rem; line-height:1.5; }
+.workflow-node p { margin:0; color:var(--ink-soft); font-size:.78rem; line-height:1.55; }
+.funnel-map { margin:1.4rem 0 2.2rem; padding:1.4rem; border:1px solid var(--line); border-radius:18px; background:#F7FCFA; }
+.funnel-map-entry { display:grid; grid-template-columns:minmax(0,1fr) 2rem minmax(0,1fr); gap:.45rem; align-items:stretch; }
+.funnel-map-arrow { align-self:center; justify-self:center; color:var(--sub); font-size:1.6rem; font-weight:800; line-height:1; }
+.funnel-map-step { display:block; min-width:0; padding:1rem 1.1rem; border:1px solid #C8E5DC; border-radius:13px; background:#fff; color:var(--ink); text-decoration:none; box-shadow:0 4px 14px rgba(21,102,83,.045); }
+.funnel-map-step small { display:block; margin-bottom:.25rem; color:var(--sub); font-size:.76rem; font-weight:850; letter-spacing:.06em; }
+.funnel-map-step strong { display:block; color:var(--ink); font-size:1.02rem; line-height:1.5; }
+.funnel-map-step span { display:block; margin-top:.35rem; color:var(--ink-soft); font-size:.9rem; line-height:1.65; }
+.funnel-map-step:hover { border-color:var(--main); text-decoration:none; }
+.funnel-map-split { margin:.7rem auto .85rem; text-align:center; color:var(--sub); font-size:.88rem; font-weight:800; }
+.funnel-map-lanes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.funnel-map-lane { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:15px; background:#fff; }
+.funnel-map-lane--buyer { border-color:#D8DFC7; background:#FFFEFA; }
+.funnel-map-lane-title { margin:0 0 .85rem; padding-bottom:.65rem; border-bottom:1px solid var(--line); color:var(--sub); font-size:.93rem; font-weight:850; line-height:1.5; }
+.funnel-map-lane--buyer .funnel-map-lane-title { color:#80692C; border-color:#E8E1C8; }
+.funnel-map-lane .funnel-map-step { box-shadow:none; }
+.funnel-map-down { margin:.28rem 0; text-align:center; color:var(--sub); font-size:1.1rem; font-weight:800; line-height:1.2; }
+.funnel-map-note { margin:.65rem 0 0; color:var(--ink-soft); font-size:.86rem; line-height:1.65; }
+.funnel-map-end { margin:1rem auto 0; max-width:34rem; padding:.95rem 1.1rem; border-radius:13px; background:#E6F6F1; text-align:center; color:var(--sub); font-weight:800; line-height:1.6; }
+.funnel-map-end small { display:block; font-size:.75rem; font-weight:600; color:var(--ink-soft); }
+.material-flow-panel { margin:1.4rem 0 2.2rem; padding:1.2rem; border:1px solid var(--line); border-radius:18px; background:#F7FCFA; overflow:hidden; }
+.material-flow-heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(18rem,.7fr); gap:1rem; align-items:end; margin-bottom:1rem; }
+.material-flow-heading h2 { margin:.2rem 0 0; }
+.material-flow-heading p { margin:0; color:var(--ink-soft); font-size:.86rem; line-height:1.7; }
+.material-flow-scroll { overflow-x:auto; padding:.2rem .1rem 1rem; }
+.material-flow-grid { display:flex; align-items:flex-start; min-width:max-content; gap:.65rem; }
+.material-flow-stage { width:18rem; min-width:18rem; }
+.material-flow-stage > header { display:flex; align-items:center; gap:.55rem; margin-bottom:.6rem; }
+.material-flow-stage > header span { display:grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:6px; color:#fff; background:var(--sub); font-size:.78rem; font-weight:800; }
+.material-flow-stage > header strong { font-size:.92rem; line-height:1.35; }
+.material-flow-arrow { align-self:center; color:var(--sub); font-size:1.45rem; font-weight:850; }
+.material-flow-pages { display:grid; gap:.7rem; }
+.material-flow-page { overflow:hidden; border:1px solid var(--line); border-radius:12px; background:#fff; box-shadow:0 6px 18px rgba(19,76,65,.06); }
+.material-flow-preview { display:block; aspect-ratio:4/3; overflow:hidden; background:#eef4f1; border-bottom:1px solid var(--line); text-decoration:none; }
+.material-flow-preview img { display:block; width:100%; height:100%; object-fit:cover; object-position:top center; }
+.material-flow-preview-fallback { display:flex; flex-direction:column; justify-content:center; min-height:100%; padding:1rem; color:var(--ink); background:linear-gradient(155deg,#fff 0 55%,#e8f5f0 55%); }
+.material-flow-preview-fallback span { color:var(--sub); font-size:.7rem; font-weight:800; }
+.material-flow-preview-fallback strong { margin:.45rem 0; font-size:1rem; line-height:1.45; }
+.material-flow-preview-fallback small { color:var(--ink-soft); line-height:1.5; }
+.material-flow-page-body { padding:.75rem .8rem; }
+.material-flow-page-body > strong { display:block; font-size:.9rem; line-height:1.5; }
+.material-flow-page-body p { margin:.3rem 0; color:var(--ink-soft); font-size:.75rem; line-height:1.55; }
+.material-flow-page-body a { display:inline-block; margin-top:.35rem; font-size:.78rem; }
+.material-flow-frame { padding:.75rem; border:2px solid #06C755; border-radius:16px; background:#F1FBF4; }
+.material-flow-frame > header { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem .6rem; margin-bottom:.75rem; }
+.material-flow-frame > header strong { padding:.2rem .7rem; border-radius:999px; color:#fff; background:#06C755; font-size:.78rem; font-weight:800; }
+.material-flow-frame > header small { color:var(--ink-soft); font-size:.74rem; line-height:1.5; }
+.material-flow-frame .material-flow-stage { width:auto; min-width:0; }
+.material-flow-frame .material-flow-pages { grid-template-columns:repeat(2, 16.5rem); align-items:start; }
+.material-flow-related,.material-flow-unassigned { margin-top:.55rem; padding:.55rem; border:1px solid var(--line); border-radius:9px; background:#edf7f3; }
+.material-flow-related > summary,.material-flow-unassigned > summary { display:block; color:var(--ink); font-size:.72rem; font-weight:750; line-height:1.45; cursor:pointer; }
+.material-flow-support { display:block; margin-top:.38rem; padding:.45rem .5rem; border-radius:7px; color:var(--ink); background:#fff; text-decoration:none; }
+.material-flow-support span { display:block; color:var(--sub); font-size:.72rem; font-weight:750; }
+.material-flow-support strong { display:block; margin-top:.1rem; font-size:.72rem; line-height:1.45; }
+@media (max-width: 1000px) { .material-flow-heading { grid-template-columns:1fr; } }
+.workflow-status { display:inline-flex; align-items:center; gap:.35rem; padding:.2rem .62rem; border-radius:999px; font-size:.76rem; font-weight:800; white-space:nowrap; }
+.workflow-status::before { content:""; width:.43rem; height:.43rem; border-radius:50%; background:currentColor; opacity:.8; }
+.workflow-status.complete { color:#13795D; background:#E1F5EE; }
+.workflow-status.current { color:#996515; background:#FFF1CF; }
+.workflow-status.next { color:#426D84; background:#E8F2F7; }
+.workflow-status.pending { color:#6B7773; background:#EEF2F1; }
+.workflow-table td:first-child { color:var(--sub); font-weight:850; white-space:nowrap; }
+.workflow-table td:last-child { white-space:nowrap; }
+.toc { margin: 1.2rem 0 2.2rem; padding: 1rem 1.15rem; background: linear-gradient(135deg, #F7FCFA, #EEF9F6); border: 1px solid var(--line); border-radius: 14px; }
+.toc-title { font-weight: 800; font-size: 0.92rem; color: var(--sub); margin-bottom: 0.45rem; }
+.toc ul { list-style: none; margin: 0; padding: 0; max-width: none; }
+.toc li { margin: 0.2rem 0; line-height: 1.55; } .toc li.toc-sub { padding-left: 1.1rem; font-size: 0.92rem; }
+.toc a { color: var(--ink); } h2[id], h3[id] { scroll-margin-top: 1.2rem; }
+
+.layout { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { width: 264px; min-width: 0; height: 100vh; position: sticky; top: 0; background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,250,248,0.90)); backdrop-filter: blur(18px); border-right: 1px solid var(--line); padding: 1.65rem 1rem 2rem; overflow-y: auto; }
+.sidebar .brand { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.13em; color: var(--sub); text-transform: uppercase; margin: 0 0.35rem 0.45rem; }
+.sidebar h3 { margin: 0 0.35rem 1.35rem; font-size: 1rem; line-height: 1.55; color: var(--ink); }
+.sidebar-item { display: block; padding: 0.72rem 0.78rem; margin-bottom: 5px; color: var(--ink); border-radius: 12px; font-size: 0.86rem; line-height: 1.55; border: 1px solid transparent; word-break: normal; overflow-wrap: anywhere; transition: .16s ease; }
+.sidebar-item:hover { background: rgba(255,255,255,0.88); border-color: var(--line); text-decoration: none; transform: translateX(2px); }
+.sidebar-item.active { background: var(--accent-gradient); color: #fff; box-shadow: 0 10px 24px rgba(17,126,103,0.23); }
+.sidebar .date { display: block; font-size: 0.69rem; color: var(--ink-soft); margin-bottom: 2px; }
+.sidebar-item.active .date { color: rgba(255,255,255,0.85); }
+.sidebar-section { display:flex; align-items:center; gap:.55rem; margin:1.35rem .45rem .4rem; color:var(--sub); font-size:.69rem; font-weight:850; letter-spacing:.11em; }
+.sidebar-section::after { content:""; flex:1; height:1px; background:var(--line); }
+.sidebar-subsection { margin:.8rem .35rem .25rem .9rem; padding:.32rem .55rem; border-left:3px solid var(--main); background:rgba(232,247,242,.72); color:var(--ink); font-size:.76rem; font-weight:800; line-height:1.45; }
+.sidebar-item.is-nested { display:flex; align-items:flex-start; gap:.58rem; margin-left:.2rem; padding:.58rem .68rem; font-size:.82rem; }
+.sidebar-item.is-deep { margin-left:1rem; padding:.46rem .56rem; font-size:.78rem; line-height:1.45; }
+.sidebar-item-mark { flex:0 0 auto; width:5px; height:5px; margin-top:.58rem; border-radius:50%; background:#9CCFC2; }
+.sidebar-item.is-nested.active .sidebar-item-mark { background:#fff; }
+.content { width: 100%; max-width: 1080px; margin: 0 auto; padding: clamp(1.5rem, 3vw, 2.7rem); overflow-wrap: anywhere; }
+.mobile-back { display: none; position: sticky; top: 0; z-index: 200; background: var(--card); border-bottom: 1px solid var(--line); padding: 0.6rem 1rem; }
+.mobile-back a { font-size: 0.9rem; font-weight: 700; color: var(--sub); }
+@media (max-width: 1080px) and (min-width: 681px) { .sidebar { width: 208px; padding: 1.2rem .7rem 1.5rem; font-size: .92em; } }
+@media (max-width: 680px) { .layout { display: block; } .sidebar { display: none; } .mobile-back { display: block; } .content { padding: 1rem; max-width: 100%; } .article { padding: 1.45rem 1.1rem 2.2rem; border-radius: 18px; } .article h1 { font-size: 1.4rem; } .article h2 { font-size: 1.15rem; } .article table { display: block; overflow-x: auto; } .library-overview { grid-template-columns:1fr; } .workflow-flow { grid-template-columns:1fr; } .workflow-node:not(:last-child)::after { top:auto; right:auto; left:1.55rem; bottom:-.79rem; width:2px; height:.8rem; } .funnel-map { padding:.85rem; } .funnel-map-entry { grid-template-columns:1fr; } .funnel-map-entry .funnel-map-arrow { transform:rotate(90deg); } .funnel-map-lanes { grid-template-columns:1fr; } .funnel-map-step { padding:.9rem; } .material-flow-scroll { overflow:visible; } .material-flow-grid { display:grid; min-width:0; } .material-flow-stage { width:auto; min-width:0; } .material-flow-arrow { justify-self:center; transform:rotate(90deg); } .material-flow-frame .material-flow-pages { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion: reduce) { .sidebar-item { transition: none; } }
+</style></head><body><div class="mobile-back"><a href="index.html">← 一覧に戻る</a></div>
+<div class="layout"><nav class="sidebar" aria-label="記事一覧"><div class="brand">MEETING NOTES</div><h3>増田MTG議事録</h3><a href="20261207.html" class="sidebar-item active"><span class="date">2026年12月07日</span> 増田案件MTG 議事録（2026-12-07）報告の数値の誤りの確認と、数値管理の共通化</a>
+<a href="20261104.html" class="sidebar-item"><span class="date">2026年11月04日</span> 増田案件MTG 議事録（2026-11-04）eBay講座の組み込み相談と、10月の広告・成約率の確認</a>
+<a href="20260902.html" class="sidebar-item"><span class="date">2026年09月02日</span> 増田案件MTG 議事録（2026-09-02）ビジネスマイラー複業チーム・広告CPO改善と新パネル成果分析</a>
+<a href="20260608.html" class="sidebar-item"><span class="date">2026年06月08日</span> 増田案件MTG 議事録（2026-06-08）</a>
+<a href="20260524.html" class="sidebar-item"><span class="date">2026年05月24日</span> 増田案件MTG 議事録（2026-05-24）</a></nav>
+<main class="content"><article class="article"><h1>増田案件MTG 議事録（2026-12-07）報告の数値の誤りの確認と、数値管理の共通化</h1>
+<section class="recording-embed" style="margin:1rem 0 1.5rem"><h2>録画</h2><video controls playsinline preload="metadata" src="https://thelead-zoom-share.thelead-video-archive.workers.dev/s/6217e8b2-4f4c-4462-be10-31619a435d48/file/bWVkaWEvMjAyNi8xMi8wNy8wOTAyX-eUsOS4reelkOS4gOWAi-S6uk1UR-ODquODs-OCr18wNmZmNDBiMGZlL01QNF9hYjg5ZGQyMS0yNzVhLTQ5ZjctODU4Yi1iOTZkN2U4NDVkNjUubXA0#t=0.001" aria-label="録画（スピーカービュー）" style="display:block;width:100%;max-width:100%;aspect-ratio:16/9;object-fit:contain;border-radius:8px;background:#000"></video><p style="margin:.5rem 0 0;font-size:.9rem;color:#5e6870">この録画の公開期限は <strong>2028年12月6日 22:42（日本時間）</strong> までです。期限を過ぎると、このページからも見られなくなります。</p></section>
+<h2 id="サマリー">サマリー</h2>
+<p>冒頭、田中が直近の報告にあった「成約と説明会誘導が6件に対して6件」という数字を取り上げ、増田さんが確認したところ、集計の数字が誤っていたことが分かった（増田さん自身が「私のミス」と述べ、数字を取り直すことになった）。<br />
+田中は、説明会への誘導率が約3か月前の8〜9％から、この2か月で2％前後に下がっているように見える点も、数字の誤りなのか実際の悪化なのかを確かめたい、と述べた。<br />
+田中は、W3EV（増田案件の数値管理の仕組み）を共通フォーマット化する構想と、各チームが広告代理店ごとの広告シート・UTAGEの書き出しシート・決済シート・セールスのシートを並べて数値管理する流れ、商談の動画の記録を忘れないための仕組みを説明した。最後に、増田さんが始めようとしている発信（アカウント）の立ち位置とゴールを確認し、次回の日程は、白崎さんの返答を待ってチャットで調整することになった。</p>
+<hr />
+<h2 id="概要">概要</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>日時</td>
+<td>2026年12月7日（月）18:02〜（JST）／約12分（書き起こしの最終発話は12分33秒）</td>
+</tr>
+<tr>
+<td>形式</td>
+<td>Zoom</td>
+</tr>
+<tr>
+<td>参加者</td>
+<td>増田和彦、田中祐一（「波さん来ないのか」という発言があり、白崎ほなみさんのことと読めるが、断定しない。会議には現れなかった）</td>
+</tr>
+<tr>
+<td>録画URL</td>
+<td><a href="https://thelead-zoom-share.thelead-video-archive.workers.dev/s/6217e8b2-4f4c-4462-be10-31619a435d48" target="_blank" rel="noopener noreferrer">https://thelead-zoom-share.thelead-video-archive.workers.dev/s/6217e8b2-4f4c-4462-be10-31619a435d48</a></td>
+</tr>
+<tr>
+<td>データ原本</td>
+<td>0_データ原本/2026年/12月/7日/Zoom/202612071802_Zoom_田中祐一個人MTGリンク.md</td>
+</tr>
+<tr>
+<td>書き起こし原本</td>
+<td><code>21_プロジェクト一覧/増田/ミーティング/データ原本/20261207_増田MTG_書き起こし原本.md</code>（話者なしの生書き起こしは同フォルダの <code>20261207_増田MTG_生書き起こし.md</code>、話者同定は <code>20261207_増田MTG_書き起こし原本_話者同定.md</code>）</td>
+</tr>
+<tr>
+<td>Zoomチャット</td>
+<td>なし（取得ツールで該当日のチャットは0件。R2保管にもチャットのファイルなし）</td>
+</tr>
+<tr>
+<td>会議の判定</td>
+<td>Zoomトピックは「田中祐一個人MTGリンク」。参加者（増田和彦）と内容（増田さんの案件の数値、W3EV、代理店）で、増田案件MTGと判定した。前回の議事録（2026-11-04）の末尾で「次回は12月7日（月）18時」と決まっていた回にも当たる</td>
+</tr>
+<tr>
+<td>話者ラベルの確認</td>
+<td>Zoomの話者ラベル付き。内容（案件ホルダーとして数字の出どころを説明する、自分の発信の目的を答える）とラベルが矛盾しないことを確認し、系統的な入れ替わりや局所的な誤割当は見つからなかった</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<nav class="toc"><div class="toc-title">目次</div><ul><li class="toc-main"><a href="#サマリー">サマリー</a></li><li class="toc-main"><a href="#概要">概要</a></li><li class="toc-main"><a href="#前回（2026-11-04）からの流れ">前回（2026-11-04）からの流れ</a></li><li class="toc-main"><a href="#1.-数値の確認：「6分の6」は集計の誤り（約0〜6分）">1. 数値の確認：「6分の6」は集計の誤り（約0〜6分）</a></li><li class="toc-sub"><a href="#1-1.-田中の指摘">1-1. 田中の指摘</a></li><li class="toc-sub"><a href="#1-2.-増田さんの確認">1-2. 増田さんの確認</a></li><li class="toc-sub"><a href="#1-3.-説明会への誘導率が下がっているのは、本当か">1-3. 説明会への誘導率が下がっているのは、本当か</a></li><li class="toc-main"><a href="#2.-田中からの説明：W3EVの共通フォーマット化と、数値の管理（約3〜8分）">2. 田中からの説明：W3EVの共通フォーマット化と、数値の管理（約3〜8分）</a></li><li class="toc-sub"><a href="#2-1.-共通フォーマット化の構想">2-1. 共通フォーマット化の構想</a></li><li class="toc-sub"><a href="#2-2.-いまの数字の取り方">2-2. いまの数字の取り方</a></li><li class="toc-sub"><a href="#2-3.-今後の流れ（田中の構想）">2-3. 今後の流れ（田中の構想）</a></li><li class="toc-main"><a href="#3.-商談の動画を残す仕組み（約8〜10分）">3. 商談の動画を残す仕組み（約8〜10分）</a></li><li class="toc-main"><a href="#4.-田中の使い方の例：セールスデータから広告の材料を作る（約9〜11分）">4. 田中の使い方の例：セールスデータから広告の材料を作る（約9〜11分）</a></li><li class="toc-main"><a href="#5.-増田さんの発信：立ち位置とゴール（約11〜12分）">5. 増田さんの発信：立ち位置とゴール（約11〜12分）</a></li><li class="toc-main"><a href="#決まったこと・方針">決まったこと・方針</a></li><li class="toc-main"><a href="#次アクション">次アクション</a></li><li class="toc-sub"><a href="#増田和彦さん">増田和彦さん</a></li><li class="toc-sub"><a href="#田中祐一">田中祐一</a></li><li class="toc-sub"><a href="#白崎ほなみさん">白崎ほなみさん</a></li><li class="toc-main"><a href="#聞き取りが不明瞭で断定しなかった点">聞き取りが不明瞭で断定しなかった点</a></li></ul></nav><h2 id="前回（2026-11-04）からの流れ">前回（2026-11-04）からの流れ</h2>
+<p>前回は、eBay講座を組み込む相談、10月の広告と成約率の確認、代理店の予算より別の代理店も試す方向、白崎さんのThreads自動運用の試行などが話され、次回は12月7日（月）18時に決まった。今回は、その流れのうち、別の代理店を足したこと（先月末から2社）と、白崎さんが自動運用できるかを前提にした発信の話が出た。前回の宿題（eBay講座の導入判断、出し分けの導線など）は、今回の会話では話されていない。</p>
+<hr />
+<h2 id="1.-数値の確認：「6分の6」は集計の誤り（約0〜6分）">1. 数値の確認：「6分の6」は集計の誤り（約0〜6分）</h2>
+<h3 id="1-1.-田中の指摘">1-1. 田中の指摘</h3>
+<ul>
+<li>田中：「まじギリギリの数値ですね」「奇跡みたいな数値に救われています」と述べ、どこの数字かと聞かれて「成約と誘導の6分の6」と答えた</li>
+<li>田中は、その直前の報告の数字も見ながら、11月の個別説明会の誘導数が6件であること、悪化しつつあることにも触れた（数字の聞き取りは不明瞭）</li>
+</ul>
+<h3 id="1-2.-増田さんの確認">1-2. 増田さんの確認</h3>
+<ul>
+<li>増田さん：「おかしいな。大丈夫かなこれ」「ほんとだ、6の6、おかしいですね」と述べ、確認のために少し時間を取った（約1分）。そのあと、「数字を間違えているのが確実」「AIがおかしな動きをしているようだ」「これがずれていたら話にならない」「私のミスでございます」と述べた</li>
+<li>田中：セールスチャットのベースを見れば、ユーザー自体は分かると思う、と述べた。体験セミナーの参加日などで見ると関係がないのかも、ベースだと申込日が分からない、とも話した</li>
+</ul>
+<h3 id="1-3.-説明会への誘導率が下がっているのは、本当か">1-3. 説明会への誘導率が下がっているのは、本当か</h3>
+<ul>
+<li>田中：3か月ぐらい前まで8〜9％ぐらいだった誘導率が、この2か月で2％になっている。その数字が間違っているのか、本当に悪いのかを知りたい（数字の聞き取りは不明瞭）</li>
+<li>増田さん：今月の数字も怪しい。実入金額を支払日で見ると、約200万円台（聞き取り不明瞭）で、一つはずれていない気がする。再度、数字をまとめ直す</li>
+<li>田中：取り直しですね。「増田さんのあれじゃないけど、僕もよくやらかすんで」と述べた</li>
+</ul>
+<hr />
+<h2 id="2.-田中からの説明：W3EVの共通フォーマット化と、数値の管理（約3〜8分）">2. 田中からの説明：W3EVの共通フォーマット化と、数値の管理（約3〜8分）</h2>
+<h3 id="2-1.-共通フォーマット化の構想">2-1. 共通フォーマット化の構想</h3>
+<ul>
+<li>田中：W3EV（書き起こしは「ダブルスリー」）を共通フォーマットにしようと思っている。近いうちに依頼が来ると思う。オプトのシートと説明会のシートなどを整理していく</li>
+<li>増田さんの案件では、代理店はもともとライドさんだけだったが、先月末から増やし、いまは2社（始まったばかり）</li>
+<li>田中：各代理店のクリエイティブの一覧とパラメータの一覧をもらえれば、LTVが出せるのではないか。あわせて、セールスデータの分析もデータとして格納するので、広告担当もセールスデータが見られるようにする予定</li>
+</ul>
+<h3 id="2-2.-いまの数字の取り方">2-2. いまの数字の取り方</h3>
+<ul>
+<li>田中：この数字はどのツールで、どう取っているのか。増田さん：結局、各種シート（広告の報告シート、ベースなど）から読んでいる状態</li>
+<li>増田さん：成約率はこんなに高いわけがない（書き起こしの表記は「せいやくりつ」の聞き違い）。そうなると、CPOの数字も多分ずれている</li>
+</ul>
+<h3 id="2-3.-今後の流れ（田中の構想）">2-3. 今後の流れ（田中の構想）</h3>
+<ul>
+<li>田中：数字をどう取るかが問題。田中のGrok Botで今後拾う流れ（書き起こしの表記は聞き違い）として、各チームにディレクトリ（フォルダ）の一覧を作ってもらう</li>
+<li>広告代理店ごとに広告シートを入れて、A社、B社のように並べる</li>
+<li>UTAGEの書き出しシート、決済シート（ムラサキさんが作成と聞こえる）、セールスのシート（ベース）を並べてもらう</li>
+<li>それを数値管理として格納していく。依頼は「おなみさん」（聞き取り不明瞭）にする</li>
+</ul>
+<hr />
+<h2 id="3.-商談の動画を残す仕組み（約8〜10分）">3. 商談の動画を残す仕組み（約8〜10分）</h2>
+<ul>
+<li>田中：「上木さんたち」（聞き取り不明瞭）が、商談の動画を残していないことが多い。それを定期的にチェックする</li>
+<li>増田さん：動画を忘れないようにする方法はないか。田中：リマインドするしかない。AIコンサル案件でも、動画の格納を三連続で忘れた人に、コタロー（自動の連絡）から「格納してください」と自動で連絡が来るようにしている。こちらにも入れる</li>
+<li>増田さん：一括でURLを発行できれば、強制的に録画が取れるのではないか。たとえば、増田さんのZoomを使う。田中：同時にセールスができないのではないか</li>
+<li>田中：VTTファイル（Zoomの字幕）がないと、もう一つ処理をかけなければならず、1本ずつの動画に時間がかかる、とも述べた</li>
+<li>田中：顧客のデータを自動で抜き出し、どのクリエイティブから来たか、いつ登録したか、書き起こしはどうだったか、などを全部保存していく形にする</li>
+</ul>
+<hr />
+<h2 id="4.-田中の使い方の例：セールスデータから広告の材料を作る（約9〜11分）">4. 田中の使い方の例：セールスデータから広告の材料を作る（約9〜11分）</h2>
+<ul>
+<li>田中：今朝から、他の案件（親子留学）でも、成約した人が共通して言っていたことは何か、を調べている。クリエイティブの作成に使うのが主な使い方</li>
+<li>毎週ミーティングができるなら、「こういう広告を作ったら面白い」「こういうリールを作ったら面白い」「おすすめの狙う人の順番」「その人たちのニーズ」「成約した人の言葉だけを抽出して拾う」といったことができる、と述べた</li>
+<li>例として、親子留学では「小さいころから英語学習をやってくれたが、小学校になってからは、練習しなさいと言われないとやらなくなった」といった声が広告になる、と話した</li>
+</ul>
+<hr />
+<h2 id="5.-増田さんの発信：立ち位置とゴール（約11〜12分）">5. 増田さんの発信：立ち位置とゴール（約11〜12分）</h2>
+<ul>
+<li>田中：増田さんは、それ（発信）は何でやるつもりなのか。どういう立ち位置でやるか、ゴールは何か</li>
+<li>増田さん：普通に発信するつもりだった。ゴールは集客</li>
+<li>田中：白崎さん（「なみさん」「まみさん」と聞こえる）が自動運用できるなら、アカウントは2つあってもよい。「マイルの達人」（アカウント名と読める。聞き取り不明瞭）のような名前で運用しても、なんとかなりそう。田中は、マイルの題材はトレンド系が多く、物販店の見せ方もあるのでは、と述べた（聞き取り不明瞭）</li>
+<li>田中：別に調整しましょう。増田さんに「ちょっと見直してもらっていいですか」と依頼</li>
+<li>増田さん：数字と議題と中身を整理します。田中：次回の調整は、白崎さんが反応するまでできないのでは、と述べ、増田さんが「そうなんですよね」と同意して、チャットで調整することになった</li>
+</ul>
+<hr />
+<h2 id="決まったこと・方針">決まったこと・方針</h2>
+<ul>
+<li>数値：増田さんが、誤っていた数字を取り直し、まとめ直す</li>
+<li>田中：W3EVの共通フォーマット化を進める。広告代理店ごとのシート、UTAGEの書き出しシート、決済シート、セールスのシートを並べて数値管理する流れを、依頼して作る</li>
+<li>動画：商談の動画を残し忘れないよう、リマインドの仕組み（コタロー経由）を入れる</li>
+<li>増田さんの発信：立ち位置とゴールを整理したうえで、別に調整する（日程は、白崎さんの返答を待ってチャットで）</li>
+</ul>
+<hr />
+<h2 id="次アクション">次アクション</h2>
+<h3 id="増田和彦さん">増田和彦さん</h3>
+<ul>
+<li>[ ] 数字（説明会への誘導率、成約、CPO、入金額）を取り直して、まとめ直す</li>
+<li>[ ] 数字と議題と中身を整理して、次回の調整をチャットで行う</li>
+<li>[ ] 発信の立ち位置とゴールを見直す</li>
+</ul>
+<h3 id="田中祐一">田中祐一</h3>
+<ul>
+<li>[ ] W3EVの共通フォーマット化（オプトのシート・説明会のシートの整理）を進める</li>
+<li>[ ] 各チームにディレクトリ一覧（代理店ごとの広告シート、UTAGEの書き出し、決済、セールス）を作ってもらうよう、担当（聞き取り不明瞭）に依頼する</li>
+<li>[ ] 商談動画のリマインドの仕組みを、この案件にも入れる</li>
+<li>[ ] 次回の日程を、白崎さんの返答を待ったうえで決める（直近で取り直すか、そのままにするか）</li>
+</ul>
+<h3 id="白崎ほなみさん">白崎ほなみさん</h3>
+<ul>
+<li>[ ] 次回の日程の調整に返答する（田中が、返答があるまで調整できないのではと述べ、増田さんが同意した）</li>
+</ul>
+<hr />
+<h2 id="聞き取りが不明瞭で断定しなかった点">聞き取りが不明瞭で断定しなかった点</h2>
+<p>書き起こしに「怪しい箇所」として一覧化したもののうち、議事録の内容に関わるものを抜粋する（詳細は書き起こし原本を参照）。</p>
+<ul>
+<li>書き起こし全体で「成約」が「制約」に出る箇所が多数ある（文脈から読み替えた）</li>
+<li>数字：「6分の6」の意味（成約6件に対して誘導6件と読める）、誘導率の推移（8〜9％→2％前後）、実入金額（約200万円台）</li>
+<li>呼称：白崎ほなみさんの呼び名（「波さん」「なみさん」「まみさん」）、「ダブルスリー」（W3EVと読める）、「ltp」（LTVと読める）、「ムラサキさん」「おなみさん」「上木さん」「秋山さん」、「マイルド物販店」「マイルの達人」</li>
+<li>「宴」（UTAGEと読める）、動画チェックの間隔（「0日おきごと」）</li>
+</ul>
+<hr />
+<p>Produced by KATSUO MARKETING<br />
+Version: 1.0 (2026-12-07)<br />
+Licensed to: KATSUO MARKETING Community Member<br />
+Security Trace ID: WNHOGW33<br />
+Generated by: 田中祐一（Claude Code）</p>
+<hr /></article></main></div></body></html>
