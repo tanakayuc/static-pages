@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GitHubフォルダ＆T3左サイドバー全体再編提案書（確認用）</title>
+<style>
+:root {
+  --main: #2CB596;
+  --sub: #189B7D;
+  --deep: #0B7564;
+  --bg: #F0FAF8;
+  --bg-top: #F7FCFB;
+  --ink: #243B36;
+  --ink-soft: #5B726B;
+  --line: #D7ECE5;
+  --card: #FFFFFF;
+  --accent-gradient: linear-gradient(135deg, #49D7B4 0%, var(--main) 48%, var(--deep) 100%);
+  --surface-shadow: 0 18px 55px rgba(21, 102, 83, 0.09);
+  --surface-radius: 22px;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+@media (max-width: 720px) { html { font-size: 16.5px; } }
+html, body { overflow-x: hidden; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+  background:
+    radial-gradient(circle at 88% -8%, rgba(73, 215, 180, 0.17), transparent 32rem),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 100%);
+  color: var(--ink);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: 0.01em;
+}
+a { color: var(--sub); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 4vw, 3rem) 1.2rem 4rem;
+}
+.article {
+  background: var(--card);
+  border-radius: var(--surface-radius);
+  padding: clamp(2rem, 4vw, 3.2rem) clamp(1.5rem, 4vw, 3.2rem) 3.4rem;
+  box-shadow: var(--surface-shadow);
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
+@media (max-width: 860px) {
+  .content { padding: 1rem; }
+  .article { padding: 1.5rem 1.15rem 2.2rem; border-radius: 18px; }
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--deep);
+  background: rgba(44, 181, 150, 0.12);
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+.article h1 {
+  font-size: 1.78rem;
+  font-weight: 800;
+  line-height: 1.48;
+  margin: 0 0 1.4rem;
+  padding: 0 0 1.1rem;
+  color: var(--ink);
+  border-bottom: 3px solid var(--main);
+  position: relative;
+}
+.article h1::before {
+  content: "";
+  display: inline-block;
+  width: 64px;
+  height: 5px;
+  background: var(--accent-gradient);
+  border-radius: 6px;
+  position: absolute;
+  left: 0;
+  bottom: -4.5px;
+}
+.lead {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  margin: 0 0 1.8rem;
+  max-width: 44em;
+}
+.article h2 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--sub);
+  margin: 2.5rem 0 1rem;
+  padding: 0.52rem 0 0.52rem 0.95rem;
+  border-left: 6px solid var(--main);
+  background: linear-gradient(90deg, rgba(44,181,150,0.10), rgba(44,181,150,0));
+  border-radius: 0 8px 8px 0;
+}
+.article h3 {
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 1.8rem 0 0.65rem;
+  padding-left: 0.8rem;
+  border-left: 4px solid var(--line);
+}
+.article p { margin: 1rem 0; max-width: 44em; }
+.article ul, .article ol { padding-left: 1.35rem; margin: 0.85rem 0; max-width: 44em; }
+.article li { margin: 0.45rem 0; }
+.article li::marker { color: var(--main); }
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1.4rem 0 1.8rem;
+}
+@media (max-width: 760px) {
+  .summary-row { grid-template-columns: 1fr; }
+}
+.summary-box {
+  border: 1px solid var(--line);
+  background: #FAFDFC;
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+}
+.summary-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--deep);
+  margin-bottom: 0.25rem;
+}
+.summary-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.summary-desc {
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  margin: 1.1rem 0 1.6rem;
+  background: #fff;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  min-width: 600px;
+}
+td code { word-break: break-all; }
+td code.nw { word-break: normal; }
+th {
+  background: #F3FAF8;
+  color: var(--deep);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 2px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid #EBF5F1;
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #FCFDFD; }
+.nw { white-space: nowrap; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: #F1F8F6;
+  color: var(--deep);
+  padding: 0.15rem 0.42rem;
+  border-radius: 6px;
+}
+pre.tree {
+  background: #F6FBF9;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 1rem 0 1.5rem;
+}
+pre.announce-box {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.1rem;
+}
+.filter-btn {
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filter-btn.active {
+  background: var(--accent-gradient);
+  color: #fff;
+  border-color: transparent;
+}
+.copy-panel {
+  border: 1px solid var(--line);
+  background: #F8FCFB;
+  border-radius: 14px;
+  padding: 1.1rem 1.2rem;
+  margin: 1.1rem 0;
+}
+.copy-btn {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--main);
+  background: #fff;
+  color: var(--deep);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy-btn:hover { background: #F0FAF8; }
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 1.6rem;
+}
+@media (max-width: 820px) {
+  .compare-grid { grid-template-columns: 1fr; }
+}
+.mock-pane {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.1rem 1.15rem;
+  background: #FCFDFD;
+}
+.mock-head {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.sb-group {
+  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: #fff;
+  border: 1px solid #E6F2EE;
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.sb-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.nav-link-bar {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #F4FBF9;
+  color: var(--deep);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+<main class="content">
+  <article class="article">
+    <span class="eyebrow">ARCHITECTURE PROPOSAL</span>
+    <h1>GitHubフォルダ整理＆T3左サイドバー再編提案書</h1>
+    <p class="lead">T3 Codeの左サイドバーが <code>theleadpromotion</code> 1箇所に混ざっていた根本原因と、GitHubリポジトリを増やさずに「目的別 × 主力案件別」に左サイドバーも両Macの容量も一発で綺麗にする全体提案です。</p>
+
+    <div class="summary-row">
+      <div class="summary-box">
+        <div class="summary-num">原因の発見 1</div>
+        <div class="summary-title">左サイドバー登録が1箱のみ</div>
+        <div class="summary-desc">両MacともT3 Codeに <code>theleadpromotion</code> ルート1個しか登録されておらず、全目的のスレッドが1列に混在していた。</div>
+      </div>
+      <div class="summary-box">
+        <div class="summary-num">原因の発見 2</div>
+        <div class="summary-title">Mac miniに5重複クローン（124GB）</div>
+        <div class="summary-desc">同じ <code>theleadpromotion</code> が5箇所に複製され約90GBを圧迫。削除済み4リポジトリの残骸も残存。</div>
+      </div>
+      <div class="summary-box">
+        <div class="summary-num">解決のアプローチ</div>
+        <div class="summary-title">リポジトリは増やさず入口を分割</div>
+        <div class="summary-desc">GitHubは6＋1構成を厳守したまま、ローカルを <code>~/Projects/</code> に揃え、T3左サイドバーに目的・案件別サブフォルダを色分け登録する。</div>
+      </div>
+    </div>
+
+    <h2>1. T3 Code 左サイドバーのビフォー・アフター設計</h2>
+    <p>T3 Codeは新しいGitHubリポジトリを作らなくても、「既存リポジトリ内のサブフォルダ」を独立したプロジェクト（色アイコン付き）として左サイドバーに並べられます。</p>
+
+    <div class="compare-grid">
+      <div class="mock-pane">
+        <div class="mock-head" style="color:#9E3B33;">Before：今の左サイドバー（1箱に全部混在）</div>
+        <div class="sb-group">
+          <span class="sb-dot" style="background:#E88EA8;"></span><strong>tanakayuc/theleadpromotion</strong><br>
+          ・案件横断と進行状況のフォルダ設計<br>
+          ・相談モードの内部名漏れ修正（＝田中祐一AI）<br>
+          ・コンテンツ配信の残待ち確認（＝日常発信）<br>
+          ・Threads設計 第10回レビュー（＝SNS）<br>
+          ・議事録作成を進める（＝全社振り分け）<br>
+          ・Threads運用と30日間チャレンジ<br>
+          ・<span class="nw">田中祐一</span> 新Threads設計<br>
+          ・PLC 30日間Threads部
+        </div>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:0.5rem 0 0;">システム改修もThreadsも議事録もクライアント案件も同じ1箱の下に並ぶため、探すだけで脳のメモリを食う状態。</p>
+      </div>
+
+      <div class="mock-pane">
+        <div class="mock-head" style="color:var(--deep);">After：提案する左サイドバー（目的×稼働案件別）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#6B7280;"></span><strong>00_全社横断・議事録</strong>（ルール・原本振り分け専用）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#2CB596;"></span><strong class="nw">01_田中祐一</strong>（発信・自社プロモ：Threads・メルマガ・自社講座）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#3B82F6;"></span><strong class="nw">02_PLC運営・受講生</strong>（グルコン・会員サポート・素材集）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#F59E0B;"></span><strong class="nw">案件_ピグマリオン恵美子</strong>（稼働中クライアント枠）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#14B8A6;"></span><strong class="nw">案件_中田りょうこ</strong>（稼働中クライアント枠）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#EC4899;"></span><strong class="nw">案件_たかみず</strong> ／ <strong class="nw">案件_片岡守</strong>（稼働中のみ表示・完了時は畳む）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#8B5CF6;"></span><strong class="nw">70_社内システム（PALMO）</strong>（<code>~/Projects/systems</code>）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#10B981;"></span><strong class="nw">71_田中祐一AI</strong>（<code>TanakaKnowledgeOS</code> → 独立後新リポ）</div>
+        <div class="sb-group"><span class="sb-dot" style="background:#D97706;"></span><strong>80_経理</strong>（<code>keiri</code>） ／ <strong>90_個人</strong>（<code>private</code>）</div>
+      </div>
+    </div>
+
+    <h2>2. Mac mini ローカルGitHubクローンの実測棚卸しと整理案</h2>
+    <p>Mac miniの中を全量計測したところ、<code>theleadpromotion</code> だけで5箇所・合計124GBありました。MacBook Proと同じ <code>~/Projects/</code> 1箇所に統一することで、約90GBの空き容量が戻ります。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>現在のMac mini上のパス</th>
+            <th>容量</th>
+            <th>現在のブランチ・状態</th>
+            <th>整理方針（データ保護ロック付き）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>/Users/tanakayuichi/theleadpromotion</code></td>
+            <td class="nw">34 GB</td>
+            <td><code>feat/plc-portal-grokbot-tab-20261207</code>（他スレッド作業中）</td>
+            <td>作業中スレッド完了・main合流後に <code>~/Projects/theleadpromotion</code> へ一本化（唯一の正本にする）</td>
+          </tr>
+          <tr>
+            <td><code>~/Documents/GitHub/theleadpromotion</code></td>
+            <td class="nw">33 GB</td>
+            <td><code>main</code>（未コミット0件・クリーン）</td>
+            <td>一本化完了後に削除（33GB解放）</td>
+          </tr>
+          <tr>
+            <td><code>~/Projects/theleadpromotion-consult-member-side-ai-20261207</code></td>
+            <td class="nw">20 GB</td>
+            <td><code>fix/consult-member-side-ai-20261207</code>（変更4件）</td>
+            <td>差分4件を反映・確認後に削除（20GB解放）</td>
+          </tr>
+          <tr>
+            <td><code>~/plc-weekly-one</code></td>
+            <td class="nw">19 GB</td>
+            <td><code>feat/plc-portal-weekly-one-20261207</code>（未コミット0件）</td>
+            <td>リモートpush済み確認後に削除（19GB解放）</td>
+          </tr>
+          <tr>
+            <td><code>~/theleadpromotion-agy</code></td>
+            <td class="nw">18 GB</td>
+            <td><code>feat/agy-caller-20261207</code>（未コミット0件）</td>
+            <td>リモートpush済み確認後に削除（18GB解放）</td>
+          </tr>
+          <tr>
+            <td><code>~/Documents/GitHub/promoter-crm</code></td>
+            <td class="nw">39 MB</td>
+            <td><code>main</code>（旧リポジトリ名のまま）</td>
+            <td>リモートURLを <code>systems.git</code> に更新し <code>~/Projects/systems</code> へ移動</td>
+          </tr>
+          <tr>
+            <td><code>~/Documents/GitHub/static-pages</code>・<code>keiri</code>・<code>private</code></td>
+            <td class="nw">計1.6 GB</td>
+            <td>すべて <code>main</code>（未コミット0件）</td>
+            <td><code>~/Projects/</code> 直下へ移動し、MacBook Proとパスを完全一致させる</td>
+          </tr>
+          <tr>
+            <td><code>~/Documents/GitHub/</code> 内の削除済み4リポ<br>（<code>ad-learning-cloud</code>・<code>plc-community-portal</code>・<code>tanakayuichi-site</code>・<code>theleadpromotion-mcp</code>）</td>
+            <td class="nw">計72 MB</td>
+            <td>2026-12-05にGitHub上で削除・統合済み</td>
+            <td>控え確認の上でアーカイブ退避し、一覧ノイズを消す</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. 田中さんに決めていただきたい3つの確認ポイント</h2>
+    <ol>
+      <li>左サイドバーの並び：上の「After」の並び（<code>00_全社横断</code> / <code>01_田中祐一</code> / <code>02_PLC</code> / 稼働中の主力案件4〜6個 / <code>70_システム</code> / <code>71_田中祐一AI</code> / <code>80_経理</code>）で、今すぐT3 Codeの左サイドバーに登録してよいか？（入れたい主力案件の追加・入れ替えがあれば教えてください）</li>
+      <li>ローカル親フォルダの統一：Mac mini側もMacBook Proと同じ <code>~/Projects/</code> に揃える方針で進めてよいか？（進行中スレッドの作業が壊れないよう、クリーンなものから段階移動します）</li>
+      <li>スタッフ周知シート：別ページで作った「スタッフ周知用 目的シート」の内容で社内Chatworkへ共有してよいか？</li>
+    </ol>
+
+    <div class="nav-link-bar">
+      <a class="btn-link" href="https://tanakayuc.github.io/static-pages/staff-folder-purpose-sheet-20261208/" target="_blank" rel="noopener">スタッフ周知用「目的シート」を開く →</a>
+      <a class="btn-link" href="https://tanakayuc.github.io/static-pages/folder-palmo-map-20261208/" target="_blank" rel="noopener">全47案件フォルダ×PALMO詳細マップを見る →</a>
+    </div>
+  </article>
+</main>
+</body>
+</html>
+<!-- 確認ページを公開 20261208110731568112 -->
