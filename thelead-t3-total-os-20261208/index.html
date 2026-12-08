@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>T3 Code集約型 全社タスク管制とAI社員ディスパッチ全体図解</title>
+<style>
+  :root {
+    --bg: #f4f7f5;
+    --surface: #ffffff;
+    --ink: #14211b;
+    --muted: #4b5b53;
+    --line: #d7e2dc;
+    --emerald: #0d6847;
+    --emerald-soft: #e6f4ee;
+    --emerald-border: #b8decb;
+    --violet: #5b21b6;
+    --violet-soft: #f3e8ff;
+    --sky: #075985;
+    --sky-soft: #e0f2fe;
+    --amber: #92400e;
+    --amber-soft: #fef3c7;
+    --rose: #991b1b;
+    --rose-soft: #fee2e2;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.68;
+    overflow-x: hidden;
+  }
+  .nw { white-space: nowrap; }
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 56px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0d3b2a 0%, #0f6b4a 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    padding: 28px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 10px 28px rgba(13, 59, 42, 0.16);
+  }
+  .eyebrow {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    color: #ecfdf5;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.32rem, 3.2vw, 1.92rem);
+    line-height: 1.38;
+  }
+  .hero p {
+    margin: 0;
+    color: #e2f5ec;
+    font-size: 0.95rem;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .btn-hero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-hero-primary {
+    background: #ffffff;
+    color: #0d3b2a;
+  }
+  .btn-hero-sub {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+  }
+  .sec {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(16, 32, 24, 0.04);
+  }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--emerald);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .sec h2 {
+    margin: 0;
+    font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+    line-height: 1.4;
+  }
+  .lead-text {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 760px) {
+    .compare-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .cmp-card {
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .cmp-before {
+    background: #fff8f8;
+    border: 1px solid #f5c2c7;
+  }
+  .cmp-after {
+    background: #f2fbf6;
+    border: 1px solid var(--emerald-border);
+  }
+  .cmp-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag-rose { background: var(--rose-soft); color: var(--rose); }
+  .tag-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .tag-violet { background: var(--violet-soft); color: var(--violet); }
+  .tag-sky { background: var(--sky-soft); color: var(--sky); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .cmp-card h3 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+  }
+  .clean-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 0.88rem;
+  }
+  .clean-list li { margin-bottom: 6px; }
+
+  /* 5層フロー */
+  .flow-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .flow-step {
+    border: 1px solid var(--line);
+    border-left: 5px solid var(--emerald);
+    border-radius: 14px;
+    padding: 15px 16px;
+    background: #fbfdfc;
+  }
+  .flow-step-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .flow-step h3 {
+    margin: 0;
+    font-size: 1rem;
+  }
+  .flow-step p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .flow-arrow {
+    text-align: center;
+    color: var(--emerald);
+    font-weight: 800;
+    font-size: 1.05rem;
+    line-height: 1;
+  }
+
+  /* 5プロジェクトカード */
+  .proj-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 680px) {
+    .proj-grid { grid-template-columns: repeat(2, 1fr); }
+    .proj-card-featured { grid-column: 1 / -1; }
+  }
+  .proj-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #ffffff;
+  }
+  .proj-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .mono {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+  .m-tl { background: var(--emerald-soft); color: var(--emerald); }
+  .m-sy { background: var(--violet-soft); color: var(--violet); }
+  .m-sp { background: var(--sky-soft); color: var(--sky); }
+  .m-kr { background: var(--amber-soft); color: var(--amber); }
+  .m-pv { background: #e5e7eb; color: #374151; }
+  .proj-title {
+    font-weight: 700;
+    font-size: 0.93rem;
+    line-height: 1.35;
+  }
+  .proj-path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.76rem;
+    color: var(--muted);
+    background: #f3f6f4;
+    padding: 3px 7px;
+    border-radius: 6px;
+    word-break: break-all;
+    margin-bottom: 6px;
+  }
+  .proj-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* AI社員組織図 */
+  .org-top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (min-width: 760px) {
+    .org-top { grid-template-columns: 1fr 1fr; }
+    .org-ceo { grid-column: 1 / -1; }
+  }
+  .org-box {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .org-ceo { background: #f0fdf4; border-color: #86efac; }
+  .org-audit { background: #fffbeb; border-color: #fde68a; }
+  .org-coo { background: #eff6ff; border-color: #bfdbfe; }
+  .org-box h3 {
+    margin: 0 0 6px;
+    font-size: 0.96rem;
+  }
+  .org-box p {
+    margin: 0;
+    font-size: 0.83rem;
+    color: var(--muted);
+  }
+  .dept-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .dept-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .dept-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fcfefd;
+  }
+  .dept-card h4 {
+    margin: 0 0 8px;
+    font-size: 0.94rem;
+    color: var(--emerald);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 0.76rem;
+    background: #eef3f0;
+    color: #1f2d26;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  /* 3エンジン使い分けカード */
+  .engine-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  @media (min-width: 760px) {
+    .engine-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .engine-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .engine-card h4 {
+    margin: 0 0 6px;
+    font-size: 0.94rem;
+  }
+  .engine-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  /* 1日の動き＆コピー枠 */
+  .daily-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .daily-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .daily-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px;
+    background: #fbfdfc;
+  }
+  .daily-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+  }
+  .daily-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .copy-box {
+    margin-top: 16px;
+    background: #102019;
+    color: #e6f4ee;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .copy-box pre {
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.83rem;
+    line-height: 1.6;
+  }
+  .btn-copy {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: none;
+    background: #10b981;
+    color: #06281c;
+    font-weight: 800;
+    font-size: 0.86rem;
+    cursor: pointer;
+  }
+  .copy-msg {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 0.82rem;
+    color: #a7f3d0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">T3 Code 全業務集約ブループリント（2026-12-08）</span>
+    <h1>フォルダ構成を起点にした<br>全社タスク管制・共通窓口・AI社員体制の全体図</h1>
+    <p>
+      <span class="nw">田中祐一</span>が一人で数十案件を動かしながら、Google（Antigravity）・<span class="nw">Claude Code</span>・Codex を迷わず使いこなすための「1つの共通窓口 → プロジェクト別スレッド自動展開 → パシパシ決裁 → 完全消し込み」の設計図です。
+    </p>
+    <div class="hero-links">
+      <a class="btn-hero btn-hero-primary" href="https://tanakayuc.github.io/static-pages/triage-card-miniapp-20261208/">右端3タブ管制カードアプリ（v2.0）を体験する</a>
+      <a class="btn-hero btn-hero-sub" href="https://tanakayuc.github.io/static-pages/staff-folder-purpose-sheet-20261208/">スタッフ向けフォルダ目的シートを見る</a>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <h2>なぜ「フォルダ構成の統一」が全社マネジメントの出発点なのか</h2>
+    </div>
+    <p class="lead-text">
+      複数のAIアプリに仕事を振って迷子になる原因は、記憶と進行状況が「各AIのチャット欄」に閉じ込められていたことにあります。置き場所を1つに固定したことで、全業務を T3 Code に集約できる条件が整いました。
+    </p>
+    <div class="compare-grid">
+      <div class="cmp-card cmp-before">
+        <span class="cmp-tag tag-rose">これまで（分散・探索コスト大）</span>
+        <h3>AIごと・アプリごとに案件が散らばる状態</h3>
+        <ul class="clean-list">
+          <li>Google・<span class="nw">Claude Code</span>・Codex のどこにどの案件を振ったか探すだけで時間が消える</li>
+          <li>別のAIへ続きを頼むたびに「過去の会議や経緯」をゼロから説明し直す手間が発生する</li>
+          <li>終わったスレッド（Done）も左サイドバーに50本以上残り、今動いている案件が見えない</li>
+        </ul>
+      </div>
+      <div class="cmp-card cmp-after">
+        <span class="cmp-tag tag-emerald">これから（T3集約・共通窓口1本）</span>
+        <h3>置き場所が1つ・受付窓口も1つの状態</h3>
+        <ul class="clean-list">
+          <li>47案件すべてが固定フォルダと「00_現在地.md」を持ち、どのAIも同じ記憶を読んで即座に続きから動ける</li>
+          <li>依頼はピン留めされた「共通窓口スレッド1本」または「右端カードアプリ」に投げるだけで自動振り分け</li>
+          <li>完了時は「現在地更新＋中央台帳消込＋スレッドArchive」の3点セットでサイドバーから完全に消える</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <h2>会社全体を回す5層トータルマネジメントの流れ</h2>
+    </div>
+    <div class="flow-stack">
+      <div class="flow-step">
+        <div class="flow-step-top">
+          <span class="cmp-tag tag-emerald">第1層：置き場所の統一</span>
+          <h3>5つのT3プロジェクト（main直結）＋ 47案件フォルダ階層</h3>
+        </div>
+        <p>すべてのプロジェクトを local モード（ブランチ・worktree禁止）で直結。クライアント案件は「21_プロジェクト一覧/{案件名}/00_現在地.md」、自社SNSは「51_SNSアカウント運用/」へ統一。</p>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-step-top">
+          <span class="cmp-tag tag-sky">第2層：入口の一本化</span>
+          <h3>ピン留め「【00_共通窓口】全案件受付（COO）」＆ 右端カードアプリ</h3>
+        </div>
+        <p>何十案件が混ざった音声入力メモでも1箇所に投げるだけ。ディスパッチャーが対象プロジェクト・案件フォルダ・担当AI社員・推奨モデル・6項目指示書へ自動分解します。</p>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-step-top">
+          <span class="cmp-tag tag-violet">第3層：AI社員の並列実行</span>
+          <h3>専門AI社員（4部門・40役職）× 3エンジンの適材適所スレッド起動</h3>
+        </div>
+        <p>共通窓口COOが「【セールス:案件名】作業内容」のように統一命名された個別スレッドを該当プロジェクトに立ち上げ、中央台帳（全社スレッド管制台帳.json）へ自動登録します。</p>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-step-top">
+          <span class="cmp-tag tag-amber">第4層：追跡とパシパシ決裁</span>
+          <h3>全スレッド1クリック直行 ＆ 15秒からの軽い順決裁カード</h3>
+        </div>
+        <p>稼働中スレッドは右端アプリの「追跡・消込タブ」から1クリックで開けます。<span class="nw">田中祐一</span>が判断すべき事項や未返信チャットだけが「決裁カード」に軽い順で浮上します。</p>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-step-top">
+          <span class="cmp-tag tag-emerald">第5層：独立監査と完全消し込み</span>
+          <h3>別AIクロスチェック合格 → 台帳消込 → T3スレッドArchive</h3>
+        </div>
+        <p>書いたAIとは別のAIと監査役が合格を出して納品したあと、「完了・消し込み」で台帳を完了化し、T3スレッドを Archive して左サイドバーを常に数本だけの綺麗な状態に保ちます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <h2>T3 Code 左サイドバー常設の5プロジェクト基盤</h2>
+    </div>
+    <p class="lead-text">
+      リポジトリを増やさず、役割の異なる5つの正本フォルダだけを色分けして登録しています。共通窓口が依頼内容を見て自動で振り分け先プロジェクトを選びます。
+    </p>
+    <div class="proj-grid">
+      <div class="proj-card proj-card-featured">
+        <div class="proj-head">
+          <span class="mono m-tl">TL</span>
+          <div class="proj-title">10_本体（最上部ピン留め） ／ theleadpromotion</div>
+        </div>
+        <div class="proj-path">/Users/tanakayuichi/theleadpromotion</div>
+        <p class="proj-desc">全47クライアント案件・自社SNS運用・議事録・セールス分析・LP/台本制作・AI社員40役職と全スキルの正本。</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="mono m-sy">SY</span>
+          <div class="proj-title">70_社内システム<br><span class="nw">PALMO</span>・systems</div>
+        </div>
+        <div class="proj-path">/Users/tanakayuichi/Projects/systems</div>
+        <p class="proj-desc"><span class="nw">PALMO</span>（数値・広告・セールス統合CRM）および社内Webシステムの開発・権限改修。</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="mono m-sp">SP</span>
+          <div class="proj-title">72_公開確認ページ<br>static-pages</div>
+        </div>
+        <div class="proj-path">/Users/tanakayuichi/Projects/static-pages</div>
+        <p class="proj-desc">ログイン不要で新しいタブで読める確認レポート・議事録・設計図解ページの公開先。</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="mono m-kr">KR</span>
+          <div class="proj-title">80_経理<br>keiri</div>
+        </div>
+        <div class="proj-path">/Users/tanakayuichi/Projects/keiri</div>
+        <p class="proj-desc">請求書・領収書・月次会計データ・税理士連携ファイル。</p>
+      </div>
+      <div class="proj-card">
+        <div class="proj-head">
+          <span class="mono m-pv">PV</span>
+          <div class="proj-title">90_個人<br>private</div>
+        </div>
+        <div class="proj-path">/Users/tanakayuichi/Projects/private</div>
+        <p class="proj-desc">個人資産・プライベート管理用。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">4</span>
+      <h2>AI社員の組織体制（4部門・40役職）と3エンジンの役割分担</h2>
+    </div>
+    <div class="org-top">
+      <div class="org-box org-ceo">
+        <span class="cmp-tag tag-emerald">社長・最終決裁</span>
+        <h3><span class="nw">田中祐一</span></h3>
+        <p>共通窓口へのラフな依頼投入と、右端決裁カードでのパシパシ承認・方針判断だけに集中。</p>
+      </div>
+      <div class="org-box org-audit">
+        <span class="cmp-tag tag-amber">独立チェック機関（COOから独立）</span>
+        <h3>監査役 ＋ 別AIクロスチェック</h3>
+        <p>一次データ照合と完了ゲート検査を実施。Claude制作物はGemini、Gemini/Codex制作物はClaudeが独立点検。</p>
+      </div>
+      <div class="org-box org-coo">
+        <span class="cmp-tag tag-sky">共通窓口・進行統括</span>
+        <h3>業務開発COO</h3>
+        <p>T3最上部のピン留め窓口。案件分解・プロジェクト別スレッド起動・台帳追跡・完了後のArchive消し込みを統括。</p>
+      </div>
+    </div>
+
+    <div class="dept-grid">
+      <div class="dept-card">
+        <h4>1. 横断運用部門（日常業務の主力）</h4>
+        <div class="chips">
+          <span class="chip">議事録担当</span>
+          <span class="chip">セールスフィードバック担当</span>
+          <span class="chip">パルモデータ分析社員</span>
+          <span class="chip">コンテンツライティング担当</span>
+          <span class="chip">YouTube台本作成担当</span>
+          <span class="chip">Threads運用担当</span>
+          <span class="chip">投稿確認担当</span>
+          <span class="chip">デザイン＆コーディング担当</span>
+          <span class="chip">PLCメンバーサイト管理担当</span>
+        </div>
+      </div>
+      <div class="dept-card">
+        <h4>2. プロモーション設計・制作部門（案件編成）</h4>
+        <div class="chips">
+          <span class="chip">プロモーションディレクター</span>
+          <span class="chip">ビジネス設計担当</span>
+          <span class="chip">ファネル設計・分析担当</span>
+          <span class="chip">コンセプトメイカー</span>
+          <span class="chip">オファー設計担当</span>
+          <span class="chip">シナリオ設計担当</span>
+          <span class="chip">LP設計・作成・添削担当</span>
+          <span class="chip">セールススライド担当</span>
+          <span class="chip">ステップメール担当</span>
+          <span class="chip">証拠反論リサーチ担当</span>
+          <span class="chip">広告添削担当</span>
+          <span class="chip">マーケティングQA担当</span>
+        </div>
+      </div>
+      <div class="dept-card">
+        <h4>3. 書籍制作部門</h4>
+        <div class="chips">
+          <span class="chip">書籍編集担当（統括）</span>
+          <span class="chip">書籍構成担当</span>
+          <span class="chip">書籍ライティング担当</span>
+          <span class="chip">書籍レビュアー担当</span>
+        </div>
+      </div>
+      <div class="dept-card">
+        <h4>4. 知識還流・基盤・バックオフィス部門 ＋ 定時自動稼働</h4>
+        <div class="chips">
+          <span class="chip">ナレッジ管理担当</span>
+          <span class="chip">コンフィグアップデート担当</span>
+          <span class="chip">AI社員育成担当</span>
+          <span class="chip">スキル化・スキル管理担当</span>
+          <span class="chip">音声入力辞書担当</span>
+          <span class="chip">GitHub管理担当</span>
+          <span class="chip">経理担当</span>
+          <span class="chip">採用担当</span>
+          <span class="chip">Mac mini 定期取得・Grok Bot</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="engine-grid">
+      <div class="engine-card">
+        <span class="cmp-tag tag-rose">Claude Code（Opus）</span>
+        <h4>売上に直結するライティング・動画編集</h4>
+        <p>LP・セールスレター・広告コピー・メルマガ・SNS投稿・YouTube台本・動画カットと演出編集を担当。</p>
+      </div>
+      <div class="engine-card">
+        <span class="cmp-tag tag-amber">Claude Code（Sonnet）</span>
+        <h4>議事録・セールス分析・書籍・独立監査</h4>
+        <p>一次データへの忠実さが求められる議事録・商談分析・ファネル評価・書籍執筆・監査役を担当。</p>
+      </div>
+      <div class="engine-card">
+        <span class="cmp-tag tag-emerald">Antigravity（Gemini）</span>
+        <h4>全社基盤・UI/HTML実装・横断調査・相互検品</h4>
+        <p>複数フォルダをまたぐ設計・管理画面や確認ページの構築・Claude制作物の独立クロスチェックを担当。</p>
+      </div>
+      <div class="engine-card">
+        <span class="cmp-tag tag-violet">Codex</span>
+        <h4>大量ファイルの反復処理・データ整形・機械検証</h4>
+        <p>書き起こしや話者分離のバッチ処理・数値集計・テスト一括実行などの定型大量処理を担当。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <h2><span class="nw">田中祐一</span>の毎日の動かし方（4ステップ）</h2>
+    </div>
+    <div class="daily-grid">
+      <div class="daily-card">
+        <span class="cmp-tag tag-emerald">STEP 1：朝・移動後</span>
+        <h3>右端ミニアプリで15秒カードを消化</h3>
+        <p>「右端管制カード起動.command」を開き、1番目の「決裁カード」タブに出ている軽い返信・承認カードからパシパシ処理して消化ゲージを進めます。</p>
+      </div>
+      <div class="daily-card">
+        <span class="cmp-tag tag-sky">STEP 2：新しい仕事を思いついた時</span>
+        <h3>ピン留め「【00_共通窓口】」1箇所へ投げる</h3>
+        <p>T3 Code 最上部の「【00_共通窓口】全案件受付・AI社員振り分け（COO）」または右端アプリの「共通窓口」タブへ複数案件まとめて投げ込みます。</p>
+      </div>
+      <div class="daily-card">
+        <span class="cmp-tag tag-violet">STEP 3：案件の進み具合を見たい時</span>
+        <h3>「追跡・消込」タブから1クリック直行</h3>
+        <p>どのAIエンジンで動いているスレッドも一覧化されています。「T3で開く」を押すだけで該当プロジェクトのスレッドへ直接ジャンプします。</p>
+      </div>
+      <div class="daily-card">
+        <span class="cmp-tag tag-amber">STEP 4：完了報告にOKを出した時</span>
+        <h3>「完了・消し込み」でサイドバーから消去</h3>
+        <p>完了ボタンを押すと中央台帳が消し込まれ、役目を終えたT3スレッドが Archive されて左サイドバーから綺麗に消えます。</p>
+      </div>
+    </div>
+
+    <div class="copy-box">
+      <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;">ピン留め「【00_共通窓口】全案件受付・AI社員振り分け（COO）」にそのまま貼れる依頼テンプレート</div>
+      <pre id="cooTemplate">業務開発COOとして、次の依頼を全社案件ディスパッチャーで振り分けて中央台帳へ起票し、必要な案件スレッド（root直結・worktree禁止）を立ち上げて進めてください。
+
+・（ここに音声入力や箇条書きで案件をそのまま書く）</pre>
+      <button class="btn-copy" id="btnCopyTpl">共通窓口への依頼文をコピーする</button>
+      <span class="copy-msg" id="copyFeedback"></span>
+    </div>
+  </section>
+</div>
+<script>
+document.getElementById("btnCopyTpl").addEventListener("click", async () => {
+  const text = document.getElementById("cooTemplate").textContent || "";
+  try {
+    await navigator.clipboard.writeText(text);
+    document.getElementById("copyFeedback").textContent = "コピーしました！T3左上の【00_共通窓口】にそのまま貼り付けられます。";
+  } catch (e) {
+    document.getElementById("copyFeedback").textContent = "テキストを選択してコピーしてください。";
+  }
+});
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261208221802356845 -->
