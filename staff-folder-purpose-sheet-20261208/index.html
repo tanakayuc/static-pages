@@ -325,9 +325,10 @@ pre.announce-box {
     <p class="lead">今後クライアント案件や新しい期（ファネル）が増えても、GitHubやAIツールの左サイドバーが散らからないよう、「何の目的の作業を、どのリポジトリ・どのフォルダで行うか」を1枚にまとめた全社共通シートです。</p>
 
     <div class="notice-box">
-      <strong>適用範囲と既存フォルダ保護の注意：</strong><br>
+      <strong>適用範囲と既存フォルダ・複製の保護ルール：</strong><br>
       ・下の統一4階層は、まず「これから立ち上げる新規案件・新しい期（新ファネル）」からそのまま適用します。<br>
-      ・すでに稼働中の既存案件フォルダは、自動集計や静的ページ公開の設定とパスが連動しているため、スタッフやAIの判断で勝手に移動・改名しないでください（既存分は管理側で設定書換と同時に段階移行します）。
+      ・すでに稼働中の既存案件フォルダは、自動集計や静的ページ公開の設定とパスが連動しているため、スタッフやAIの判断で勝手に移動・改名しないでください（既存分は管理側で設定書換と同時に段階移行します）。<br>
+      ・すでに自分のPC内に同じリポジトリの複製が複数ある場合は、未コミット原稿や原本の消失を防ぐため自分で削除・移動せず、必ず管理側（代表・システム担当）へ連絡して確認後に整理します。
     </div>
 
     <div class="summary-row">
@@ -393,7 +394,7 @@ pre.announce-box {
             <td>④ 商品ごとの個別セールス分析・広告運用・月次収支を回したい</td>
             <td class="nw"><code class="nw">theleadpromotion</code></td>
             <td><code>21_プロジェクト一覧/&#123;ホルダー名&#125;/案件_&#123;商品名&#125;/</code> 配下の<br><code>セールス/</code>・<code>広告/</code>・<code>数値・収支/</code></td>
-            <td>個人情報を含む商談生データは案件内のGit非連携枠（<code>セールス原本/</code>）に置きGitへ上げない。全社共通の <code>0_データ原本/</code>・<code>13_データ原本保存庫/</code> は削除・移動厳禁</td>
+            <td>個人情報を含む商談生データは <code>セールス/セールス原本/</code> に置き、新規作成時は必ず <code>.gitignore</code> にパスを追記して <code>git check-ignore</code> で除外を確認する（自動では除外されない）。全社共通の <code>0_データ原本/</code>・<code>13_データ原本保存庫/</code> は保護対象のため削除・移動厳禁</td>
           </tr>
           <tr data-roles="director,sns">
             <td>⑤ 今期のローンチLP・ステップ配信・ウェビナー台本を作りたい</td>
@@ -405,7 +406,7 @@ pre.announce-box {
             <td>⑥ PLC受講生のグルコン・サポート・講座運営・プロモ素材集を扱いたい</td>
             <td class="nw"><code class="nw">theleadpromotion</code></td>
             <td><code>11_受講生サポート/</code>・<code>12_PLCプロモ素材集/</code>・<code>14_講座運営/</code>・<code>15_チーム型ローンチ運営ノウハウ/</code>・<code>16_会員サイトコンテンツ/</code>・<code>22_コミュニティサポート/</code></td>
-            <td><code>21_プロジェクト一覧</code>（クライアント受託案件）のページをPLC会員ポータルへ絶対に取り込まない</td>
+            <td><code>21_プロジェクト一覧</code>（クライアント受託案件）のページをPLC会員ポータルへ絶対に取り込まず、リンクもしない</td>
           </tr>
           <tr data-roles="dev,keiri,sns,director">
             <td>⑦ 社内システム開発・公開確認HTML・経理・外部SNS共有を扱いたい</td>
@@ -428,7 +429,7 @@ pre.announce-box {
     ├── SNS・日常発信/                   ← YouTube・Threads・X・インスタ・メルマガ・note
     └── 案件_&#123;商品名&#125;/                   ← 商品・講座ごとの箱（PALMOの案件単位と一致）
         ├── 案件マスター.md              ← 商品概要・価格・オファー・管理シートリンク
-        ├── セールス/                    ← マニュアル・商談分析（生データは セールス原本/ でGit非連携）
+        ├── セールス/                    ← マニュアル・商談分析（生データは セールス原本/ を .gitignore 追記の上でGit非連携）
         ├── 広告/                        ← 広告クリエイティブ台帳・審査記録・代理店MTG
         ├── 数値・収支/                  ← クール別・月次の数値振り返り
         └── ファネル/                    ← 導線・開催期ごとの箱
@@ -443,8 +444,9 @@ pre.announce-box {
     <ul>
       <li><strong>ディレクター・制作担当：</strong>手元の <code>~/Projects/theleadpromotion</code> を必ず一番上の階層で開きます（最上位にある原本削除ガード等の保護フックを確実に効かせるため、サブフォルダ単体を起点として開きません）。作業範囲を <code>21_プロジェクト一覧/&#123;ホルダー名&#125;/</code> に絞り、MTG後は <code>00_現在地.md</code> を更新します。</li>
       <li><strong>広告・YouTube・SNS運用担当：</strong>日常発信は <code>&#123;ホルダー名&#125;/SNS・日常発信/</code>、広告やLP改善は <code>案件_&#123;商品名&#125;/広告/</code> と <code>ファネル/&#123;期_導線名&#125;/ページ/</code> を使います。外部SNS委託メンバーへの共有は <code>sns_marketing</code> ミラー経由で行います。</li>
-      <li><strong>セールス・サポーター担当：</strong>個別商談マニュアルと分析は <code>案件_&#123;商品名&#125;/セールス/</code>（個人情報入りの生データは <code>セールス原本/</code>）、PLC受講生サポート関連は <code>11_</code>・<code>12_</code>・<code>14_</code>・<code>15_</code>・<code>16_</code>・<code>22_</code> の専用フォルダへ入れます。</li>
-      <li><strong>システム開発・経理担当：</strong>移管済み社内システムは <code>~/Projects/systems</code>（未移管分のみ移行完了まで <code>71_システム開発/</code>）、経理は <code>~/Projects/keiri</code> をそれぞれ別プロジェクトとして開きます。</li>
+      <li><strong>セールス・サポーター担当：</strong>個別商談マニュアルと分析は <code>案件_&#123;商品名&#125;/セールス/</code>（個人情報入りの生データは <code>セールス原本/</code> を作り <code>.gitignore</code> 追記＋ <code>git check-ignore</code> で除外確認）、PLC受講生サポート関連は <code>11_</code>・<code>12_</code>・<code>14_</code>・<code>15_</code>・<code>16_</code>・<code>22_</code> の専用フォルダへ入れます。<code>0_データ原本/</code> と <code>13_データ原本保存庫/</code> の削除・移動は厳禁です。</li>
+      <li><strong>システム開発担当：</strong><code>systems</code> へ移管済みの社内システム（PALMO・公式サイト・広告学習クラウド等）は <code>~/Projects/systems</code> を開きます。まだ移管していない <code>theleadpromotion/71_システム開発/</code> 内のシステム（田中祐一AI等）は、移行完了まで現行の場所で作業します。着手前に3秒チェック（作業パス・Vercel接続先・ドメイン）を必ず行います。</li>
+      <li><strong>経理担当：</strong><code>~/Projects/keiri</code> を独立プロジェクトとして開きます（本体リポジトリには経理の機密書類を置きません）。</li>
       <li><strong>T3 Code左サイドバーを綺麗に保つコツ：</strong>①リポジトリごとに親プロジェクトを分けて登録し <code>local</code>（main直接作業・worktree作成禁止）で使う、②スレッド名の先頭に <code>【自社発信】</code>・<code>【PLC】</code>・<code>【議事録】</code>・<code>【案件:&#123;ホルダー名&#125;】</code> の目的ラベルを付ける、③完了スレッドはその日のうちに <code>Settle</code> で畳む。</li>
     </ul>
 
@@ -460,7 +462,7 @@ pre.announce-box {
 https://tanakayuc.github.io/static-pages/staff-folder-purpose-sheet-20261208/
 
 全員に守ってほしいポイントは4つです。
-1. 手元のGitHubフォルダは「~/Projects/」の中に統一する（同じリポジトリを複数箇所に複製せず、theleadpromotion は保護フックを効かせるため一番上の階層で開く）
+1. 手元のGitHubフォルダは「~/Projects/」の中に統一する（これから新しく複製を作らない。すでに手元に複数の複製がある人は、データ消失を防ぐため自分で消さず管理側へ連絡してください。また theleadpromotion は保護フックを効かせるため一番上の階層で開きます）
 2. これから作る新規案件・新クールは「ホルダー → 案件（商品） → ファネル（期）」の統一4階層で作る（日常SNSやセールスはファネルの外に置く）
 3. すでに動いている既存案件のフォルダは、自動処理と連動しているためスタッフ判断で勝手に移動・改名しない（管理側で順次移行します）
 4. 新しいGitHubリポジトリをスタッフやAIの判断で勝手に作らない（確認HTMLは static-pages、移管済み社内システムは systems を使う）
@@ -502,4 +504,4 @@ https://tanakayuc.github.io/static-pages/staff-folder-purpose-sheet-20261208/
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261208112324845331 -->
+<!-- 確認ページを公開 20261208113113133201 -->
