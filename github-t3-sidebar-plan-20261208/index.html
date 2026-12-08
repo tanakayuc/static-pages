@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>GitHubフォルダ＆T3左サイドバー全体再編提案書（確認用）</title>
+<title>GitHubフォルダ整理＆T3左サイドバー再編提案書</title>
 <style>
 :root {
   --main: #2CB596;
@@ -146,6 +146,15 @@ a:hover { text-decoration: underline; }
   font-size: 0.86rem;
   color: var(--ink-soft);
   line-height: 1.65;
+}
+.notice-box {
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--main);
+  background: #F7FCFA;
+  border-radius: 12px;
+  padding: 0.95rem 1.1rem;
+  margin: 1.2rem 0 1.6rem;
+  font-size: 0.92rem;
 }
 .table-wrap {
   width: 100%;
@@ -313,139 +322,136 @@ pre.announce-box {
   <article class="article">
     <span class="eyebrow">ARCHITECTURE PROPOSAL</span>
     <h1>GitHubフォルダ整理＆T3左サイドバー再編提案書</h1>
-    <p class="lead">T3 Codeの左サイドバーが <code>theleadpromotion</code> 1箇所に混ざっていた根本原因と、GitHubリポジトリを増やさずに「目的別 × 主力案件別」に左サイドバーも両Macの容量も一発で綺麗にする全体提案です。</p>
+    <p class="lead">T3 Codeの左サイドバーが1箇所に混ざっていた根本原因と、GitHubリポジトリを増やさず・保護フック（原本削除ガード等）も一切壊さずに左サイドバーと両Macの容量を整理する全体提案です。</p>
 
     <div class="summary-row">
       <div class="summary-box">
         <div class="summary-num">原因の発見 1</div>
         <div class="summary-title">左サイドバー登録が1箱のみ</div>
-        <div class="summary-desc">両MacともT3 Codeに <code>theleadpromotion</code> ルート1個しか登録されておらず、全目的のスレッドが1列に混在していた。</div>
+        <div class="summary-desc">両MacともT3 Codeに <code>theleadpromotion</code> 1個しか登録されておらず、他リポジトリ用の作業まで1列に混在していた。</div>
       </div>
       <div class="summary-box">
         <div class="summary-num">原因の発見 2</div>
-        <div class="summary-title">Mac miniに5重複クローン（124GB）</div>
-        <div class="summary-desc">同じ <code>theleadpromotion</code> が5箇所に複製され約90GBを圧迫。削除済み4リポジトリの残骸も残存。</div>
+        <div class="summary-title">Mac miniに5重複コピー（124GB）</div>
+        <div class="summary-desc">worktree等の別コピーが5箇所に増え約90GBを圧迫。削除済み旧4リポジトリのローカル控えも残存。</div>
       </div>
       <div class="summary-box">
-        <div class="summary-num">解決のアプローチ</div>
-        <div class="summary-title">リポジトリは増やさず入口を分割</div>
-        <div class="summary-desc">GitHubは6＋1構成を厳守したまま、ローカルを <code>~/Projects/</code> に揃え、T3左サイドバーに目的・案件別サブフォルダを色分け登録する。</div>
+        <div class="summary-num">重要な安全制約</div>
+        <div class="summary-title">保護フックは最上位起点が前提</div>
+        <div class="summary-desc"><code>.claude/settings.json</code> や <code>.githooks</code> を壊さないよう、フック改修前はサブフォルダ単体を起点に開かず2段階で整理する。</div>
       </div>
     </div>
 
-    <h2>1. T3 Code 左サイドバーのビフォー・アフター設計</h2>
-    <p>T3 Codeは新しいGitHubリポジトリを作らなくても、「既存リポジトリ内のサブフォルダ」を独立したプロジェクト（色アイコン付き）として左サイドバーに並べられます。</p>
+    <h2>1. T3 Code 左サイドバーのビフォー・アフター設計（保護フック100%維持）</h2>
+    <p>いきなり <code>21_プロジェクト一覧</code> のサブフォルダ単体をプロジェクト起点として開くと、最上位にある保護フック（原本削除ガード・署名・審査ゲート）が外れるリスクがあります。そのため、第1段階では「正規リポジトリごとの親箱分離（<code>local</code>モード固定）＋本体内の目的ラベル＆Settle運用」で安全に整理します。</p>
 
     <div class="compare-grid">
       <div class="mock-pane">
-        <div class="mock-head" style="color:#9E3B33;">Before：今の左サイドバー（1箱に全部混在）</div>
+        <div class="mock-head" style="color:#9E3B33;">Before：今の左サイドバー（1箱に全目的が混在）</div>
         <div class="sb-group">
-          <span class="sb-dot" style="background:#E88EA8;"></span><strong>tanakayuc/theleadpromotion</strong><br>
-          ・案件横断と進行状況のフォルダ設計<br>
-          ・相談モードの内部名漏れ修正（＝田中祐一AI）<br>
-          ・コンテンツ配信の残待ち確認（＝日常発信）<br>
-          ・Threads設計 第10回レビュー（＝SNS）<br>
-          ・議事録作成を進める（＝全社振り分け）<br>
-          ・Threads運用と30日間チャレンジ<br>
-          ・<span class="nw">田中祐一</span> 新Threads設計<br>
-          ・PLC 30日間Threads部
+          <span class="sb-dot" style="background:#E88EA8;"></span><strong>theleadpromotion（1箱のみ登録）</strong><br>
+          ・フォルダ横断設計スレッド<br>
+          ・AIシステム改修スレッド<br>
+          ・日常コンテンツ配信確認スレッド<br>
+          ・SNS投稿レビュー・設計スレッド（複数本）<br>
+          ・定例議事録振り分けスレッド
         </div>
-        <p style="font-size:0.84rem;color:var(--ink-soft);margin:0.5rem 0 0;">システム改修もThreadsも議事録もクライアント案件も同じ1箱の下に並ぶため、探すだけで脳のメモリを食う状態。</p>
+        <p style="font-size:0.84rem;color:var(--ink-soft);margin:0.5rem 0 0;">さらに既定が worktree モードだと、スレッドごとに約20GBの別コピーと作業ブランチが裏で増殖してしまう状態。</p>
       </div>
 
       <div class="mock-pane">
-        <div class="mock-head" style="color:var(--deep);">After：提案する左サイドバー（目的×稼働案件別）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#6B7280;"></span><strong>00_全社横断・議事録</strong>（ルール・原本振り分け専用）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#2CB596;"></span><strong class="nw">01_田中祐一</strong>（発信・自社プロモ：Threads・メルマガ・自社講座）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#3B82F6;"></span><strong class="nw">02_PLC運営・受講生</strong>（グルコン・会員サポート・素材集）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#F59E0B;"></span><strong class="nw">案件_ピグマリオン恵美子</strong>（稼働中クライアント枠）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#14B8A6;"></span><strong class="nw">案件_中田りょうこ</strong>（稼働中クライアント枠）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#EC4899;"></span><strong class="nw">案件_たかみず</strong> ／ <strong class="nw">案件_片岡守</strong>（稼働中のみ表示・完了時は畳む）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#8B5CF6;"></span><strong class="nw">70_社内システム（PALMO）</strong>（<code>~/Projects/systems</code>）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#10B981;"></span><strong class="nw">71_田中祐一AI</strong>（<code>TanakaKnowledgeOS</code> → 独立後新リポ）</div>
-        <div class="sb-group"><span class="sb-dot" style="background:#D97706;"></span><strong>80_経理</strong>（<code>keiri</code>） ／ <strong>90_個人</strong>（<code>private</code>）</div>
+        <div class="mock-head" style="color:var(--deep);">After：第1段階の安全な左サイドバー構成</div>
+        <div class="sb-group">
+          <span class="sb-dot" style="background:#2CB596;"></span><strong class="nw">10_本体（theleadpromotion / local固定）</strong><br>
+          ・<code>【自社発信】</code> SNS・メルマガ運用<br>
+          ・<code>【PLC】</code> グルコン・受講生サポート<br>
+          ・<code>【議事録】</code> データ原本振り分け<br>
+          ・<code>【案件:ホルダーA】</code> LP・セールス分析<br>
+          <span style="font-size:0.78rem;color:var(--ink-soft);">※完了分はその日のうちに Settle で畳み稼働中のみ表示</span>
+        </div>
+        <div class="sb-group"><span class="sb-dot" style="background:#8B5CF6;"></span><strong class="nw">70_社内システム（systems / PALMOほか）</strong></div>
+        <div class="sb-group"><span class="sb-dot" style="background:#10B981;"></span><strong class="nw">71_自社AI・会員サイト（7番目独立時に分離）</strong></div>
+        <div class="sb-group"><span class="sb-dot" style="background:#3B82F6;"></span><strong class="nw">72_公開確認ページ（static-pages）</strong></div>
+        <div class="sb-group"><span class="sb-dot" style="background:#D97706;"></span><strong class="nw">80_経理（keiri）</strong></div>
+        <div class="sb-group"><span class="sb-dot" style="background:#6B7280;"></span><strong class="nw">90_個人（private）</strong></div>
       </div>
     </div>
+    <p style="font-size:0.88rem;color:var(--ink-soft);">※第2段階オプション：将来もし案件サブフォルダ自体も左サイドバーの別プロジェクトに分けたい場合は、先に <code>.claude/settings.json</code> のフックパスを <code>$(git rev-parse --show-toplevel)</code> 方式へ改修し、サブフォルダ起点でも全ガードと <code>.githooks</code> が動くことを実機検証してから解禁します。</p>
 
-    <h2>2. Mac mini ローカルGitHubクローンの実測棚卸しと整理案</h2>
-    <p>Mac miniの中を全量計測したところ、<code>theleadpromotion</code> だけで5箇所・合計124GBありました。MacBook Proと同じ <code>~/Projects/</code> 1箇所に統一することで、約90GBの空き容量が戻ります。</p>
+    <h2>2. ローカル親フォルダ（~/Projects/）統一と重複クローン統合の6条件</h2>
+    <p>Mac mini上の5重複コピー（合計124GB）をMacBook Proと同じ <code>~/Projects/theleadpromotion</code> 1箇所（約34GB）へ統合して約90GBを空ける際は、データ消失ゼロを保証するため次の表と6条件をすべて満たしてから実行します。</p>
 
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>現在のMac mini上のパス</th>
-            <th>容量</th>
-            <th>現在のブランチ・状態</th>
-            <th>整理方針（データ保護ロック付き）</th>
+            <th>対象リポジトリ</th>
+            <th>統一後の正規パス</th>
+            <th>Mac mini側の現状と安全な移行手順</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><code>/Users/tanakayuichi/theleadpromotion</code></td>
-            <td class="nw">34 GB</td>
-            <td><code>feat/plc-portal-grokbot-tab-20261207</code>（他スレッド作業中）</td>
-            <td>作業中スレッド完了・main合流後に <code>~/Projects/theleadpromotion</code> へ一本化（唯一の正本にする）</td>
+            <td class="nw"><code>theleadpromotion</code></td>
+            <td><code>~/Projects/theleadpromotion</code></td>
+            <td>ローカル専用データを保持する現行メインの34GBクローンを正本として採用。残る4コピー（計90GB）は下の6条件を全件クリアした後に段階退避する</td>
           </tr>
           <tr>
-            <td><code>~/Documents/GitHub/theleadpromotion</code></td>
-            <td class="nw">33 GB</td>
-            <td><code>main</code>（未コミット0件・クリーン）</td>
-            <td>一本化完了後に削除（33GB解放）</td>
+            <td class="nw"><code>systems</code></td>
+            <td><code>~/Projects/systems</code></td>
+            <td>旧名 <code>promoter-crm</code> クローンのリモートURLを <code>systems.git</code> へ更新して移動（責務分担表の旧パス記載も同時更新）</td>
           </tr>
           <tr>
-            <td><code>~/Projects/theleadpromotion-consult-member-side-ai-20261207</code></td>
-            <td class="nw">20 GB</td>
-            <td><code>fix/consult-member-side-ai-20261207</code>（変更4件）</td>
-            <td>差分4件を反映・確認後に削除（20GB解放）</td>
+            <td class="nw"><code>static-pages</code></td>
+            <td><code>~/Projects/static-pages</code></td>
+            <td>未コミット差分0件を確認して <code>~/Projects/</code> 直下へ移動</td>
           </tr>
           <tr>
-            <td><code>~/plc-weekly-one</code></td>
-            <td class="nw">19 GB</td>
-            <td><code>feat/plc-portal-weekly-one-20261207</code>（未コミット0件）</td>
-            <td>リモートpush済み確認後に削除（19GB解放）</td>
+            <td class="nw"><code>keiri</code></td>
+            <td><code>~/Projects/keiri</code></td>
+            <td>未コミット差分0件を確認して <code>~/Projects/</code> 直下へ移動（代表・経理のみ）</td>
           </tr>
           <tr>
-            <td><code>~/theleadpromotion-agy</code></td>
-            <td class="nw">18 GB</td>
-            <td><code>feat/agy-caller-20261207</code>（未コミット0件）</td>
-            <td>リモートpush済み確認後に削除（18GB解放）</td>
+            <td class="nw"><code>sns_marketing</code></td>
+            <td><code>~/Projects/sns_marketing</code></td>
+            <td>外部SNS担当向け自動ミラー先（手元編集が必要なときのみ配置）</td>
           </tr>
           <tr>
-            <td><code>~/Documents/GitHub/promoter-crm</code></td>
-            <td class="nw">39 MB</td>
-            <td><code>main</code>（旧リポジトリ名のまま）</td>
-            <td>リモートURLを <code>systems.git</code> に更新し <code>~/Projects/systems</code> へ移動</td>
+            <td class="nw"><code>private</code></td>
+            <td><code>~/Projects/private</code></td>
+            <td>未コミット差分0件を確認して <code>~/Projects/</code> 直下へ移動（代表個人専用）</td>
           </tr>
           <tr>
-            <td><code>~/Documents/GitHub/static-pages</code>・<code>keiri</code>・<code>private</code></td>
-            <td class="nw">計1.6 GB</td>
-            <td>すべて <code>main</code>（未コミット0件）</td>
-            <td><code>~/Projects/</code> 直下へ移動し、MacBook Proとパスを完全一致させる</td>
-          </tr>
-          <tr>
-            <td><code>~/Documents/GitHub/</code> 内の削除済み4リポ<br>（<code>ad-learning-cloud</code>・<code>plc-community-portal</code>・<code>tanakayuichi-site</code>・<code>theleadpromotion-mcp</code>）</td>
-            <td class="nw">計72 MB</td>
-            <td>2026-12-05にGitHub上で削除・統合済み</td>
-            <td>控え確認の上でアーカイブ退避し、一覧ノイズを消す</td>
+            <td class="nw">削除済み旧4リポの残骸</td>
+            <td>アーカイブ退避後に削除</td>
+            <td>2026-12-05にGitHub上で削除・統合済みの4フォルダ（計72MB）は、未退避ファイルの有無を確認した上で整理</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>3. 田中さんに決めていただきたい3つの確認ポイント</h2>
+    <h3>重複コピー退役前の必須6条件（1つでも未達なら削除しない）</h3>
     <ol>
-      <li>左サイドバーの並び：上の「After」の並び（<code>00_全社横断</code> / <code>01_田中祐一</code> / <code>02_PLC</code> / 稼働中の主力案件4〜6個 / <code>70_システム</code> / <code>71_田中祐一AI</code> / <code>80_経理</code>）で、今すぐT3 Codeの左サイドバーに登録してよいか？（入れたい主力案件の追加・入れ替えがあれば教えてください）</li>
-      <li>ローカル親フォルダの統一：Mac mini側もMacBook Proと同じ <code>~/Projects/</code> に揃える方針で進めてよいか？（進行中スレッドの作業が壊れないよう、クリーンなものから段階移動します）</li>
-      <li>スタッフ周知シート：別ページで作った「スタッフ周知用 目的シート」の内容で社内Chatworkへ共有してよいか？</li>
+      <li>未マージブランチ・未pushコミットが0件であること（残っていれば先に <code>main</code> へ統合）</li>
+      <li>未コミット変更・未追跡ファイルが0件であること</li>
+      <li><code>.gitignore</code> 対象のローカル専用ファイル（<code>0_データ原本/</code>・<code>セールス原本/</code>・<code>98_事業設計メモ/</code>・<code>プライベート/</code>・<code>インベスト/</code>・<code>.env</code> 等）が退避元に取り残されていないこと</li>
+      <li><code>LaunchAgents</code>・スクリプト・フック内の旧パス参照を新パスへ同時更新すること</li>
+      <li>稼働中のT3 CodeスレッドやClaude会話の起点フォルダを <code>会話の起点フォルダ保護.py</code> で検査し、進行中セッションを壊さないタイミングで切り替えること</li>
+      <li>即座に完全削除せず、いったん退避フォルダへ移して数日間の正常稼働を確認してから消すこと</li>
+    </ol>
+
+    <h2>3. 決めていただきたい3つの確認ポイント</h2>
+    <ol>
+      <li><strong>T3 Code左サイドバー登録（第1段階）：</strong>まず正規リポジトリ別（<code>theleadpromotion</code>・<code>systems</code>・<code>static-pages</code>・<code>keiri</code>・<code>private</code>）を左サイドバーへ色分け登録し、<code>worktree</code> 増殖を止める <code>local</code> 固定＋既存スレッドへの <code>【目的ラベル】</code> 付与を実行してよいか？</li>
+      <li><strong>Mac miniのクローン統一：</strong>進行中スレッドが完了したタイミングで、上の6条件をすべて機械検査した上で <code>~/Projects/</code> への一本化（約90GB解放）を進めてよいか？</li>
+      <li><strong>スタッフ周知シートの運用開始：</strong>下の「スタッフ周知用 目的シート」の内容で承認いただき、新規案件・新クールから適用する形で社内Chatworkへ案内してよいか？</li>
     </ol>
 
     <div class="nav-link-bar">
       <a class="btn-link" href="https://tanakayuc.github.io/static-pages/staff-folder-purpose-sheet-20261208/" target="_blank" rel="noopener">スタッフ周知用「目的シート」を開く →</a>
-      <a class="btn-link" href="https://tanakayuc.github.io/static-pages/folder-palmo-map-20261208/" target="_blank" rel="noopener">全47案件フォルダ×PALMO詳細マップを見る →</a>
     </div>
   </article>
 </main>
 </body>
 </html>
-<!-- 確認ページを公開 20261208110731568112 -->
+<!-- 確認ページを公開 20261208112530614592 -->
