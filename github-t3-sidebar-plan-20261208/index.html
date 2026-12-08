@@ -342,8 +342,8 @@ pre.announce-box {
       </div>
     </div>
 
-    <h2>1. T3 Code 左サイドバーのビフォー・アフター設計（保護フック100%維持）</h2>
-    <p>いきなり <code>21_プロジェクト一覧</code> のサブフォルダ単体をプロジェクト起点として開くと、最上位にある保護フック（原本削除ガード・署名・審査ゲート）が外れるリスクがあります。そのため、第1段階では「正規リポジトリごとの親箱分離（<code>local</code>モード固定）＋本体内の目的ラベル＆Settle運用」で安全に整理します。</p>
+    <h2>1. T3 Code 左サイドバーのビフォー・アフター設計（本体の保護フック維持）</h2>
+    <p>いきなり <code>21_プロジェクト一覧</code> のサブフォルダ単体をプロジェクト起点として開くと、最上位にある保護フック（原本削除ガード・署名・審査ゲート）が外れるリスクがあります。そのため、第1段階では「現在置かれているパスのまま正規リポジトリごとに親プロジェクトを分けて登録（<code>local</code>モード固定）＋移動完了後に登録パスを <code>~/Projects/...</code> へ更新」という順序で進めます。<code>theleadpromotion</code> 本体はリポジトリ最上位起点のまま変えないため、現行の保護フック設定（<code>.claude/settings.json</code>・<code>.githooks</code> 等）がそのまま維持されます（他リポジトリは各リポジトリの設定に従います）。</p>
 
     <div class="compare-grid">
       <div class="mock-pane">
@@ -370,16 +370,16 @@ pre.announce-box {
           <span style="font-size:0.78rem;color:var(--ink-soft);">※完了分はその日のうちに Settle で畳み稼働中のみ表示</span>
         </div>
         <div class="sb-group"><span class="sb-dot" style="background:#8B5CF6;"></span><strong class="nw">70_社内システム（systems / PALMOほか）</strong></div>
-        <div class="sb-group"><span class="sb-dot" style="background:#10B981;"></span><strong class="nw">71_自社AI・会員サイト（7番目独立時に分離）</strong></div>
+        <div class="sb-group"><span class="sb-dot" style="background:#10B981;"></span><strong class="nw">71_田中祐一AI・会員サイト</strong>（7番目独立時に分離）</div>
         <div class="sb-group"><span class="sb-dot" style="background:#3B82F6;"></span><strong class="nw">72_公開確認ページ（static-pages）</strong></div>
         <div class="sb-group"><span class="sb-dot" style="background:#D97706;"></span><strong class="nw">80_経理（keiri）</strong></div>
         <div class="sb-group"><span class="sb-dot" style="background:#6B7280;"></span><strong class="nw">90_個人（private）</strong></div>
       </div>
     </div>
-    <p style="font-size:0.88rem;color:var(--ink-soft);">※第2段階オプション：将来もし案件サブフォルダ自体も左サイドバーの別プロジェクトに分けたい場合は、先に <code>.claude/settings.json</code> のフックパスを <code>$(git rev-parse --show-toplevel)</code> 方式へ改修し、サブフォルダ起点でも全ガードと <code>.githooks</code> が動くことを実機検証してから解禁します。</p>
+    <p style="font-size:0.88rem;color:var(--ink-soft);">※第2段階オプション：将来もし案件サブフォルダ自体も左サイドバーの別プロジェクトに分けたい場合は、先に <code>.claude/settings.json</code> のフックパスを <code>$(git rev-parse --show-toplevel)</code> 方式および全体設定へ改修し、サブフォルダ起点でも全ガードと <code>.githooks</code> が動くことを実機検証してから解禁します（同じ作業コピーを参照する以上、別フォルダへの書込防止にはスコープ境界の機械照合も併用します）。</p>
 
-    <h2>2. ローカル親フォルダ（~/Projects/）統一と重複クローン統合の6条件</h2>
-    <p>Mac mini上の5重複コピー（合計124GB）をMacBook Proと同じ <code>~/Projects/theleadpromotion</code> 1箇所（約34GB）へ統合して約90GBを空ける際は、データ消失ゼロを保証するため次の表と6条件をすべて満たしてから実行します。</p>
+    <h2>2. ローカル親フォルダ（~/Projects/）統一と重複クローン統合の7条件</h2>
+    <p>Mac mini上の5重複コピー（合計124GB）をMacBook Proと同じ <code>~/Projects/theleadpromotion</code> 1箇所（約34GB）へ統合して約90GBを空ける際は、データ消失ゼロを保証するため次の表と7条件をすべて満たしてから実行します。なお、重複クローン内にも <code>0_データ原本/</code>・<code>13_データ原本保存庫/</code> が含まれるため、AIは読取専用の事前検査のみを担当し、実際のフォルダ移動・退避・削除は必ず代表本人がターミナルで実行します。</p>
 
     <div class="table-wrap">
       <table>
@@ -394,7 +394,7 @@ pre.announce-box {
           <tr>
             <td class="nw"><code>theleadpromotion</code></td>
             <td><code>~/Projects/theleadpromotion</code></td>
-            <td>ローカル専用データを保持する現行メインの34GBクローンを正本として採用。残る4コピー（計90GB）は下の6条件を全件クリアした後に段階退避する</td>
+            <td>ローカル専用データを保持する現行メインの34GBクローンを正本として採用。下の7条件と定期実行パス書換をクリアした後に代表本人の操作で <code>~/Projects/theleadpromotion</code> へ移動し、残る4コピー（計90GB）を段階退避する</td>
           </tr>
           <tr>
             <td class="nw"><code>systems</code></td>
@@ -430,20 +430,21 @@ pre.announce-box {
       </table>
     </div>
 
-    <h3>重複コピー退役前の必須6条件（1つでも未達なら削除しない）</h3>
+    <h3>重複コピー退役前の必須7条件（AIは事前検査のみ・移動と削除は代表本人が実行）</h3>
     <ol>
       <li>未マージブランチ・未pushコミットが0件であること（残っていれば先に <code>main</code> へ統合）</li>
       <li>未コミット変更・未追跡ファイルが0件であること</li>
+      <li><code>git stash list</code>（退避スタッシュ）および紐づく <code>git worktree list</code>（別ワークツリー）の取り残しが0件であること</li>
       <li><code>.gitignore</code> 対象のローカル専用ファイル（<code>0_データ原本/</code>・<code>セールス原本/</code>・<code>98_事業設計メモ/</code>・<code>プライベート/</code>・<code>インベスト/</code>・<code>.env</code> 等）が退避元に取り残されていないこと</li>
       <li><code>LaunchAgents</code>・スクリプト・フック内の旧パス参照を新パスへ同時更新すること</li>
       <li>稼働中のT3 CodeスレッドやClaude会話の起点フォルダを <code>会話の起点フォルダ保護.py</code> で検査し、進行中セッションを壊さないタイミングで切り替えること</li>
-      <li>即座に完全削除せず、いったん退避フォルダへ移して数日間の正常稼働を確認してから消すこと</li>
+      <li>即座に完全削除せず、代表本人の操作でいったん退避フォルダへ移して数日間の正常稼働を確認してから消すこと</li>
     </ol>
 
     <h2>3. 決めていただきたい3つの確認ポイント</h2>
     <ol>
-      <li><strong>T3 Code左サイドバー登録（第1段階）：</strong>まず正規リポジトリ別（<code>theleadpromotion</code>・<code>systems</code>・<code>static-pages</code>・<code>keiri</code>・<code>private</code>）を左サイドバーへ色分け登録し、<code>worktree</code> 増殖を止める <code>local</code> 固定＋既存スレッドへの <code>【目的ラベル】</code> 付与を実行してよいか？</li>
-      <li><strong>Mac miniのクローン統一：</strong>進行中スレッドが完了したタイミングで、上の6条件をすべて機械検査した上で <code>~/Projects/</code> への一本化（約90GB解放）を進めてよいか？</li>
+      <li><strong>T3 Code左サイドバー登録（第1段階）：</strong>まず現在置かれている実在パスのまま正規リポジトリ別（<code>theleadpromotion</code>・<code>systems</code>・<code>static-pages</code>・<code>keiri</code>・<code>private</code>）を左サイドバーへ色分け登録し、<code>worktree</code> 増殖を止める <code>local</code> 固定＋既存スレッドへの <code>【目的ラベル】</code> 付与を実行してよいか？</li>
+      <li><strong>Mac miniのクローン統一：</strong>進行中スレッドが完了したタイミングで、AIによる7項目の事前検査を通した上で、代表本人の操作で <code>~/Projects/</code> への一本化（約90GB解放）を進めてよいか？</li>
       <li><strong>スタッフ周知シートの運用開始：</strong>下の「スタッフ周知用 目的シート」の内容で承認いただき、新規案件・新クールから適用する形で社内Chatworkへ案内してよいか？</li>
     </ol>
 
@@ -454,4 +455,4 @@ pre.announce-box {
 </main>
 </body>
 </html>
-<!-- 確認ページを公開 20261208112530614592 -->
+<!-- 確認ページを公開 20261208113248855732 -->
