@@ -237,7 +237,7 @@
   <section class="topbar">
     <div class="top-row">
       <h1 class="app-title">返信＆全社プッシュ管制</h1>
-      <span class="mode-pill">体験プレビュー（送信ロック中）</span>
+      <span class="mode-pill">体験プレビュー（サンプル表示中）</span>
     </div>
     <div class="gauge-meta">
       <span id="gaugeText">今日の消化 0 / 0 件</span>
@@ -260,11 +260,13 @@
 
 <script>
 const ALL_CARDS = [{"id": "demo-1", "channel": "Chatwork", "ball": "田中返信待ち", "project": "広告運用チーム", "sender": "広告担当スタッフ", "title": "新LPの計測パラメータ確認", "summary": "来週開始のキャンペーンURLは既存の fbad 形式で発行して進めてよろしいでしょうか？", "research": "AI下調べ：PALMO統合設計書にて『広告IDとLP内fbad番号の一致で自動結合する』と決定済み。そのままGOで整合します。", "draft": "確認ありがとう！\n既存の fbad 形式でそのまますすめて大丈夫です。\n発行したらシートへの記載だけお願いします！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-2", "channel": "全社タスクプッシュ", "ball": "先方ボール（期日超過）", "project": "教育系プロモ案件", "sender": "先方事務局担当", "title": "前回ライブ音源・スライドの共有待ち", "summary": "定期MTGで依頼した音源共有が4日間止まっており、後続のステップ配信設計が待機中です。", "research": "AIプッシュ係：00_現在地.md の未完了タスクから検知。角が立たない進捗確認メッセージを作成しました。", "draft": "お世話になっております！\n先日お話ししていた前回ライブの音源とスライドの件、お手元の状況いかがでしょうか？\n揃い次第こちらでステップメールの組み立てに入れますので、共有いただける目安だけ教えていただけますと助かります！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-3", "channel": "メール", "ball": "田中返信待ち", "project": "顧問・日程調整", "sender": "パートナー企業", "title": "来週火曜 15:00〜16:00 Zoom打合せの可否", "summary": "次回の定例ミーティングを来週火曜15時（日本時間）で組んでよろしいでしょうか？", "research": "AI下調べ：日程ルール照合済み。火曜15時（ドバイ10時）は定例枠と重複なし。", "draft": "ご連絡ありがとうございます。\n来週火曜の15:00（日本時間）で問題ありません！\nZoomリンクを発行してお送りしますね。", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-4", "channel": "LINE (Beeper)", "ball": "田中判断待ち", "project": "共同プロモーション", "sender": "JVパートナー", "title": "個別相談会の参加費（無料 vs 5,500円）の最終確認", "summary": "募集メールを明日流すにあたり、フロント相談を無料にするか30分5,500円にするか最終決定したいです。", "research": "AI下調べ：11/20議事録では『代表個別は30分5,500円』、11/24議事録では『全員を説明会へつなぐ30分無料相談案』の両方が出ており未確定です。下の文面をどちらか選んで送信できます。", "draft": "確認ありがとう！\n今回はまず母数を集めて全員を説明会につなげたいので、「30分無料」の案内で統一して出しましょう！", "weightOrder": 2, "weightLabel": "中", "weightTime": "約1分"}, {"id": "demo-5", "channel": "Chatwork（システム）", "ball": "田中承認待ち", "project": "PALMO・権限設定", "sender": "社内ディレクター", "title": "新規広告担当メンバーへのPALMO閲覧権限付与", "summary": "新しく入った広告担当に、先行2案件の数値閲覧権限を付与したいです。", "research": "AI下調べ：PALMOは『招待URL登録 → 管理画面で担当案件を割当保存』の2段階仕様です。返信と同時に担当割当タスクを起票できます。", "draft": "了解です！\n先に招待リンクからアカウント登録だけ済ませてもらってください。\n登録完了の連絡をもらえたら、こちらで対象2案件の閲覧権限を割り当てます！", "weightOrder": 3, "weightLabel": "重", "weightTime": "約3分"}];
+const CSRF_TOKEN = "";
 const DEMO_MODE = true;
 let handledIds = new Set();
 let skippedIds = new Set();
 let currentFilter = "all";
 let doneCount = 0;
+let activeCardId = null;
 const initialTotal = ALL_CARDS.length;
 
 function weightClass(order) {
@@ -307,10 +309,12 @@ function render() {
   const list = visibleCards();
   const box = document.getElementById("cardArea");
   if (list.length === 0) {
+    activeCardId = null;
     box.innerHTML = `<div class="empty-box"><h2>この枠のカードはすべて消化しました！</h2><p>他の絞り込みタブを見るか、ゆっくり本業に集中できます。</p></div>`;
     return;
   }
   const c = list[0];
+  activeCardId = c.id;
   box.innerHTML = `
     <div class="badges">
       <span class="badge ${weightClass(c.weightOrder)}">重さ：${esc(c.weightLabel)}（${esc(c.weightTime)}）</span>
@@ -324,11 +328,16 @@ function render() {
     <label class="draft-label" for="draftInput">送信・記録する文面（その場で直接手直しできます）</label>
     <textarea id="draftInput">${esc(c.draft)}</textarea>
     <div class="actions">
-      <button class="act btn-ok" onclick="actCard('${c.id}', 'approve')">これでOK・次へ</button>
-      <button class="act btn-skip" onclick="actCard('${c.id}', 'skip')">後で（飛ばす）</button>
-      <button class="act btn-done" onclick="actCard('${c.id}', 'extinguish')">対応済で消火</button>
+      <button class="act btn-ok" data-action="approve">これでOK・次へ</button>
+      <button class="act btn-skip" data-action="skip">後で（飛ばす）</button>
+      <button class="act btn-done" data-action="extinguish">対応済で消火</button>
     </div>
   `;
+  box.querySelectorAll("button.act").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (activeCardId) actCard(activeCardId, btn.dataset.action);
+    });
+  });
 }
 
 async function actCard(id, action) {
@@ -347,7 +356,10 @@ async function actCard(id, action) {
     try {
       await fetch("/api/decision", {
         method: "POST",
-        headers: {"Content-Type": "application/json"},
+        headers: {
+          "Content-Type": "application/json",
+          "X-CSRF-Token": CSRF_TOKEN
+        },
         body: JSON.stringify({id, action, draft})
       });
     } catch (e) {}
@@ -371,4 +383,4 @@ render();
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261208081005527805 -->
+<!-- 確認ページを公開 20261208081345040622 -->
