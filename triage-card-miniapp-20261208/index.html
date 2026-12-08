@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>T3全社タスク管制＆共通窓口カード v2.0</title>
+<title>T3全社タスク管制＆共通窓口カード v2.1</title>
 <style>
   :root {
     --bg: #f3f5f4;
@@ -38,6 +38,16 @@
     margin: 0 auto;
     padding: 12px 12px 32px;
   }
+  .err-banner {
+    background: var(--heavy-bg);
+    color: var(--heavy-fg);
+    border: 1px solid #fca5a5;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
   .topbar {
     background: var(--card);
     border: 1px solid var(--border);
@@ -53,8 +63,13 @@
     gap: 8px;
     margin-bottom: 8px;
   }
+  .top-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
   .app-title {
-    font-size: 0.96rem;
+    font-size: 0.95rem;
     font-weight: 700;
     margin: 0;
   }
@@ -66,6 +81,17 @@
     border-radius: 999px;
     font-weight: 600;
     white-space: nowrap;
+  }
+  .sync-btn {
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #f8faf9;
+    color: var(--ink);
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
   }
   .mode-tabs {
     display: grid;
@@ -306,6 +332,9 @@
     text-align: center;
     font-weight: 600;
   }
+  .toast.is-err {
+    color: var(--heavy-fg);
+  }
   .empty-box {
     text-align: center;
     padding: 32px 14px;
@@ -320,10 +349,14 @@
 </head>
 <body>
 <main class="shell">
+  
   <section class="topbar">
     <div class="top-row">
       <h1 class="app-title">T3全社タスク管制＆共通窓口</h1>
-      <span class="mode-pill">体験プレビュー（サンプル表示）</span>
+      <div class="top-right">
+        <span class="mode-pill">体験プレビュー（サンプル表示）</span>
+        
+      </div>
     </div>
     <div class="gauge-meta">
       <span id="gaugeText">今日の消化 0 / 0 件</span>
@@ -353,7 +386,7 @@
     <nav class="filter-bar" aria-label="カード絞り込み">
       <button class="filter-btn active" data-filter="all">すべて</button>
       <button class="filter-btn" data-filter="light">軽（15秒）</button>
-      <button class="filter-btn" data-filter="reply">自分宛の返信</button>
+      <button class="filter-btn" data-filter="reply">自分宛・確認待ち</button>
       <button class="filter-btn" data-filter="push">全社プッシュ係</button>
     </nav>
     <div class="card" id="cardArea"></div>
@@ -364,14 +397,14 @@
     <div class="card">
       <div class="badges">
         <span class="badge b-pin">47案件＋SNS＋5プロジェクト自動判定</span>
-        <span class="badge b-w1">複数案件まとめ書きOK</span>
+        <span class="badge b-w1">改行・「。あと」で複数分割</span>
       </div>
       <h2 class="card-title">共通窓口（業務開発COO 受付）</h2>
       <p class="project-line" style="margin-bottom:8px;">
-        どこに振るか迷わずここに1行書くだけで、対象T3プロジェクト・案件フォルダ・担当AI社員・推奨モデル・6項目指示書へ分解して台帳登録します。
+        どこに振るか迷わずここに書くだけで、対象T3プロジェクト・案件フォルダ・担当AI社員・推奨モデル・6項目指示書へ分解して台帳登録します（複数案件は1行ずつか「。あと」で区切ってください）。
       </p>
-      <label class="draft-label" for="intakeInput">依頼メモ（音声入力そのまま・複数案件混在でもOK）</label>
-      <textarea id="intakeInput" placeholder="例：中田さんの今月セールス分析を出して。あと植木さんのLPヘッダー4案を作って。それとPALMOの権限画面を直したい"></textarea>
+      <label class="draft-label" for="intakeInput">依頼メモ（1案件1行、または「。あと」区切り）</label>
+      <textarea id="intakeInput" placeholder="例：中田さんの今月セールス分析を出して。あと植木さんのLPヘッダー4案を作って。あとPALMOの権限画面を直したい"></textarea>
       <button class="act btn-ok btn-full" id="btnRunIntake">振り分け先を判定＆台帳へ起票する</button>
       <div id="intakeResults" class="route-result"></div>
     </div>
@@ -392,8 +425,8 @@
 </main>
 
 <script>
-const ALL_CARDS = [{"id": "demo-1", "channel": "Chatwork", "ball": "田中返信待ち", "project": "広告運用チーム", "sender": "広告担当スタッフ", "title": "新LPの計測パラメータ確認", "summary": "来週開始のキャンペーンURLは既存の fbad 形式で発行して進めてよろしいでしょうか？", "research": "AI下調べ：PALMO統合設計書にて『広告IDとLP内fbad番号の一致で自動結合する』と決定済み。そのままGOで整合します。", "draft": "確認ありがとう！\n既存の fbad 形式でそのまますすめて大丈夫です。\n発行したらシートへの記載だけお願いします！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-2", "channel": "全社タスクプッシュ", "ball": "先方ボール（期日超過）", "project": "教育系プロモ案件", "sender": "先方事務局担当", "title": "前回ライブ音源・スライドの共有待ち", "summary": "定期MTGで依頼した音源共有が4日間止まっており、後続のステップ配信設計が待機中です。", "research": "AIプッシュ係：00_現在地.md の未完了タスクから検知。角が立たない進捗確認メッセージを作成しました。", "draft": "お世話になっております！\n先日お話ししていた前回ライブの音源とスライドの件、お手元の状況いかがでしょうか？\n揃い次第こちらでステップメールの組み立てに入れますので、共有いただける目安だけ教えていただけますと助かります！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-3", "channel": "メール", "ball": "田中返信待ち", "project": "顧問・日程調整", "sender": "パートナー企業", "title": "来週火曜 15:00〜16:00 Zoom打合せの可否", "summary": "次回の定例ミーティングを来週火曜15時（日本時間）で組んでよろしいでしょうか？", "research": "AI下調べ：日程ルール照合済み。火曜15時（ドバイ10時）は定例枠と重複なし。", "draft": "ご連絡ありがとうございます。\n来週火曜の15:00（日本時間）で問題ありません！\nZoomリンクを発行してお送りしますね。", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-4", "channel": "LINE (Beeper)", "ball": "田中判断待ち", "project": "共同プロモーション", "sender": "JVパートナー", "title": "個別相談会の参加費（無料 vs 5,500円）の最終確認", "summary": "募集メールを明日流すにあたり、フロント相談を無料にするか30分5,500円にするか最終決定したいです。", "research": "AI下調べ：11/20議事録では『代表個別は30分5,500円』、11/24議事録では『全員を説明会へつなぐ30分無料相談案』の両方が出ており未確定です。下の文面をどちらか選んで送信できます。", "draft": "確認ありがとう！\n今回はまず母数を集めて全員を説明会につなげたいので、「30分無料」の案内で統一して出しましょう！", "weightOrder": 2, "weightLabel": "中", "weightTime": "約1分"}, {"id": "demo-5", "channel": "Chatwork（システム）", "ball": "田中承認待ち", "project": "PALMO・権限設定", "sender": "社内ディレクター", "title": "新規広告担当メンバーへのPALMO閲覧権限付与", "summary": "新しく入った広告担当に、先行2案件の数値閲覧権限を付与したいです。", "research": "AI下調べ：PALMOは『招待URL登録 → 管理画面で担当案件を割当保存』の2段階仕様です。返信と同時に担当割当タスクを起票できます。", "draft": "了解です！\n先に招待リンクからアカウント登録だけ済ませてもらってください。\n登録完了の連絡をもらえたら、こちらで対象2案件の閲覧権限を割り当てます！", "weightOrder": 3, "weightLabel": "重", "weightTime": "約3分"}];
-let ALL_THREADS = [{"entry_id": "T3-PIN-00", "thread_id": "demo-inbox", "deep_link": "", "thread_title": "【00_共通窓口】全案件受付・AI社員振り分け（COO）", "t3_project_key": "10_本体", "case_name": "全案件共通窓口", "assigned_agent_name": "業務開発COO", "engine_display": "Antigravity / Claude 横断", "status": "pinned_inbox", "pending_t3_archive": false}, {"entry_id": "COO-20261208-01", "thread_id": "demo-sales-01", "deep_link": "", "thread_title": "【セールス:教育系プロモ案件】12月度商談データの成約要因分析", "t3_project_key": "10_本体", "case_name": "教育系プロモ案件", "assigned_agent_name": "セールスフィードバック担当", "engine_display": "Claude Code / Sonnet", "status": "running", "pending_t3_archive": false}, {"entry_id": "COO-20261208-02", "thread_id": "demo-lp-02", "deep_link": "", "thread_title": "【LP・レター:英語講座案件】新オプトインLPヘッドコピー4案", "t3_project_key": "10_本体", "case_name": "英語講座案件", "assigned_agent_name": "LP作成担当", "engine_display": "Claude Code / Opus", "status": "idle", "pending_t3_archive": false}, {"entry_id": "COO-20261208-03", "thread_id": "demo-sys-03", "deep_link": "", "thread_title": "【システム:PALMO】新規広告担当者への閲覧権限割当UI改修", "t3_project_key": "70_社内システム", "case_name": "PALMO・社内システム", "assigned_agent_name": "パルモデータ分析社員", "engine_display": "Antigravity (Gemini)", "status": "running", "pending_t3_archive": false}];
+let ALL_CARDS = [{"id": "demo-1", "channel": "Chatwork", "ball": "田中返信待ち", "project": "広告運用チーム", "sender": "広告担当スタッフ", "title": "新LPの計測パラメータ確認", "summary": "来週開始のキャンペーンURLは既存の fbad 形式で発行して進めてよろしいでしょうか？", "research": "AI下調べ：PALMO統合設計書にて『広告IDとLP内fbad番号の一致で自動結合する』と決定済み。そのままGOで整合します。", "draft": "確認ありがとう！\n既存の fbad 形式でそのまますすめて大丈夫です。\n発行したらシートへの記載だけお願いします！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-2", "channel": "全社タスクプッシュ", "ball": "先方ボール（期日超過）", "project": "教育系プロモ案件", "sender": "先方事務局担当", "title": "前回ライブ音源・スライドの共有待ち", "summary": "定期MTGで依頼した音源共有が4日間止まっており、後続のステップ配信設計が待機中です。", "research": "AIプッシュ係：00_現在地.md の未完了タスクから検知。角が立たない進捗確認メッセージを作成しました。", "draft": "お世話になっております！\n先日お話ししていた前回ライブの音源とスライドの件、お手元の状況いかがでしょうか？\n揃い次第こちらでステップメールの組み立てに入れますので、共有いただける目安だけ教えていただけますと助かります！", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-3", "channel": "メール", "ball": "田中返信待ち", "project": "顧問・日程調整", "sender": "パートナー企業", "title": "来週火曜 15:00〜16:00 Zoom打合せの可否", "summary": "次回の定例ミーティングを来週火曜15時（日本時間）で組んでよろしいでしょうか？", "research": "AI下調べ：日程ルール照合済み。火曜15時（ドバイ10時）は定例枠と重複なし。", "draft": "ご連絡ありがとうございます。\n来週火曜の15:00（日本時間）で問題ありません！\nZoomリンクを発行してお送りしますね。", "weightOrder": 1, "weightLabel": "軽", "weightTime": "約15秒"}, {"id": "demo-4", "channel": "T3スレッド確認待ち", "ball": "田中判断待ち", "project": "英語講座案件", "sender": "LP作成担当", "title": "【LP・レター:英語講座案件】新オプトインLPヘッドコピー4案", "summary": "ヘッドコピーA案（親主役）とB案（子ども主役）のどちらを先行テストしますか？", "research": "T3プロジェクト「10_本体」（Claude Code / Opus）から確認待ちが上がっています。", "draft": "今回は親自身が話せるようになりたい層を狙うので、A案（親主役）で先行テストしましょう！", "weightOrder": 2, "weightLabel": "中", "weightTime": "約1分"}, {"id": "demo-5", "channel": "Chatwork（システム）", "ball": "田中承認待ち", "project": "PALMO・権限設定", "sender": "社内ディレクター", "title": "新規広告担当メンバーへのPALMO閲覧権限付与", "summary": "新しく入った広告担当に、先行2案件の数値閲覧権限を付与したいです。", "research": "AI下調べ：PALMOは『招待URL登録 → 管理画面で担当案件を割当保存』の2段階仕様です。返信と同時に担当割当タスクを起票できます。", "draft": "了解です！\n先に招待リンクからアカウント登録だけ済ませてもらってください。\n登録完了の連絡をもらえたら、こちらで対象2案件の閲覧権限を割り当てます！", "weightOrder": 3, "weightLabel": "重", "weightTime": "約3分"}];
+let ALL_THREADS = [{"entry_id": "T3-PIN-00", "thread_id": "demo-inbox", "deep_link": "", "thread_title": "【00_共通窓口】全案件受付・AI社員振り分け（COO）", "t3_project_key": "10_本体", "case_name": "全案件共通窓口", "assigned_agent_name": "業務開発COO", "engine_display": "Claude / Gemini 横断", "status": "pinned_inbox", "pending_t3_archive": false}, {"entry_id": "COO-20261208-01", "thread_id": "demo-sales-01", "deep_link": "", "thread_title": "【セールス:教育系プロモ案件】12月度商談データの成約要因分析", "t3_project_key": "10_本体", "case_name": "教育系プロモ案件", "assigned_agent_name": "セールスフィードバック担当", "engine_display": "Claude Code / Sonnet", "status": "running", "pending_t3_archive": false}, {"entry_id": "COO-20261208-02", "thread_id": "demo-lp-02", "deep_link": "", "thread_title": "【LP・レター:英語講座案件】新オプトインLPヘッドコピー4案", "t3_project_key": "10_本体", "case_name": "英語講座案件", "assigned_agent_name": "LP作成担当", "engine_display": "Claude Code / Opus", "status": "waiting_tanaka", "waiting_question": "ヘッドコピーA案（親主役）とB案（子ども主役）のどちらを先行テストしますか？", "pending_t3_archive": false}, {"entry_id": "COO-20261208-03", "thread_id": "demo-sys-03", "deep_link": "", "thread_title": "【システム:PALMO】新規広告担当者への閲覧権限割当UI改修", "t3_project_key": "70_社内システム", "case_name": "PALMO・社内システム", "assigned_agent_name": "パルモデータ分析社員", "engine_display": "Claude Sonnet / Codex", "status": "running", "pending_t3_archive": false}];
 const CSRF_TOKEN = "";
 const DEMO_MODE = true;
 let handledIds = new Set();
@@ -402,7 +435,13 @@ let currentFilter = "all";
 let currentThreadFilter = "active";
 let doneCount = 0;
 let activeCardId = null;
-const initialTotal = ALL_CARDS.length;
+let initialTotal = ALL_CARDS.length;
+
+function setToast(msg, isErr = false) {
+  const el = document.getElementById("toastMsg");
+  el.textContent = msg;
+  el.classList.toggle("is-err", Boolean(isErr));
+}
 
 function weightClass(order) {
   if (order === 1) return "b-w1";
@@ -425,7 +464,7 @@ function updateCountsAndGauge() {
   document.getElementById("gaugeFill").style.width = pct + "%";
   document.getElementById("gaugeText").textContent = `今日の消化 ${doneCount} / ${initialTotal} 件 (${pct}%)`;
   const rem = ALL_CARDS.length - handledIds.size;
-  document.getElementById("remainText").textContent = rem > 0 ? `残り ${rem} 件（軽い順）` : "すべて完了！";
+  document.getElementById("remainText").textContent = rem > 0 ? `残り ${rem} 件（軽い順）` : "未処理カード 0 件";
   document.getElementById("cntTriage").textContent = `${rem}件`;
   document.getElementById("cntThreads").textContent = `${activeThreadsList().length}本`;
 }
@@ -451,11 +490,15 @@ function renderCards() {
   const box = document.getElementById("cardArea");
   if (list.length === 0) {
     activeCardId = null;
-    box.innerHTML = `<div class="empty-box"><h2>この枠の決裁カードはすべて消化しました！</h2><p>共通窓口からの振り分けや、稼働スレッドの消し込みも上のタブから行えます。</p></div>`;
+    box.innerHTML = `<div class="empty-box"><h2>現在、未処理の決裁カードはありません</h2><p>共通窓口からの案件振り分けや、稼働スレッドの追跡・消し込みは上のタブから行えます。</p></div>`;
     return;
   }
   const c = list[0];
   activeCardId = c.id;
+  const safeDeepLink = (c.deepLink && c.deepLink.startsWith("t3-thread://")) ? c.deepLink : "";
+  const threadJumpHtml = safeDeepLink
+    ? `<div style="margin-bottom:10px;"><a class="act-link btn-skip btn-full" href="${esc(safeDeepLink)}">該当T3スレッドを直接開く</a></div>`
+    : "";
   box.innerHTML = `
     <div class="badges">
       <span class="badge ${weightClass(c.weightOrder)}">重さ：${esc(c.weightLabel)}（${esc(c.weightTime)}）</span>
@@ -466,6 +509,7 @@ function renderCards() {
     <h2 class="card-title">${esc(c.title)}</h2>
     <div class="incoming-box">${esc(c.summary)}</div>
     <div class="research-box">${esc(c.research)}</div>
+    ${threadJumpHtml}
     <label class="draft-label" for="draftInput">送信・記録する文面（その場で直接手直しできます）</label>
     <textarea id="draftInput">${esc(c.draft)}</textarea>
     <div class="actions">
@@ -484,35 +528,46 @@ function renderCards() {
 async function actCard(id, action) {
   const draftEl = document.getElementById("draftInput");
   const draft = draftEl ? draftEl.value : "";
-  const toast = document.getElementById("toastMsg");
   if (action === "skip") {
     skippedIds.add(id);
-    toast.textContent = "後ろへ回して次の軽いカードを出しました";
+    setToast("後ろへ回して次の軽いカードを出しました");
     renderCards();
     return;
   }
-  handledIds.add(id);
-  doneCount += 1;
   if (!DEMO_MODE) {
     try {
-      await fetch("/api/decision", {
+      const res = await fetch("/api/decision", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF_TOKEN },
         body: JSON.stringify({id, action, draft})
       });
-    } catch (e) {}
+      if (!res.ok) {
+        setToast("記録に失敗しました", true);
+        return;
+      }
+    } catch (e) {
+      setToast("通信エラーが発生しました", true);
+      return;
+    }
   }
-  toast.textContent = action === "approve"
-    ? "承認キューへ記録し、消化ゲージが進みました！"
-    : "解決済みとして消火しました";
+  handledIds.add(id);
+  doneCount += 1;
+  setToast(action === "approve" ? "承認キューへ記録し、消化ゲージが進みました！" : "解決済みとして消火しました");
   renderCards();
 }
 
-function statusBadgeInfo(st) {
+function statusBadgeInfo(t) {
+  const st = t.status;
   if (st === "pinned_inbox") return {cls: "b-pin", label: "常設・共通窓口"};
+  if (st === "waiting_tanaka") return {cls: "b-w3", label: "田中確認待ち"};
   if (st === "running") return {cls: "b-w1", label: "稼働中"};
   if (st === "queued") return {cls: "b-w2", label: "起票済・起動待ち"};
-  if (st === "completed" || st === "archived") return {cls: "b-ball", label: "消し込み済み"};
+  if (st === "completed") {
+    return t.pending_t3_archive
+      ? {cls: "b-w2", label: "台帳消込済（Archive待ち）"}
+      : {cls: "b-ball", label: "消し込み完了"};
+  }
+  if (st === "archived") return {cls: "b-ball", label: "消し込み・Archive済"};
   return {cls: "b-channel", label: "待機中（確認可）"};
 }
 
@@ -534,16 +589,22 @@ function renderThreads() {
   }
 
   area.innerHTML = filtered.map(t => {
-    const sb = statusBadgeInfo(t.status);
+    const sb = statusBadgeInfo(t);
     const projCls = (t.t3_project_key === "70_社内システム") ? "b-sys" : "b-channel";
     const safeLink = (t.deep_link && t.deep_link.startsWith("t3-thread://")) ? t.deep_link : "";
     const openBtn = safeLink
       ? `<a class="act-link btn-ok" href="${esc(safeLink)}">T3で開く</a>`
       : `<button class="act btn-skip" data-copy-title="${esc(t.thread_title)}">タイトルをコピー</button>`;
     const canComplete = (t.status !== "pinned_inbox" && t.status !== "completed" && t.status !== "archived");
+    const rightLabel = t.status === "pinned_inbox"
+      ? "常設ピン留め"
+      : (t.pending_t3_archive ? "COOのArchive待ち" : "Archive済み");
     const completeBtn = canComplete
       ? `<button class="act btn-done" data-complete-id="${esc(t.entry_id)}">完了・消し込み</button>`
-      : `<span class="badge b-ball" style="display:inline-flex;align-items:center;justify-content:center;">${t.status === "pinned_inbox" ? "常設ピン留め" : "消し込み完了"}</span>`;
+      : `<span class="badge b-ball" style="display:inline-flex;align-items:center;justify-content:center;">${esc(rightLabel)}</span>`;
+    const waitNote = t.waiting_question
+      ? `<div class="incoming-box" style="margin-bottom:8px;">確認事項：${esc(t.waiting_question)}</div>`
+      : "";
     return `
       <article class="thread-item">
         <div class="badges">
@@ -553,6 +614,7 @@ function renderThreads() {
         </div>
         <div class="thread-title">${esc(t.thread_title)}</div>
         <div class="thread-meta">案件：${esc(t.case_name || "-")} ／ 担当：${esc(t.assigned_agent_name || "-")}</div>
+        ${waitNote}
         <div class="thread-actions">
           ${openBtn}
           ${completeBtn}
@@ -567,13 +629,12 @@ function renderThreads() {
   area.querySelectorAll("button[data-copy-title]").forEach(btn => {
     btn.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(btn.dataset.copyTitle || ""); } catch (e) {}
-      document.getElementById("toastMsg").textContent = "スレッド名をコピーしました";
+      setToast("スレッド名をコピーしました");
     });
   });
 }
 
 async function completeThreadItem(entryId) {
-  const toast = document.getElementById("toastMsg");
   if (!DEMO_MODE) {
     try {
       const res = await fetch("/api/complete", {
@@ -582,16 +643,19 @@ async function completeThreadItem(entryId) {
         body: JSON.stringify({id: entryId})
       });
       if (!res.ok) {
-        toast.textContent = "消し込み処理でエラーが発生しました";
+        setToast("消し込み処理でエラーが発生しました", true);
         return;
       }
     } catch (e) {
-      toast.textContent = "通信エラーが発生しました";
+      setToast("通信エラーが発生しました", true);
       return;
     }
   }
-  ALL_THREADS = ALL_THREADS.map(t => t.entry_id === entryId ? {...t, status: "completed", pending_t3_archive: true} : t);
-  toast.textContent = "台帳を完了消し込みしました（T3サイドバーArchive対象へ登録）";
+  ALL_THREADS = ALL_THREADS.map(t => {
+    if (t.entry_id !== entryId) return t;
+    return {...t, status: "completed", waiting_question: "", pending_t3_archive: Boolean(t.thread_id)};
+  });
+  setToast("台帳を完了消し込みしました（サイドバーからはCOOのArchive実行後に消えます）");
   renderThreads();
 }
 
@@ -605,15 +669,17 @@ function demoClassifyClientSide(rawText) {
     let tag = "案件対応";
     let caseName = "クライアント案件";
     if (low.includes("palmo") || low.includes("パルモ") || low.includes("権限") || low.includes("バグ")) {
-      proj = "70_社内システム"; agent = "パルモデータ分析社員"; model = "Antigravity (Gemini)"; tag = "システム"; caseName = "PALMO";
+      proj = "70_社内システム"; agent = "パルモデータ分析社員"; model = "Claude Sonnet / Codex"; tag = "システム"; caseName = "PALMO";
     } else if (low.includes("経理") || low.includes("請求")) {
       proj = "80_経理"; agent = "経理担当"; model = "Claude Sonnet"; tag = "経理"; caseName = "月次経理";
+    } else if (low.includes("セールススライド")) {
+      agent = "セールススライド担当"; model = "Claude Opus"; tag = "セールススライド";
     } else if (low.includes("セールス")) {
       agent = "セールスフィードバック担当"; model = "Claude Sonnet"; tag = "セールス";
     } else if (low.includes("ヘッダー") || low.includes("バナー") || low.includes("デザイン")) {
-      agent = "デザイン＆コーディング担当"; model = "Antigravity (Gemini)"; tag = "デザイン";
-    } else if (low.includes("lp") || low.includes("レター") || low.includes("メルマガ")) {
-      agent = "LP作成・ライティング担当"; model = "Claude Opus"; tag = "LP・原稿";
+      agent = "デザイン＆コーディング担当"; model = "Claude Sonnet / Gemini"; tag = "デザイン";
+    } else if (low.includes("lp") || low.includes("レター") || low.includes("メルマガ") || low.includes("台本")) {
+      agent = "LP・ライティング担当"; model = "Claude Opus"; tag = "LP・原稿";
     } else if (low.includes("threads") || low.includes("スレッズ")) {
       agent = "Threads運用担当"; model = "Claude Opus"; tag = "SNS・Threads"; caseName = "自社SNS（Threads）";
     }
@@ -637,10 +703,9 @@ function demoClassifyClientSide(rawText) {
 async function runIntake() {
   const input = document.getElementById("intakeInput");
   const box = document.getElementById("intakeResults");
-  const toast = document.getElementById("toastMsg");
   const text = (input.value || "").trim();
   if (!text) {
-    toast.textContent = "振り分けたい依頼メモを1行入力してください";
+    setToast("振り分けたい依頼メモを入力してください", true);
     return;
   }
 
@@ -654,12 +719,14 @@ async function runIntake() {
         headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF_TOKEN },
         body: JSON.stringify({text})
       });
-      if (res.ok) {
-        const data = await res.json();
-        created = data.created || [];
+      const data = await res.json();
+      if (!res.ok) {
+        setToast(data.error || "振り分け処理でエラーが発生しました", true);
+        return;
       }
+      created = data.created || [];
     } catch (e) {
-      toast.textContent = "振り分けAPIの呼び出しに失敗しました";
+      setToast("振り分けAPIの呼び出しに失敗しました", true);
       return;
     }
   }
@@ -688,7 +755,7 @@ async function runIntake() {
   box.querySelectorAll("button[data-copy-brief]").forEach(btn => {
     btn.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(btn.dataset.copyBrief || ""); } catch (e) {}
-      toast.textContent = "AI社員向けの6項目指示書をクリップボードへコピーしました！";
+      setToast("AI社員向けの6項目指示書をコピーしました！");
     });
   });
   box.querySelectorAll("button[data-jump-threads]").forEach(btn => {
@@ -696,7 +763,25 @@ async function runIntake() {
   });
 
   input.value = "";
-  toast.textContent = `${created.length}件の案件を振り分け、追跡・消し込み台帳へ起票しました！`;
+  setToast(`${created.length}件の案件を振り分け、追跡・消し込み台帳へ起票しました！`);
+}
+
+async function triggerSync() {
+  if (DEMO_MODE) return;
+  try {
+    const res = await fetch("/api/refresh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF_TOKEN },
+      body: JSON.stringify({sync: true})
+    });
+    if (res.ok) {
+      window.location.reload();
+    } else {
+      setToast("同期処理でエラーが発生しました", true);
+    }
+  } catch (e) {
+    setToast("同期通信に失敗しました", true);
+  }
 }
 
 function switchTab(tabName) {
@@ -733,9 +818,11 @@ document.querySelectorAll("button[data-tfilter]").forEach(btn => {
 });
 
 document.getElementById("btnRunIntake").addEventListener("click", runIntake);
+const syncBtn = document.getElementById("btnSyncNow");
+if (syncBtn) syncBtn.addEventListener("click", triggerSync);
 
 renderCards();
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261208222027718390 -->
+<!-- 確認ページを公開 20261208225333648693 -->
