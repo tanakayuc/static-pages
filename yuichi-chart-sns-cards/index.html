@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ゆーいち｜10分チャート資産形成 SNS投稿イメージ確認</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #0f766e;
+    --accent-soft: #ecfdf5;
+    --dark: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  .hero-sub {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .keep { white-space: nowrap; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 18px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--dark);
+    color: #ffffff;
+    border-color: var(--dark);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* プロフィール＆固定投稿プレビュー */
+  .version-switch {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .ver-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ver-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .profile-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  @media (min-width: 820px) {
+    .profile-grid {
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .phone-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .phone-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .prof-name {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 4px;
+  }
+  .prof-handle {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .avatar-lg {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f172a, #0f766e);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .bio-text {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 12px 0 14px;
+  }
+  .thread-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .pin-badge {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .ver-block { display: none; }
+  .ver-block.active { display: block; }
+
+  /* フィルター */
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .filter-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+
+  /* 3列／2列／1列 均等カードグリッド */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  @media (min-width: 720px) {
+    .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .sns-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .sns-card.hidden { display: none; }
+  .sns-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0f172a, #0f766e);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .meta { flex: 1; min-width: 0; }
+  .meta-top {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .author { font-weight: 700; font-size: 14px; }
+  .day-chip {
+    font-size: 11px;
+    font-weight: 700;
+    background: #f3f4f6;
+    color: #374151;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .meta-sub { font-size: 12px; color: var(--muted); }
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #f9fafb;
+    color: var(--text);
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .copy-btn.copied {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .topic-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f3f4f6;
+  }
+  .pillar-tag {
+    display: inline-block;
+    width: fit-content;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .p1 { background: #e0f2fe; color: #0369a1; }
+  .p2 { background: #fef3c7; color: #92400e; }
+  .p3 { background: #dcfce7; color: #166534; }
+  .p4 { background: #f3e8ff; color: #6b21a8; }
+  .topic-title { font-size: 13px; font-weight: 700; color: #1f2937; }
+  .post-body {
+    white-space: pre-wrap;
+    font-size: 14px;
+    line-height: 1.72;
+    color: #111827;
+    overflow-wrap: anywhere;
+  }
+  .ig-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: auto;
+  }
+  .ig-box-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0f766e;
+    margin-bottom: 6px;
+  }
+  .ig-box-desc {
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.55;
+  }
+  .chart-mock {
+    background: #0f172a;
+    color: #e2e8f0;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .chart-mock-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+  .chart-ticker { font-weight: 700; color: #f8fafc; }
+  .chart-tf { color: #38bdf8; font-weight: 600; flex-shrink: 0; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .chart-mock-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .sns-actions {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #9ca3af;
+    padding-top: 8px;
+    border-top: 1px solid #f3f4f6;
+  }
+
+  /* リール4コマプレビュー */
+  .reel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  @media (min-width: 720px) {
+    .reel-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1080px) {
+    .reel-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .reel-frame {
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 20px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 290px;
+    border: 1px solid #1e293b;
+  }
+  .reel-sec {
+    font-size: 12px;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 8px;
+  }
+  .reel-h {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 10px;
+  }
+  .reel-p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .reel-note {
+    font-size: 11px;
+    color: #94a3b8;
+    border-top: 1px solid #1e293b;
+    padding-top: 10px;
+    margin-top: 14px;
+  }
+
+  /* 特典プロンプト */
+  .bonus-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .bonus-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+  }
+  .bonus-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .bonus-title {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .prompt-box {
+    margin: 0;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #1e293b;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1><span class="keep">ゆーいち</span>｜10分チャート資産形成 SNS投稿イメージ確認</h1>
+    <p class="hero-sub">プロフィール・固定投稿・Threads 30本・Instagram 1分リール構成・公式LINE特典プロンプトを、実際のSNS投稿カード形式で一覧確認できます。</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="表示切替">
+    <button type="button" class="tab-btn active" data-tab="tab-posts">Threads 30日投稿カード（30本）</button>
+    <button type="button" class="tab-btn" data-tab="tab-profile">プロフィール・固定投稿</button>
+    <button type="button" class="tab-btn" data-tab="tab-reel">Instagram 1分リール画面イメージ</button>
+    <button type="button" class="tab-btn" data-tab="tab-bonus">公式LINE特典プロンプト</button>
+  </nav>
+
+  <!-- タブ1：Threads 30日投稿カード -->
+  <section id="tab-posts" class="panel active">
+    <div class="filters" role="group" aria-label="柱で絞り込み">
+      <button type="button" class="filter-btn active" data-filter="all">すべて（30本）</button>
+      <button type="button" class="filter-btn" data-filter="p1">3時間軸チャート地図（12本）</button>
+      <button type="button" class="filter-btn" data-filter="p2">感情を消す10分ルール（9本）</button>
+      <button type="button" class="filter-btn" data-filter="p3">ドバイ金利・現地事情（5本）</button>
+      <button type="button" class="filter-btn" data-filter="p4">子どもへのお金教育＆誘導（4本）</button>
+    </div>
+    <div class="cards-grid">
+      
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 01</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 212字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-1">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">米国S&amp;P500（3時間軸の基本）</span>
+          </div>
+          <div class="post-body" id="post-body-1">夜の米国市場ニュースを見て、
+焦って株を買ったり売ったりした経験は
+ありませんか？
+
+僕は本業があるので、S&amp;P500を見る時も
+TradingViewで1日10分だけ
+3つの画面を順番に開きます。
+
+・週足で大きな潮流の向きを見る
+・日足で意識される節目の線を見る
+・4時間足で短期の過熱感を見る
+
+1つの時間足だけ見ると感情が揺れますが、
+3つの地図を並べると現在地が静かに見えます。
+※特定銘柄の売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">米国S&amp;P500（3時間軸の基本）</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：当日のTradingViewでS&amp;P500の週足→日足→4時間足を順に映し、単一時間足だけで飛びつかない3画面確認手順を示す（免責テロップ常時表示）</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 02</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 220字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-2">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">社長が相場で感情的になりやすい理由</span>
+          </div>
+          <div class="post-body" id="post-body-2">本業のビジネスでは冷静に判断できる社長が、
+投資になると急に感情で動いてしまう。
+これ、すごく多い話だと感じています。
+
+本業は自分の努力や工夫で
+売上や結果を動かせますよね。
+
+でも相場の値動きだけは、
+どれだけ気合を入れても自分では動かせません。
+
+こちらが握れるのは次の2つだけです。
+・形が整うまで静かに見送ること
+・外れた時の撤退線を先に決めること
+
+自分で動かせる範囲だけに集中するのが、
+本業を邪魔しない10分流の考え方です。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">比較図解カルーセル（4枚）：「本業の社長脳（努力で動かす）」と「チャート判断脳（見送りと撤退線だけを握る）」の違いを整理</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p3">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 03</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 219字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-3">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p3">ドバイ金利・現地事情</span>
+            <span class="topic-title">ドバイ銀行の金利（最大6%・通常3.25%）と上限の現実</span>
+          </div>
+          <div class="post-body" id="post-body-3">ドバイの銀行は、給与振込口座などの条件つきで
+定期枠が最大年6%、いつでも動かせる貯蓄枠でも
+年3.25%ほどの金利がつきます。
+
+ただ、おいしい話ばかりでもありません。
+
+年6%が効く金額には上限枠がありますし、
+そもそも現地法人とビザ・口座審査も厳しく、
+子どものインター学費や家賃も日本より桁違い。
+
+結局どの国にいても預金金利だけでは完結せず、
+市場の地図を自分の目で見る力を鍛えておくのが
+経営者の安心につながると感じています。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">ドバイ実写風景リール（20〜30秒）：本人撮影のドバイ車窓風景を背景に「給与口座条件つき定期最大6%（上限あり）・貯蓄3.25%の光と、学費・家賃・審査の現実」を誠実に表示（※アプリ画面を使う場合は上部の個人残高欄を完全にトリミングしプラン条件枠のみ使用）</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 04</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 217字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-4">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">ゴールド（金）の3時間軸チェック</span>
+          </div>
+          <div class="post-body" id="post-body-4">最高値更新などの見出しが出やすい
+ゴールド（金）こそ、
+ニュースを見た直後に飛びつかないよう
+気をつけています。
+
+TradingViewで見る順番はいつも同じです。
+
+まず週足で大きな上昇の流れが生きているか。
+次に日足で移動平均線から
+離れすぎていないか。
+最後に4時間足で落ち着く節目を待ちます。
+
+長期が上向きでも、短期が過熱している日は
+静かに見送る。
+
+あなたは金チャート、どの時間足で見ますか？
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">ゴールド（金）の3時間軸チェック</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：ゴールド（XAU/USD等）の週足・日足・4時間足をTradingViewで並べ、長期上向き時の短期過熱チェック手順を解説</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 05</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 219字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-5">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">10分見て分からなければ何もしない基準</span>
+          </div>
+          <div class="post-body" id="post-body-5">チャートを開いたからといって、
+毎回なにかを注文する必要は
+まったくないんですよね。
+
+僕が決めている10分ルールはシンプルです。
+
+長期・中期・短期の3画面を並べて見て、
+「向きがバラバラでよく分からない」
+と感じたら、その日は1分で画面を閉じます。
+
+難しい局面を無理に当てにいかず、
+誰が見ても節目の線が分かりやすい日だけ
+静かに土俵へ乗るようにする。
+
+「今日は何もしない」と決める見送りも、
+資産を守る大事な投資判断の1つです。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">図解カルーセル（3枚）：「注文する日」より大事な「1分で画面を閉じる3つのサイン（時間足の向き不一致・節目から遠い・感情が焦っている）」</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 06</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 211字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-6">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">トヨタ自動車で見る「優良企業とチャートの違い」</span>
+          </div>
+          <div class="post-body" id="post-body-6">誰もが知るトヨタのような代表企業でも、
+「良い会社＝いつ買っても良い位置」
+とは限らないのがチャートの面白い所です。
+
+大型株を1分で整理する時も
+見るのはいつも同じ3画面です。
+
+・月足と週足で大きなトレンドの位置
+・日足で為替や決算後にできた節目の線
+・短期足で直近の反発や過熱の位置
+
+その会社のファンであることと、
+チャートの現在地を確かめる作業は
+いつも切り離して見ています。
+※特定銘柄の売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">トヨタ自動車で見る「優良企業とチャートの違い」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：トヨタ自動車の月足・週足→日足→4時間足を撮影当日のTradingViewで映し、企業の知名度とチャート位置を切り分ける1分整理</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p3">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 07</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 216字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-7">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p3">ドバイ金利・現地事情</span>
+            <span class="topic-title">ドバイ時差5時間と「通知を切る」生活リズム</span>
+          </div>
+          <div class="post-body" id="post-body-7">ドバイは日本より5時間遅い時間帯です。
+東京市場が閉まる頃がこちらの午前10時、
+米国市場が開くのが夕方17時半〜18時半頃。
+
+最初はどの市場も追える環境が逆に危なくて、
+スマホの値動き通知を全部オフにしました。
+
+今は決めた時刻にパソコンのTradingViewを
+10分だけ開いて現在地を確認したら、
+すぐ本業と5歳・3歳の子との時間に戻します。
+
+相場を見る時刻を毎日固定しておくと、
+心も本業のペースもぶれにくくなります。</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 08</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 210字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-8">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">日経225をニュース抜きで3時間軸で見る手順</span>
+          </div>
+          <div class="post-body" id="post-body-8">日経225が大きく動いた日ほど、
+SNSやニュースは強気と悲観の意見で
+一色に染まりますよね。
+
+そういう日こそ意見欄を閉じて、
+TradingViewで3つの画面だけを見ます。
+
+週足の大きな箱（上限と下限）の
+まだ中にいるのか、外へ抜けたのか。
+日足と4時間足でどこが支持線になっているか。
+
+その日のニュースで驚いて見えても、
+週足で見ると箱の真ん中だった、
+という日が少なくありません。
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">日経225をニュース抜きで3時間軸で見る手順</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：日経225先物または指数の週足レンジ枠→日足→4時間足を並べ、「ニュースの大騒ぎ」と「週足の現在地」のギャップを1分で可視化</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 09</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 212字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-9">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">利益を計算する前に「撤退線」を1本引く</span>
+          </div>
+          <div class="post-body" id="post-body-9">チャートを見て「ここまで上がったらいいな」
+と利益から先に計算し始めると、
+逆へ動いた時に手が止まりやすくなります。
+
+僕が順番を逆にしているのがこの1点です。
+
+注文を入れる前にまず、
+「どの線を下回ったら最初の見立てが外れたか」
+という撤退線を1本だけ先に決めること。
+
+そこまでの幅が広すぎて怖い位置なら、
+まだ引きつけが足りないサインなので
+その日は迷わず見送ります。
+
+注文前、まず撤退の位置を先に決めていますか？</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">1枚チャート図解（Threadsにも添付）：支持線のすぐ下に「前提崩れの撤退線」を置く場合と、節目から遠すぎて撤退幅が広すぎる見送り例の2コマ比較</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p4">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 10</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 228字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-10">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p4">子どもへのお金教育＆誘導</span>
+            <span class="topic-title">子どもに財産を残さず「考え方」を残す理由（誘導①）</span>
+          </div>
+          <div class="post-body" id="post-body-10">僕には今、ドバイで育てている
+5歳と3歳の子どもがいます。
+
+親として1つ決めているのは、
+子どもに財産そのものを残すつもりはない
+ということです。
+
+親の資産をあてにするより、
+自分の頭で価値を生み、ルールに沿って
+お金を育てられる人になってほしい。
+
+そのためにはまず親である僕自身が、
+子どもに言葉で説明できる資産形成の型を
+実践していないと嘘になりますよね。
+
+僕が普段見ている5つの市場と3時間軸の型は
+プロフィールの最初の投稿に載せています^^</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">ストーリー型テキスト図解（4枚）：「子どもに財産は残さない。考え方を残す」父親としての視点と、ギャンブル売買をしない理由</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 11</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 217字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-11">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">NVIDIAで見る「話題株の短期過熱と上位足」</span>
+          </div>
+          <div class="post-body" id="post-body-11">世界中で話題になるNVIDIAのような注目株ほど、
+好決算や大きなニュースが出た翌日に
+日足だけ見て追いかけたくなりますよね。
+
+こういう銘柄を1分で整理する時こそ、
+長期・中期・短期の距離感を見ます。
+
+・週足の大きなトレンドの角度
+・日足の移動平均線からどれだけ離れているか
+・短期足で一度息継ぎの押しを作っているか
+
+注目度が高い銘柄ほど「引きつける我慢」を
+画面で確認するようにしています。
+※特定銘柄の売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">NVIDIAで見る「話題株の短期過熱と上位足」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：NVIDIAの週足→日足（移動平均線との乖離）→4時間足を撮影当日のTradingViewで映し、話題株での3時間軸チェックを1分解説</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 12</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 216字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-12">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">本業の運転資金と資産形成枠を完全に分ける鉄則</span>
+          </div>
+          <div class="post-body" id="post-body-12">社長が資産形成を始める時に、
+チャートの見方より先に決めておきたいのが
+「お金の色分け」です。
+
+半年以内に支払いや事業投資で使うお金が
+少しでも混ざっていると、
+数%下がっただけで冷静さを失います。
+
+どれだけ正しい3時間軸の型を知っていても、
+資金に期限があると感情が勝ってしまうのです。
+
+本業の守り資金には一切手をつけず、
+なくなっても事業が揺らがない余剰枠だけで
+淡々と育てていく。
+あなたは口座ごと明確に分けていますか？</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 13</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 212字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-13">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">オイル（原油）をドバイにいてもチャートで見る理由</span>
+          </div>
+          <div class="post-body" id="post-body-13">中東のドバイに住んでいると、
+「原油の動きとか肌で分かるんですか？」
+と聞かれることがあります。
+
+実際にドバイ現地で暮らしていても、
+ニュースの予想だけでオイルは当たりません。
+
+だからこそオイルを見る時も、
+TradingViewで月足・週足の大きな節目と、
+日足・4時間足の向きだけを淡々と見ます。
+
+インフレや景気の温度計にもなるので、
+株しか触らない社長にも週1回の確認は面白い市場です。
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">オイル（原油）をドバイにいてもチャートで見る理由</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：WTI原油（USOIL等）の月足・週足→日足→4時間足を映し、インフレ温度計としての見方と3時間軸の節目を1分で整理</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p3">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 14</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 222字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-14">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p3">ドバイ金利・現地事情</span>
+            <span class="topic-title">現金・定期・ドバイ不動産を軸に「チャートを練習する」立場</span>
+          </div>
+          <div class="post-body" id="post-body-14">誤解のないように正直に書いておくと、
+僕は資産の大半で株やETFを毎日売買している
+専業トレーダーではありません。
+
+基本は手元の現金を厚めに確保しつつ、
+ドバイの銀行定期と現地の不動産を軸に据える
+かなり堅実寄りの経営者です。
+
+だからこそチャートは大金を張る勝負を避けて、
+世界の資金の流れと節目を自分の目で読む
+「毎日の10分練習」として続けています。
+
+40・50代からは、守りを固めたうえでの
+この距離感が一番心地いいと感じています。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">ドバイ実写リール（20〜30秒）：現地の街並み映像に「現金・定期・不動産で守りを固めつつ、1日10分だけチャートの見方を鍛える社長の距離感」を重ねる</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 15</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 218字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-15">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">ソニーグループで見る「好きな企業とチャートの分離」</span>
+          </div>
+          <div class="post-body" id="post-body-15">昔から製品を使ってきたソニーのように、
+自分がよく知る好きな企業を見るときほど
+どうしてもひいき目が入りやすくなります。
+
+感情を消すために見るのは3つだけです。
+
+・週足の高値と安値が切り上がっているか
+・日足で過去に何度も止まった水平線はどこか
+・4時間足で無理のない形に整っているか
+
+銘柄名を一度隠しても同じ判断をするか？
+と自分に問いかけると頭が冷えます。
+
+次に3時間軸で見たい日本株はありますか？
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">ソニーグループで見る「好きな企業とチャートの分離」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：ソニーグループの週足→日足→4時間足を映し、「銘柄名を隠しても同じ節目を引けるか」の視点で1分整理</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 16</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 216字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-16">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">しません宣言① 画面張り付きも銘柄煽りもしません</span>
+          </div>
+          <div class="post-body" id="post-body-16">このアカウントで最初から決めている
+「やらないこと」が3つあります。
+
+・1日中チャートに張り付く短期売買
+・「この株が上がる」という銘柄の買い煽り
+・DMや非公開グループへ誘う怪しい個別案内
+
+僕の本業はあくまで事業を動かすことで、
+資産形成は人生と家族の選択肢を広げるための
+静かな習慣だからです。
+
+値動きの当てっこゲームから降りて、
+1日10分で現在地と撤退線だけを確かめる。
+この距離感が合う社長とつながれたら嬉しいです。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">図解カルーセル（3枚）：「ゆーいちがやらない3つのこと（張り付き・銘柄煽り・DM勧誘）」と「1日10分で見る3つの地図」</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 17</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 212字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-17">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">ビットコイン（BTC）こそ3時間軸で熱を冷ます</span>
+          </div>
+          <div class="post-body" id="post-body-17">値動きの振れ幅が大きいビットコインこそ、
+SNSの盛り上がりに乗って触ると
+一番やけどしやすい市場ですよね。
+
+僕はBTCをTradingViewで見る時も、
+株やゴールドとまったく同じ物差しを使います。
+
+まず月足と週足で大きなサイクルの位置を確認。
+日足の節目から大きく飛び出している日は追わず、
+短期の熱が冷めるまで静かに待ちます。
+
+値動きが激しい市場ほど、見る時間足を長く取る。
+※暗号資産の売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">ビットコイン（BTC）こそ3時間軸で熱を冷ます</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：BTC/USDの月足・週足→日足→4時間足を並べ、ボラティリティが大きい資産ほど上位足から見る1分整理（暗号資産免責明記）</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p4">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 18</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 210字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-18">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p4">子どもへのお金教育＆誘導</span>
+            <span class="topic-title">ドバイの学校で感じる「お金を普通に話す空気」</span>
+          </div>
+          <div class="post-body" id="post-body-18">5歳と3歳の子をドバイのスクールに通わせていて
+面白いなと感じるのが、
+お金や商売の話をタブーにしない空気です。
+
+小学生のうちからお釣りの計算だけでなく、
+複利の考え方や「自分で価値を作って売る」体験に
+触れる機会が多くあります。
+
+日本には日本の教育の素晴らしさがありますが、
+お金に関しては「騙されない守り」に加えて
+「ルールを決めて育てる視点」も家庭で渡したい。
+
+ご家庭でお金の話、普段どれくらいしていますか？</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 19</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 217字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-19">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">Appleで見る「世界中の投資家が意識する水平線」</span>
+          </div>
+          <div class="post-body" id="post-body-19">Appleのように世界中の機関投資家や個人が
+毎日見ている超大型株には、
+チャートの教科書どおりに意識されやすい
+「節目の水平線」が現れることがあります。
+
+1分で見る手順はシンプルです。
+
+週足で過去に2回以上止められた高値と安値に
+水平線を2本だけ引く。
+次に日足と4時間足で、いま価格がその箱の
+上限・真ん中・下限のどこにいるかを見る。
+
+線を増やしすぎない方が、
+いまの現在地はすっきり見えてきます。
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">Appleで見る「世界中の投資家が意識する水平線」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：Appleの週足に水平線2本だけを引き、日足・4時間足へ落として箱のどの位置にあるかを1分で整理する実演</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 20</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 218字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-20">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">入る理由を「1行」で書けない取引は見送る</span>
+          </div>
+          <div class="post-body" id="post-body-20">少し利益が出るとすぐ売ってしまい、
+含み損になると「いつか戻るはず」と放置する。
+
+この癖を減らすのに一番効いたのは、
+難しい指標を増やすことより
+「入る前に理由を2行メモする」ことでした。
+
+・週足は上向き、日足の支持線付近で反発
+・この線を割ったら前提が崩れるので撤退
+
+この2行が自分の言葉で書けない時は、
+雰囲気で欲しくなっているだけなので見送ります。
+
+たった2行のメモですが、
+熱くなった頭を冷ます強力なブレーキになります。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">1枚テンプレート画像（Threadsにも添付）：「注文前の2行メモ見本（①3時間軸の根拠1行 ②前提崩れの撤退条件1行）」匿名化カード</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p3">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 21</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 224字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-21">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p3">ドバイ金利・現地事情</span>
+            <span class="topic-title">ドバイで耳にする「うまい投資話」を全部見送る基準</span>
+          </div>
+          <div class="post-body" id="post-body-21">ドバイに経営者が集まる場所柄もあって、
+「これ利回りいいよ」「今だけの案件だよ」
+という話を耳にする機会もゼロではありません。
+
+でも僕は、人から持ち込まれる非公開の投資話は
+最初から全部見送ると決めています。
+
+理由は次の2つです。
+・自分でチャートと流動性をいつでも確認できる
+・撤退したい時にすぐ自分の手で降りられる
+
+この2つがない場所に大事なお金は置きません。
+地味に見えても、公開市場のチャートを
+自分の目で見るのが一番安心で着実です。</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 22</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 211字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-22">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">三菱UFJで見る「金利ニュースと3時間軸のズレ」</span>
+          </div>
+          <div class="post-body" id="post-body-22">「金利が動くから銀行株だ」とニュースで見て、
+三菱UFJのような大型株を開く方も
+多いかもしれません。
+
+ここで気をつけたいのが、
+ニュースが出た時点ではすでにチャートが
+織り込んで動いた後、という場面です。
+
+・週足では数か月前から上昇が続いている位置か
+・日足の移動平均線から上へ離れすぎていないか
+・短期足で高値掴みの形になっていないか
+
+ニュースはきっかけ、判断は3画面の現在地で見ます。
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">三菱UFJで見る「金利ニュースと3時間軸のズレ」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：三菱UFJの週足→日足→4時間足を映し、「金利ニュースが出た日のチャート織り込み確認」を1分で解説</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 23</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 219字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-23">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">うまくいった直後こそ「同じ10分手順」を崩さない</span>
+          </div>
+          <div class="post-body" id="post-body-23">資産形成で一番崩れやすいタイミングって、
+実は負けた翌日よりも
+「見立てが当たって増えた直後」なんですよね。
+
+うまくいくと急に自分の腕が上がった気がして、
+いつも見ている週足確認を飛ばしたり、
+1回の金額を急に大きくしたりしやすい。
+
+本業の経営でも資産形成でも、
+一番危ないのは調子に乗った直後ですよね。
+
+うまくいった翌日ほど金額を増やさず、
+いつもと同じ10分の3画面チェックに戻る。
+あなたは気が緩みやすい瞬間、どんな時ですか？</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">比較図解カルーセル（3枚）：「勝った翌日に崩れるパターン」と「淡々と残す社長の定額・定時ルーティン」</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p4">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 24</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 222字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-24">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p4">子どもへのお金教育＆誘導</span>
+            <span class="topic-title">3年後、8歳になる子に言葉で教えられる型か（誘導②）</span>
+          </div>
+          <div class="post-body" id="post-body-24">上の子が今5歳なので、
+あと3年ほどで8歳になります。
+
+その頃から少しずつ、親が代わりにやる形を避けて
+子ども本人にお金と運用の考え方を
+体験させていきたいと考えています。
+
+その時に「なんとなく上がりそうで買った」
+なんて親が言っていたら教えようがないですよね。
+
+大きな流れを見て、降りる線を先に決める。
+わが子に説明できるルールだけを守る理由です。
+
+僕が感情を消すために絞っている具体的な手順は
+プロフィールの固定投稿に書いています。</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 25</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 223字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-25">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">任天堂で見る「イベント前後の週足レンジ確認」</span>
+          </div>
+          <div class="post-body" id="post-body-25">新しいゲーム機や映画の話題が出る任天堂も、
+親子で馴染みが深く注目されやすい企業ですよね。
+
+話題性の高い企業を見る時ほど、
+短い5分足や1時間足から入らず、
+まず週足と月足を大きく広げて見ます。
+
+・ここ数年の大きな高値と安値の位置はどこか
+・日足で出来高が増えた節目の線はどこか
+・短期の期待だけで箱の上限に当たっていないか
+
+1分引いて全体の地図を見るだけで頭が冷え、
+ニュースの熱に飲まれずに済みます。
+※特定銘柄の売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">任天堂で見る「イベント前後の週足レンジ確認」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：任天堂の月足・週足→日足→4時間足を映し、話題・イベント銘柄を上位足の大きな箱で見る1分整理</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 26</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 219字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-26">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">しません宣言② 自分が30秒で説明できない商品は買わない</span>
+          </div>
+          <div class="post-body" id="post-body-26">銀行や証券会社の担当者から提案される
+複雑な仕組みの金融商品、
+社長仲間からも勧められた話をよく聞きます。
+
+僕が決めている線引きは1つだけです。
+
+「何に連動して動き、手数料がいくらで、
+どこを割ったら撤退するか」を
+自分の口で30秒で説明できない商品は買わないこと。
+
+S&amp;P500や日経225・ゴールドのように
+値動きが透明なチャートを自分で10分見る方が、
+手数料も撤退線もクリアな状態で
+ずっと納得感を持って資産を育てられます。</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">図解カルーセル（3枚）：「他人任せで買う前に確認する3つの質問（何に連動？手数料は？いつでも自分で降りられる？）」</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p3">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 27</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 214字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-27">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p3">ドバイ金利・現地事情</span>
+            <span class="topic-title">5つの市場（米株・日経・金・原油・BTC）を並べる理由</span>
+          </div>
+          <div class="post-body" id="post-body-27">なぜ日本株1つに絞らず、
+S&amp;P500・日経225・金・原油・BTCの5つを
+TradingViewの同じ画面に並べているのか。
+
+1つの市場しか画面に入れていないと、
+そこが動かない週に「無理に取引したくなる」
+という焦りが出やすいからです。
+
+5つを並べて週足と日足を10分眺めると、
+「今は株が一休みして金に資金が寄っているな」
+と世界のお金の移動が落ち着いて見えてきます。
+
+あなたが毎日欠かさず見ている指標は何ですか？</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">1枚画面図解（Threadsにも添付）：TradingViewのウォッチリストに5市場（S&amp;P500・日経225・金・原油・BTC）を並べた定点観測イメージ（売買推奨なし）</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p1">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 28</span>
+              </div>
+              <div class="meta-sub">17:30（日本22:30） ・ 222字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-28">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p1">3時間軸チャート地図</span>
+            <span class="topic-title">Microsoftで見る「長期目線でも買い増し前に3画面見る理由」</span>
+          </div>
+          <div class="post-body" id="post-body-28">Microsoftのような世界の基幹企業を
+長期目線で育てたいと考えている人でも、
+チャートを1分見る技術は無駄になりません。
+
+長期で持つにしても、
+短期で急騰したてっぺんの日に慌てて入れるのと、
+週足と日足の支持線まで引きつけて入れるのとでは
+その後の心の余裕が大きく変わるからです。
+
+・月足と週足で大局の向きを確認
+・日足と4時間足で過熱が落ち着いた位置を確認
+
+長期派にも「1分の3時間軸」は心強い味方です。
+※売買推奨ではありません</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 60秒リール連動（TradingView 3画面＋ElevenLabs音声）</div>
+      
+        <div class="chart-mock">
+          <div class="chart-mock-top">
+            <span class="chart-ticker">Microsoftで見る「長期目線でも買い増し前に3画面見る理由」</span>
+            <span class="chart-tf">1D / 1W / 1M</span>
+          </div>
+          <svg viewBox="0 0 320 92" class="chart-svg" aria-hidden="true">
+            <line x1="0" y1="24" x2="320" y2="24" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <line x1="0" y1="68" x2="320" y2="68" stroke="#334155" stroke-dasharray="4 4" stroke-width="1"/>
+            <path d="M10 66 Q55 62 90 54 T165 44 T240 36 T310 28" fill="none" stroke="#f59e0b" stroke-width="1.8" opacity="0.9"/>
+            <path d="M10 58 Q55 52 90 48 T165 34 T240 24 T310 18" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <path d="M10 74 Q55 72 90 62 T165 56 T240 48 T310 40" fill="none" stroke="#38bdf8" stroke-width="1.2" opacity="0.55"/>
+            <polyline points="12,68 32,64 52,70 72,58 92,52 112,60 132,48 152,50 172,42 192,46 212,34 232,38 252,28 272,32 292,24 308,26" fill="none" stroke="#22c55e" stroke-width="2.2"/>
+            <circle cx="292" cy="24" r="3.5" fill="#f97316"/>
+          </svg>
+          <div class="chart-mock-foot">
+            <span>BB(20,2) / 5WMA / RSI(9)</span>
+            <span>※売買推奨ではありません</span>
+          </div>
+        </div>
+        
+      <p class="ig-box-desc">60秒リール（1分チャート地図）：Microsoftの月足・週足→日足→4時間足を映し、「長期資産形成派こそ買い増し前に1分だけ3時間軸を見るメリット」を解説</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p2">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 29</span>
+              </div>
+              <div class="meta-sub">07:30（日本12:30） ・ 215字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-29">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p2">感情を消す10分ルール</span>
+            <span class="topic-title">週末10分だけ「見送ったチャート」を振り返る習慣</span>
+          </div>
+          <div class="post-body" id="post-body-29">投資の記録というと、
+実際に売買した銘柄や損益の履歴だけを
+残す人がほとんどだと思います。
+
+僕が週末に10分だけ見返して役立つと感じるのが、
+「飛びつきたくなったけれど見送ったチャート」
+のその後の値動きです。
+
+「あの夜ニュースで追わなくて正解だったな」
+という体験が画面の記録で残ると、
+翌週からの見送りがぐっと楽になります。
+
+感情を消す力は、才能より「見送りの成功記録」を
+積み上げるほど静かに育っていく感覚があります。</div>
+          
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+        <article class="sns-card" data-pillar="p4">
+          <div class="sns-card-head">
+            <div class="avatar" aria-hidden="true">ゆ</div>
+            <div class="meta">
+              <div class="meta-top">
+                <span class="author">ゆーいち</span>
+                <span class="day-chip">Day 30</span>
+              </div>
+              <div class="meta-sub">15:30（日本20:30） ・ 225字</div>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="post-body-30">コピー</button>
+          </div>
+          <div class="topic-row">
+            <span class="pillar-tag p4">子どもへのお金教育＆誘導</span>
+            <span class="topic-title">30本目の区切り：40・50代から資産形成を始める社長へ（誘導③）</span>
+          </div>
+          <div class="post-body" id="post-body-30">1日10分のチャートと資産形成ログも、
+これでひとまず30本目の区切りです。
+
+40代・50代からチャートの見方を学ぶのは
+もう遅いのでは、と感じる必要はありません。
+
+本業で荒波を越えてきた経営者には、
+若さ任せの一発狙いに走らず
+ルールを守る落ち着きがあるからです。
+
+しかも親が今から学び続ける背中は、
+そのまま子どもへのお金の教育にもなります。
+
+忙しい社長が1日10分で現在地を見る全体手順は、
+プロフィール一番上の投稿にまとめています^^</div>
+          
+    <div class="ig-box">
+      <div class="ig-box-label">Instagram 連動イメージ（図解・実写リール）</div>
+      
+      <p class="ig-box-desc">まとめカルーセル（5枚）：「40・50代社長が1日10分で資産を育てる3時間軸ルール総まとめ」→プロフィール固定投稿へ案内</p>
+    </div>
+    
+          <div class="sns-actions" aria-hidden="true">
+            <span>♡ いいね</span>
+            <span>💬 返信</span>
+            <span>↻ 再投稿</span>
+            <span>↗ シェア</span>
+          </div>
+        </article>
+        
+    </div>
+  </section>
+
+  <!-- タブ2：プロフィール・固定投稿 -->
+  <section id="tab-profile" class="panel">
+    <div class="version-switch">
+      <button type="button" class="ver-btn active" data-ver="ver-a">版A：開設初日〜慣らし期間（URLなし）</button>
+      <button type="button" class="ver-btn" data-ver="ver-b">版B：1枚LP・オープンチャット開通後（特典誘導あり）</button>
+    </div>
+
+    <div id="ver-a" class="ver-block active">
+      <div class="profile-grid">
+        <div class="phone-card">
+          <div class="phone-head">
+            <div>
+              <h2 class="prof-name">ゆーいち｜ドバイ在住起業家｜感情を消す10分チャート資産形成</h2>
+              <div class="prof-handle">@yuichi_10min_chart</div>
+            </div>
+            <div class="avatar-lg" aria-hidden="true">ゆ</div>
+          </div>
+          <div class="bio-text" id="prof-a">ドバイ教育移住（2児の父）・創業13年目の起業家。
+40・50代から始める、本業を邪魔しない
+「感情を消す1日10分チャート×資産形成」記録。
+
+S&amp;P500・日経・金・原油・BTCと注目企業を
+TradingViewの長期・中期・短期で整理。
+子に財産は残さず、考え方を残す。
+※売買推奨はしません</div>
+          <button type="button" class="copy-btn" data-copy-target="prof-a">プロフィール文をコピー</button>
+        </div>
+
+        <div class="thread-stack">
+          <div class="phone-card">
+            <div class="pin-badge">📌 固定投稿（親投稿）</div>
+            <div class="sns-card-head" style="margin-bottom:10px;">
+              <div class="avatar" aria-hidden="true">ゆ</div>
+              <div class="meta"><span class="author">ゆーいち</span></div>
+              <button type="button" class="copy-btn" data-copy-target="pin-a">コピー</button>
+            </div>
+            <div class="post-body" id="pin-a">本業が忙しい40・50代の社長が、
+今から資産を育てたいと思ったとき。
+
+一番の敵は知識不足より、
+ニュースや雰囲気で動いてしまう
+「自分の感情」だと感じています。
+
+僕自身、2013年に会社を創業し、
+今は5歳と3歳の子を育てながら
+ドバイで事業を動かしています。
+
+資産の軸は現金確保や銀行定期・不動産ですが、
+専業のように画面へ張り付かずに
+市場の地図を読む目も鍛えたくて、
+
+TradingViewで1日10分だけ
+「長期・中期・短期」の3つの時間軸を
+定点観測する型を続けています。
+
+普段見ているのはこの5つです。
+・米国S&amp;P500と日経225
+・ゴールドとオイル
+・ビットコイン
+
+さらに誰もが知る国内外の注目企業も、
+3つの時間軸で1分に整理していきます。
+
+僕には1つ決めていることがあります。
+子どもに財産そのものは残さないこと。
+代わりに、自分の力で資産を育てられる
+「考え方と判断軸」を手渡したいのです。
+
+このアカウントで出す4つのテーマは
+コメント欄にまとめました↓
+※特定銘柄の売買推奨は一切しません</div>
+          </div>
+          <div class="phone-card">
+            <div class="pin-badge">↳ 固定投稿への自己返信（1件目）</div>
+            <div class="sns-card-head" style="margin-bottom:10px;">
+              <div class="avatar" aria-hidden="true">ゆ</div>
+              <div class="meta"><span class="author">ゆーいち</span></div>
+              <button type="button" class="copy-btn" data-copy-target="reply-a">コピー</button>
+            </div>
+            <div class="post-body" id="reply-a">このアカウントでは、事業を動かしながら
+感情を消して資産を育てる実践ログを
+毎日1本ずつ出していきます。
+
+主に出すのは次の4つです。
+
+・注目企業と5大市場の「長期・中期・短期」地図
+・飛びつきと塩漬けを防ぐ10分ルール
+・ドバイの銀行金利や生活費のリアルな実情
+・子どもにお金の考え方を残す親としての試行錯誤
+
+「この企業の3時間軸チャートを見てみたい」
+という銘柄があれば、
+ぜひコメントで教えてください^^</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ver-b" class="ver-block">
+      <div class="profile-grid">
+        <div class="phone-card">
+          <div class="phone-head">
+            <div>
+              <h2 class="prof-name">ゆーいち｜ドバイ在住起業家｜感情を消す10分チャート資産形成</h2>
+              <div class="prof-handle">@yuichi_10min_chart</div>
+            </div>
+            <div class="avatar-lg" aria-hidden="true">ゆ</div>
+          </div>
+          <div class="bio-text" id="prof-b">ドバイ教育移住（2児の父）・創業13年目の起業家。
+40・50代から始める、本業を邪魔しない
+「感情を消す1日10分チャート×資産形成」記録。
+
+S&amp;P500・日経・金・原油・BTCと注目企業を
+長期・中期・短期の3軸で整理。
+AIチャート分析プロンプト配布は
+一番上の固定投稿の案内ページから↓</div>
+          <button type="button" class="copy-btn" data-copy-target="prof-b">プロフィール文をコピー</button>
+        </div>
+
+        <div class="thread-stack">
+          <div class="phone-card">
+            <div class="pin-badge">📌 固定投稿（親投稿・特典誘導あり）</div>
+            <div class="sns-card-head" style="margin-bottom:10px;">
+              <div class="avatar" aria-hidden="true">ゆ</div>
+              <div class="meta"><span class="author">ゆーいち</span></div>
+              <button type="button" class="copy-btn" data-copy-target="pin-b">コピー</button>
+            </div>
+            <div class="post-body" id="pin-b">本業が忙しい40・50代の社長が
+今から資産を育てようとするとき、
+専業トレーダーの真似をする必要はありません。
+
+僕自身、創業13年目の会社を動かしながら
+現金と銀行定期・不動産で守りを固めつつ、
+相場を見るのは1日10分だけです。
+
+見ているのは「上がるかどうかの予想」を避け、
+TradingViewで確かめる3つの地図だけ。
+
+・長期（月足・週足）の大きな潮流
+・中期（日足）の意識される節目ライン
+・短期の過熱感と「前提が崩れる撤退線」
+
+S&amp;P500・日経225・金・原油・BTCも、
+国内外の注目企業も、
+すべて同じ物差しで冷静に整理しています。
+
+将来わが子にも言葉で説明できる、
+ギャンブルにしない資産形成の型です。
+
+ChatGPTにチャートを整理させる
+「10分チャートAI分析プロンプト」と
+無料オープンチャットはコメント欄から↓
+※特定銘柄の売買推奨はしません</div>
+          </div>
+          <div class="phone-card">
+            <div class="pin-badge">↳ 固定投稿への自己返信（末尾に1枚LPのURLを1行追加）</div>
+            <div class="sns-card-head" style="margin-bottom:10px;">
+              <div class="avatar" aria-hidden="true">ゆ</div>
+              <div class="meta"><span class="author">ゆーいち</span></div>
+              <button type="button" class="copy-btn" data-copy-target="reply-b">コピー</button>
+            </div>
+            <div class="post-body" id="reply-b">ニュースを見て飛びつき買いをしたり、
+決めた撤退ラインを動かしてしまうのは、
+入る前の「3つの時間軸チェック」が
+手元にないからだと感じています。
+
+忙しい社長でも1日10分で現在地を整理できる
+「ChatGPT用チャート分析プロンプト」と
+TradingViewの3指標設定をまとめました。
+
+リンク先の案内ページから無料オープンチャットへ
+参加し、中の合言葉でプロンプトを受け取れます。
+※投資助言や銘柄推奨を行うものではありません</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- タブ3：Instagram 1分リール画面イメージ -->
+  <section id="tab-reel" class="panel">
+    <div class="reel-grid">
+      <div class="reel-frame">
+        <div>
+          <div class="reel-sec">0〜6秒 ｜ フック</div>
+          <h3 class="reel-h">ゴールドを感情抜きで3画面整理すると今どこ？</h3>
+          <p class="reel-p">銘柄名・日付を大きく表示し、ニュース直後の飛びつきを防ぐ1分マップであることを冒頭で宣言。</p>
+        </div>
+        <div class="reel-note">TradingView実画面 ＋ ElevenLabs本人音声</div>
+      </div>
+      <div class="reel-frame">
+        <div>
+          <div class="reel-sec">6〜22秒 ｜ 長期（月足・週足）</div>
+          <h3 class="reel-h">大きな潮流と20MAの現在地を見る</h3>
+          <p class="reel-p">週足・月足のボリンジャーバンド中心線（20MA）と大きな水平線2本だけを映して大局を確認。</p>
+        </div>
+        <div class="reel-note">指標はBB(20,2)・5WMA・RSI(9)の3つ固定</div>
+      </div>
+      <div class="reel-frame">
+        <div>
+          <div class="reel-sec">22〜42秒 ｜ 日足（主役）の確認</div>
+          <h3 class="reel-h">RSI(9)の過熱と「谷2つ・バンドの形」</h3>
+          <p class="reel-p">日足で20MAから離れすぎていないか、RSI 30割れ＋谷2つか70超え過熱かを冷静に整理。</p>
+        </div>
+        <div class="reel-note">予想せず「引きつけ不足なら見送り」を示す</div>
+      </div>
+      <div class="reel-frame">
+        <div>
+          <div class="reel-sec">42〜60秒 ｜ 結論と免責</div>
+          <h3 class="reel-h">予想より、入る前の撤退線と分割</h3>
+          <p class="reel-p">「あなたは長期と短期、どちらを重視していますか？」でコメントを促し、画面下部に免責を常時表示。</p>
+        </div>
+        <div class="reel-note">※特定銘柄の売買推奨ではありません</div>
+      </div>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-head">
+        <div>
+          <span class="pillar-tag p1">60秒ナレーション台本見本（ElevenLabs音声用）</span>
+          <h3 class="bonus-title">ゴールド（金）1分チャート地図</h3>
+        </div>
+        <button type="button" class="copy-btn" data-copy-target="reel-sample">コピー</button>
+      </div>
+      <div class="post-body" id="reel-sample">世界中で注目される「ゴールド（金）」を、
+感情を消して長期・中期・短期の3画面で
+1分で整理してみます。
+
+まず長期の週足。
+大きな流れが移動平均線の上にあるか、
+まずはこの大局の向きだけを確かめます。
+
+次に中期の日足と短期の4時間足。
+ニュースで話題になった直後は、
+長期が上向きでも短期が過熱して
+高値掴みになりやすい場面があります。
+
+だから僕は「上がるか」を予想せず、
+日足の節目ラインまで引きつけられるか、
+割ったら前提を戻す線がどこかだけを
+10分で確認しています。
+
+予想より、入る前の撤退線。
+あなたは金チャート、どの時間足で見ますか？
+※売買推奨ではありません</div>
+    </div>
+  </section>
+
+  <!-- タブ4：公式LINE特典プロンプト -->
+  <section id="tab-bonus" class="panel">
+    <div class="bonus-stack">
+      
+                <article class="bonus-card">
+                  <div class="bonus-head">
+                    <div>
+                      <span class="pillar-tag p1">メイン特典①</span>
+                      <h3 class="bonus-title">ChatGPTに3画面スクショを貼るだけ「感情を消す10分チャート整理プロンプト」</h3>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-target="bonus-0">コピー</button>
+                  </div>
+                  <pre class="prompt-box" id="bonus-0">あなたは感情に流されず、客観的なチャート整理だけを行うテクニカル分析のアシスタントです。
+添付したTradingViewのチャート画像（日足・週足・月足）を読み取り、以下のルールと出力形式に沿って、現在のチャートの状況をわかりやすく整理してください。
+
+【前提となるインジケーター設定】
+・ボリンジャーバンド：期間20・偏差2（中心線を20MAとみなす）
+・短期移動平均線：5WMA（期間5の加重移動平均線）
+・RSI：期間9（30以下を売られすぎ水準、70以上を買われすぎ水準の目安とする）
+
+【絶対に守る制約】
+1. 特定銘柄の「今すぐ買うべき・売るべき」という売買推奨や、将来の目標株価の断定は絶対に書かないこと。
+2. 画像から読み取れない数値や過去の出来事を推測で捏造せず、不明な部分は「画像から判別不可」と正直に書くこと。
+3. 専門用語を使う場合は、忙しい40〜50代の経営者が1分で理解できる平易な日本語を添えること。
+
+【出力してほしい5つの整理項目】
+1. 3時間軸（日足・週足・月足）の現在地まとめ
+   ・5WMAと20MA（ボリンジャーバンド中心線）の向きは揃っているか
+   ・ボリンジャーバンドは「横ばいでまっすぐ（レンジ状態）」か「上下に拡大中（トレンド発生中）」か
+2. 日足（主役）のタイミング確認
+   ・RSI（期間9）は30以下の売られすぎ圏か、70以上の買われすぎ圏か、中間帯か
+   ・日足で「谷2つ（ダブルボトム）」や「山2つ（ダブルトップ）」、または価格とRSIの逆行（ダイバージェンス）が見えるか
+3. 飛びつきNG・見送り判定
+   ・いまは短期で過熱して20MAから離れすぎているか、方向感がバラバラで見送るべき局面か
+4. 週足・月足（補助）で確認すべき大きな節目
+   ・上位足の20MAやボリンジャーバンド上下限・水平線など、意識されやすい節目の位置（一点買いを避けて2〜3分割で待つ場合の参考ライン）
+5. 前提が崩れる撤退ラインの考え方と今日の1行メモ
+   ・「どこを割ったら（または超えたら）今の見立てを白紙に戻すか」の確認ポイントと、記録ノート用の1行要約</pre>
+                </article>
+                
+                <article class="bonus-card">
+                  <div class="bonus-head">
+                    <div>
+                      <span class="pillar-tag p1">サブ特典②</span>
+                      <h3 class="bonus-title">見るべき代表企業をAIに絞らせる「ファンダメンタル抽出プロンプト」</h3>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-target="bonus-1">コピー</button>
+                  </div>
+                  <pre class="prompt-box" id="bonus-1">あなたは投資学習用のリサーチアシスタントです。
+現在の世界経済・日本経済の大きな流れを踏まえ、以下の条件で「チャート学習の観察対象になりやすい代表企業」を整理してください。
+
+【条件】
+・出来高の薄い小型株や仕手株は除外し、誰もが知る時価総額上位の大型企業のみを選ぶこと
+・対象エリア：[日本株 ／ 米国株 ／ 中東・グローバル株 から選択]
+・関心テーマ：[AI・半導体 ／ 金融・銀行 ／ インフラ・エネルギー ／ 生活必需・ブランド など]
+
+【出力形式】
+1. いま資金が集まりやすい背景（3行以内）
+2. 観察対象となる代表企業5〜10社（社名・ティッカーコード・主な事業を1行ずつ）
+3. それぞれの企業で決算や金利・為替など、チャートと合わせて注意すべきイベント
+
+※特定銘柄の売買推奨や将来の株価予測は書かず、客観的な情報整理にとどめること。</pre>
+                </article>
+                
+                <article class="bonus-card">
+                  <div class="bonus-head">
+                    <div>
+                      <span class="pillar-tag p1">おまけ特典③</span>
+                      <h3 class="bonus-title">TradingViewに貼るだけ「RSI(9) 30割れ＆70超えアラート用 Pine Script」</h3>
+                    </div>
+                    <button type="button" class="copy-btn" data-copy-target="bonus-2">コピー</button>
+                  </div>
+                  <pre class="prompt-box" id="bonus-2">//@version=5
+indicator(&quot;10min Chart Helper (BB20 + WMA5 + RSI9 Alert)&quot;, overlay=true)
+
+// 基本3指標の計算
+bbBasis = ta.sma(close, 20)
+bbDev   = 2.0 * ta.stdev(close, 20)
+bbUpper = bbBasis + bbDev
+bbLower = bbBasis - bbDev
+wma5    = ta.wma(close, 5)
+rsi9    = ta.rsi(close, 9)
+
+// チャート描画
+plot(bbBasis, &quot;20MA (BB Center)&quot;, color=color.orange, linewidth=2)
+p1 = plot(bbUpper, &quot;BB Upper&quot;, color=color.new(color.blue, 40))
+p2 = plot(bbLower, &quot;BB Lower&quot;, color=color.new(color.blue, 40))
+fill(p1, p2, color=color.new(color.blue, 93))
+plot(wma5, &quot;5WMA&quot;, color=color.aqua, linewidth=1)
+
+// アラート条件（通知のみで自動売買は行いません）
+alertcondition(ta.crossunder(rsi9, 30), title=&quot;RSI(9) 30割れ&quot;, message=&quot;RSI(9)が30を下回りました。日足の谷2つと上位足の節目を確認してください。&quot;)
+alertcondition(ta.crossover(rsi9, 70),  title=&quot;RSI(9) 70超え&quot;, message=&quot;RSI(9)が70を上回りました。過熱感と上位足の節目を確認してください。&quot;)</pre>
+                </article>
+                
+    </div>
+  </section>
+</div>
+
+<script>
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".ver-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ver-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".ver-block").forEach((v) => v.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.ver).classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const f = btn.dataset.filter;
+      document.querySelectorAll(".sns-card").forEach((card) => {
+        card.classList.toggle("hidden", f !== "all" && card.dataset.pillar !== f);
+      });
+    });
+  });
+
+  document.querySelectorAll(".copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const el = document.getElementById(btn.dataset.copyTarget);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText);
+        const orig = btn.textContent;
+        btn.textContent = "コピー済み";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1400);
+      } catch (e) {
+        btn.textContent = "手動コピーしてください";
+      }
+    });
+  });
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209063326750562 -->
