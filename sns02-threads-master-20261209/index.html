@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Threads投稿案 決定稿連動セット（固定投稿＋初動主力3本）｜sns02</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --white: #ffffff;
+    --ink: #0f172a;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.75;
+    padding: 20px 14px 64px;
+  }
+  .nw { display: inline-block; white-space: nowrap; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  .header-card {
+    background: linear-gradient(150deg, #0b132b, #162447);
+    color: #fff;
+    border-radius: 20px;
+    padding: 26px 22px;
+    margin-bottom: 22px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #e2e8f0;
+  }
+  .badge-gold {
+    background: rgba(250, 204, 21, 0.18);
+    border-color: rgba(250, 204, 21, 0.5);
+    color: #fef08a;
+  }
+  h1 { font-size: 22px; font-weight: 900; line-height: 1.4; margin-bottom: 8px; }
+  @media (min-width: 600px) { h1 { font-size: 26px; } }
+  .lead { font-size: 14px; color: #cbd5e1; line-height: 1.8; }
+
+  .post-list { display: grid; gap: 22px; }
+  .post-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  }
+  .post-meta {
+    padding: 14px 18px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .post-id-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .post-id {
+    font-size: 13px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: #fff;
+  }
+  .post-cat {
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+  }
+  .post-stat {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .thread-unit {
+    padding: 18px 18px 8px;
+  }
+  .t-node {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 12px;
+  }
+  .t-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .t-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0b132b, #2563eb);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  .t-line {
+    flex: 1;
+    width: 2px;
+    background: #cbd5e1;
+    margin: 6px 0;
+    min-height: 20px;
+  }
+  .t-right {
+    padding-bottom: 18px;
+    min-width: 0;
+  }
+  .t-author-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .t-author {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .t-stage-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #475569;
+  }
+  .t-body {
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 15px;
+    line-height: 1.78;
+    color: var(--ink);
+    background: #ffffff;
+  }
+  .copy-row {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .copy-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .copy-btn:hover {
+    background: var(--blue-soft);
+    border-color: #93c5fd;
+    color: var(--blue);
+  }
+  .alt-box {
+    margin: 0 18px 18px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .alt-label {
+    font-size: 12px;
+    font-weight: 900;
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .alt-text {
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header-card">
+    <div class="badges">
+      <span class="badge badge-gold">Threads 決定稿連動セット</span>
+      <span class="badge">sns02（<span class="nw">田中祐一</span>｜AI社員・Bot運用の実録）</span>
+      <span class="badge">1回3本作成ルール＋固定投稿</span>
+    </div>
+    <h1>R1原本連動 Threads投稿プレビュー（固定1本＋主力3本）</h1>
+    <p class="lead">
+      グループBot禁止の最新仕様を反映し、「チャット相談止まりからAIの使い方を1段引き上げる実践ノウハウ」と「ドバイ在住・グループ年商10億の一次実録」、さらに「オープンチャットLP→公式LINEキーワード『40』」を連動させたThreads投稿セットです。
+    </p>
+  </header>
+
+  <div class="post-list">
+    <!-- TH-01 -->
+    <article class="post-card">
+      <div class="post-meta">
+        <div class="post-id-row">
+          <span class="post-id">TH-01</span>
+          <span class="post-cat">カテゴリ① 断言・常識破壊（型01）</span>
+        </div>
+        <span class="post-stat">1行目：38字・本文5行｜R1リール完全連動</span>
+      </div>
+      <div class="thread-unit">
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+            <div class="t-line"></div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">1投稿目（本文・URLなし）</span>
+            </div>
+            <div class="t-body" id="th01-main">断言します。複数AIで詰まる原因は指示文じゃない、役割が1体に偏ることです。
+
+長い指示文をどれだけ工夫しても回らないのは、1つのチャットに全業務を詰め込んでいるから。
+
+僕はドバイ在住でグループ年商10億の会社をやりながら、<span class="nw">Grok Bot</span>で約40体のAI社員を実務で動かしています。
+
+最初は役職と組織図だけ渡して抱え込みになりましたが、窓口を6体に絞り部下名簿を渡すとマーケティングのまとめ役から当日に回り始めました。
+
+今日から真似できる具体的な3手順を下のツリーにまとめました↓</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th01-main">1投稿目をコピー</button></div>
+          </div>
+        </div>
+
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">2分後のコメント欄（返信）</span>
+            </div>
+            <div class="t-body" id="th01-reply">▼ チャット止まりから1段引き上げる3ステップ
+1. 1つのチャットで「企画も執筆もチェックも」と全部頼むのをやめる
+2. 自分が直接話すまとめ役AI（窓口）を決め、実務担当AIと役割を分ける（うちは約40体いても僕の直接窓口は6体だけです）
+3. まとめ役AIに「誰が部下なのかの名簿」と「自分で抱えず担当へ振るルール」を渡す
+
+新人の部長に名刺だけ渡して部下の名簿も渡し方も教えなければ動けないのと同じで、名簿とルールを渡したその日のうちにマーケティングのまとめ役AIが編集担当AIへ仕事を振り始めました。
+まずは今のAIを「相談役」と「作業役」の2つに分けるところから試してみてください。</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th01-reply">2分後コメント欄をコピー</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="alt-box">
+        <div class="alt-label">閲覧2,000回以上＋コメント発生時の追加ツリー控え（フェーズ2リンク解禁後用）</div>
+        <div class="alt-text" id="th01-extra">実際にうちで約40体を回している「窓口6体の分け方と名簿の渡し方」のまとめを作りました。
+プロフィールのリンクから匿名で入れるオープンチャットを覗いてみてください。中にある公式LINEで数字の「40」だけ送ってもらえたらすぐお渡しします。</div>
+      </div>
+    </article>
+
+    <!-- TH-02 -->
+    <article class="post-card">
+      <div class="post-meta">
+        <div class="post-id-row">
+          <span class="post-id">TH-02</span>
+          <span class="post-cat">カテゴリ⑤ 権威・実績・事例（型36）</span>
+        </div>
+        <span class="post-stat">1行目：37字・本文6行｜確定1歩手前停止の線引き</span>
+      </div>
+      <div class="thread-unit">
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+            <div class="t-line"></div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">1投稿目（本文・URLなし）</span>
+            </div>
+            <div class="t-body" id="th02-main">AIに予約や実務を任せるのが怖い人が、決済ミスを防いで手放す3つのルール。
+
+① 空席検索や下調べ、連絡先の入力まではAIに進めさせる
+② 支払いと確定ボタンの1歩手前で止めて報告させる
+③ 予約後の日程重複やカレンダー照合を別チェックで走らせる
+
+ドバイで会社を経営する僕も、家族の特典航空券探しやホテル予約後の確認はこの線引きでBotに任せています。
+
+そのまま使える指示文の書き方をツリーに置いておきます↓</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th02-main">1投稿目をコピー</button></div>
+          </div>
+        </div>
+
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">2分後のコメント欄（返信）</span>
+            </div>
+            <div class="t-body" id="th02-reply">▼ 実際にBotへ渡している「1歩手前停止」の指示ルール
+① 止める場所を最初に明言する：「座席や連絡先の入力までは進めてOKですが、支払いと確定のボタンは押さず、その手前で止めて報告してください」と複数回伝える
+② 確定判断は人間が持つ：直前で止まって報告を受け、本人の了承が出てから決済へ進める流れにする
+③ 予約後の突き合わせにも使う：僕がホテルを予約したあと、プライベートbotから旅行botへ「同じ日・同じ区間で重複がないか、旅程がつながっているか、カレンダーに入っているか」の照合を依頼した記録があります
+
+「全部自分でやる」か「全部丸投げする」の二択にせず、確定の1歩手前に線を引くだけで任せられる範囲が広がります。</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th02-reply">2分後コメント欄をコピー</button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TH-03 -->
+    <article class="post-card">
+      <div class="post-meta">
+        <div class="post-id-row">
+          <span class="post-id">TH-03</span>
+          <span class="post-cat">カテゴリ⑥ 教育・価値観書換（型42改）</span>
+        </div>
+        <span class="post-stat">1行目：38字・本文5行｜書くAI×検品AIの2体分業</span>
+      </div>
+      <div class="thread-unit">
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+            <div class="t-line"></div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">1投稿目（本文・URLなし）</span>
+            </div>
+            <div class="t-body" id="th03-main">AIの手直しで消耗する人が丸投げをやめて、書く役と検品役の2体に分ける理由。
+
+・毎回ゼロからの単発指示：会話のたびに前提や禁止事項が抜けやすい
+・1体のAIだけで完結：AI自身の思い込みや数字ズレを自分で気づきにくい
+・書くAIと検品AIの2体分業：別のAIが読み取り専用で点検し公開前の見落としを止められる
+
+実務で使える品質を安定させたい人向けに、うちで標準にしている3手順をツリーに書きました↓</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th03-main">1投稿目をコピー</button></div>
+          </div>
+        </div>
+
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">2分後のコメント欄（返信）</span>
+            </div>
+            <div class="t-body" id="th03-reply">▼ 今日からできる「書くAI×検品AI」2体分業の3手順
+1. 書くAI（例：ClaudeやGemini）には「下書き作成」だけを頼む
+2. 書いたAIとは別のAIを新しく開き、作った側の意図を伏せたまま「一次データと食い違う数字や誇張がないか」だけを読み取り専用で点検させる
+3. 最後に人間が確認して公開判断を出す（チェック基準は1枚のメモにして共通で読ませる）
+
+1人の担当者に執筆と校正を同時に任せるより、最初から「作る役」と「点検役」を分けたほうが確認の抜けを防げます。
+AIの手直しを減らしたい人は、次の原稿作成で1回だけ試してみてください。</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="th03-reply">2分後コメント欄をコピー</button></div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PIN-01 フェーズ2 -->
+    <article class="post-card">
+      <div class="post-meta">
+        <div class="post-id-row">
+          <span class="post-id">PIN-01（フェーズ2固定投稿）</span>
+          <span class="post-cat">カテゴリ⑦ 早期CTA・オプチャ誘導（型47ベース）</span>
+        </div>
+        <span class="post-stat">1行目：38字・本文4行｜オプチャLP→公式LINE「40」</span>
+      </div>
+      <div class="thread-unit">
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+            <div class="t-line"></div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">1投稿目（本文・URLなし）</span>
+            </div>
+            <div class="t-body" id="pin01-main">AIをチャット相談から1段引き上げる『AI社員体制づくりまとめ』作りました。
+
+ドバイ在住・グループ年商10億の会社で、<span class="nw">Grok Bot</span>約40体やT3 Codeを実務で回している「役割分担と窓口6体ルール」の実践まとめです。
+
+動画何本もの重い教材ではなく、スマホでサッと見て自分のAI設定にすぐ使える内容にしています。
+
+受け取り手順を下のコメント欄に置いておきます↓</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="pin01-main">1投稿目をコピー</button></div>
+          </div>
+        </div>
+
+        <div class="t-node">
+          <div class="t-left">
+            <div class="t-avatar">AI</div>
+          </div>
+          <div class="t-right">
+            <div class="t-author-row">
+              <span class="t-author"><span class="nw">田中祐一</span>｜AI社員・Bot運用の実録</span>
+              <span class="t-stage-tag">2分後のコメント欄（リンク解禁・オプチャURL設置後）</span>
+            </div>
+            <div class="t-body" id="pin01-reply">▼ 受け取り手順（匿名オープンチャット経由）
+1. 下の案内ページから「<span class="nw">田中祐一</span>が運営するAIノウハウ共有オープンチャット」へ参加する（匿名ニックネームOK）
+https://tanakayuc.github.io/static-pages/tanaka-ai-openchat-lp/?from=th_pin
+2. オープンチャット内の案内にある公式LINEで、数字の「40」だけメッセージを送る
+
+リールやThreadsでは書ききれない日々のAI検証ログもオープンチャットで共有しています。合わなければいつでも退室OKです。</div>
+            <div class="copy-row"><button type="button" class="copy-btn" data-target="pin01-reply">2分後コメント欄をコピー</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="alt-box">
+        <div class="alt-label">フェーズ1用（立ち上げ初期・リンク未設置期間に固定投稿を置く場合の専用セット）</div>
+        <div class="alt-label" style="color:#475569;margin-top:8px;">1投稿目（37字・4行・URLなし）</div>
+        <div class="alt-text" id="pin01-p1-main">AIをチャット相談から1段引き上げる、このアカウントの検証テーマ3つです。
+
+ドバイ在住・グループ年商10億の会社で、<span class="nw">Grok Bot</span>約40体やT3 Codeを実務で動かしている設定と失敗ログを毎日そのまま公開します。
+
+翻訳だけのニュース紹介ではなく、自分の会社で実際に動かして確かめた記録だけを出していきます。
+
+公開していく3つのテーマを下のコメント欄にまとめました↓</div>
+        <div class="copy-row"><button type="button" class="copy-btn" data-target="pin01-p1-main">フェーズ1の1投稿目をコピー</button></div>
+        <div class="alt-label" style="color:#475569;margin-top:14px;">2分後のコメント欄（リンクなし）</div>
+        <div class="alt-text" id="pin01-p1-reply">▼ このアカウントで毎日公開していく3つの実録テーマ
+1. <span class="nw">Grok Bot</span>約40体を実務で動かして分かった役割分担・窓口6体設計・失敗ログ
+2. 支払い・予約・外部送信で「確定の1歩手前で止めて報告させる」指示ルール
+3. 単発チャットから抜け出す複数AI（<span class="nw">Grok Bot</span>・T3 Code・Claude・Gemini）の使い分け
+
+AIの使い方を今より1段引き上げたい方は、フォローして日々の検証ログを追いかけてみてください。</div>
+        <div class="copy-row"><button type="button" class="copy-btn" data-target="pin01-p1-reply">フェーズ1の2分後コメント欄をコピー</button></div>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var timers = new WeakMap();
+    function copyText(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(text, done); });
+      } else {
+        fallback(text, done);
+      }
+    }
+    function fallback(text, done) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      finally { document.body.removeChild(ta); }
+      done(ok);
+    }
+    document.querySelectorAll(".copy-btn").forEach(function (btn) {
+      var orig = btn.textContent;
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-target");
+        var el = id ? document.getElementById(id) : null;
+        if (!el) return;
+        copyText(el.textContent || "", function (ok) {
+          var prev = timers.get(btn);
+          if (prev) clearTimeout(prev);
+          btn.textContent = ok ? "コピーしました" : "コピーできませんでした";
+          timers.set(btn, setTimeout(function () {
+            btn.textContent = orig;
+            timers.delete(btn);
+          }, 1600));
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209183040067649 -->
