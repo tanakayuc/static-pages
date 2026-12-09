@@ -350,7 +350,10 @@ AIで120本の投稿と、75アカウント・1,346本の公開データを調�
 <script>
 const STORAGE_KEY = "sns02_step1_scripts_v1";
 let saved = {};
-try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { saved = {}; }
+try {
+  const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+  saved = (parsed && typeof parsed === "object" && !Array.isArray(parsed)) ? parsed : {};
+} catch(e) { saved = {}; }
 
 const cards = document.querySelectorAll(".script-card");
 function updateCounts() {
@@ -397,6 +400,7 @@ cards.forEach(card => {
   });
 });
 
+let copyTimer = null;
 document.getElementById("copyResultBtn").addEventListener("click", async () => {
   const lines = ["【sns02 STEP 1 台本承認結果】"];
   cards.forEach(c => {
@@ -408,7 +412,7 @@ document.getElementById("copyResultBtn").addEventListener("click", async () => {
   });
   const out = lines.join("\n");
   const btn = document.getElementById("copyResultBtn");
-  const orig = btn.textContent;
+  const orig = btn.dataset.origLabel || (btn.dataset.origLabel = btn.textContent);
   let copied = false;
   try {
     await navigator.clipboard.writeText(out);
@@ -425,11 +429,12 @@ document.getElementById("copyResultBtn").addEventListener("click", async () => {
     }
   }
   btn.textContent = copied ? "判定結果をコピー済" : "コピーできませんでした";
-  setTimeout(() => { btn.textContent = orig; }, 1600);
+  if (copyTimer) clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { btn.textContent = orig; }, 1600);
 });
 
 updateCounts();
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261209112203947683 -->
+<!-- 確認ページを公開 20261209112531243704 -->
