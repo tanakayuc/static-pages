@@ -5,7 +5,7 @@
 <ul>
 <li>何を：検品・審査・照合・確認の会話は、最上位ではなくClaude Sonnetで始める。書く・設計・判断の会話は今のまま。</li>
 <li>なぜ：昨日の振り返りで「上位モデルで定型作業」がClaude（Antigravity経由）で6件（重さ合計162）。例：「（会話の題は伏せ）」を opus-5-5 で実行（操作46回）。検品・確認は Claude Sonnet で足りた可能性があります。</li>
-<li>期待効果：最上位モデルの枠の消費を減らし、枠切れ（Gemini 4 Neon が1〜2日で尽きた件）を遅らせる。減ったかは3日後に件数で確かめる。</li>
+<li>期待効果：最上位モデルの枠の消費を減らし、枠切れを遅らせる。減ったかは3日後に件数で確かめる。</li>
 <li>やり方：T3 で検品・審査・照合・確認のスレッドを立てるとき、モデルをClaude Sonnetにする（会話の題に「検品」「審査」「照合」が入るもの）。</li>
 <li>取り消し方：モデルを元に戻すだけ。設定ファイルは変えない。</li>
 <li>手間：小／実行：田中さん操作</li>
@@ -14,20 +14,19 @@
 <ul>
 <li>何を：検品・審査・照合・確認の会話は、最上位ではなくGemini 4 Carbonで始める。書く・設計・判断の会話は今のまま。</li>
 <li>なぜ：昨日の振り返りで「上位モデルで定型作業」がGemini（Antigravity）で5件（重さ合計636）。例：「（会話の題は伏せ）」を Gemini 4 Neon で実行（操作337回）。検品・確認は Gemini 4 Carbon で足りた可能性があります。</li>
-<li>期待効果：最上位モデルの枠の消費を減らし、枠切れ（Gemini 4 Neon が1〜2日で尽きた件）を遅らせる。減ったかは3日後に件数で確かめる。</li>
+<li>期待効果：最上位モデルの枠の消費を減らし、枠切れを遅らせる（Gemini 4 Neon が1〜2日で尽きた件）。減ったかは3日後に件数で確かめる。</li>
 <li>やり方：T3 で検品・審査・照合・確認のスレッドを立てるとき、モデルをGemini 4 Carbonにする（会話の題に「検品」「審査」「照合」が入るもの）。</li>
 <li>取り消し方：モデルを元に戻すだけ。設定ファイルは変えない。</li>
 <li>手間：小／実行：田中さん操作</li>
 </ul>
-<h3>3. 【生産性・Gemini/Antigravity】Antigravityの長い会話を分岐で短く保つ</h3>
+<h3>3. 【節約・Claude（Antigravity経由）】Claude（Antigravity経由）の審査は3周まででやめ、2周目からは差分だけ審査させる</h3>
 <ul>
-<li>何を：Antigravityをv2.39.0に更新し、新機能の会話の分岐（フォーク）を使う。長くなった会話は結論だけ持って分岐し、続きは短い会話で進める。</li>
-<li>なぜ：Antigravity v2.39.0で「（会話の題は伏せ）」が追加された。前日の振り返りでは「（会話の題は伏せ）」が5件指摘され、実測ではGeminiが19会話で2,962操作だった。長い会話は毎回の読み込みが増えて枠を食うと考えられる（推測）。</li>
-<li>期待効果：会話1つあたりの長さが抑えられ、枠の消費が減ると見込まれる（推測。数字は出せない）。長い会話の指摘件数が減るかを翌日の振り返りで確認できる。</li>
-<li>やり方：1) Antigravityを最新（v2.39.0以上）に更新する。2) 操作が多くなった会話（目安は区切りのよい作業が1つ終わった時点）で、「ここまでの結論と残りの作業を5行でまとめて」と頼む。3) その会話から分岐するか、新しい会話にまとめだけを貼って続ける。分岐の操作場所は、サイドバーか設定検索（Settings Search）で「fork」を探す（画面の詳細は資料に無いので要確認）。</li>
-<li>取り消し方：分岐を使わず従来どおり1つの会話で続ければ元に戻る。分岐した会話は不要なら削除すればよい。更新を戻したい場合は前のバージョンを入れ直す。</li>
-<li>手間：小／実行：田中さん操作</li>
-<li>出典：<a href="https://antigravity.google/docs/changelog/">https://antigravity.google/docs/changelog/</a></li>
+<li>何を：同じ対象の審査・検品を3回以上まわさない。最初の指示に合格基準を書き、2周目からは直した所と関連箇所だけを見させる。</li>
+<li>なぜ：昨日の振り返りで「何周も審査」がClaude（Antigravity経由）で1件（重さ合計162）。例：「（会話の題は伏せ）」系の審査を5周（opus-5-5・操作計162回）。2周目からは直した所だけを下位モデルで見て、通しの審査は最後に1回にできます。</li>
+<li>期待効果：同じ対象に何本も会話を立てる分の枠が減る。</li>
+<li>やり方：審査の依頼文に「合格基準」と「前回の指摘」を入れる。合格なら次の周に進めない。</li>
+<li>取り消し方：これまで通り全体を毎回審査する（ただし売る制作物の通し審査は既存ルールのまま）。</li>
+<li>手間：中／実行：田中さん操作</li>
 </ul>
 <h2>昨日の使い方</h2>
 <ul>
@@ -39,16 +38,14 @@
 </ul>
 <h2>最新のニュース・更新情報（出典つき）</h2>
 <ul>
-<li>2026-12-09 Codex：0.175.0 <a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">https://github.com/openai/codex/releases/tag/rust-v0.175.0</a></li>
-<li>2026-12-08 Claude Code：v2.1.340 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">https://github.com/anthropics/claude-code/releases/tag/v2.1.340</a></li>
-<li>2026-12-08 Gemini/Antigravity：Release v0.73.0 <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0">https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0</a></li>
-<li>2026-12-08 T3 Code：T3 Code v0.1.15 <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.15">https://github.com/pingdotgg/t3code/releases/tag/v0.1.15</a></li>
 <li>2026-12-08 Gemini/Antigravity：v2.39.0 Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions <a href="https://antigravity.google/docs/changelog/">https://antigravity.google/docs/changelog/</a></li>
-<li>2026-12-07 Claude Code：v2.1.339 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a></li>
-<li>2026-12-07 Gemini/Antigravity：Release v0.72.1 <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1">https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1</a></li>
 </ul>
 <h2>取れなかったもの（推測では埋めていません）</h2>
 <ul>
+<li>GitHub anthropics/claude-code（HTTPError: HTTP Error 403: rate limit exceeded）</li>
+<li>GitHub openai/codex（HTTPError: HTTP Error 403: rate limit exceeded）</li>
+<li>GitHub google-gemini/gemini-cli（HTTPError: HTTP Error 403: rate limit exceeded）</li>
+<li>GitHub pingdotgg/t3code（HTTPError: HTTP Error 403: rate limit exceeded）</li>
 <li>Grok Bot・Gemini のトークンと週の残りは取得不可（記録を書く側がない／手元に残らない）</li>
 </ul></body></html>
-<!-- 確認ページを公開 20261209235341456159 -->
+<!-- 確認ページを公開 20261210000313120687 -->
