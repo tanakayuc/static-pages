@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R1決定稿 60fpsリッチ動画＆8カット対訳プレビュー｜sns02</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: #131b31;
+    --card-2: #19233f;
+    --border: #2a3963;
+    --ink: #f8fafc;
+    --sub: #cbd5e1;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #10b981;
+    --amber: #fbbf24;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.75;
+    padding: 24px 14px 64px;
+  }
+  .nw { display: inline-block; white-space: nowrap; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .hero-head {
+    background: linear-gradient(145deg, #152243, #0e162b);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 20px;
+    margin-bottom: 24px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.15);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #bae6fd;
+  }
+  .chip-gold {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: rgba(251, 191, 36, 0.45);
+    color: #fde68a;
+  }
+  h1 { font-size: 22px; font-weight: 900; line-height: 1.4; margin-bottom: 8px; }
+  @media (min-width: 640px) { h1 { font-size: 27px; } }
+  .lead { font-size: 14.5px; color: var(--sub); }
+
+  /* プレイヤー区画 */
+  .player-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 30px;
+  }
+  @media (min-width: 820px) {
+    .player-grid {
+      grid-template-columns: 340px 1fr;
+      align-items: start;
+      padding: 26px;
+    }
+  }
+  .video-box {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    background: #040711;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.5);
+  }
+  video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    background: #040711;
+  }
+  .chapter-panel h2 {
+    font-size: 17px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    color: #f8fafc;
+  }
+  .note-box {
+    font-size: 13.5px;
+    color: var(--sub);
+    background: rgba(15, 23, 42, 0.7);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .chapter-btns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 520px) {
+    .chapter-btns { grid-template-columns: repeat(2, 1fr); }
+  }
+  .ch-btn {
+    min-height: 44px;
+    text-align: left;
+    padding: 11px 14px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--card-2);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .ch-btn:hover {
+    border-color: var(--cyan);
+    background: #213058;
+  }
+  .ch-time {
+    color: var(--cyan);
+    font-weight: 900;
+    margin-right: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* スライド＋話す全文の1対1ペア表示（AGENTS.md 0.905準拠） */
+  .pair-sec-title {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 6px;
+  }
+  .pair-sec-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .cut-list {
+    display: grid;
+    gap: 22px;
+  }
+  .cut-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+  .cut-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cut-title {
+    font-size: 17px;
+    font-weight: 900;
+    color: var(--amber);
+  }
+  .cut-sec {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--cyan);
+  }
+  .cut-frame-wrap {
+    max-width: 340px;
+    margin: 0 auto 16px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #040711;
+  }
+  .cut-frame-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cut-script-box {
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--cyan);
+    border-radius: 12px;
+    padding: 15px 16px;
+  }
+  .cut-script-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .cut-script-text {
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-head">
+    <div class="chips">
+      <span class="chip chip-gold">Instagram Reels R1 原本（決定稿）</span>
+      <span class="chip">9:16 縦型（1080×1920）</span>
+      <span class="chip">60fps・8シーン図解切替・52.0秒</span>
+    </div>
+    <h1><span class="nw">Grok Bot</span> 40体で会社経営してみたらすごかった</h1>
+    <p class="lead">
+      <span class="nw">田中祐一</span>承認のR1原本（ドバイ在住・グループ年商10億・窓口6体絞り＆部下名簿配布・オープンチャット経由公式LINEキーワード「40」・好きなAIコメント質問）を、8つの専用図解シーンが切り替わる60fpsシネマ動画にしたプレビューです。
+    </p>
+  </header>
+
+  <section class="player-grid" aria-label="動画プレビュー">
+    <div class="video-box">
+      <video id="reelVideo" controls preload="metadata" playsinline poster="cut_01.jpg">
+        <source src="reel_R1_master_40bots_60fps_9x16.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="chapter-panel">
+      <h2>動画プレイヤー＆シーン頭出し（自動再生なし）</h2>
+      <div class="note-box">
+        再生ボタンを押すまで音は鳴りません（現段階はUI切替の効果音つき映像です。本人クローン音声のMP3/WAVを作成し、<code>--audio</code> と実音声尺の <code>--duration</code> を指定して書き出すことで、この8シーン映像へナレーション音声と効果音を合成した本編MP4を作成できます）。下のボタンを押すと各シーンの秒数へ移動します。
+      </div>
+      <div class="chapter-btns">
+        <button type="button" class="ch-btn" data-sec="0.2"><span class="ch-time">00:00</span>CUT 1：40体のAI社員稼働フック</button>
+        <button type="button" class="ch-btn" data-sec="3.7"><span class="ch-time">00:03</span>CUT 2：単発チャット相談との対比</button>
+        <button type="button" class="ch-btn" data-sec="7.2"><span class="ch-time">00:07</span>CUT 3：ドバイ在住・年商10億・約40体</button>
+        <button type="button" class="ch-btn" data-sec="13.3"><span class="ch-time">00:13</span>CUT 4：役職だけで抱え込みパンク</button>
+        <button type="button" class="ch-btn" data-sec="21.3"><span class="ch-time">00:21</span>CUT 5：新人の部長に名刺だけの例え</button>
+        <button type="button" class="ch-btn" data-sec="27.8"><span class="ch-time">00:27</span>CUT 6：見直し① 直接窓口を6体に絞る</button>
+        <button type="button" class="ch-btn" data-sec="35.3"><span class="ch-time">00:35</span>CUT 7：見直し② 部下名簿＋ルール配布</button>
+        <button type="button" class="ch-btn" data-sec="42.8"><span class="ch-time">00:42</span>CUT 8：オプチャ→LINE「40」＆AI質問</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="カット別画面とナレーション全文の対訳">
+    <h2 class="pair-sec-title">全8カット：画面イメージと話す全文の対照一覧</h2>
+    <p class="pair-sec-sub">各カットの区切りごとに、実際に描画される画面とその場面で話すナレーション全文を対で並べています。</p>
+
+    <div class="cut-list">
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 1｜導入フック（40体稼働モニター点灯）</span>
+          <span class="cut-sec">0.0秒 〜 3.5秒（3.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_01.jpg" alt="CUT 1 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text"><span class="nw">Grok Bot</span> 40体で会社経営してみたら、マジですごかった。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 2｜よくある壁（単発チャット相談 vs チーム運用）</span>
+          <span class="cut-sec">3.5秒 〜 7.0秒（3.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_02.jpg" alt="CUT 2 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">まだ<span class="nw">ChatGPT</span>に毎回チャットで質問して終わってる人、もったいないです。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 3｜実践環境（ドバイ在住・グループ年商10億・約40体）</span>
+          <span class="cut-sec">7.0秒 〜 13.0秒（6.0秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_03.jpg" alt="CUT 3 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">僕はドバイ在住で、グループ年商10億の会社をやりながら、<span class="nw">Grok Bot</span>のUltraプランで約40体のAI社員を実務で動かしています。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 4｜最初の失敗（役職と組織図だけで抱え込みパンク）</span>
+          <span class="cut-sec">13.0秒 〜 21.0秒（8.0秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_04.jpg" alt="CUT 4 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">ただ、最初は僕も「あなたはマーケ部長」って役職と組織図だけ渡せば勝手に動くと思ってたんです。でも、それだけじゃ部下AIに仕事を振ってくれなくて、全部自分で抱え込んでパンクしました。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 5｜日常の例え話（新人の部長に名刺だけ渡す状態）</span>
+          <span class="cut-sec">21.0秒 〜 27.5秒（6.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_05.jpg" alt="CUT 5 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">考えてみれば当たり前で、新人の部長に「今日から部長ね」って名刺だけ渡して、部下の名簿も渡し方も教えなかったら動けないですよね。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 6｜見直し①（直接話す窓口を40体→6体だけに絞る）</span>
+          <span class="cut-sec">27.5秒 〜 35.0秒（7.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_06.jpg" alt="CUT 6 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">そこで変えたのは、たった2つ。1つ目。僕が直接話す窓口は、40体じゃなくてたった6体だけに絞る。社長が全社員に直接指示を出さず、部長だけに話すのと同じです。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 7｜見直し②（部下名簿＋振り分けルールで当日から自走）</span>
+          <span class="cut-sec">35.0秒 〜 42.5秒（7.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_07.jpg" alt="CUT 7 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">2つ目。まとめ役のAIに「誰が部下なのかの名簿」と「振り分けのルール」をちゃんと渡す。これだけで、その日のうちにまとめ役AIが編集担当AIへ仕事を振り始めて、本当に組織みたいに回り始めました。</p>
+        </div>
+      </article>
+
+      <article class="cut-card">
+        <div class="cut-header">
+          <span class="cut-title">CUT 8｜特典案内＆コメント質問（オプチャ→公式LINE「40」）</span>
+          <span class="cut-sec">42.5秒 〜 52.0秒（9.5秒）</span>
+        </div>
+        <div class="cut-frame-wrap"><img src="cut_08.jpg" alt="CUT 8 画面" loading="lazy"></div>
+        <div class="cut-script-box">
+          <p class="cut-script-label">話す全文（ナレーション）</p>
+          <p class="cut-script-text">チャット止まりから1段上げたい人は、プロフィールのリンクからオープンチャットに入ってみてください。そこにある公式LINEで「40」とキーワードを送ってもらえたら、僕が実際に使っているAI体制づくりのまとめをお渡しします。ちなみに今あなたが一番よく使っているAIは何ですか？よかったらコメントで教えてください。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var vid = document.getElementById("reelVideo");
+    var btns = document.querySelectorAll(".ch-btn");
+    btns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sec = parseFloat(btn.getAttribute("data-sec") || "0");
+        if (vid && !isNaN(sec)) {
+          vid.currentTime = sec;
+          vid.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209183224929732 -->
