@@ -1,0 +1,2106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>田中祐一 SNSアカウント統合ハブ（リサーチ・Reels台本・Threads投稿案）</title>
+<style>
+  :root {
+    --bg: #070c17;
+    --surface: #0f172a;
+    --surface-2: #162138;
+    --border: rgba(148, 163, 184, 0.22);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --gold: #fbbf24;
+    --emerald: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 10% 0%, rgba(56, 189, 248, 0.14), transparent 38%),
+                radial-gradient(circle at 90% 10%, rgba(52, 211, 153, 0.12), transparent 38%),
+                var(--bg);
+    color: var(--text);
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 72px; }
+  .nowrap { white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  header.top-hero {
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(22, 33, 56, 0.92));
+    border: 1px solid var(--border); border-radius: 20px; padding: 22px 24px; margin-bottom: 18px;
+  }
+  .kicker {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    color: var(--accent); background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 999px; padding: 4px 12px; margin-bottom: 8px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(21px, 3vw, 29px); line-height: 1.35; font-weight: 800; }
+  .lead { margin: 0 0 16px; color: #cbd5e1; font-size: 14px; }
+  .acc-switcher { display: flex; flex-wrap: wrap; gap: 10px; }
+  .acc-btn {
+    display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    background: rgba(15, 23, 42, 0.85); color: #e2e8f0;
+    border: 1.5px solid var(--border); border-radius: 12px;
+    padding: 10px 16px; min-height: 46px; font-size: 14px; font-weight: 700; cursor: pointer;
+    max-width: 100%;
+  }
+  .acc-btn.active {
+    background: color-mix(in srgb, var(--acc) 18%, #0f172a);
+    border-color: var(--acc); color: #ffffff;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 45%, transparent);
+  }
+  .acc-counts {
+    font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16); color: #cbd5e1;
+  }
+
+  .acc-panel { display: none; }
+  .acc-panel.active { display: block; }
+  .acc-banner {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 20px; margin-bottom: 16px;
+  }
+  .acc-b-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .acc-key-pill { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 1px solid; }
+  .acc-handle, .acc-status { font-size: 12.5px; color: var(--muted); }
+  .acc-banner h2 { margin: 0 0 6px; font-size: 20px; }
+  .acc-tag { margin: 0; font-size: 14px; color: #cbd5e1; }
+  .rel-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .rel-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 10px; color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .rel-link:hover { text-decoration: underline; }
+
+  .sub-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .sub-tab {
+    background: var(--surface); color: #cbd5e1; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .sub-tab.active { background: rgba(56, 189, 248, 0.2); border-color: var(--accent); color: #ffffff; }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .pane-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .src-note { font-size: 12.5px; color: var(--muted); }
+  .pane-search, .m-search {
+    background: #0b1222; color: #f8fafc; border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; min-height: 44px; font-size: 13.5px; width: 100%; max-width: 300px;
+  }
+
+  .cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 820px) { .cards-grid { grid-template-columns: 1fr; } }
+  .item-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .item-card.hidden { display: none; }
+  .item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .id-pill {
+    background: rgba(56, 189, 248, 0.18); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 6px; font-size: 12px; font-weight: 800; padding: 2px 8px; white-space: nowrap;
+  }
+  .id-pill.thread { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border-color: rgba(52, 211, 153, 0.4); }
+  .meta-pill { font-size: 12px; color: var(--muted); }
+  .copy-btn {
+    margin-left: auto; background: rgba(251, 191, 36, 0.14); color: var(--gold);
+    border: 1px solid rgba(251, 191, 36, 0.4); border-radius: 8px;
+    padding: 8px 12px; min-height: 44px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .item-card h3 { margin: 0; font-size: 15.5px; line-height: 1.45; }
+  .hook-line { margin: 0; font-size: 13.5px; color: #e2e8f0; background: var(--surface-2); padding: 10px 12px; border-radius: 10px; }
+  details.full-box summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 700; padding: 6px 0; }
+  .body-pre {
+    margin: 8px 0 0; white-space: pre-wrap; word-break: break-word;
+    font-family: inherit; font-size: 13px; line-height: 1.65;
+    background: #0b1222; border: 1px solid var(--border); border-radius: 10px; padding: 12px; color: #e2e8f0;
+  }
+
+  .sub-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .sub-box h3 { margin: 0 0 10px; font-size: 16.5px; }
+  .bullet-list { margin: 0; padding-left: 20px; font-size: 13.5px; color: #e2e8f0; }
+  .bullet-list li + li { margin-top: 6px; }
+  .mini-tpl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 780px) { .mini-tpl-grid { grid-template-columns: 1fr; } }
+  .mini-tpl { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .tpl-badge { background: rgba(52, 211, 153, 0.18); color: var(--emerald); font-size: 11.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; }
+  .tpl-name { font-size: 13.5px; font-weight: 700; }
+  .tpl-sub { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+
+  .m-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .motion-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 780px) { .motion-grid { grid-template-columns: 1fr; } }
+  .motion-row { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .motion-row.hidden { display: none; }
+  .m-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .m-link { color: var(--accent); font-size: 14px; font-weight: 700; text-decoration: none; }
+  .m-link:hover { text-decoration: underline; }
+  .m-desc { font-size: 13px; color: #e2e8f0; margin-bottom: 4px; }
+  .m-app { font-size: 12.5px; color: var(--muted); }
+  footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top-hero">
+    <div class="kicker">MULTI-ACCOUNT SNS RESEARCH &amp; CONTENT HUB</div>
+    <h1><span class="nowrap">田中祐一</span> SNSアカウント統合ハブ（リサーチ・Reels台本・Threads投稿案）</h1>
+    <p class="lead">
+      アカウントごとに異なるリサーチ・Instagram Reels台本・Threads投稿案を、上のボタン1つで切り替えられます。新しい台本やリサーチを追加したらビルドスクリプト1発で最新化されます。
+    </p>
+    <div class="acc-switcher" role="navigation" aria-label="アカウント切替">
+      <button class="acc-btn active" data-acc="sns02" style="--acc:#38bdf8">AI活用（sns02）<span class="acc-counts">R:7 / T:21</span></button><button class="acc-btn" data-acc="sns01" style="--acc:#34d399">チャート分析（@yuichi_chart）<span class="acc-counts">R:3 / T:5</span></button><button class="acc-btn" data-acc="yuichi_tanaka1" style="--acc:#fbbf24">田中祐一メイン（@yuichi_tanaka1）<span class="acc-counts">R:3 / T:5</span></button>
+    </div>
+  </header>
+
+  
+          <section class="acc-panel active" id="panel-sns02" data-acc="sns02">
+            <div class="acc-banner" style="border-color:#38bdf855">
+              <div class="acc-b-top">
+                <span class="acc-key-pill" style="background:#38bdf822;color:#38bdf8;border-color:#38bdf866">sns02</span>
+                <span class="acc-handle">ID調整中</span>
+                <span class="acc-status">状態：未作成</span>
+              </div>
+              <h2>田中祐一｜AI社員・Bot運用の実録</h2>
+              <p class="acc-tag">Grok Bot・T3 Code・AI社員チーム運用の一次実録（30〜40代フリーランス・会社員・事業主向け）</p>
+              <div class="rel-links"><a class="rel-link" href="https://tanakayuc.github.io/static-pages/sns02-cinema-compare-20261209/" target="_blank" rel="noopener noreferrer">R1・R2 60fpsシネマ版 動画比較ページ ↗</a><a class="rel-link" href="https://tanakayuc.github.io/static-pages/sns02-motion-patterns-30-20261209/" target="_blank" rel="noopener noreferrer">海外バズUIモーション事例30選 単体ページ ↗</a><a class="rel-link" href="https://tanakayuc.github.io/static-pages/sns02-week1-28posts-20261208/" target="_blank" rel="noopener noreferrer">初週28本 単体確認ページ ↗</a></div>
+            </div>
+
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" data-tab="reels">Instagram Reels 台本（7本）</button>
+              <button class="sub-tab" data-tab="threads">Threads 投稿案（21本）</button>
+              <button class="sub-tab" data-tab="research">アカウント別リサーチ</button>
+            </div>
+
+            <div class="tab-pane active" data-pane="reels">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：リール案_1週間7本_優先度順_20261208.md</span>
+                <input class="pane-search" type="search" placeholder="Reels台本を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="r1 r1（優先度1位）：一次失敗実録 × ai社員チーム稼働モニター型 クラウド常駐aiのgrok botを実務に入れていた11月9日、1週間のai使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。 - 想定尺：約80秒（早めの語り口・約450字/分換算／本文599字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_a_agent_brain_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_a_agent_brain.json`
+
+### ナレーション全文（r1・改行除き599字・約80秒）
+クラウド常駐aiのgrok botを実務に入れていた11月9日、1週間のai使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。
+11時9分から20時50分まで失敗が続き、気づいたのは21時6分。
+グループ年商10億の会社で起きた実話です。
+当時、複数aiを入れたグループチャットでは全員が反応して使用量がかさみ、指示漏れも起きていました。僕は後から「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」と振り返っています。
+そこから大きく2段階、合計4つの見直しを行いました。
+まず上限・グループ運用の対策が2つです。
+1つ目は11月10日のルール導入です。返事は指名された担当だけにして、bot同士の往復は進展がなければ2回で止めます。
+2つ目は実務の指示を、作業別の専門botとの1対1チャットへ移管しました。
+次にbotが増えて誰が何の担当か把握しづらくなったため、11月28日午前に体制を見直しました。
+3つ目は僕が直接やり取りする窓口のbotを6体へ絞る方針にしたことです。
+さらに同日午後、体制図だけでは部門のまとめ役botが自分で仕事を抱え込んでいることが分かりました。
+4つ目はそのまとめ役botへ部下名簿と振り方ルールを配ること。
+12月2日時点の記録では、約40体のbotと十数個のグループを動かしています。
+
+### キャプション案（r1・フェーズ1・リンクなし）
+grok botを実務運用していた11月上旬の約10時間停止への対策2点と、11月28日のbot増加・まとめ役抱え込みへの体制見直し2点をまとめました。
+僕自身の11月14日の振り返りでも「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって」と残しています。専用botへ移管して監視グループと組み合わせるほうが生産性が高い感触が出ています。
+複数botを実務で回すときの見直しメモとして残しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R1</span>
+                  <span class="meta-pill">約80秒（早めの語り口・約450字/分換算／本文599字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_0">台本をコピー</button>
+                </div>
+                <h3>R1（優先度1位）：一次失敗実録 × AI社員チーム稼働モニター型</h3>
+                <p class="hook-line">冒頭フック：クラウド常駐AIのGrok Botを実務に入れていた11月9日、1週間のAI使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約80秒（早めの語り口・約450字/分換算／本文599字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_A_agent_brain_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_A_agent_brain.json`
+
+### ナレーション全文（R1・改行除き599字・約80秒）
+クラウド常駐AIのGrok Botを実務に入れていた11月9日、1週間のAI使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。
+11時9分から20時50分まで失敗が続き、気づいたのは21時6分。
+グループ年商10億の会社で起きた実話です。
+当時、複数AIを入れたグループチャットでは全員が反応して使用量がかさみ、指示漏れも起きていました。僕は後から「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」と振り返っています。
+そこから大きく2段階、合計4つの見直しを行いました。
+まず上限・グループ運用の対策が2つです。
+1つ目は11月10日のルール導入です。返事は指名された担当だけにして、Bot同士の往復は進展がなければ2回で止めます。
+2つ目は実務の指示を、作業別の専門Botとの1対1チャットへ移管しました。
+次にBotが増えて誰が何の担当か把握しづらくなったため、11月28日午前に体制を見直しました。
+3つ目は僕が直接やり取りする窓口のBotを6体へ絞る方針にしたことです。
+さらに同日午後、体制図だけでは部門のまとめ役Botが自分で仕事を抱え込んでいることが分かりました。
+4つ目はそのまとめ役Botへ部下名簿と振り方ルールを配ること。
+12月2日時点の記録では、約40体のBotと十数個のグループを動かしています。
+
+### キャプション案（R1・フェーズ1・リンクなし）
+Grok Botを実務運用していた11月上旬の約10時間停止への対策2点と、11月28日のBot増加・まとめ役抱え込みへの体制見直し2点をまとめました。
+僕自身の11月14日の振り返りでも「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって」と残しています。専用Botへ移管して監視グループと組み合わせるほうが生産性が高い感触が出ています。
+複数Botを実務で回すときの見直しメモとして残しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r2 r2（優先度2位）：自社データ検証 × ファネルx-ray可視化型 海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（sランク）になったのは2本だけでした。 - 想定尺：約52秒（早めの語り口・約450字/分換算／本文392字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_b_funnel_xray_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_b_funnel_xray.json`
+
+### ナレーション全文（r2・改行除き392字・約52秒）
+海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（sランク）になったのは2本だけでした。
+aiで120本の投稿と、75アカウント・1,346本の公開データを調べた実測です。
+一方で「裏技」の投稿は11本のうち8本がsランクでした。「設定」の投稿は11本中6本、「比較・格付け」の投稿は11本中4本です。
+75アカウント・1,346本のフック比較では、伸びたバズ動画192本の長さ（中央値）は45.6秒で、伸びなかった800本（58.1秒）より短い結果でした。
+またバズ動画192本の集計では、冒頭2.1秒で画面に変化があり、実演や結果の先出しはバズ側25%に対し非バズ側14%でした。
+この調査（各11本）の範囲で上位だった「裏技・設定・比較・格付け」のどれか1テーマを選び、冒頭に実画面を先に出す形から始めます。
+
+### キャプション案（r2・フェーズ1・リンクなし）
+aiで公開データ75アカウント・1,346本と国内外40アカウント・120本を整理した実測まとめです。
+海外20・国内20の120本調査では「○選」は20本中2本しかsランクに入らず、「裏技・設定・比較・格付け」が上位でした。75アカウント・1,346本のフック比較では、実演・結果先出しがバズ側25%に対し非バズ側14%でした。
+この動画自体も自作のローカルツールでコードから自動生成しました。次の動画テーマを決めるときの参考数字として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R2</span>
+                  <span class="meta-pill">約52秒（早めの語り口・約450字/分換算／本文392字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_1">台本をコピー</button>
+                </div>
+                <h3>R2（優先度2位）：自社データ検証 × ファネルX-Ray可視化型</h3>
+                <p class="hook-line">冒頭フック：海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（Sランク）になったのは2本だけでした。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約52秒（早めの語り口・約450字/分換算／本文392字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_B_funnel_xray_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_B_funnel_xray.json`
+
+### ナレーション全文（R2・改行除き392字・約52秒）
+海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（Sランク）になったのは2本だけでした。
+AIで120本の投稿と、75アカウント・1,346本の公開データを調べた実測です。
+一方で「裏技」の投稿は11本のうち8本がSランクでした。「設定」の投稿は11本中6本、「比較・格付け」の投稿は11本中4本です。
+75アカウント・1,346本のフック比較では、伸びたバズ動画192本の長さ（中央値）は45.6秒で、伸びなかった800本（58.1秒）より短い結果でした。
+またバズ動画192本の集計では、冒頭2.1秒で画面に変化があり、実演や結果の先出しはバズ側25%に対し非バズ側14%でした。
+この調査（各11本）の範囲で上位だった「裏技・設定・比較・格付け」のどれか1テーマを選び、冒頭に実画面を先に出す形から始めます。
+
+### キャプション案（R2・フェーズ1・リンクなし）
+AIで公開データ75アカウント・1,346本と国内外40アカウント・120本を整理した実測まとめです。
+海外20・国内20の120本調査では「○選」は20本中2本しかSランクに入らず、「裏技・設定・比較・格付け」が上位でした。75アカウント・1,346本のフック比較では、実演・結果先出しがバズ側25%に対し非バズ側14%でした。
+この動画自体も自作のローカルツールでコードから自動生成しました。次の動画テーマを決めるときの参考数字として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r3 r3（優先度3位）：aiに役職を与えただけでは動かなかった11/28の盲点 aiに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。 - 想定尺：約50秒（早めの語り口・約450字/分換算／本文375字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r3_delegation_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r3_delegation.json`
+
+### ナレーション全文（r3・改行除き375字・約50秒）
+aiに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。
+11月28日午後、グループ年商10億の会社でgrok botの体制図ページを用意したあとの実話です。
+当時、窓口のgrok botは「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」と説明しました。
+原因は、各まとめ役botに「自分の部下は誰で、どう呼ぶか」を渡していなかったことでした。
+そこで窓口botから各まとめ役へ、部下の名簿と3つのルールを直接渡しています。
+依頼は名簿から担当を選んで振る。自分で探したり本人に聞き返したりしない。結果はまとめ役が短く返す。
+するとマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しました。
+肩書きに続けて、部下名簿と振り方のルールまで直接渡した11月28日の記録です。
+
+### キャプション案（r3・フェーズ1・リンクなし）
+11月28日午後、体制図ページだけではまとめ役botが部下へ仕事を振らなかった実録です。
+窓口botから部下名簿と3つのルールを直接渡したところ、マーケティングのまとめ役は当日のうちに編集担当へ仕事を振って返しました。
+複数aiへ役割を持たせるときに見落としやすい設定の記録です。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R3</span>
+                  <span class="meta-pill">約50秒（早めの語り口・約450字/分換算／本文375字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_2">台本をコピー</button>
+                </div>
+                <h3>R3（優先度3位）：AIに役職を与えただけでは動かなかった11/28の盲点</h3>
+                <p class="hook-line">冒頭フック：AIに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約50秒（早めの語り口・約450字/分換算／本文375字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R3_delegation_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R3_delegation.json`
+
+### ナレーション全文（R3・改行除き375字・約50秒）
+AIに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。
+11月28日午後、グループ年商10億の会社でGrok Botの体制図ページを用意したあとの実話です。
+当時、窓口のGrok Botは「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」と説明しました。
+原因は、各まとめ役Botに「自分の部下は誰で、どう呼ぶか」を渡していなかったことでした。
+そこで窓口Botから各まとめ役へ、部下の名簿と3つのルールを直接渡しています。
+依頼は名簿から担当を選んで振る。自分で探したり本人に聞き返したりしない。結果はまとめ役が短く返す。
+するとマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しました。
+肩書きに続けて、部下名簿と振り方のルールまで直接渡した11月28日の記録です。
+
+### キャプション案（R3・フェーズ1・リンクなし）
+11月28日午後、体制図ページだけではまとめ役Botが部下へ仕事を振らなかった実録です。
+窓口Botから部下名簿と3つのルールを直接渡したところ、マーケティングのまとめ役は当日のうちに編集担当へ仕事を振って返しました。
+複数AIへ役割を持たせるときに見落としやすい設定の記録です。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r4 r4（優先度4位）：支払いと確定の1歩手前で止める承認ゲート実録 aiに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。 - 想定尺：約57秒（早めの語り口・約450字/分換算／本文428字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r4_approval_gate_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r4_approval_gate.json`
+
+### ナレーション全文（r4・改行除き428字・約57秒）
+aiに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。
+11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せたときの運用です。
+航空会社のサイトへログインして空席を調べ、座席や連絡先の入力まではbotに進めさせました。
+ただし、支払いと確定のボタンは押さず手前で止めて報告するよう何度も指示しており、11月29日の記録には次の言い回しが残っています。
+「支払いの直前まで進めてください」
+「支払いと確定のボタンは押さず、その手前で止めてください」
+実際にbotは支払い画面の直前で止まって報告を上げており、僕の了承が出てから決済へ進んだ例もあります。
+11月29日に僕がホテルを予約したあとも、プライベートbotが旅行botへ、重複予約がないか・カレンダーに入っているかの突き合わせ確認を依頼しました。
+下準備と予約後の確認はaiへ任せ、支払いと確定の手前で人間が確認する線引きの記録です。
+
+### キャプション案（r4・フェーズ1・リンクなし）
+11月28日〜12月2日に特典航空券の空席検索とホテル予約後の確認をbotへ任せたときの線引きです。
+「支払いの直前まで進めてください」「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示し、実際に手前で止まって報告が来ています。
+お金や確定操作に関わる業務をaiへ任せるときの境界線として記録しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R4</span>
+                  <span class="meta-pill">約57秒（早めの語り口・約450字/分換算／本文428字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_3">台本をコピー</button>
+                </div>
+                <h3>R4（優先度4位）：支払いと確定の1歩手前で止める承認ゲート実録</h3>
+                <p class="hook-line">冒頭フック：AIに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約57秒（早めの語り口・約450字/分換算／本文428字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R4_approval_gate_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R4_approval_gate.json`
+
+### ナレーション全文（R4・改行除き428字・約57秒）
+AIに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。
+11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せたときの運用です。
+航空会社のサイトへログインして空席を調べ、座席や連絡先の入力まではBotに進めさせました。
+ただし、支払いと確定のボタンは押さず手前で止めて報告するよう何度も指示しており、11月29日の記録には次の言い回しが残っています。
+「支払いの直前まで進めてください」
+「支払いと確定のボタンは押さず、その手前で止めてください」
+実際にBotは支払い画面の直前で止まって報告を上げており、僕の了承が出てから決済へ進んだ例もあります。
+11月29日に僕がホテルを予約したあとも、プライベートbotが旅行botへ、重複予約がないか・カレンダーに入っているかの突き合わせ確認を依頼しました。
+下準備と予約後の確認はAIへ任せ、支払いと確定の手前で人間が確認する線引きの記録です。
+
+### キャプション案（R4・フェーズ1・リンクなし）
+11月28日〜12月2日に特典航空券の空席検索とホテル予約後の確認をBotへ任せたときの線引きです。
+「支払いの直前まで進めてください」「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示し、実際に手前で止まって報告が来ています。
+お金や確定操作に関わる業務をAIへ任せるときの境界線として記録しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r5 r5（優先度5位）：クラウド常駐×手元macの2分類と別ai独立検品体制 aiツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。 - 想定尺：約53秒（早めの語り口・約450字/分換算／本文397字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r5_hybrid_ai_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r5_hybrid_ai.json`
+
+### ナレーション全文（r5・改行除き397字・約53秒）
+aiツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。
+10月21日の記録では、僕が「ai社員は claude code とか、要は md ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とgrok botへ尋ねたところから設計の移植が始まりました。
+その後、10月31日の方針（11月11日に確定）で役割を2つに分けています。
+1つ目はクラウド常駐のgrok bot。定例の見守りと日々の相談を担当します。
+2つ目は手元macのclaude codeやcodexなどの開発用ai。複数ファイルの編集や重いデータ処理を担当します。
+手順書はgithubの1か所だけに置き、クラウド側も手元側も同じ手順書を読みに行く仕組みです。
+11月28日からは、書いたaiと別のaiが読み取り専用で独立検品し、最後に僕が確認するルールを自社標準にしています。
+
+### キャプション案（r5・フェーズ1・リンクなし）
+クラウド常駐のgrok botと、手元macのt3 code・claude codeをどう使い分けているかの全体像です。
+共通の手順書をgithubに1か所だけ置き、書いたaiと別のaiが読み取り専用で独立検品してから僕が確認する流れにしています。
+複数ツールをまたぐときの整理図として置いておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R5</span>
+                  <span class="meta-pill">約53秒（早めの語り口・約450字/分換算／本文397字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_4">台本をコピー</button>
+                </div>
+                <h3>R5（優先度5位）：クラウド常駐×手元Macの2分類と別AI独立検品体制</h3>
+                <p class="hook-line">冒頭フック：AIツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約53秒（早めの語り口・約450字/分換算／本文397字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R5_hybrid_ai_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R5_hybrid_ai.json`
+
+### ナレーション全文（R5・改行除き397字・約53秒）
+AIツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。
+10月21日の記録では、僕が「AI社員は Claude Code とか、要は MD ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とGrok Botへ尋ねたところから設計の移植が始まりました。
+その後、10月31日の方針（11月11日に確定）で役割を2つに分けています。
+1つ目はクラウド常駐のGrok Bot。定例の見守りと日々の相談を担当します。
+2つ目は手元MacのClaude CodeやCodexなどの開発用AI。複数ファイルの編集や重いデータ処理を担当します。
+手順書はGitHubの1か所だけに置き、クラウド側も手元側も同じ手順書を読みに行く仕組みです。
+11月28日からは、書いたAIと別のAIが読み取り専用で独立検品し、最後に僕が確認するルールを自社標準にしています。
+
+### キャプション案（R5・フェーズ1・リンクなし）
+クラウド常駐のGrok Botと、手元MacのT3 Code・Claude Codeをどう使い分けているかの全体像です。
+共通の手順書をGitHubに1か所だけ置き、書いたAIと別のAIが読み取り専用で独立検品してから僕が確認する流れにしています。
+複数ツールをまたぐときの整理図として置いておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r6 r6（優先度6位）：grok bot公式一次データ3選と自社約40体運用の共通点 grok botの公式アカウントが公開している実務データには、複数bot運用の共通点が出ています。 - 想定尺：約49秒（早めの語り口・約450字/分換算／本文371字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r6_official_cases_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r6_official_cases.json`
+
+### ナレーション全文（r6・改行除き371字・約49秒）
+grok botの公式アカウントが公開している実務データには、複数bot運用の共通点が出ています。
+11月17日の公式発表では、経理チームで5体のbotがフルタイムの役割を担当していると公開されました。
+10月21日の公式発表では、障害対応で204件のチケットを約10分で処理し、承認は人間1人が行う形が紹介されています。
+9月9日の公式発表には、送信前に下書きを作り、人間の承認を挟んでから送る機能が出ています。
+この「役割を分ける」「承認は人間が1回挟む」という形は、うちの自社運用でも同じです。
+うちでは11月28日に経営陣・coo・マーケティング・営業・コミュニティの部門制を示し、僕が直接やり取りする窓口を6体へ絞る方針にしました。
+12月2日時点では約40体のbotを動かしており、公式事例と同じく役割分担と人間承認の2本立てで進めています。
+
+### キャプション案（r6・フェーズ1・リンクなし）
+grok bot公式アカウントの一次発表3件（経理5体・障害204件を約10分と人間1人承認・送信前下書き承認）と、自社の部門制・窓口6体方針を並べました。
+公式事例でも自社運用でも、役割分担と人間の承認をセットで組んでいる点が共通しています。
+公式データを起点にチーム設計を考えるときの整理用です。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R6</span>
+                  <span class="meta-pill">約49秒（早めの語り口・約450字/分換算／本文371字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_5">台本をコピー</button>
+                </div>
+                <h3>R6（優先度6位）：Grok Bot公式一次データ3選と自社約40体運用の共通点</h3>
+                <p class="hook-line">冒頭フック：Grok Botの公式アカウントが公開している実務データには、複数Bot運用の共通点が出ています。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約49秒（早めの語り口・約450字/分換算／本文371字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R6_official_cases_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R6_official_cases.json`
+
+### ナレーション全文（R6・改行除き371字・約49秒）
+Grok Botの公式アカウントが公開している実務データには、複数Bot運用の共通点が出ています。
+11月17日の公式発表では、経理チームで5体のBotがフルタイムの役割を担当していると公開されました。
+10月21日の公式発表では、障害対応で204件のチケットを約10分で処理し、承認は人間1人が行う形が紹介されています。
+9月9日の公式発表には、送信前に下書きを作り、人間の承認を挟んでから送る機能が出ています。
+この「役割を分ける」「承認は人間が1回挟む」という形は、うちの自社運用でも同じです。
+うちでは11月28日に経営陣・COO・マーケティング・営業・コミュニティの部門制を示し、僕が直接やり取りする窓口を6体へ絞る方針にしました。
+12月2日時点では約40体のBotを動かしており、公式事例と同じく役割分担と人間承認の2本立てで進めています。
+
+### キャプション案（R6・フェーズ1・リンクなし）
+Grok Bot公式アカウントの一次発表3件（経理5体・障害204件を約10分と人間1人承認・送信前下書き承認）と、自社の部門制・窓口6体方針を並べました。
+公式事例でも自社運用でも、役割分担と人間の承認をセットで組んでいる点が共通しています。
+公式データを起点にチーム設計を考えるときの整理用です。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r7 r7（優先度7位）：注文済みの本の配達見守り→pdf化→書き起こし5冊連携と通知3条件 注文済みの本の配達見守りからpdf化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。 - 想定尺：約41秒（早めの語り口・約450字/分換算／本文311字）
+- 映像ファイル：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r7_book_pipeline_9x16.mp4`
+- 構成json：`51_snsアカウント運用/threads/アカウント/sns02/制作物/初週リール_20261208/reel_r7_book_pipeline.json`
+
+### ナレーション全文（r7・改行除き311字・約41秒）
+注文済みの本の配達見守りからpdf化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。
+11月19日に仕組み化を指示し、11月20日に5冊で通した記録が残っています。
+定期実行のbotが注文済みの本の配達状況とpdf化の進みを見に行き、完成したpdfをmacへ渡して書き起こしまで自動でつなぐ流れです。
+僕への通知は3つの場面だけに絞りました。
+配送の状況が変わったとき。1冊の処理が終わったとき。自分では進められず止まったとき。
+この3つ以外は見守りだけ続けさせ、本の注文確定だけは毎回僕がokを出す線引きにしています。
+12月2日の朝レビューでも配達の見守りが続いており、定例の見守りと通知の絞り込みをセットにした実例です。
+
+### キャプション案（r7・フェーズ1・リンクなし）
+11月19日に指示し、翌20日に5冊で通した「本の配達見守り→pdf化→macで書き起こし」の定期実行フローです。
+通知は「配送の変化・1冊完了・止まったとき」の3場面だけに絞り、注文の確定だけは毎回僕がokを出しています。
+定例の見守りを静かに回すための設計例として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたai音声を使用しています。">
+                <div class="item-top">
+                  <span class="id-pill">R7</span>
+                  <span class="meta-pill">約41秒（早めの語り口・約450字/分換算／本文311字）</span>
+                  <button class="copy-btn" data-copy-target="sns02_r_6">台本をコピー</button>
+                </div>
+                <h3>R7（優先度7位）：注文済みの本の配達見守り→PDF化→書き起こし5冊連携と通知3条件</h3>
+                <p class="hook-line">冒頭フック：注文済みの本の配達見守りからPDF化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：約41秒（早めの語り口・約450字/分換算／本文311字）
+- 映像ファイル：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R7_book_pipeline_9x16.mp4`
+- 構成JSON：`51_SNSアカウント運用/Threads/アカウント/sns02/制作物/初週リール_20261208/reel_R7_book_pipeline.json`
+
+### ナレーション全文（R7・改行除き311字・約41秒）
+注文済みの本の配達見守りからPDF化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。
+11月19日に仕組み化を指示し、11月20日に5冊で通した記録が残っています。
+定期実行のBotが注文済みの本の配達状況とPDF化の進みを見に行き、完成したPDFをMacへ渡して書き起こしまで自動でつなぐ流れです。
+僕への通知は3つの場面だけに絞りました。
+配送の状況が変わったとき。1冊の処理が終わったとき。自分では進められず止まったとき。
+この3つ以外は見守りだけ続けさせ、本の注文確定だけは毎回僕がOKを出す線引きにしています。
+12月2日の朝レビューでも配達の見守りが続いており、定例の見守りと通知の絞り込みをセットにした実例です。
+
+### キャプション案（R7・フェーズ1・リンクなし）
+11月19日に指示し、翌20日に5冊で通した「本の配達見守り→PDF化→Macで書き起こし」の定期実行フローです。
+通知は「配送の変化・1冊完了・止まったとき」の3場面だけに絞り、注文の確定だけは毎回僕がOKを出しています。
+定例の見守りを静かに回すための設計例として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="threads">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：投稿案_1週間21本_優先度順_20261208.md</span>
+                <input class="pane-search" type="search" placeholder="Threads投稿案を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="t01 t01（優先度1位／day1 朝・42字） aiを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。 ### 1投稿目（本文）
+aiを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。
+
+グループ年商10億の会社でgrok botを増やしていくと、どのbotが何の担当かはっきりしなくなりました。
+そこで11月28日午前に組織図を部門ごとに整理し、「俺が直接話すメンバーだけをピン留めして、それ以外の人はピンの解除をしてください」と指示しました。
+窓口botからは直接話す相手を6体（営業のまとめ役ができれば7体目）と案内され、窓口を少数へ絞る方針にしています。
+
+### 2分後のコメント欄（リンクなし）
+11月28日に窓口botから案内された、僕が直接話す6体の内訳です。
+1. grok bot（窓口）
+2. 経営参謀
+3. 全体coo
+4. マーケティング担当
+5. コミュニティマネージャー
+6. プライベートbot
+（営業のまとめ役ができれば7体目という整理です）">
+                <div class="item-top">
+                  <span class="id-pill thread">T01</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_0">本文をコピー</button>
+                </div>
+                <h3>T01（優先度1位／Day1 朝・42字）</h3>
+                <p class="hook-line">AIを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+AIを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。
+
+グループ年商10億の会社でGrok Botを増やしていくと、どのBotが何の担当かはっきりしなくなりました。
+そこで11月28日午前に組織図を部門ごとに整理し、「俺が直接話すメンバーだけをピン留めして、それ以外の人はピンの解除をしてください」と指示しました。
+窓口Botからは直接話す相手を6体（営業のまとめ役ができれば7体目）と案内され、窓口を少数へ絞る方針にしています。
+
+### 2分後のコメント欄（リンクなし）
+11月28日に窓口Botから案内された、僕が直接話す6体の内訳です。
+1. Grok Bot（窓口）
+2. 経営参謀
+3. 全体COO
+4. マーケティング担当
+5. コミュニティマネージャー
+6. プライベートbot
+（営業のまとめ役ができれば7体目という整理です）</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t02 t02（優先度2位／day1 昼・40字） 複数aiをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。 ### 1投稿目（本文）
+複数aiをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。
+
+クラウド常駐aiのgrok botをグループ運用していた11月9日、週の上限へ達して定期実行が11時9分から20時50分まで約10時間止まりました。
+翌11月10日にグループのルールを次の2つに変えています。
+・返事は指名された担当だけにする
+・bot同士の往復は進展がなければ2回で止める
+
+11月14日の振り返りでも僕の本音は「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」でした。
+11月16日にも「grok botって、トークン激しいよね、なかなかに。どうすればいいんでしょうね。」と管理役bot（coo）へ相談しており、実務の指示は専門botとの1対1チャットへ移しています。
+
+### 2分後のコメント欄（リンクなし）
+この改善ルールを広げた11月10日の動きも徹底しました。
+全体管理役（coo）が、自分とgrok bot以外の24体へ周知する際、グループチャットへの一斉投稿は使わず、24体それぞれへ個別チャットで伝えています。
+「グループで返事を増やさない」というルールを、周知の方法からそのまま実行した記録です。">
+                <div class="item-top">
+                  <span class="id-pill thread">T02</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_1">本文をコピー</button>
+                </div>
+                <h3>T02（優先度2位／Day1 昼・40字）</h3>
+                <p class="hook-line">複数AIをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+複数AIをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。
+
+クラウド常駐AIのGrok Botをグループ運用していた11月9日、週の上限へ達して定期実行が11時9分から20時50分まで約10時間止まりました。
+翌11月10日にグループのルールを次の2つに変えています。
+・返事は指名された担当だけにする
+・Bot同士の往復は進展がなければ2回で止める
+
+11月14日の振り返りでも僕の本音は「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」でした。
+11月16日にも「Grok botって、トークン激しいよね、なかなかに。どうすればいいんでしょうね。」と管理役Bot（COO）へ相談しており、実務の指示は専門Botとの1対1チャットへ移しています。
+
+### 2分後のコメント欄（リンクなし）
+この改善ルールを広げた11月10日の動きも徹底しました。
+全体管理役（COO）が、自分とGrok Bot以外の24体へ周知する際、グループチャットへの一斉投稿は使わず、24体それぞれへ個別チャットで伝えています。
+「グループで返事を増やさない」というルールを、周知の方法からそのまま実行した記録です。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t03 t03（優先度3位／day1 夜・40字） クラウド常駐aiと手元パソコンaiの使い分けは、動かす場所を2つに分けています。 ### 1投稿目（本文）
+クラウド常駐aiと手元パソコンaiの使い分けは、動かす場所を2つに分けています。
+
+10月21日の記録では、僕は「ai社員は claude code とか、要は md ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とgrok botへ尋ね、設計を移す話が始まりました。
+その後の10月31日の方針（11月11日に確定）で、うちではaiを動かす場所を2つに分けています。
+
+・クラウド常駐（grok bot）：定例の見守りと日々の相談
+・手元mac（t3 codeやclaude codeなどの開発用ai）：複数ファイルの編集と重いデータ処理
+
+どちらもgithubに1か所だけ置いた手順書を、全aiが共通で読みに行く仕組みにしています。
+
+### 2分後のコメント欄（リンクなし）
+正本の手順書・ナレッジ・チェック基準はgithubに1か所だけ置き、grok bot・claude code・t3 code・codexなど複数のaiツールが同じ正本を参照する仕組みにしています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T03</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_2">本文をコピー</button>
+                </div>
+                <h3>T03（優先度3位／Day1 夜・40字）</h3>
+                <p class="hook-line">クラウド常駐AIと手元パソコンAIの使い分けは、動かす場所を2つに分けています。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+クラウド常駐AIと手元パソコンAIの使い分けは、動かす場所を2つに分けています。
+
+10月21日の記録では、僕は「AI社員は Claude Code とか、要は MD ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とGrok Botへ尋ね、設計を移す話が始まりました。
+その後の10月31日の方針（11月11日に確定）で、うちではAIを動かす場所を2つに分けています。
+
+・クラウド常駐（Grok Bot）：定例の見守りと日々の相談
+・手元Mac（T3 CodeやClaude Codeなどの開発用AI）：複数ファイルの編集と重いデータ処理
+
+どちらもGitHubに1か所だけ置いた手順書を、全AIが共通で読みに行く仕組みにしています。
+
+### 2分後のコメント欄（リンクなし）
+正本の手順書・ナレッジ・チェック基準はGitHubに1か所だけ置き、Grok Bot・Claude Code・T3 Code・Codexなど複数のAIツールが同じ正本を参照する仕組みにしています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t04 t04（優先度4位／day2 朝・40字） aiに予約や支払いを任せるのが怖い人へ。僕は確定の1歩手前で止めて報告させます。 ### 1投稿目（本文）
+aiに予約や支払いを任せるのが怖い人へ。僕は確定の1歩手前で止めて報告させます。
+
+11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せました。
+ログインして家族が同じ便・同じクラスで乗れる空席を調べ、座席や連絡先の入力まではbotに進めています。
+ただし「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示しました。
+
+実際に支払い直前で止まって報告が来ており、僕の了承のあとに決済へ進んだ例もあります。
+
+### 2分後のコメント欄（リンクなし）
+ログに残っている別の確認指示と、bot側の報告例です。
+・指示：決済の前に金額や座席が違っていたら止める
+・指示：二重に請求されないかを画面とメールで確かめる
+・botからの報告：「カードは入れていないので、まだ何も払っていません」
+
+お金が動く場面ほど、止める場所を文章で明示しておくと境界線がはっきりします。">
+                <div class="item-top">
+                  <span class="id-pill thread">T04</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_3">本文をコピー</button>
+                </div>
+                <h3>T04（優先度4位／Day2 朝・40字）</h3>
+                <p class="hook-line">AIに予約や支払いを任せるのが怖い人へ。僕は確定の1歩手前で止めて報告させます。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+AIに予約や支払いを任せるのが怖い人へ。僕は確定の1歩手前で止めて報告させます。
+
+11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せました。
+ログインして家族が同じ便・同じクラスで乗れる空席を調べ、座席や連絡先の入力まではBotに進めています。
+ただし「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示しました。
+
+実際に支払い直前で止まって報告が来ており、僕の了承のあとに決済へ進んだ例もあります。
+
+### 2分後のコメント欄（リンクなし）
+ログに残っている別の確認指示と、Bot側の報告例です。
+・指示：決済の前に金額や座席が違っていたら止める
+・指示：二重に請求されないかを画面とメールで確かめる
+・Botからの報告：「カードは入れていないので、まだ何も払っていません」
+
+お金が動く場面ほど、止める場所を文章で明示しておくと境界線がはっきりします。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t05 t05（優先度5位／day2 昼・41字） snsの投稿120本を調べた実測で、「○選」まとめが伸びたのは20本中2本でした。 ### 1投稿目（本文）
+snsの投稿120本を調べた実測で、「○選」まとめが伸びたのは20本中2本でした。
+
+海外20・国内20の計40アカウントについて、各3本ずつ計120本の公開投稿をaiで整理した調査の結果です。
+再生数がフォロワーの5倍以上になったsランクの割合を型別に並べると、はっきり差が出ました。
+
+・裏技：11本中8本がsランク
+・設定：11本中6本がsランク
+・比較・格付け：11本中4本がsランク
+・○選：20本中2本だけ
+
+本数が多い型と、反応が伸びやすい型は一致しないという実測記録です。
+
+### 2分後のコメント欄（リンクなし）
+このアカウントの初週投稿でも、単なる「おすすめ○選」は避けています。
+代わりに、実際の失敗ログ・設定ルール・2分類の比較を1投稿1テーマで出す方針に揃えました。">
+                <div class="item-top">
+                  <span class="id-pill thread">T05</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_4">本文をコピー</button>
+                </div>
+                <h3>T05（優先度5位／Day2 昼・41字）</h3>
+                <p class="hook-line">SNSの投稿120本を調べた実測で、「○選」まとめが伸びたのは20本中2本でした。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+SNSの投稿120本を調べた実測で、「○選」まとめが伸びたのは20本中2本でした。
+
+海外20・国内20の計40アカウントについて、各3本ずつ計120本の公開投稿をAIで整理した調査の結果です。
+再生数がフォロワーの5倍以上になったSランクの割合を型別に並べると、はっきり差が出ました。
+
+・裏技：11本中8本がSランク
+・設定：11本中6本がSランク
+・比較・格付け：11本中4本がSランク
+・○選：20本中2本だけ
+
+本数が多い型と、反応が伸びやすい型は一致しないという実測記録です。
+
+### 2分後のコメント欄（リンクなし）
+このアカウントの初週投稿でも、単なる「おすすめ○選」は避けています。
+代わりに、実際の失敗ログ・設定ルール・2分類の比較を1投稿1テーマで出す方針に揃えました。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t06 t06（優先度6位／day2 夜・41字） aiに組織図だけ渡しても部下へ振りません。11月28日に配った名簿と3ルールです。 ### 1投稿目（本文）
+aiに組織図だけ渡しても部下へ振りません。11月28日に配った名簿と3ルールです。
+
+グループ年商10億の会社で部門ごとの体制図ページを作った日、窓口のgrok botからこう報告がありました。
+「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」
+
+原因は「自分の部下は誰で、どう呼ぶか」を各まとめ役botへ渡していなかったことでした。
+この11月28日の事例では、体制図ページだけではまとめ役botが自分で仕事を抱え込んでいました。
+
+### 2分後のコメント欄（リンクなし）
+11月28日午後に窓口botから各まとめ役へ直接渡した3ルールです。
+1. 依頼は部下名簿から担当を選んで振る
+2. 自分で探したり本人に聞き返したりしない
+3. 結果はまとめ役が短く返す
+
+少なくともマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T06</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_5">本文をコピー</button>
+                </div>
+                <h3>T06（優先度6位／Day2 夜・41字）</h3>
+                <p class="hook-line">AIに組織図だけ渡しても部下へ振りません。11月28日に配った名簿と3ルールです。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+AIに組織図だけ渡しても部下へ振りません。11月28日に配った名簿と3ルールです。
+
+グループ年商10億の会社で部門ごとの体制図ページを作った日、窓口のGrok Botからこう報告がありました。
+「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」
+
+原因は「自分の部下は誰で、どう呼ぶか」を各まとめ役Botへ渡していなかったことでした。
+この11月28日の事例では、体制図ページだけではまとめ役Botが自分で仕事を抱え込んでいました。
+
+### 2分後のコメント欄（リンクなし）
+11月28日午後に窓口Botから各まとめ役へ直接渡した3ルールです。
+1. 依頼は部下名簿から担当を選んで振る
+2. 自分で探したり本人に聞き返したりしない
+3. 結果はまとめ役が短く返す
+
+少なくともマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t07 t07（優先度7位／day3 朝・42字） 障害対応204件を約10分で処理した公式事例でも、最後の承認は人間1人が担当します。 ### 1投稿目（本文）
+障害対応204件を約10分で処理した公式事例でも、最後の承認は人間1人が担当します。
+
+grok bot公式アカウント（`@bot`）が10月21日に公開した一次データです。
+大量のチケット処理をbotが高速にさばく裏側で、承認の役目は人間1人が持つ形が紹介されています。
+
+下準備と処理はbot、承認は人間という分業です。
+うちでも支払い・確定・公開の直前は人間が確認するルールを置いています。
+
+### 2分後のコメント欄（リンクなし）
+grok bot公式（`@bot`）の発表では、大量の処理をbotが担当しつつ最終承認を人間1人へ集約しています。
+スピードを上げたい業務ほど、承認役を1人に決めておく考え方が実務に活きます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T07</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_6">本文をコピー</button>
+                </div>
+                <h3>T07（優先度7位／Day3 朝・42字）</h3>
+                <p class="hook-line">障害対応204件を約10分で処理した公式事例でも、最後の承認は人間1人が担当します。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+障害対応204件を約10分で処理した公式事例でも、最後の承認は人間1人が担当します。
+
+Grok Bot公式アカウント（`@bot`）が10月21日に公開した一次データです。
+大量のチケット処理をBotが高速にさばく裏側で、承認の役目は人間1人が持つ形が紹介されています。
+
+下準備と処理はBot、承認は人間という分業です。
+うちでも支払い・確定・公開の直前は人間が確認するルールを置いています。
+
+### 2分後のコメント欄（リンクなし）
+Grok Bot公式（`@bot`）の発表では、大量の処理をBotが担当しつつ最終承認を人間1人へ集約しています。
+スピードを上げたい業務ほど、承認役を1人に決めておく考え方が実務に活きます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t08 t08（優先度8位／day3 昼・41字） 注文済みの本5冊の配達見守りから書き起こしまで自動化し、通知は3場面へ絞りました。 ### 1投稿目（本文）
+注文済みの本5冊の配達見守りから書き起こしまで自動化し、通知は3場面へ絞りました。
+
+11月19日に仕組み化を指示し、翌11月20日に5冊で通した記録があります。
+定期実行のbotが配達状況とpdf化の進みを見に行き、完成したpdfをmac側へ渡して書き起こしまで自動でつなぎます。
+
+通知は「配送の変化」「1冊が終わったとき」「自分では進められず止まったとき」の3場面だけに限定しました。
+本の注文確定だけは毎回僕がokを出す線引きにしており、12月2日の朝レビューでも配達の見守りが続いています。
+
+### 2分後のコメント欄（リンクなし）
+定期実行を組むときに大事なのは「いつ通知させるか」を先に決めることです。
+正常な途中の経過まで毎回送らせず、変化・完了・停止の3つだけに絞る設計にしました。">
+                <div class="item-top">
+                  <span class="id-pill thread">T08</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_7">本文をコピー</button>
+                </div>
+                <h3>T08（優先度8位／Day3 昼・41字）</h3>
+                <p class="hook-line">注文済みの本5冊の配達見守りから書き起こしまで自動化し、通知は3場面へ絞りました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+注文済みの本5冊の配達見守りから書き起こしまで自動化し、通知は3場面へ絞りました。
+
+11月19日に仕組み化を指示し、翌11月20日に5冊で通した記録があります。
+定期実行のBotが配達状況とPDF化の進みを見に行き、完成したPDFをMac側へ渡して書き起こしまで自動でつなぎます。
+
+通知は「配送の変化」「1冊が終わったとき」「自分では進められず止まったとき」の3場面だけに限定しました。
+本の注文確定だけは毎回僕がOKを出す線引きにしており、12月2日の朝レビューでも配達の見守りが続いています。
+
+### 2分後のコメント欄（リンクなし）
+定期実行を組むときに大事なのは「いつ通知させるか」を先に決めることです。
+正常な途中の経過まで毎回送らせず、変化・完了・停止の3つだけに絞る設計にしました。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t09 t09（優先度9位／day3 夜・41字） グループ22件を11月15日に整理し、1案件の責任者は専門bot1体へ寄せました。 ### 1投稿目（本文）
+グループ22件を11月15日に整理し、1案件の責任者は専門bot1体へ寄せました。
+
+11月10日の記録では、タスク管理グループに仕事を寄せた結果、窓口botが全体管理役（coo）へ「祐一さんが『タスクが多すぎてわからなくなる』と言っています」と伝えていました。
+そこで同日から11月15日にかけて、グループの役割を見直しています。
+
+・1つの案件の責任者は1体の専門botだけ
+・指示はそのbotとの個別チャットで出す
+・グループは数字を見て次の手を考える仕事だけに残す
+
+11月15日朝の整理では、グループ22件のうち止める候補20件・残す候補2件と分類されました。
+
+### 2分後のコメント欄（リンクなし）
+11月14日の僕の振り返り原文です。
+「今は専用botに移管して、監視グループと横串でチェックしていくっていうやつのほうが、今のところ生産性が高い感じがするんですよね。」
+なお、22件のうち実際にすべて停止したかや削減トークン量の公式比較は未確認のまま記録しています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T09</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_8">本文をコピー</button>
+                </div>
+                <h3>T09（優先度9位／Day3 夜・41字）</h3>
+                <p class="hook-line">グループ22件を11月15日に整理し、1案件の責任者は専門Bot1体へ寄せました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+グループ22件を11月15日に整理し、1案件の責任者は専門Bot1体へ寄せました。
+
+11月10日の記録では、タスク管理グループに仕事を寄せた結果、窓口Botが全体管理役（COO）へ「祐一さんが『タスクが多すぎてわからなくなる』と言っています」と伝えていました。
+そこで同日から11月15日にかけて、グループの役割を見直しています。
+
+・1つの案件の責任者は1体の専門Botだけ
+・指示はそのBotとの個別チャットで出す
+・グループは数字を見て次の手を考える仕事だけに残す
+
+11月15日朝の整理では、グループ22件のうち止める候補20件・残す候補2件と分類されました。
+
+### 2分後のコメント欄（リンクなし）
+11月14日の僕の振り返り原文です。
+「今は専用botに移管して、監視グループと横串でチェックしていくっていうやつのほうが、今のところ生産性が高い感じがするんですよね。」
+なお、22件のうち実際にすべて停止したかや削減トークン量の公式比較は未確認のまま記録しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t10 t10（優先度10位／day4 朝・39字） 11月29日に僕がホテルを予約したあと、重複確認を旅行botへ1回頼みました。 ### 1投稿目（本文）
+11月29日に僕がホテルを予約したあと、重複確認を旅行botへ1回頼みました。
+
+aiに予約作業そのものを全部丸投げする使い方ばかりではありません。
+このときは僕自身がホテルを予約したあと、プライベートbotから旅行botへ次の3点の突き合わせを依頼しました。
+
+・同じ日・同じ区間で重なっている予約がないか
+・旅程がつながっているか
+・カレンダーに入っているか
+
+人間が手配したあとの「確認役」としてbotを置く使い方の実例です。
+
+### 2分後のコメント欄（リンクなし）
+同じ11月29日〜12月2日には、ホテル候補をポイント宿泊と通常予約サイトの両方で比較させたり、ポイント移行の計算だけ報告させて手続き自体は僕がやったりしています。
+「比較と計算と確認はbot、実行ボタンは人間」に分けて生活の実務で使っています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T10</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_9">本文をコピー</button>
+                </div>
+                <h3>T10（優先度10位／Day4 朝・39字）</h3>
+                <p class="hook-line">11月29日に僕がホテルを予約したあと、重複確認を旅行Botへ1回頼みました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+11月29日に僕がホテルを予約したあと、重複確認を旅行Botへ1回頼みました。
+
+AIに予約作業そのものを全部丸投げする使い方ばかりではありません。
+このときは僕自身がホテルを予約したあと、プライベートbotから旅行botへ次の3点の突き合わせを依頼しました。
+
+・同じ日・同じ区間で重なっている予約がないか
+・旅程がつながっているか
+・カレンダーに入っているか
+
+人間が手配したあとの「確認役」としてBotを置く使い方の実例です。
+
+### 2分後のコメント欄（リンクなし）
+同じ11月29日〜12月2日には、ホテル候補をポイント宿泊と通常予約サイトの両方で比較させたり、ポイント移行の計算だけ報告させて手続き自体は僕がやったりしています。
+「比較と計算と確認はBot、実行ボタンは人間」に分けて生活の実務で使っています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t11 t11（優先度11位／day4 昼・41字） 公式は経理チームへ5体のbotを配置。うちでも11月28日に5部門制を示しました。 ### 1投稿目（本文）
+公式は経理チームへ5体のbotを配置。うちでも11月28日に5部門制を示しました。
+
+grok bot公式アカウント（`@bot`）の11月17日発表では、経理チームで5体のbotがフルタイムの役割を担当しています。
+うちでも11月28日に、会社の役割に合わせて次の5部門の形を示しました。
+
+・経営陣：法務や経理
+・全体管理（coo）：各kpiの管理
+・マーケティング：コンテンツ・sns・リサーチなど
+・営業：セールス分析やマニュアル作り
+・コミュニティ：会員サイトの管理（システム担当と連動）
+
+人間の会社と同じように部門で分ける設計です。
+
+### 2分後のコメント欄（リンクなし）
+11月28日9時2分の僕の記録では「うちの会社だと、やっぱりセールスは必要だし、コミュニティマネージャーみたいな人が会員サイトの管理をシステム担当と連動しながらやっていく方がいいと思っています。」と話しています。
+自社の実務の並びに合わせて、部門の箱を先に作りました。">
+                <div class="item-top">
+                  <span class="id-pill thread">T11</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_10">本文をコピー</button>
+                </div>
+                <h3>T11（優先度11位／Day4 昼・41字）</h3>
+                <p class="hook-line">公式は経理チームへ5体のBotを配置。うちでも11月28日に5部門制を示しました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+公式は経理チームへ5体のBotを配置。うちでも11月28日に5部門制を示しました。
+
+Grok Bot公式アカウント（`@bot`）の11月17日発表では、経理チームで5体のBotがフルタイムの役割を担当しています。
+うちでも11月28日に、会社の役割に合わせて次の5部門の形を示しました。
+
+・経営陣：法務や経理
+・全体管理（COO）：各KPIの管理
+・マーケティング：コンテンツ・SNS・リサーチなど
+・営業：セールス分析やマニュアル作り
+・コミュニティ：会員サイトの管理（システム担当と連動）
+
+人間の会社と同じように部門で分ける設計です。
+
+### 2分後のコメント欄（リンクなし）
+11月28日9時2分の僕の記録では「うちの会社だと、やっぱりセールスは必要だし、コミュニティマネージャーみたいな人が会員サイトの管理をシステム担当と連動しながらやっていく方がいいと思っています。」と話しています。
+自社の実務の並びに合わせて、部門の箱を先に作りました。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t12 t12（優先度12位／day4 夜・42字） sns75アカウント・1,346本を調べると、伸びた動画の中央値は45.6秒でした。 ### 1投稿目（本文）
+sns75アカウント・1,346本を調べると、伸びた動画の中央値は45.6秒でした。
+
+感覚だけで動画を作らず、aiを使って公開データ75アカウント・1,346本（バズ192本 vs 非バズ800本）を整理した自社調査の実測です。
+
+・動画の長さ（中央値）：バズ45.6秒 vs 非バズ58.1秒
+・10秒あたりのカット数：バズ2.73回 vs 非バズ1.65回
+・実演・結果の先出し：バズ25% vs 非バズ14%
+・保存の呼びかけ：バズ31% vs 非バズ22%
+
+伸びた動画は、短くテンポが速い傾向が数字で出ています。
+
+### 2分後のコメント欄（リンクなし）
+バズ動画192本側の集計値としては、冒頭2.1秒で画面に変化がある点も挙がっています。
+こうした公開データの並列整理を短時間で済ませられるのも、aiを実務へ入れる大きなメリットの1つです。">
+                <div class="item-top">
+                  <span class="id-pill thread">T12</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_11">本文をコピー</button>
+                </div>
+                <h3>T12（優先度12位／Day4 夜・42字）</h3>
+                <p class="hook-line">SNS75アカウント・1,346本を調べると、伸びた動画の中央値は45.6秒でした。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+SNS75アカウント・1,346本を調べると、伸びた動画の中央値は45.6秒でした。
+
+感覚だけで動画を作らず、AIを使って公開データ75アカウント・1,346本（バズ192本 vs 非バズ800本）を整理した自社調査の実測です。
+
+・動画の長さ（中央値）：バズ45.6秒 vs 非バズ58.1秒
+・10秒あたりのカット数：バズ2.73回 vs 非バズ1.65回
+・実演・結果の先出し：バズ25% vs 非バズ14%
+・保存の呼びかけ：バズ31% vs 非バズ22%
+
+伸びた動画は、短くテンポが速い傾向が数字で出ています。
+
+### 2分後のコメント欄（リンクなし）
+バズ動画192本側の集計値としては、冒頭2.1秒で画面に変化がある点も挙がっています。
+こうした公開データの並列整理を短時間で済ませられるのも、AIを実務へ入れる大きなメリットの1つです。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t13 t13（優先度13位／day5 朝・43字） 管理役のai1体へ仕事を集めた11月1日、抜け漏れが続いて監査役グループを作りました。 ### 1投稿目（本文）
+管理役のai1体へ仕事を集めた11月1日、抜け漏れが続いて監査役グループを作りました。
+
+11月1日のチャット記録で、僕は全体管理役bot（coo）へこう伝えています。
+「cooが受け持った作業を全部、監査役が正しく一回チェックしてから俺に流すような仕組みにしよう。そうじゃないとcooの漏れが多すぎる。今日一日だけでも相当漏れてるよ。」
+
+翌2日にも「すでに仕様が漏れまくってる気はするんだけどさ。」と指摘し、11月4日にはcooへの直接依頼を止めました。
+最終的に11月8日、cooは「全体の監視と推奨」、実行は専門家ボットごとという役割分担へ切り替えています。
+
+### 2分後のコメント欄（リンクなし）
+11月8日に全体周知を頼んだときの僕の発言原文です。
+「全体を監視して推奨するというのは必要」「cooの役割がこれね。あとは全部のボットを専門家ボットごとに指示していくっていう感じ」
+管理役と実行役を同じ1体へ抱え込ませない形へ切り替えました。">
+                <div class="item-top">
+                  <span class="id-pill thread">T13</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_12">本文をコピー</button>
+                </div>
+                <h3>T13（優先度13位／Day5 朝・43字）</h3>
+                <p class="hook-line">管理役のAI1体へ仕事を集めた11月1日、抜け漏れが続いて監査役グループを作りました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+管理役のAI1体へ仕事を集めた11月1日、抜け漏れが続いて監査役グループを作りました。
+
+11月1日のチャット記録で、僕は全体管理役Bot（COO）へこう伝えています。
+「COOが受け持った作業を全部、監査役が正しく一回チェックしてから俺に流すような仕組みにしよう。そうじゃないとCOOの漏れが多すぎる。今日一日だけでも相当漏れてるよ。」
+
+翌2日にも「すでに仕様が漏れまくってる気はするんだけどさ。」と指摘し、11月4日にはCOOへの直接依頼を止めました。
+最終的に11月8日、COOは「全体の監視と推奨」、実行は専門家ボットごとという役割分担へ切り替えています。
+
+### 2分後のコメント欄（リンクなし）
+11月8日に全体周知を頼んだときの僕の発言原文です。
+「全体を監視して推奨するというのは必要」「COOの役割がこれね。あとは全部のボットを専門家ボットごとに指示していくっていう感じ」
+管理役と実行役を同じ1体へ抱え込ませない形へ切り替えました。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t14 t14（優先度14位／day5 昼・40字） 1つのaiに書かせてそのまま出さないため、うちは2つのaiで独立検品しています。 ### 1投稿目（本文）
+1つのaiに書かせてそのまま出さないため、うちは2つのaiで独立検品しています。
+
+11月28日に決定し、継続運用している自社標準のルールです。
+1つのaiに文章や設計を書かせてそのまま出さず、claudeが書いたらgemini、geminiが書いたらclaudeが読み取り専用・独立で検品します。
+
+そのうえで、最後に僕が確認する流れを組み込んでいます。
+
+### 2分後のコメント欄（リンクなし）
+なお、この独立検品によって誤りが何%減ったかなどの定量効果は別途計測対象としており、現時点では数字を盛らずにそのまま記録しています。
+まずは書いたaiと別のaiを必ず1回通す仕組みを標準に置きました。">
+                <div class="item-top">
+                  <span class="id-pill thread">T14</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_13">本文をコピー</button>
+                </div>
+                <h3>T14（優先度14位／Day5 昼・40字）</h3>
+                <p class="hook-line">1つのAIに書かせてそのまま出さないため、うちは2つのAIで独立検品しています。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+1つのAIに書かせてそのまま出さないため、うちは2つのAIで独立検品しています。
+
+11月28日に決定し、継続運用している自社標準のルールです。
+1つのAIに文章や設計を書かせてそのまま出さず、Claudeが書いたらGemini、Geminiが書いたらClaudeが読み取り専用・独立で検品します。
+
+そのうえで、最後に僕が確認する流れを組み込んでいます。
+
+### 2分後のコメント欄（リンクなし）
+なお、この独立検品によって誤りが何%減ったかなどの定量効果は別途計測対象としており、現時点では数字を盛らずにそのまま記録しています。
+まずは書いたAIと別のAIを必ず1回通す仕組みを標準に置きました。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t15 t15（優先度15位／day5 夜・41字） カードの解約手続き自体は僕がやり、解約後の台帳更新と整理だけをbotへ任せました。 ### 1投稿目（本文）
+カードの解約手続き自体は僕がやり、解約後の台帳更新と整理だけをbotへ任せました。
+
+12月2日のプライベートbotとのやり取りの記録です。
+僕が「ok、解約しました。」と知らせたあと、プライベートbotが台帳を直し、支払い先の付け替えが要る定期の支払いを一覧にする動きを取りました。
+
+ポイントの失効について僕が質問した際も、botが台帳を確認して返答しています。
+人間が解約手続きをしたあとの「あと始末と台帳管理」をbotへ任せた実例です。
+
+### 2分後のコメント欄（リンクなし）
+解約手続き自体は僕が行い、その後の台帳更新と定期支払い一覧の整理だけをbotへ渡す線引きにしています。
+手続きの代行ではなく「終わらせたあとの整理役」としてbotを使った12月2日の記録です。">
+                <div class="item-top">
+                  <span class="id-pill thread">T15</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_14">本文をコピー</button>
+                </div>
+                <h3>T15（優先度15位／Day5 夜・41字）</h3>
+                <p class="hook-line">カードの解約手続き自体は僕がやり、解約後の台帳更新と整理だけをBotへ任せました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+カードの解約手続き自体は僕がやり、解約後の台帳更新と整理だけをBotへ任せました。
+
+12月2日のプライベートbotとのやり取りの記録です。
+僕が「OK、解約しました。」と知らせたあと、プライベートbotが台帳を直し、支払い先の付け替えが要る定期の支払いを一覧にする動きを取りました。
+
+ポイントの失効について僕が質問した際も、Botが台帳を確認して返答しています。
+人間が解約手続きをしたあとの「あと始末と台帳管理」をBotへ任せた実例です。
+
+### 2分後のコメント欄（リンクなし）
+解約手続き自体は僕が行い、その後の台帳更新と定期支払い一覧の整理だけをBotへ渡す線引きにしています。
+手続きの代行ではなく「終わらせたあとの整理役」としてBotを使った12月2日の記録です。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t16 t16（優先度16位／day6 朝・40字） 11月3日の使用量を集計すると、全体管理役cooが全体の58%を占めていました。 ### 1投稿目（本文）
+11月3日の使用量を集計すると、全体管理役cooが全体の58%を占めていました。
+
+11月3日13時5分の記録では、週間の上限のうち42.3%（うちgrok bot分41.9%）を使用していました。
+いちばん多かった全体管理役（coo）は全体の58%を占め、そのほとんど（記録上の表記は53%）が定期業務（ルーティン）ではなく、会話・グループチャットへの返事・bot同士のやり取りでした。
+
+当時の改善案の1番目に挙がったのが「グループチャットで返事を減らす」でした。
+
+### 2分後のコメント欄（リンクなし）
+その後の使用量レビュー記録です。
+・11月7日単日：直近7日間の27%を消費（11月8日は16%、11月9日は4%）
+・11月25日朝レビュー：最上位ultraプランの週間枠32.6%を使用
+使用量を定期レビューで追いかけることで、どこで枠を消費しているかを把握しています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T16</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_15">本文をコピー</button>
+                </div>
+                <h3>T16（優先度16位／Day6 朝・40字）</h3>
+                <p class="hook-line">11月3日の使用量を集計すると、全体管理役COOが全体の58%を占めていました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+11月3日の使用量を集計すると、全体管理役COOが全体の58%を占めていました。
+
+11月3日13時5分の記録では、週間の上限のうち42.3%（うちGrok Bot分41.9%）を使用していました。
+いちばん多かった全体管理役（COO）は全体の58%を占め、そのほとんど（記録上の表記は53%）が定期業務（ルーティン）ではなく、会話・グループチャットへの返事・Bot同士のやり取りでした。
+
+当時の改善案の1番目に挙がったのが「グループチャットで返事を減らす」でした。
+
+### 2分後のコメント欄（リンクなし）
+その後の使用量レビュー記録です。
+・11月7日単日：直近7日間の27%を消費（11月8日は16%、11月9日は4%）
+・11月25日朝レビュー：最上位Ultraプランの週間枠32.6%を使用
+使用量を定期レビューで追いかけることで、どこで枠を消費しているかを把握しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t17 t17（優先度17位／day6 昼・45字） 顔出し撮影なしで動くui動画を出すため、12月8日にコードから自動生成ツールを組みました。 ### 1投稿目（本文）
+顔出し撮影なしで動くui動画を出すため、12月8日にコードから自動生成ツールを組みました。
+
+海外で伸びている4:5・9:16のuiモーション動画を参考にし、html・svg・playwright・ffmpegを使って手元macで完結するローカルツールを自作しています。
+jsonファイルに確認済みの実測データを入れるだけで、9:16（instagramリール向け）も4:5（x・フィード向け）も同じデータから書き出せます。
+
+動画書き出し時に静止フレームの一覧画像も同時に出力し、音を鳴らさず文字崩れを検品する流れにしています。
+
+### 2分後のコメント欄（リンクなし）
+このアカウントの動画本編は顔出しをせず、自作のuiモーション動画と実画面に、僕自身の声をもとにしたai音声（ai音声明示つき）を組み合わせて運用する方針です。
+なおyoutubeはai音声と相性が悪いため外し、instagram・threads・xを中心に展開していきます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T17</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_16">本文をコピー</button>
+                </div>
+                <h3>T17（優先度17位／Day6 昼・45字）</h3>
+                <p class="hook-line">顔出し撮影なしで動くUI動画を出すため、12月8日にコードから自動生成ツールを組みました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+顔出し撮影なしで動くUI動画を出すため、12月8日にコードから自動生成ツールを組みました。
+
+海外で伸びている4:5・9:16のUIモーション動画を参考にし、HTML・SVG・Playwright・ffmpegを使って手元Macで完結するローカルツールを自作しています。
+JSONファイルに確認済みの実測データを入れるだけで、9:16（Instagramリール向け）も4:5（X・フィード向け）も同じデータから書き出せます。
+
+動画書き出し時に静止フレームの一覧画像も同時に出力し、音を鳴らさず文字崩れを検品する流れにしています。
+
+### 2分後のコメント欄（リンクなし）
+このアカウントの動画本編は顔出しをせず、自作のUIモーション動画と実画面に、僕自身の声をもとにしたAI音声（AI音声明示つき）を組み合わせて運用する方針です。
+なおYouTubeはAI音声と相性が悪いため外し、Instagram・Threads・Xを中心に展開していきます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t18 t18（優先度18位／day6 夜・43字） 11月23日の監査役点検では個人用botが32体、グループが23室まで増えていました。 ### 1投稿目（本文）
+11月23日の監査役点検では個人用botが32体、グループが23室まで増えていました。
+
+ai社員を増やすと、いま何体が動いていてどれが定期実行されているのか分からなくなりがちです。
+うちでは11月10日に全botの定期実行確認（外から一覧が読めた対象は26体）を行い、11月23日には監査役botの週次点検で個人用32体・グループ23室（名前からの推定）と棚卸ししました。
+
+増やしっぱなしにせず「棚卸し担当（監査役）」を置いているのが、うちの運用の特徴です。
+
+### 2分後のコメント欄（リンクなし）
+12月2日時点の箱の一覧では約40体・グループ十数個と記録されています。
+botを増やすだけでなく、定期的に件数と稼働状況を見直す監査役を1体置く運用にしています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T18</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_17">本文をコピー</button>
+                </div>
+                <h3>T18（優先度18位／Day6 夜・43字）</h3>
+                <p class="hook-line">11月23日の監査役点検では個人用Botが32体、グループが23室まで増えていました。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+11月23日の監査役点検では個人用Botが32体、グループが23室まで増えていました。
+
+AI社員を増やすと、いま何体が動いていてどれが定期実行されているのか分からなくなりがちです。
+うちでは11月10日に全Botの定期実行確認（外から一覧が読めた対象は26体）を行い、11月23日には監査役Botの週次点検で個人用32体・グループ23室（名前からの推定）と棚卸ししました。
+
+増やしっぱなしにせず「棚卸し担当（監査役）」を置いているのが、うちの運用の特徴です。
+
+### 2分後のコメント欄（リンクなし）
+12月2日時点の箱の一覧では約40体・グループ十数個と記録されています。
+Botを増やすだけでなく、定期的に件数と稼働状況を見直す監査役を1体置く運用にしています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t19 t19（優先度19位／day7 朝・42字） 送信前の下書き承認から会議参加まで、grok bot公式の重要発表3件を整理します。 ### 1投稿目（本文）
+送信前の下書き承認から会議参加まで、grok bot公式の重要発表3件を整理します。
+
+grok bot公式アカウント（`@bot`）の一次発表を時系列で並べると、チーム実務向けの進化が見えます。
+・9月9日：送信前に下書きを作り、人間の承認を挟んでから送る機能
+・11月11日：grok bot 1.0発表（チーム共有・slackやteams連携・会議参加）
+・11月17日：経理チームで5体のbotがフルタイムの役割を担当
+
+単発の質問チャットから、承認つきでチーム業務へ入る設計が広がっています。
+
+### 2分後のコメント欄（リンクなし）
+なおイーロン・マスク本人（`@elonmusk`）の9月10日の投稿では「grok botはほぼ毎日良くなっている」と述べています。
+うちでは「イーロン・マスクが言った」と書けるのは本人アカウントの投稿だけと決め、公式（`@bot`）の発表と混ぜずに整理しています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T19</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_18">本文をコピー</button>
+                </div>
+                <h3>T19（優先度19位／Day7 朝・42字）</h3>
+                <p class="hook-line">送信前の下書き承認から会議参加まで、Grok Bot公式の重要発表3件を整理します。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+送信前の下書き承認から会議参加まで、Grok Bot公式の重要発表3件を整理します。
+
+Grok Bot公式アカウント（`@bot`）の一次発表を時系列で並べると、チーム実務向けの進化が見えます。
+・9月9日：送信前に下書きを作り、人間の承認を挟んでから送る機能
+・11月11日：Grok Bot 1.0発表（チーム共有・SlackやTeams連携・会議参加）
+・11月17日：経理チームで5体のBotがフルタイムの役割を担当
+
+単発の質問チャットから、承認つきでチーム業務へ入る設計が広がっています。
+
+### 2分後のコメント欄（リンクなし）
+なおイーロン・マスク本人（`@elonmusk`）の9月10日の投稿では「Grok Botはほぼ毎日良くなっている」と述べています。
+うちでは「イーロン・マスクが言った」と書けるのは本人アカウントの投稿だけと決め、公式（`@bot`）の発表と混ぜずに整理しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t20 t20（優先度20位／day7 昼・40字） 10月20日の記録「よく分かんないね」から、12月2日の約40体までの経過です。 ### 1投稿目（本文）
+10月20日の記録「よく分かんないね」から、12月2日の約40体までの経過です。
+
+記録が残っている10月20日、僕はgrok botの窓口チャットへこう話していました。
+「まず何から支援すればいいのかな？グループを作ればいいのかな？よく分かんないね。」
+続けて「grok bot のベストプラクティスを世の中から調べてもらって、僕に必要なそれに近づけるための設定をステップバイステップで提案してくれよ。」と頼んでいます。
+
+そこからcooの抜け漏れ（11/1）、約10時間停止（11/9）、1対1移管（11/10〜15）、部門制と名簿配布（11/28）を経て、12月2日時点で約40体になりました。
+
+### 2分後のコメント欄（リンクなし）
+まずベストプラクティスをbot自身に調べさせるところから始めています。
+実際に起きた失敗ログごと残してきたからこそ、このアカウントでそのまま実録として共有しています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T20</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_19">本文をコピー</button>
+                </div>
+                <h3>T20（優先度20位／Day7 昼・40字）</h3>
+                <p class="hook-line">10月20日の記録「よく分かんないね」から、12月2日の約40体までの経過です。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+10月20日の記録「よく分かんないね」から、12月2日の約40体までの経過です。
+
+記録が残っている10月20日、僕はGrok Botの窓口チャットへこう話していました。
+「まず何から支援すればいいのかな？グループを作ればいいのかな？よく分かんないね。」
+続けて「Grok bot のベストプラクティスを世の中から調べてもらって、僕に必要なそれに近づけるための設定をステップバイステップで提案してくれよ。」と頼んでいます。
+
+そこからCOOの抜け漏れ（11/1）、約10時間停止（11/9）、1対1移管（11/10〜15）、部門制と名簿配布（11/28）を経て、12月2日時点で約40体になりました。
+
+### 2分後のコメント欄（リンクなし）
+まずベストプラクティスをBot自身に調べさせるところから始めています。
+実際に起きた失敗ログごと残してきたからこそ、このアカウントでそのまま実録として共有しています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t21 t21（優先度21位／day7 夜・43字） このsnsアカウント自体もai分業で準備し、アカウント操作と最終確認は人が担当します。 ### 1投稿目（本文）
+このsnsアカウント自体もai分業で準備し、アカウント操作と最終確認は人が担当します。
+
+リサーチ（youtube 30ch・x 30アカウントの監視台帳）から原稿の下書き、別aiの独立検品、uiモーション動画の自動生成まではaiの仕組みで回しています。
+一方で、アカウント作成・ログイン・確認コード入力・初期7日間の手動交流・公開前の最終確認は人間が担当する安全境界を敷いています。
+
+metaの凍結リスクを避けつつ、裏側の制作工程をどこまでai分業できるかをこのアカウント自体で検証していきます。
+
+### 2分後のコメント欄（リンクなし）
+最初はプロフィールにリンクを入れず、実録と設定の記録だけで信用を積み上げる方針です。
+手応えが出た段階で、細かい設定や実画面を共有する場へつなぎ、aiを使ってビジネスを広げたい仲間同士で情報交換できるコミュニティへ接続する計画です。">
+                <div class="item-top">
+                  <span class="id-pill thread">T21</span>
+                  <button class="copy-btn" data-copy-target="sns02_t_20">本文をコピー</button>
+                </div>
+                <h3>T21（優先度21位／Day7 夜・43字）</h3>
+                <p class="hook-line">このSNSアカウント自体もAI分業で準備し、アカウント操作と最終確認は人が担当します。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">### 1投稿目（本文）
+このSNSアカウント自体もAI分業で準備し、アカウント操作と最終確認は人が担当します。
+
+リサーチ（YouTube 30ch・X 30アカウントの監視台帳）から原稿の下書き、別AIの独立検品、UIモーション動画の自動生成まではAIの仕組みで回しています。
+一方で、アカウント作成・ログイン・確認コード入力・初期7日間の手動交流・公開前の最終確認は人間が担当する安全境界を敷いています。
+
+Metaの凍結リスクを避けつつ、裏側の制作工程をどこまでAI分業できるかをこのアカウント自体で検証していきます。
+
+### 2分後のコメント欄（リンクなし）
+最初はプロフィールにリンクを入れず、実録と設定の記録だけで信用を積み上げる方針です。
+手応えが出た段階で、細かい設定や実画面を共有する場へつなぎ、AIを使ってビジネスを広げたい仲間同士で情報交換できるコミュニティへ接続する計画です。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="research">
+              <div class="sub-box">
+                <h3>このアカウントのリサーチ要点・方針</h3>
+                <ul class="bullet-list"><li>一次実践ネタバンク（グループ年商10億・約40体・窓口6体・11/9約10時間停止と4つの見直し）</li><li>フック研究 75アカウント1,346本（バズ192 vs 非バズ800：中央値42.2秒 vs 50.8秒・実演先出し21.9% vs 12.0%・保存CTA26.6% vs 20.5%）</li><li>型別調査 40アカウント120本（裏技8/11=73%・設定6/11=55%・比較4/11=36%・○選2/20=10%）</li><li>海外バズUIモーション事例30選＋次期シネマ版テンプレート6パターン設計案（下に全件収録）</li></ul>
+              </div>
+              <div class="sub-box"><h3>このアカウント用の伸びるフック型</h3><ul class="bullet-list"><li>1. YouTube国内（83,128回・5日前）：AI秘書ツールの性質と使い方の3段階（Grok Bot・Muse・ChatGPT dots・Claude比較）</li><li>2. YouTube国内（151,409回・登録比1.71倍）：パソコン無しで簡単に使えるGrok Botの意外性・入口訴求</li><li>3. YouTube国内（457,983回・登録比45.8倍）：9割の社長が熱望する万能AIエージェントへの丸投げ設計</li><li>4. YouTube国内（294,754回）：仕事の9割をAIエージェントで自動化し「作業マンとしての自分をクビにする」視点転換</li><li>5. YouTube国内（818,466回）：4時間で専用AIエージェントを構築し21時間の作業を10分にした具体時間対比</li><li>6. YouTube海外（252,359回・登録比38.9倍）：初心者から実務レベルまでのGrok Bot完全ガイド（これ1本で完結）</li><li>7. YouTube海外（99,472回）：今すぐ作るべき7体のGrok Bot（役割別の具体リスト）</li><li>8. X海外（268万表示・フォロ比3.47倍）：Grok Botが今最も強いAIエージェント統括役であるという断言</li><li>9. Instagram国内（139万回・中央値比67.2倍）：まだ議事録を自分で取っているのはもったいないという常識破壊</li><li>10. Instagram国内（6.9万回・中央値比40.1倍）：AIコーディングツールの危険な起動パターンに対する安全・損失回避</li></ul></div>
+              <div class="sub-box"><h3>見込み客の実際の悩みの言葉</h3><ul class="bullet-list"><li>「誰かがいて一緒に話しながらやっていくと前に進む」（2026-12-02 決定一覧 41行目）</li><li>「自分のクライアントに教えようと思ったときについていけない、ということがあった」（2026-12-02 決定一覧 41行目。ついていけなかったのはクライアント側。決定一覧63行目で確定）</li><li>【推測】Grok Bot・Muse・dots・Claude Codeなどツールが増えすぎて、どれを選べばよいか分からない</li><li>【推測】AIを使っているのに毎回チャット欄で1から頼んでしまい、仕事の時間が減っていない</li><li>【推測】自動化に興味はあるが、誤送信や設定ミスによるトラブルが怖くて踏み出せない</li><li>【推測】1人で仕事や発信を回しており、毎日の調べ物や議事録整理などの定例作業に追われている</li></ul></div>
+              
+              <div class="sub-box">
+                <h3>次期シネマティック版テンプレート6パターン設計案（未実装）</h3>
+                <div class="mini-tpl-grid"><div class="mini-tpl"><span class="tpl-badge">T1</span> <span class="tpl-name">カーソル追従×200%マクロズーム型（Screen Studio / Linear風）</span><div class="tpl-sub">ツールの使い方、AI社員の設定画面、実演・結果先出し系リール全般（最優先おすすめ）。</div></div><div class="mini-tpl"><span class="tpl-badge">T2</span> <span class="tpl-name">ビフォー／アフター縦スライダー比較型（Jitter / Arc / Emil風）</span><div class="tpl-sub">『失敗→見直し後』『伸びない型 vs 伸びた型』『手動 vs AI自動化』の対比リール。</div></div><div class="mini-tpl"><span class="tpl-badge">T3</span> <span class="tpl-name">ターミナル入力→UIカード展開変身型（Cursor / v0 / Lovable風）</span><div class="tpl-sub">『1つの指示からAI社員が原稿・動画・図解を一括生成する』実演リール。</div></div><div class="mini-tpl"><span class="tpl-badge">T4</span> <span class="tpl-name">Cmd+K コマンドバー召喚＋背景ブラー型（Raycast / Resend風）</span><div class="tpl-sub">AIショートカット術・裏技・設定公開系（自社40アカウント120本調査［2026年11月］でSランク率73%・55%だった裏技・設定型に直結）。</div></div><div class="mini-tpl"><span class="tpl-badge">T5</span> <span class="tpl-name">順位逆転レースバー＆カウントアップ型（Flourish / GitHub Unwrapped風）</span><div class="tpl-sub">『型別Sランク率比較』『AIツール別比較』『Bot稼働回数ランキング』などの実測データ系。</div></div><div class="mini-tpl"><span class="tpl-badge">T6</span> <span class="tpl-name">AI社員リアルタイム通知スタック＆承認ゲート型（Jitter / Supabase風）</span><div class="tpl-sub">『寝ている間にAI社員がここまで終わらせた』『手前停止ルールの実演』系リール。</div></div></div>
+              </div>
+              <div class="sub-box">
+                <div class="m-bar">
+                  <h3>海外バズUIモーション事例 30選（AI活用アカウント向け）</h3>
+                  <input class="m-search" type="search" placeholder="30事例を検索（例：ズーム, 通知, Cursor）" />
+                </div>
+                <div class="motion-grid"><div class="motion-row" data-msearch="m01 cursor（aiコードエディタ実演・高速補完） 膨大な修正を数回のtabキーと短いプロンプトで片付ける『魔法のスピード感』をリズム編集で見せ、xで開発者の保存・拡散を連発。 高速タイプ→差分ハイライト→一括適用→プレビュー反映の連続カット。待ち時間をカットし結果の瞬間だけ等速再生。 t3 codeやclaude codeで実際にai社員へ指示を出し、数分で原稿・動画が組み上がる工程の実演リール。"><div class="m-head"><span class="id-pill">M01</span> <a class="m-link" href="https://cursor.com" target="_blank" rel="noopener noreferrer">Cursor（AIコードエディタ実演・高速補完） ↗</a></div><div class="m-desc">膨大な修正を数回のTabキーと短いプロンプトで片付ける『魔法のスピード感』をリズム編集で見せ、Xで開発者の保存・拡散を連発。</div><div class="m-app">応用：T3 CodeやClaude Codeで実際にAI社員へ指示を出し、数分で原稿・動画が組み上がる工程の実演リール。</div></div><div class="motion-row" data-msearch="m02 devin（自律aiエンジニアの3画面同時稼働） 計画（planner）・ターミナル・ブラウザの3ペインが自律的に同時進行する画面構成が『ai社員が本当に働いている』実感を呼び、大きな話題となった代表例。 左にタスク計画チェックリスト、右上にコマンド実行、右下に結果画面を配置し、完了ごとにチェックが緑に点灯。 約40体のai社員が自律で点検・振り分けを進め、田中祐一が直接やり取りする窓口を6体に絞る実録ログの多ペイン可視化。"><div class="m-head"><span class="id-pill">M02</span> <a class="m-link" href="https://cognition.ai" target="_blank" rel="noopener noreferrer">Devin（自律AIエンジニアの3画面同時稼働） ↗</a></div><div class="m-desc">計画（Planner）・ターミナル・ブラウザの3ペインが自律的に同時進行する画面構成が『AI社員が本当に働いている』実感を呼び、大きな話題となった代表例。</div><div class="m-app">応用：約40体のAI社員が自律で点検・振り分けを進め、田中祐一が直接やり取りする窓口を6体に絞る実録ログの多ペイン可視化。</div></div><div class="motion-row" data-msearch="m03 vercel v0（プロンプト→ui即時生成の変身演出） テキスト1行を入力した直後に洗練されたwebuiがリアルタイム描画される『言葉がそのまま画面になる快感』が拡散トリガー。 中央プロンプト入力→送信リップル→カードが段階的（stagger）に組み上がるスプリング出現。 1つの指示からlp構成・メルマガ・sns投稿案が並列で立ち上がる『ai社員チーム制作デモ』。"><div class="m-head"><span class="id-pill">M03</span> <a class="m-link" href="https://v0.dev" target="_blank" rel="noopener noreferrer">Vercel v0（プロンプト→UI即時生成の変身演出） ↗</a></div><div class="m-desc">テキスト1行を入力した直後に洗練されたWebUIがリアルタイム描画される『言葉がそのまま画面になる快感』が拡散トリガー。</div><div class="m-app">応用：1つの指示からLP構成・メルマガ・SNS投稿案が並列で立ち上がる『AI社員チーム制作デモ』。</div></div><div class="motion-row" data-msearch="m04 lovable（自然言語→フルスタックアプリ生成） 非エンジニアでも自然言語から動くwebアプリが完成する瞬間を15〜30秒の縦長・横長クリップで連投し、起業家・フリーランス層で高保存。 チャット欄の指示→生成中プログレス→完成アプリの画面へスムーズにズームイン。 aiを使った新しいビジネスの仕組みづくりに関心がある30〜40代向けに、ツール生成の裏側を見せるリール。"><div class="m-head"><span class="id-pill">M04</span> <a class="m-link" href="https://lovable.dev" target="_blank" rel="noopener noreferrer">Lovable（自然言語→フルスタックアプリ生成） ↗</a></div><div class="m-desc">非エンジニアでも自然言語から動くWebアプリが完成する瞬間を15〜30秒の縦長・横長クリップで連投し、起業家・フリーランス層で高保存。</div><div class="m-app">応用：AIを使った新しいビジネスの仕組みづくりに関心がある30〜40代向けに、ツール生成の裏側を見せるリール。</div></div><div class="motion-row" data-msearch="m05 creativly.ai brand video（claude code×remotion自律制作） claude codeとremotionの反復ループだけで17シーンのガラスモーフィズム・ノードフロー・キネティックタイポ動画を完全コード生成した実例として話題。 複数ノード接続・ガラスカード・キネティック見出しをフレーム純粋関数（spring/interpolate）で描画（github公式仕様は30fps・1920×1080・約57秒）。 まさに今回の『aiで60fpsシネマ版リール生成エンジンを作った裏側』をそのままネタ化して投稿可能。"><div class="m-head"><span class="id-pill">M05</span> <a class="m-link" href="https://github.com/naveen-annam/creativly.ai-brand-video-remotion" target="_blank" rel="noopener noreferrer">creativly.ai Brand Video（Claude Code×Remotion自律制作） ↗</a></div><div class="m-desc">Claude CodeとRemotionの反復ループだけで17シーンのガラスモーフィズム・ノードフロー・キネティックタイポ動画を完全コード生成した実例として話題。</div><div class="m-app">応用：まさに今回の『AIで60fpsシネマ版リール生成エンジンを作った裏側』をそのままネタ化して投稿可能。</div></div><div class="motion-row" data-msearch="m06 linear（ダークモード超精密マクロズーム） saasローンチ動画のベンチマークとして広く参照される代表例。余計な説明を削ぎ落とし、黒基調uiの美しさと滑らかさだけで『使ってみたい』と思わせる。 全体俯瞰（1秒）→対象uiへ200%ベクターマクロズーム→カスタムベジェ曲線（急加速・極緩停止）で静止。 『ai社員運用のルール設計』など、構造美とプロ感を前面に出したい高信頼系リール。"><div class="m-head"><span class="id-pill">M06</span> <a class="m-link" href="https://linear.app" target="_blank" rel="noopener noreferrer">Linear（ダークモード超精密マクロズーム） ↗</a></div><div class="m-desc">SaaSローンチ動画のベンチマークとして広く参照される代表例。余計な説明を削ぎ落とし、黒基調UIの美しさと滑らかさだけで『使ってみたい』と思わせる。</div><div class="m-app">応用：『AI社員運用のルール設計』など、構造美とプロ感を前面に出したい高信頼系リール。</div></div><div class="motion-row" data-msearch="m07 raycast（cmd+k コマンドバー召喚＋スプリング物理） 複雑な操作がショートカット数打で終わる『スーパーパワー感』を短尺クリップで魅せ、xで広くシェアされやすい型として知られる。 cmd+k押下で背景が一瞬でブラー化→中央にコマンドパレットが弾み登場→選択行が光って即実行。 『1コマンドで議事録・メルマガ・sns下書きまで一気に呼ぶ』aiショートカット紹介リール。"><div class="m-head"><span class="id-pill">M07</span> <a class="m-link" href="https://www.raycast.com" target="_blank" rel="noopener noreferrer">Raycast（Cmd+K コマンドバー召喚＋スプリング物理） ↗</a></div><div class="m-desc">複雑な操作がショートカット数打で終わる『スーパーパワー感』を短尺クリップで魅せ、Xで広くシェアされやすい型として知られる。</div><div class="m-app">応用：『1コマンドで議事録・メルマガ・SNS下書きまで一気に呼ぶ』AIショートカット紹介リール。</div></div><div class="motion-row" data-msearch="m08 resend（開発者apiをラグジュアリー演出で魅せる） 地味になりがちなメール送信apiを、ハイブランド広告のような陰影・余白・極上タイポグラフィで演出しギャップでバズ。 暗闇に光のスポットが当たり、1行の洗練された見出しからダークuiカードが静かに浮かび上がる。 『承認1歩手前停止ルール』や『セキュリティ・権限分離』など、地味だが本質的な運用設計を格好良く魅せる回。"><div class="m-head"><span class="id-pill">M08</span> <a class="m-link" href="https://resend.com" target="_blank" rel="noopener noreferrer">Resend（開発者APIをラグジュアリー演出で魅せる） ↗</a></div><div class="m-desc">地味になりがちなメール送信APIを、ハイブランド広告のような陰影・余白・極上タイポグラフィで演出しギャップでバズ。</div><div class="m-app">応用：『承認1歩手前停止ルール』や『セキュリティ・権限分離』など、地味だが本質的な運用設計を格好良く魅せる回。</div></div><div class="motion-row" data-msearch="m09 vercel（モノクロ×ネオン閃光の構造ノード可視化） 目に見えない裏側の仕組み（エッジルーティングや自動デプロイ）を光るノードと配線で視覚化し、技術者以外にも凄さが一瞬で伝わる。 モノクロの精緻なグリッド上で、信号粒子がノード間を高速移動し、通過点だけがネオン発光。 『grok bot→coo→専門bot→承認ゲート』の社内ワークフロー全体図を15秒で理解させるリール。"><div class="m-head"><span class="id-pill">M09</span> <a class="m-link" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel（モノクロ×ネオン閃光の構造ノード可視化） ↗</a></div><div class="m-desc">目に見えない裏側の仕組み（エッジルーティングや自動デプロイ）を光るノードと配線で視覚化し、技術者以外にも凄さが一瞬で伝わる。</div><div class="m-app">応用：『Grok Bot→COO→専門Bot→承認ゲート』の社内ワークフロー全体図を15秒で理解させるリール。</div></div><div class="motion-row" data-msearch="m10 supabase launch week（5日連続ドロップ×ゲーム風ui） 単発投稿ではなく『day1〜day5の連続公開イベント』としてカード解禁アニメーションを毎日出し、連日投稿で話題の勢いを持続させる狙い。 ロックされたカードが1枚ずつ解禁され、カウントダウン数値とレトロゲーム風の達成バッジが点灯。 『ai社員チーム立ち上げ7日間実録（day1〜day7）』のように連日シリーズ化してフォロー率を上げる運用。"><div class="m-head"><span class="id-pill">M10</span> <a class="m-link" href="https://supabase.com/launch-week" target="_blank" rel="noopener noreferrer">Supabase Launch Week（5日連続ドロップ×ゲーム風UI） ↗</a></div><div class="m-desc">単発投稿ではなく『Day1〜Day5の連続公開イベント』としてカード解禁アニメーションを毎日出し、連日投稿で話題の勢いを持続させる狙い。</div><div class="m-app">応用：『AI社員チーム立ち上げ7日間実録（Day1〜Day7）』のように連日シリーズ化してフォロー率を上げる運用。</div></div><div class="motion-row" data-msearch="m11 screen studio（カーソル平滑化×自動ズーム×オーロラ枠） 海外インディーsaas開発者やxの製品発表で広く定番化している実演動画の標準文法。普通の画面録画を滑らかなapple cm風デモへ引き上げる。 角丸ウインドウ＋動くグラデーション背景＋滑らかなカーソル移動＋クリック波紋＋自動200%ズーム＆パン。 html上の疑似カーソル＋クリック波紋＋自動ズームを実装すれば、実画面録画なしでもscreen studio風の演出がjsonだけで量産可能。"><div class="m-head"><span class="id-pill">M11</span> <a class="m-link" href="https://screen.studio" target="_blank" rel="noopener noreferrer">Screen Studio（カーソル平滑化×自動ズーム×オーロラ枠） ↗</a></div><div class="m-desc">海外インディーSaaS開発者やXの製品発表で広く定番化している実演動画の標準文法。普通の画面録画を滑らかなApple CM風デモへ引き上げる。</div><div class="m-app">応用：HTML上の疑似カーソル＋クリック波紋＋自動ズームを実装すれば、実画面録画なしでもScreen Studio風の演出がJSONだけで量産可能。</div></div><div class="motion-row" data-msearch="m12 arc browser（シアトリカル空間切替＆テンポ重視カット） ユーティリティアプリを映画予告編のように演出し、テンポの良いカット割りと空間スライドで一般層まで広く拡散。 サイドバーやワークスペースがスッと横に切り替わり、画面全体がリズムに合わせて伸縮・転換。 『チャット乱立のカオス状態 → 直接窓口6体の整理された画面』の劇的ビフォーアフター演出。"><div class="m-head"><span class="id-pill">M12</span> <a class="m-link" href="https://arc.net" target="_blank" rel="noopener noreferrer">Arc Browser（シアトリカル空間切替＆テンポ重視カット） ↗</a></div><div class="m-desc">ユーティリティアプリを映画予告編のように演出し、テンポの良いカット割りと空間スライドで一般層まで広く拡散。</div><div class="m-app">応用：『チャット乱立のカオス状態 → 直接窓口6体の整理された画面』の劇的ビフォーアフター演出。</div></div><div class="motion-row" data-msearch="m13 notion（疑似カーソル＋ブロック再構成ストーリー） 人間味のあるカーソルがコマンドを打ち、箇条書きがデータベースやタスク表へ変身する『手触りの良さ』が保存・シェアを誘う。 テキスト選択ハイライト→ドラッグ＆ドロップでカード整列→上部に見出しタイポが同期出現。 『雑なメモ1枚から、aiが企画・台本・投稿スケジュールへ自動分解する流れ』の可視化。"><div class="m-head"><span class="id-pill">M13</span> <a class="m-link" href="https://www.notion.so" target="_blank" rel="noopener noreferrer">Notion（疑似カーソル＋ブロック再構成ストーリー） ↗</a></div><div class="m-desc">人間味のあるカーソルがコマンドを打ち、箇条書きがデータベースやタスク表へ変身する『手触りの良さ』が保存・シェアを誘う。</div><div class="m-app">応用：『雑なメモ1枚から、AIが企画・台本・投稿スケジュールへ自動分解する流れ』の可視化。</div></div><div class="motion-row" data-msearch="m14 framer（バリアブルフォント伸縮＋レイアウトシャッフル） 文字の太さや幅が滑らかに伸縮し、複数レイアウトがカードデッキのように入れ替わる疾走感でデザイナー・発信者層に刺さる。 可変フォントのウェイト変化＋コンテナの流体モーフィング＋スクロール連動パララックス。 『伸びない投稿の型 vs 伸びた投稿の型』をカードシャッフルでテンポ良く見せる解説リール。"><div class="m-head"><span class="id-pill">M14</span> <a class="m-link" href="https://www.framer.com" target="_blank" rel="noopener noreferrer">Framer（バリアブルフォント伸縮＋レイアウトシャッフル） ↗</a></div><div class="m-desc">文字の太さや幅が滑らかに伸縮し、複数レイアウトがカードデッキのように入れ替わる疾走感でデザイナー・発信者層に刺さる。</div><div class="m-app">応用：『伸びない投稿の型 vs 伸びた投稿の型』をカードシャッフルでテンポ良く見せる解説リール。</div></div><div class="motion-row" data-msearch="m15 stripe（アイソメトリックui×ライブ数値オブジェクト） saasモーションの元祖。文字を単なるタイトルにせず『リアルタイムで増減する決済・指標オブジェクト』としてuiに一体化させる手法。 斜め立体（アイソメトリック）配置のuiカードに、数値カウントアップと注釈コールアウトがピタッと追従。 『グループ年商10億の現場で、ai導入前後の作業時間・処理件数がどう変わったか』の実測ダッシュボード演出。"><div class="m-head"><span class="id-pill">M15</span> <a class="m-link" href="https://stripe.com" target="_blank" rel="noopener noreferrer">Stripe（アイソメトリックUI×ライブ数値オブジェクト） ↗</a></div><div class="m-desc">SaaSモーションの元祖。文字を単なるタイトルにせず『リアルタイムで増減する決済・指標オブジェクト』としてUIに一体化させる手法。</div><div class="m-app">応用：『グループ年商10億の現場で、AI導入前後の作業時間・処理件数がどう変わったか』の実測ダッシュボード演出。</div></div><div class="motion-row" data-msearch="m16 github unwrapped（apiデータ→個人別バズ動画の自動量産） 開発者の年間ログをapiから取得し、xで広くシェアされた『データ駆動×パーソナライズ動画』の代表例（github公式リポジトリ公開）。 章ごとの高速シーン転換＋巨大数字カウントアップ＋ヒートマップ点灯＋まとめカード。 『今月のai社員チーム稼働まとめ（実行回数・処理件数・失敗と改善）』を毎月自動生成する定期リール。"><div class="m-head"><span class="id-pill">M16</span> <a class="m-link" href="https://github.com/remotion-dev/github-unwrapped" target="_blank" rel="noopener noreferrer">GitHub Unwrapped（APIデータ→個人別バズ動画の自動量産） ↗</a></div><div class="m-desc">開発者の年間ログをAPIから取得し、Xで広くシェアされた『データ駆動×パーソナライズ動画』の代表例（GitHub公式リポジトリ公開）。</div><div class="m-app">応用：『今月のAI社員チーム稼働まとめ（実行回数・処理件数・失敗と改善）』を毎月自動生成する定期リール。</div></div><div class="motion-row" data-msearch="m17 remotion showcase（プログラム動画プロダクト公式事例集） ショート動画生成サービスや技術解説チャンネルなど、コード駆動で動画を量産する実戦事例をまとめたremotion公式ショーケース。 react/htmlの純粋フレーム関数によるフレーム正確な描画、動的字幕、bロール合成、グラフアニメーション。 うちの `render_motion_dashboard.py` と完全に同じ『フレーム純粋関数』思想のため、演出パターンを直接移植できる。"><div class="m-head"><span class="id-pill">M17</span> <a class="m-link" href="https://www.remotion.dev/showcase" target="_blank" rel="noopener noreferrer">Remotion Showcase（プログラム動画プロダクト公式事例集） ↗</a></div><div class="m-desc">ショート動画生成サービスや技術解説チャンネルなど、コード駆動で動画を量産する実戦事例をまとめたRemotion公式ショーケース。</div><div class="m-app">応用：うちの `render_motion_dashboard.py` と完全に同じ『フレーム純粋関数』思想のため、演出パターンを直接移植できる。</div></div><div class="motion-row" data-msearch="m18 remotion 公式リポジトリ＆テンプレート群（コード駆動動画の正本） react/typescriptで動画をコード生成するオープンソース基盤の公式リポジトリ。aiエージェント（claude code等）と組み合わせた自動動画生成パイプラインの土台として広く活用されている。 フレーム番号を引数にした純粋関数描画、spring()物理、interpolate()補間、動的字幕とui図解の自動合成。 冒頭2秒のフック演出（画面中央フラッシュ見出し→即ui展開）をシネマ版全テンプレの標準仕様に組み込む。"><div class="m-head"><span class="id-pill">M18</span> <a class="m-link" href="https://github.com/remotion-dev/remotion" target="_blank" rel="noopener noreferrer">Remotion 公式リポジトリ＆テンプレート群（コード駆動動画の正本） ↗</a></div><div class="m-desc">React/TypeScriptで動画をコード生成するオープンソース基盤の公式リポジトリ。AIエージェント（Claude Code等）と組み合わせた自動動画生成パイプラインの土台として広く活用されている。</div><div class="m-app">応用：冒頭2秒のフック演出（画面中央フラッシュ見出し→即UI展開）をシネマ版全テンプレの標準仕様に組み込む。</div></div><div class="motion-row" data-msearch="m19 jitter templates（before/afterスライダー・通知スタック・カウンター） product huntやxで最も真似されているuiモーションの型カタログ。特に『before &amp; after slider』『counter』『ios notification list』が鉄板。 縦スライダーのドラッグ比較、通知カードの連続スタック出現、プログレスリング付き数値カウンター。 『ai導入前の手動作業 vs 導入後の自動通知スタック』を7〜12秒で直感比較する高保存リール。"><div class="m-head"><span class="id-pill">M19</span> <a class="m-link" href="https://jitter.video/templates" target="_blank" rel="noopener noreferrer">Jitter Templates（Before/Afterスライダー・通知スタック・カウンター） ↗</a></div><div class="m-desc">Product HuntやXで最も真似されているUIモーションの型カタログ。特に『Before &amp; After Slider』『Counter』『iOS Notification List』が鉄板。</div><div class="m-app">応用：『AI導入前の手動作業 vs 導入後の自動通知スタック』を7〜12秒で直感比較する高保存リール。</div></div><div class="motion-row" data-msearch="m20 rive（ステートマシン連動・文字からグラフへのベクター変形） 文字やアイコンが途切れなくグラフやuiボタンへ変形する『シームレスな状態遷移』でクリエイター層から絶大な支持。 ステートマシン（待機→処理中→完了→エラー）に応じた有機的なバウンスとベクターモーフィング。 『承認待ち→ok→公開完了』などのステータス変化を色と形の変形で気持ちよく見せる演出。"><div class="m-head"><span class="id-pill">M20</span> <a class="m-link" href="https://rive.app/" target="_blank" rel="noopener noreferrer">Rive（ステートマシン連動・文字からグラフへのベクター変形） ↗</a></div><div class="m-desc">文字やアイコンが途切れなくグラフやUIボタンへ変形する『シームレスな状態遷移』でクリエイター層から絶大な支持。</div><div class="m-app">応用：『承認待ち→OK→公開完了』などのステータス変化を色と形の変形で気持ちよく見せる演出。</div></div><div class="motion-row" data-msearch="m21 flourish bar chart race（順位が逆転する競馬効果データ動画） 棒グラフが抜きつ抜かれつ順位を入れ替える『競馬効果』が人間の競争心理を刺激し、最後まで見たくなる構造としてショート動画の定番型になっている。 時間経過に合わせて各バーの長さとy座標（順位）が滑らかに補間移動し、1位が入れ替わる瞬間にハイライト。 『aiツール別・投稿型別の伸び率ランキング推移』や『bot別の月間稼働回数レース』など、数字ネタをエンタメ化。"><div class="m-head"><span class="id-pill">M21</span> <a class="m-link" href="https://flourish.studio" target="_blank" rel="noopener noreferrer">Flourish Bar Chart Race（順位が逆転する競馬効果データ動画） ↗</a></div><div class="m-desc">棒グラフが抜きつ抜かれつ順位を入れ替える『競馬効果』が人間の競争心理を刺激し、最後まで見たくなる構造としてショート動画の定番型になっている。</div><div class="m-app">応用：『AIツール別・投稿型別の伸び率ランキング推移』や『Bot別の月間稼働回数レース』など、数字ネタをエンタメ化。</div></div><div class="motion-row" data-msearch="m22 visual capitalist（膨大な統計を1枚の衝撃ビジュアルへ凝縮） 難解な経済・テック統計を『面積・色・1行結論』で直感化する世界的メディア。縦型ショートへ変換した切り抜き動画も大量拡散。 全体マップから注目セクターへズームし、対比数値（例：伸びにくい型と伸びた型のsランク率差）を大きく浮かび上がらせる。 1,346本フック分析やaiツール利用実態など、一次調査データを『保存必須の図解動画』へ昇華。"><div class="m-head"><span class="id-pill">M22</span> <a class="m-link" href="https://www.visualcapitalist.com" target="_blank" rel="noopener noreferrer">Visual Capitalist（膨大な統計を1枚の衝撃ビジュアルへ凝縮） ↗</a></div><div class="m-desc">難解な経済・テック統計を『面積・色・1行結論』で直感化する世界的メディア。縦型ショートへ変換した切り抜き動画も大量拡散。</div><div class="m-app">応用：1,346本フック分析やAIツール利用実態など、一次調査データを『保存必須の図解動画』へ昇華。</div></div><div class="motion-row" data-msearch="m23 electricity maps（リアルタイム実測データの可視化事例） 外部の一次実測データをそのままフレーム正確なインフォグラフィック動画へ自動変換する『データ信頼性×美しさ』の好例。 地図・ゲージ・時系列バーが実データに完全同期して滑らかに色変化・数値推移。 『ai社員の1週間稼働ログ』や『週次上限消費の推移』など、リアルな運用ログの時系列可視化。"><div class="m-head"><span class="id-pill">M23</span> <a class="m-link" href="https://www.electricitymaps.com" target="_blank" rel="noopener noreferrer">Electricity Maps（リアルタイム実測データの可視化事例） ↗</a></div><div class="m-desc">外部の一次実測データをそのままフレーム正確なインフォグラフィック動画へ自動変換する『データ信頼性×美しさ』の好例。</div><div class="m-app">応用：『AI社員の1週間稼働ログ』や『週次上限消費の推移』など、リアルな運用ログの時系列可視化。</div></div><div class="motion-row" data-msearch="m24 manim（数式・図解の滑らかなベクターモーフィング） 黒背景に鮮やかなネオン色の図形・線・数式が滑らかに描かれ変形するスタイルが『知的な解説動画』の代名詞として世界中でバズ。 ストローク描画（stroke-dashoffsetアニメーション）＋図形から別の図形への滑らかな変形。 『なぜaiに丸投げすると止まるのか？』を構造図の線画アニメーションで直感解説するリール。"><div class="m-head"><span class="id-pill">M24</span> <a class="m-link" href="https://www.manim.community" target="_blank" rel="noopener noreferrer">Manim（数式・図解の滑らかなベクターモーフィング） ↗</a></div><div class="m-desc">黒背景に鮮やかなネオン色の図形・線・数式が滑らかに描かれ変形するスタイルが『知的な解説動画』の代名詞として世界中でバズ。</div><div class="m-app">応用：『なぜAIに丸投げすると止まるのか？』を構造図の線画アニメーションで直感解説するリール。</div></div><div class="motion-row" data-msearch="m25 barbachart（表計算データを縦型snsデータ動画へ直結） csvやスプレッドシートの数値から、縦型9:16セーフゾーン対応のアニメーション棒グラフを短時間で作るワークフローとしてデータ系発信者に浸透。 上位3〜5項目を画面中央〜上部のセーフゾーンに固定配置し、年・月カウンターと連動してバーが伸長。 スプレッドシートの運用記録や検証結果から、そのまま縦型比較リールを自動出力する仕組み。"><div class="m-head"><span class="id-pill">M25</span> <a class="m-link" href="https://barbachart.com" target="_blank" rel="noopener noreferrer">BarbaChart（表計算データを縦型SNSデータ動画へ直結） ↗</a></div><div class="m-desc">CSVやスプレッドシートの数値から、縦型9:16セーフゾーン対応のアニメーション棒グラフを短時間で作るワークフローとしてデータ系発信者に浸透。</div><div class="m-app">応用：スプレッドシートの運用記録や検証結果から、そのまま縦型比較リールを自動出力する仕組み。</div></div><div class="motion-row" data-msearch="m26 emil kowalski / animations.dev（予測可能で極上なイージング設計） 通知ライブラリsonner開発者。xに投稿する『なぜこのアニメーションは気持ちいいのか』のビフォー／アフター比較デモが、デザインエンジニア界隈で広く保存・参照されている。 遅すぎず速すぎない200〜300msの設計、発生元から開くポップオーバー、自然な減速カーブ（ease-out）。 シネマ版エンジン全テンプレートのイージング・登場速度・余白設計の品質基準としてそのまま採用。"><div class="m-head"><span class="id-pill">M26</span> <a class="m-link" href="https://emilkowal.ski" target="_blank" rel="noopener noreferrer">Emil Kowalski / Animations.dev（予測可能で極上なイージング設計） ↗</a></div><div class="m-desc">通知ライブラリSonner開発者。Xに投稿する『なぜこのアニメーションは気持ちいいのか』のビフォー／アフター比較デモが、デザインエンジニア界隈で広く保存・参照されている。</div><div class="m-app">応用：シネマ版エンジン全テンプレートのイージング・登場速度・余白設計の品質基準としてそのまま採用。</div></div><div class="motion-row" data-msearch="m27 rauno freiberg（os風uiと手触りあるマイクロインタラクション） webuiを物理的な道具のように感じさせるマイクロインタラクションの第一人者。xの短いui動画クリップだけで圧倒的エンゲージメントを獲得。 ドック拡大、マグネット吸着、光沢ハイライト、指やカーソルに吸い付くバネ物理。 『ai社員ドック』や『コマンドカード選択』など、触りたくなるui演出の参考見本。"><div class="m-head"><span class="id-pill">M27</span> <a class="m-link" href="https://rauno.me" target="_blank" rel="noopener noreferrer">Rauno Freiberg（OS風UIと手触りあるマイクロインタラクション） ↗</a></div><div class="m-desc">WebUIを物理的な道具のように感じさせるマイクロインタラクションの第一人者。Xの短いUI動画クリップだけで圧倒的エンゲージメントを獲得。</div><div class="m-app">応用：『AI社員ドック』や『コマンドカード選択』など、触りたくなるUI演出の参考見本。</div></div><div class="motion-row" data-msearch="m28 jakub krehel（make-interfaces-feel-better 空間一貫性クラフト） uiの『微妙な違和感』を消す光学的整列・スプリング物理・空間一貫性の解説とデモ動画がxの開発者・デザイナー層で広く拡散。 要素が消えて現れるのではなく、同じ要素が形を変えて次画面へ繋がる空間連続性（shared element transition）。 シネマ版テンプレで『カードがパッと切り替わる』のではなく『滑らかに変形して繋がる』次段アップグレードの指針。"><div class="m-head"><span class="id-pill">M28</span> <a class="m-link" href="https://jakub.kr" target="_blank" rel="noopener noreferrer">Jakub Krehel（make-interfaces-feel-better 空間一貫性クラフト） ↗</a></div><div class="m-desc">UIの『微妙な違和感』を消す光学的整列・スプリング物理・空間一貫性の解説とデモ動画がXの開発者・デザイナー層で広く拡散。</div><div class="m-app">応用：シネマ版テンプレで『カードがパッと切り替わる』のではなく『滑らかに変形して繋がる』次段アップグレードの指針。</div></div><div class="motion-row" data-msearch="m29 detail.design（世界のトップuiモーション・細部設計ライブラリ） rauno・emil・jakubら世界のトップデザインエンジニアのui細部とモーション哲学を横断収集した専門ライブラリ。 マイクロインタラクション、イージング曲線、ボタン押下フィードバック、トースト通知などの実例集。 新テンプレートを追加するたびに参照する社内のuiモーション品質リファレンス。"><div class="m-head"><span class="id-pill">M29</span> <a class="m-link" href="https://detail.design" target="_blank" rel="noopener noreferrer">Detail.design（世界のトップUIモーション・細部設計ライブラリ） ↗</a></div><div class="m-desc">Rauno・Emil・Jakubら世界のトップデザインエンジニアのUI細部とモーション哲学を横断収集した専門ライブラリ。</div><div class="m-app">応用：新テンプレートを追加するたびに参照する社内のUIモーション品質リファレンス。</div></div><div class="motion-row" data-msearch="m30 dribbble #uimotiondesign（saasローンチ＆ターミナル→uiショッツ集） 世界のモーションデザイナーが最新トレンド（3d傾き、ダークグラス、ターミナル→gui変身、カードオービット）を毎日投稿するトレンド観測所。 斜め3dブラウザ枠、被写界深度ボケ、スクランブル文字出現、カードオービット回転。 月次で海外最新uiモーションの流行を取り込み、シネマ版エンジンのテンプレを増やし続けるための観測源。"><div class="m-head"><span class="id-pill">M30</span> <a class="m-link" href="https://dribbble.com/tags/ui-motion-design" target="_blank" rel="noopener noreferrer">Dribbble #UIMotionDesign（SaaSローンチ＆ターミナル→UIショッツ集） ↗</a></div><div class="m-desc">世界のモーションデザイナーが最新トレンド（3D傾き、ダークグラス、ターミナル→GUI変身、カードオービット）を毎日投稿するトレンド観測所。</div><div class="m-app">応用：月次で海外最新UIモーションの流行を取り込み、シネマ版エンジンのテンプレを増やし続けるための観測源。</div></div></div>
+              </div>
+            </div>
+          </section>
+          <section class="acc-panel" id="panel-sns01" data-acc="sns01">
+            <div class="acc-banner" style="border-color:#34d39955">
+              <div class="acc-b-top">
+                <span class="acc-key-pill" style="background:#34d39922;color:#34d399;border-color:#34d39966">sns01</span>
+                <span class="acc-handle">@yuichi_chart</span>
+                <span class="acc-status">状態：作成中</span>
+              </div>
+              <h2>田中祐一｜チャート分析</h2>
+              <p class="acc-tag">動くチャート×見る線は2本まで。煽らず再現性を整理するテクニカル分析メモ（銘柄推奨・売買指示なし）</p>
+              
+            </div>
+
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" data-tab="reels">Instagram Reels 台本（3本）</button>
+              <button class="sub-tab" data-tab="threads">Threads 投稿案（5本）</button>
+              <button class="sub-tab" data-tab="research">アカウント別リサーチ</button>
+            </div>
+
+            <div class="tab-pane active" data-pane="reels">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：リール案_初週3本_優先度順_20261209.md</span>
+                <input class="pane-search" type="search" placeholder="Reels台本を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="r1 優先度1（r1）：3秒クイズ型「この形、次に上へ抜ける？それとも騙しで落ちる？」 【3秒で判断】この形、次に上へ抜けると思いますか？それとも騙しで落ちると思いますか？ - 想定尺：45秒（9:16 縦型）
+- 狙い：動くチャート途中停止クイズで冒頭3秒の離脱を防ぎ、保存・再視聴を伸ばす主力型
+- 冒頭フック（0〜3秒）：
+  【3秒で判断】この形、次に上へ抜けると思いますか？それとも騙しで落ちると思いますか？
+- 映像構成（3段構成）：
+  1. 0〜8秒：過去チャート（銘柄名非表示のローソク足）が動き、直近高値ラインに近づいた瞬間に一時停止・赤枠で拡大。
+  2. 8〜28秒：上抜け直後に飛び乗る人が増えやすい理由と、一度戻って「止まる確認」を待つ視点を2本の線（水平線＋移動平均線）だけで解説。
+  3. 28〜45秒：バーリプレイを再開して答え合わせ。初動を追わず「止まる理由」を確認してから判断する1点の持ち帰りで締める。
+- 話し言葉台本（全文）：
+  3秒だけ考えてみてください。
+  このチャート、高値を抜けたように見えますよね。
+  次にそのまま上へ伸びるか、それとも騙しで落ちるか。
+  方向感は合っているのに、入るのが早すぎて振り落とされるパターンは本当に多いです。
+  注目するのは形そのものではなく、ここで一度戻ってきたときに「止まるかどうか」です。
+  インジケーターをたくさん並べる必要はありません。
+  見るのは水平線と移動平均線の2本だけ。
+  では動かしてみます。
+  （再生）
+  抜けた直後に飛び乗った人の損切りが溜まりやすい位置で一度押し戻されていますよね。
+  チャートは抜けた瞬間ではなく、止まる理由を確認してから読むと迷いが減ります。
+  保存して、次に同じ形が出たときに見返してみてください。
+- キャプション案（リンクなし）：
+  あなたは「上抜け」と「騙し」、どちらと予想しましたか？
+  チャートは形だけで追うと振り回されやすいですが、見る線を2本に絞って「止まる理由」を待つだけで判断がシンプルになります。
+  ※本投稿はチャートの見方の一般的な整理であり、個別銘柄の推奨や売買指示ではありません。">
+                <div class="item-top">
+                  <span class="id-pill">R1</span>
+                  <span class="meta-pill">45秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="sns01_r_0">台本をコピー</button>
+                </div>
+                <h3>優先度1（R1）：3秒クイズ型「この形、次に上へ抜ける？それとも騙しで落ちる？」</h3>
+                <p class="hook-line">冒頭フック：【3秒で判断】この形、次に上へ抜けると思いますか？それとも騙しで落ちると思いますか？</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：45秒（9:16 縦型）
+- 狙い：動くチャート途中停止クイズで冒頭3秒の離脱を防ぎ、保存・再視聴を伸ばす主力型
+- 冒頭フック（0〜3秒）：
+  【3秒で判断】この形、次に上へ抜けると思いますか？それとも騙しで落ちると思いますか？
+- 映像構成（3段構成）：
+  1. 0〜8秒：過去チャート（銘柄名非表示のローソク足）が動き、直近高値ラインに近づいた瞬間に一時停止・赤枠で拡大。
+  2. 8〜28秒：上抜け直後に飛び乗る人が増えやすい理由と、一度戻って「止まる確認」を待つ視点を2本の線（水平線＋移動平均線）だけで解説。
+  3. 28〜45秒：バーリプレイを再開して答え合わせ。初動を追わず「止まる理由」を確認してから判断する1点の持ち帰りで締める。
+- 話し言葉台本（全文）：
+  3秒だけ考えてみてください。
+  このチャート、高値を抜けたように見えますよね。
+  次にそのまま上へ伸びるか、それとも騙しで落ちるか。
+  方向感は合っているのに、入るのが早すぎて振り落とされるパターンは本当に多いです。
+  注目するのは形そのものではなく、ここで一度戻ってきたときに「止まるかどうか」です。
+  インジケーターをたくさん並べる必要はありません。
+  見るのは水平線と移動平均線の2本だけ。
+  では動かしてみます。
+  （再生）
+  抜けた直後に飛び乗った人の損切りが溜まりやすい位置で一度押し戻されていますよね。
+  チャートは抜けた瞬間ではなく、止まる理由を確認してから読むと迷いが減ります。
+  保存して、次に同じ形が出たときに見返してみてください。
+- キャプション案（リンクなし）：
+  あなたは「上抜け」と「騙し」、どちらと予想しましたか？
+  チャートは形だけで追うと振り回されやすいですが、見る線を2本に絞って「止まる理由」を待つだけで判断がシンプルになります。
+  ※本投稿はチャートの見方の一般的な整理であり、個別銘柄の推奨や売買指示ではありません。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r2 優先度2（r2）：痛み直撃型「売った直後にスルスル上がっていく背景にあるチャートの1点」 「自分が売った直後にスルスル上がっていく…」そう感じたことはありませんか？ - 想定尺：50秒（9:16 縦型）
+- 狙い：「自分が売ると上がる」という学習層の共通の悩みに直結させ、共感と保存を取る
+- 冒頭フック（0〜3秒）：
+  「自分が売った直後にスルスル上がっていく…」そう感じたことはありませんか？
+- 映像構成（3段構成）：
+  1. 0〜10秒：下落で不安になり手放した直後に反発する動きをリプレイ再生し、手放しやすい位置で一時停止。
+  2. 10〜34秒：直近安値の水平線付近で「我慢できなくなった売り」と「待っていた買い」がぶつかる構造を矢印で図解。
+  3. 34〜50秒：感情で反応する前に「いま価格がどの節目にいるか」を10秒確認する手順を提示して締める。
+- 話し言葉台本（全文）：
+  自分が手放した直後に、なぜかスルスル上がっていく。
+  そんな経験があると、相場に見られているんじゃないかと感じますよね。
+  でも実はこれ、運の悪さではなく「参加者が迷いやすい節目」がチャート上にあるためです。
+  この画面を見てください。
+  多くの人が不安になって手放したくなる場所は、過去の安値が重なる水平線のすぐ下です。
+  そこに損切りが集まりやすく、一巡すると反発しやすくなります。
+  感情が動いた瞬間こそ、一度手を止めて「いま過去の節目に近づいていないか」だけ確認してみてください。
+  線の引き方をシンプルにするだけで、振り回される回数は減っていきます。
+  ※個別銘柄の売買指示ではなく、チャートの節目の見方の整理です。
+- キャプション案（リンクなし）：
+  感情が動いたときほど、チャートを少し引いて「過去の節目」を確認するだけで見え方が変わります。
+  まずは水平線1本から試してみてください。
+  ※一般的なチャート読解の整理であり、投資助言・売買推奨ではありません。">
+                <div class="item-top">
+                  <span class="id-pill">R2</span>
+                  <span class="meta-pill">50秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="sns01_r_1">台本をコピー</button>
+                </div>
+                <h3>優先度2（R2）：痛み直撃型「売った直後にスルスル上がっていく背景にあるチャートの1点」</h3>
+                <p class="hook-line">冒頭フック：「自分が売った直後にスルスル上がっていく…」そう感じたことはありませんか？</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：50秒（9:16 縦型）
+- 狙い：「自分が売ると上がる」という学習層の共通の悩みに直結させ、共感と保存を取る
+- 冒頭フック（0〜3秒）：
+  「自分が売った直後にスルスル上がっていく…」そう感じたことはありませんか？
+- 映像構成（3段構成）：
+  1. 0〜10秒：下落で不安になり手放した直後に反発する動きをリプレイ再生し、手放しやすい位置で一時停止。
+  2. 10〜34秒：直近安値の水平線付近で「我慢できなくなった売り」と「待っていた買い」がぶつかる構造を矢印で図解。
+  3. 34〜50秒：感情で反応する前に「いま価格がどの節目にいるか」を10秒確認する手順を提示して締める。
+- 話し言葉台本（全文）：
+  自分が手放した直後に、なぜかスルスル上がっていく。
+  そんな経験があると、相場に見られているんじゃないかと感じますよね。
+  でも実はこれ、運の悪さではなく「参加者が迷いやすい節目」がチャート上にあるためです。
+  この画面を見てください。
+  多くの人が不安になって手放したくなる場所は、過去の安値が重なる水平線のすぐ下です。
+  そこに損切りが集まりやすく、一巡すると反発しやすくなります。
+  感情が動いた瞬間こそ、一度手を止めて「いま過去の節目に近づいていないか」だけ確認してみてください。
+  線の引き方をシンプルにするだけで、振り回される回数は減っていきます。
+  ※個別銘柄の売買指示ではなく、チャートの節目の見方の整理です。
+- キャプション案（リンクなし）：
+  感情が動いたときほど、チャートを少し引いて「過去の節目」を確認するだけで見え方が変わります。
+  まずは水平線1本から試してみてください。
+  ※一般的なチャート読解の整理であり、投資助言・売買推奨ではありません。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r3 優先度3（r3）：シンプル化型「インジケーターを5個並べるほど迷う。見る線を2本に絞る考え方」 チャート画面にインジケーターを5個も並べていませんか？実は増やすほど判断に迷います。 - 想定尺：45秒（9:16 縦型）
+- 狙い：知識はあるのに判断できない学習層に「引き算の型」を提示し、アカウントの軸を認知させる
+- 冒頭フック（0〜3秒）：
+  チャート画面にインジケーターを5個も並べていませんか？実は増やすほど判断に迷います。
+- 映像構成（3段構成）：
+  1. 0〜10秒：移動平均線・rsi・macd・ボリンジャーバンド等が重なって見づらい画面（before）を提示。
+  2. 10〜30秒：1つずつオフにしていき、最終的に「水平線＋移動平均線」の2本だけ（after）へ切り替える。
+  3. 30〜45秒：「方向性・位置・節目」の3ステップを1日10分で確認する習慣を案内して締める。
+- 話し言葉台本（全文）：
+  移動平均線も、rsiも、macdも全部表示しているのに、結局いつ入ればいいか分からない。
+  これ、勉強熱心な人ほどハマりやすい状態です。
+  指標を増やすと、一方は買いサイン、もう一方は様子見というように意見が割れて動けなくなります。
+  一度、全部消してみてください。
+  残すのは、大きな流れを見る移動平均線と、止まりやすい場所を見る水平線の2本だけ。
+  方向性、今の位置、そして節目。
+  この3つだけを1日10分確認する方が、ずっとブレずに続けられます。
+  引き算のチャート整理、今日から試してみてください。
+- キャプション案（リンクなし）：
+  インジケーターを足す前に、まずは「見る線を2本まで」に減らしてみるのがおすすめです。
+  ※本アカウントでは銘柄推奨・売買指示・利回り保証は一切行いません。">
+                <div class="item-top">
+                  <span class="id-pill">R3</span>
+                  <span class="meta-pill">45秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="sns01_r_2">台本をコピー</button>
+                </div>
+                <h3>優先度3（R3）：シンプル化型「インジケーターを5個並べるほど迷う。見る線を2本に絞る考え方」</h3>
+                <p class="hook-line">冒頭フック：チャート画面にインジケーターを5個も並べていませんか？実は増やすほど判断に迷います。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：45秒（9:16 縦型）
+- 狙い：知識はあるのに判断できない学習層に「引き算の型」を提示し、アカウントの軸を認知させる
+- 冒頭フック（0〜3秒）：
+  チャート画面にインジケーターを5個も並べていませんか？実は増やすほど判断に迷います。
+- 映像構成（3段構成）：
+  1. 0〜10秒：移動平均線・RSI・MACD・ボリンジャーバンド等が重なって見づらい画面（Before）を提示。
+  2. 10〜30秒：1つずつオフにしていき、最終的に「水平線＋移動平均線」の2本だけ（After）へ切り替える。
+  3. 30〜45秒：「方向性・位置・節目」の3ステップを1日10分で確認する習慣を案内して締める。
+- 話し言葉台本（全文）：
+  移動平均線も、RSIも、MACDも全部表示しているのに、結局いつ入ればいいか分からない。
+  これ、勉強熱心な人ほどハマりやすい状態です。
+  指標を増やすと、一方は買いサイン、もう一方は様子見というように意見が割れて動けなくなります。
+  一度、全部消してみてください。
+  残すのは、大きな流れを見る移動平均線と、止まりやすい場所を見る水平線の2本だけ。
+  方向性、今の位置、そして節目。
+  この3つだけを1日10分確認する方が、ずっとブレずに続けられます。
+  引き算のチャート整理、今日から試してみてください。
+- キャプション案（リンクなし）：
+  インジケーターを足す前に、まずは「見る線を2本まで」に減らしてみるのがおすすめです。
+  ※本アカウントでは銘柄推奨・売買指示・利回り保証は一切行いません。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="threads">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：投稿案_初週5本_優先度順_20261209.md</span>
+                <input class="pane-search" type="search" placeholder="Threads投稿案を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="t01 優先度1（t01）：インジケーター引き算型 インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。 - 1行目フック：インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。
+- 本文：
+  インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。
+
+  勉強熱心な人ほど、移動平均線もrsiもmacdも画面に足してしまいがちです。
+  でも指標が増えるほど、aは上・bは下とサインが食い違い、結局いつ動けばいいか分からなくなります。
+
+  まずは全部オフにして、見る基準を2本だけに絞ってみてください。
+  ・大きな流れを見る移動平均線
+  ・過去に何度も止まった水平線
+
+  チャートは足し算より引き算の方が、毎日の判断がブレにくくなります。
+- 2分後コメント欄：
+  ちなみに「方向性→今の位置→節目」の3つを1日10分だけ確認する習慣にすると、画面に張り付かずに済みます。
+  ※個別銘柄の推奨や売買指示ではなく、チャート読解の整理メモです。">
+                <div class="item-top">
+                  <span class="id-pill thread">T01</span>
+                  <button class="copy-btn" data-copy-target="sns01_t_0">本文をコピー</button>
+                </div>
+                <h3>優先度1（T01）：インジケーター引き算型</h3>
+                <p class="hook-line">インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。
+- 本文：
+  インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。
+
+  勉強熱心な人ほど、移動平均線もRSIもMACDも画面に足してしまいがちです。
+  でも指標が増えるほど、Aは上・Bは下とサインが食い違い、結局いつ動けばいいか分からなくなります。
+
+  まずは全部オフにして、見る基準を2本だけに絞ってみてください。
+  ・大きな流れを見る移動平均線
+  ・過去に何度も止まった水平線
+
+  チャートは足し算より引き算の方が、毎日の判断がブレにくくなります。
+- 2分後コメント欄：
+  ちなみに「方向性→今の位置→節目」の3つを1日10分だけ確認する習慣にすると、画面に張り付かずに済みます。
+  ※個別銘柄の推奨や売買指示ではなく、チャート読解の整理メモです。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t02 優先度2（t02）：痛み直撃・節目整理型 「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。 - 1行目フック：「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。
+- 本文：
+  「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。
+
+  自分が手放した瞬間に反発すると、運が悪いように感じますよね。
+  でも過去チャートを少し引いて見ると、不安が限界になりやすい場所と、過去の安値が重なる水平線がほぼ一致していることが多いです。
+
+  感情が動いた瞬間ほど、すぐボタンを押さずに10秒だけチャートを引いて見てください。
+  「いま過去の節目に近づいていないか」を確認するだけで、振り回される回数は減っていきます。
+- 2分後コメント欄：
+  まずは過去のチャートで「自分が手放したくなりそうな場所」に水平線を1本引いて振り返るだけでも、見え方が変わります。">
+                <div class="item-top">
+                  <span class="id-pill thread">T02</span>
+                  <button class="copy-btn" data-copy-target="sns01_t_1">本文をコピー</button>
+                </div>
+                <h3>優先度2（T02）：痛み直撃・節目整理型</h3>
+                <p class="hook-line">「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。
+- 本文：
+  「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。
+
+  自分が手放した瞬間に反発すると、運が悪いように感じますよね。
+  でも過去チャートを少し引いて見ると、不安が限界になりやすい場所と、過去の安値が重なる水平線がほぼ一致していることが多いです。
+
+  感情が動いた瞬間ほど、すぐボタンを押さずに10秒だけチャートを引いて見てください。
+  「いま過去の節目に近づいていないか」を確認するだけで、振り回される回数は減っていきます。
+- 2分後コメント欄：
+  まずは過去のチャートで「自分が手放したくなりそうな場所」に水平線を1本引いて振り返るだけでも、見え方が変わります。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t03 優先度3（t03）：数学的理由・資金管理の基本型 資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。 - 1行目フック：資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。
+- 本文：
+  資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。
+
+  たとえば100が50に減ったとき、50を100に戻すには2倍（+100%）が必要になります。
+  チャート分析を学ぶとき、どうしても「どこで入るか」ばかりに目が向きがちですが、最初に固めるべきなのは「大きく減らさない位置の把握」です。
+
+  手法を増やす前に、この1つの数字だけでもメモに残しておくと、無理な飛び乗りを防ぎやすくなります。
+- 2分後コメント欄：
+  派手な話より、こうした当たり前の数字を淡々と守る方が長く続けやすいと感じています。">
+                <div class="item-top">
+                  <span class="id-pill thread">T03</span>
+                  <button class="copy-btn" data-copy-target="sns01_t_2">本文をコピー</button>
+                </div>
+                <h3>優先度3（T03）：数学的理由・資金管理の基本型</h3>
+                <p class="hook-line">資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。
+- 本文：
+  資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。
+
+  たとえば100が50に減ったとき、50を100に戻すには2倍（+100%）が必要になります。
+  チャート分析を学ぶとき、どうしても「どこで入るか」ばかりに目が向きがちですが、最初に固めるべきなのは「大きく減らさない位置の把握」です。
+
+  手法を増やす前に、この1つの数字だけでもメモに残しておくと、無理な飛び乗りを防ぎやすくなります。
+- 2分後コメント欄：
+  派手な話より、こうした当たり前の数字を淡々と守る方が長く続けやすいと感じています。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t04 優先度4（t04）：やらないこと・環境認識型 チャートが上達しない人ほど、すべての値動きを取ろうとします。 - 1行目フック：チャートが上達しない人ほど、すべての値動きを取ろうとします。
+- 本文：
+  チャートが上達しない人ほど、すべての値動きを取ろうとします。
+
+  上がっているときも下がっているときも毎日ポジションを持ちたくなると、根拠の薄い場面でも入ってしまいやすいです。
+  長く続けている人が最初に見るのは「どこで入るか」より「今日は入らない場所」です。
+
+  方向感がはっきりしないレンジや、節目まで中途半端な位置は見送る。
+  「見送る基準」を1つ決めるだけで、チャートを見るストレスはかなり減ります。
+- 2分後コメント欄：
+  仕事や家事の合間に1日10分だけ確認するスタイルなら、なおさら「見送る基準」が役に立ちます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T04</span>
+                  <button class="copy-btn" data-copy-target="sns01_t_3">本文をコピー</button>
+                </div>
+                <h3>優先度4（T04）：やらないこと・環境認識型</h3>
+                <p class="hook-line">チャートが上達しない人ほど、すべての値動きを取ろうとします。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：チャートが上達しない人ほど、すべての値動きを取ろうとします。
+- 本文：
+  チャートが上達しない人ほど、すべての値動きを取ろうとします。
+
+  上がっているときも下がっているときも毎日ポジションを持ちたくなると、根拠の薄い場面でも入ってしまいやすいです。
+  長く続けている人が最初に見るのは「どこで入るか」より「今日は入らない場所」です。
+
+  方向感がはっきりしないレンジや、節目まで中途半端な位置は見送る。
+  「見送る基準」を1つ決めるだけで、チャートを見るストレスはかなり減ります。
+- 2分後コメント欄：
+  仕事や家事の合間に1日10分だけ確認するスタイルなら、なおさら「見送る基準」が役に立ちます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t05 優先度5（t05）：アカウントのスタンス宣言型（反・煽り） snsの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。 - 1行目フック：snsの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。
+- 本文：
+  snsの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。
+
+  ・個別銘柄の推奨や売買指示はしません
+  ・利回り保証や派手な生活アピールはしません
+  ・強引なdm勧誘はしません
+
+  発信するのは、過去チャートの「動き」と「止まる理由」をシンプルに読み解く型だけです。
+  煽られない場所で落ち着いてチャートを学びたい人の整理メモとして使ってもらえたら嬉しいです。
+- 2分後コメント欄：
+  これから「動くチャート」の短い解説も順次出していくので、気になるテーマがあればコメントで教えてください。">
+                <div class="item-top">
+                  <span class="id-pill thread">T05</span>
+                  <button class="copy-btn" data-copy-target="sns01_t_4">本文をコピー</button>
+                </div>
+                <h3>優先度5（T05）：アカウントのスタンス宣言型（反・煽り）</h3>
+                <p class="hook-line">SNSの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：SNSの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。
+- 本文：
+  SNSの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。
+
+  ・個別銘柄の推奨や売買指示はしません
+  ・利回り保証や派手な生活アピールはしません
+  ・強引なDM勧誘はしません
+
+  発信するのは、過去チャートの「動き」と「止まる理由」をシンプルに読み解く型だけです。
+  煽られない場所で落ち着いてチャートを学びたい人の整理メモとして使ってもらえたら嬉しいです。
+- 2分後コメント欄：
+  これから「動くチャート」の短い解説も順次出していくので、気になるテーマがあればコメントで教えてください。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="research">
+              <div class="sub-box">
+                <h3>このアカウントのリサーチ要点・方針</h3>
+                <ul class="bullet-list"><li>世界30・日本30アカウント 4媒体横断リサーチ（2026-12-07実施・社内原本管理／公開ページには他者固有名詞を出さないルール厳守）</li><li>差別化軸：静止画に線を引く解説が多い中で、ローソク足が動く動画（一時停止→拡大→再生答え合わせ）で『止まる理由』を可視化</li><li>信頼軸：銘柄推奨・売買指示・利回り保証・強引なLINE誘導を一切しない『やらないこと宣言』で詐欺警戒層を突破</li><li>厳守NG：副業・稼ぐ・月利・年利・元本保証・必ず上がる・AI人物アバターによる金融助言・初期1〜2週間のリンク直貼り</li></ul>
+              </div>
+              <div class="sub-box"><h3>このアカウント用の伸びるフック型</h3><ul class="bullet-list"><li>1. シンプル化・開眼型（海外直近ヒット構文の日本語化）</li><li>「チャートの見方は、ある『止まる場所』1つに気づいた瞬間、拍子抜けするほどシンプルになる。」</li><li>2. 反直感・初動否定型（※構文見本。実体験として語る場合は本人の事実確認のうえ調整）</li><li>「方向感は合っているのに、入るのが早すぎて狩られるパターンは多い。初動を追いかけない方がいい理由。」</li><li>3. 痛み直撃型（自分のことだと思わせる・構文見本）</li><li>「『売った直後にスルスル上がっていく』と感じる人は多い。そう見えやすい背景には、参加者が迷いやすい節目がチャート上にあるためと考えられる。」</li><li>4. 圧縮・これだけ見ればいい型</li><li>「インジケーターを5個も並べるほど判断に迷いやすい。チャートで見る基準を『2本』に絞る考え方。」</li><li>5. やらないこと・努力の逆転型（40〜50代向け）</li><li>「毎日チャートを何時間も眺める人ほど負けやすい。スイングで結果が出ない人がやっている逆効果の努力3つ。」</li><li>6. 動くチャート・途中停止クイズ型（動画最強）</li><li>「【3秒で判断】この形、次に上へ抜ける？それとも騙しで落ちる？（ここから動かして答え合わせ）」</li><li>7. 数学的理由・検証データ型（詐欺警戒層突破）</li><li>「資産を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%。手法より先に知るべき1つの数字。」</li><li>8. 時間約束＋1点解説型</li><li>「60秒だけください。ローソク足の『ヒゲ』を見るだけで、騙しに気づきやすくなる1つの確認ポイントを解説します。」</li><li>9. 懐疑・そもそも論の肯定と転換型</li><li>「『チャート分析って意味あるの？』と疑っている人ほど、実は上達が早い理由。」</li><li>10. 上達しない人の共通点・環境認識型</li><li>「チャートが上達しない人ほど、すべての値動きを取ろうとする。勝つ人が最初に見るのは『入らない場所』です。」</li></ul></div>
+              <div class="sub-box"><h3>見込み客の実際の悩みの言葉</h3><ul class="bullet-list"><li>「自分が買うと下がって、損切りした瞬間に上がる」</li><li>「移動平均線も RSI も MACD も表示しているのに、結局いつ入ればいいか分からない」</li><li>「本や動画でチャートパターンを覚えたのに、実際の相場だとどれが本物か騙しか見分けられない」</li><li>「仕事や家事があってずっと画面に張り付けない。1日10分くらいで確認できる型が知りたい」</li><li>「SNS の投資アカウントは LINE 誘導や詐欺ばかりで、誰の言うことを信じればいいか分からない」</li></ul></div>
+              
+            </div>
+          </section>
+          <section class="acc-panel" id="panel-yuichi_tanaka1" data-acc="yuichi_tanaka1">
+            <div class="acc-banner" style="border-color:#fbbf2455">
+              <div class="acc-b-top">
+                <span class="acc-key-pill" style="background:#fbbf2422;color:#fbbf24;border-color:#fbbf2466">yuichi_tanaka1</span>
+                <span class="acc-handle">@yuichi_tanaka1</span>
+                <span class="acc-status">状態：投稿中</span>
+              </div>
+              <h2>田中祐一本人</h2>
+              <p class="acc-tag">グループ年商10億の経営者・プロデューサー視点で、オンライン講座・プロモーション・仕組み化・AI活用の本質を発信</p>
+              
+            </div>
+
+            <div class="sub-tabs" role="tablist">
+              <button class="sub-tab active" data-tab="reels">Instagram Reels 台本（3本）</button>
+              <button class="sub-tab" data-tab="threads">Threads 投稿案（5本）</button>
+              <button class="sub-tab" data-tab="research">アカウント別リサーチ</button>
+            </div>
+
+            <div class="tab-pane active" data-pane="reels">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：リール案_初週3本_優先度順_20261209.md</span>
+                <input class="pane-search" type="search" placeholder="Reels台本を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="r1 優先度1（r1）：「良い商品なのに売れない人が最初に見直すべき『入り口の1行』」 良い商品を持っているのに売れない人。原因のほとんどは中身ではなく「最初の1行」です。 - 想定尺：50秒（9:16 縦型）
+- 狙い：商品力はあるのに集客・販売が伸び悩む個人事業主・経営者に向けて、コンセプトとフックの本質を短く刺す
+- 冒頭フック（0〜3秒）：
+  良い商品を持っているのに売れない人。原因のほとんどは中身ではなく「最初の1行」です。
+- 映像構成：
+  1. 0〜10秒：冒頭見出し＋「商品の良さ」を長々と説明するng例カードを提示。
+  2. 10〜35秒：「誰の・どんな痛みを・どう変えるか」の1行に圧縮するビフォー／アフターを比較表示。
+  3. 35〜50秒：中身を足す前に、まず入り口の1行を削って研ぎ澄ます実践ステップで締める。
+- 話し言葉台本（全文）：
+  良い商品やノウハウを持っているのに、なぜか売れない。
+  相談を受けていて一番多い原因は、商品の中身ではなく「最初の1行」です。
+  専門性が高い人ほど、自分のやり方や機能の説明から話し始めてしまいます。
+  でも読み手が最初に知りたいのは、機能の多さではなく「これは自分の悩みの話だ」と感じられるかどうかです。
+  商品を新しく作り直す前に、まずはlpやsnsの1行目を見直してみてください。
+  「誰の、どんな詰まりを、何に変えるのか」。
+  ここが1行で伝わるだけで、同じ商品でも反応は大きく変わります。
+- キャプション案：
+  商品を足す前に、まずは「入り口の1行」を研ぎ澄ますのが一番再現性が高い改善です。">
+                <div class="item-top">
+                  <span class="id-pill">R1</span>
+                  <span class="meta-pill">50秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_r_0">台本をコピー</button>
+                </div>
+                <h3>優先度1（R1）：「良い商品なのに売れない人が最初に見直すべき『入り口の1行』」</h3>
+                <p class="hook-line">冒頭フック：良い商品を持っているのに売れない人。原因のほとんどは中身ではなく「最初の1行」です。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：50秒（9:16 縦型）
+- 狙い：商品力はあるのに集客・販売が伸び悩む個人事業主・経営者に向けて、コンセプトとフックの本質を短く刺す
+- 冒頭フック（0〜3秒）：
+  良い商品を持っているのに売れない人。原因のほとんどは中身ではなく「最初の1行」です。
+- 映像構成：
+  1. 0〜10秒：冒頭見出し＋「商品の良さ」を長々と説明するNG例カードを提示。
+  2. 10〜35秒：「誰の・どんな痛みを・どう変えるか」の1行に圧縮するビフォー／アフターを比較表示。
+  3. 35〜50秒：中身を足す前に、まず入り口の1行を削って研ぎ澄ます実践ステップで締める。
+- 話し言葉台本（全文）：
+  良い商品やノウハウを持っているのに、なぜか売れない。
+  相談を受けていて一番多い原因は、商品の中身ではなく「最初の1行」です。
+  専門性が高い人ほど、自分のやり方や機能の説明から話し始めてしまいます。
+  でも読み手が最初に知りたいのは、機能の多さではなく「これは自分の悩みの話だ」と感じられるかどうかです。
+  商品を新しく作り直す前に、まずはLPやSNSの1行目を見直してみてください。
+  「誰の、どんな詰まりを、何に変えるのか」。
+  ここが1行で伝わるだけで、同じ商品でも反応は大きく変わります。
+- キャプション案：
+  商品を足す前に、まずは「入り口の1行」を研ぎ澄ますのが一番再現性が高い改善です。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r2 優先度2（r2）：「1人で全部抱える社長が限界を超えるための『任せ方の順番』」 自分がやった方が早い。そう思って全部抱えていると、事業は必ずどこかで頭打ちになります。 - 想定尺：55秒（9:16 縦型）
+- 狙い：忙しすぎて仕組み化できない経営者・フリーランスへ、人・aiへの任せ方の順番を提示する
+- 冒頭フック（0〜3秒）：
+  自分がやった方が早い。そう思って全部抱えていると、事業は必ずどこかで頭打ちになります。
+- 映像構成：
+  1. 0〜12秒：1人に全タスクが集中してパンクする図解（before）。
+  2. 12〜38秒：「①毎回同じ作業を書き出す → ②判断基準を言葉にする → ③確認ゲートを置いて任せる」の3段階フローを表示。
+  3. 38〜55秒：丸投げではなく「1歩手前で止めて確認する仕組み」が結局一番速いという結論で締める。
+- 話し言葉台本（全文）：
+  人に説明するより、自分でやった方が早い。
+  僕もずっとそう思っていました。
+  でも全部を1人で抱えていると、自分の時間が尽きた瞬間に成長も止まります。
+  任せるときに大事なのは、いきなり丸投げしないことです。
+  順番は3つだけ。
+  1つ目、毎週くり返している作業を書き出す。
+  2つ目、自分が良し悪しを判断している基準を言葉にする。
+  3つ目、公開や送付の1歩手前で止めて、自分が最後に確認するゲートを置く。
+  人でもaiでも同じです。
+  仕組みにして任せる順番を決めると、自分の時間が増えて本当に大事な判断に集中できるようになります。
+- キャプション案：
+  丸投げすると崩れ、全部自分でやると止まる。まずは「1歩手前で確認する仕組み」から1業務だけ手放してみてください。">
+                <div class="item-top">
+                  <span class="id-pill">R2</span>
+                  <span class="meta-pill">55秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_r_1">台本をコピー</button>
+                </div>
+                <h3>優先度2（R2）：「1人で全部抱える社長が限界を超えるための『任せ方の順番』」</h3>
+                <p class="hook-line">冒頭フック：自分がやった方が早い。そう思って全部抱えていると、事業は必ずどこかで頭打ちになります。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：55秒（9:16 縦型）
+- 狙い：忙しすぎて仕組み化できない経営者・フリーランスへ、人・AIへの任せ方の順番を提示する
+- 冒頭フック（0〜3秒）：
+  自分がやった方が早い。そう思って全部抱えていると、事業は必ずどこかで頭打ちになります。
+- 映像構成：
+  1. 0〜12秒：1人に全タスクが集中してパンクする図解（Before）。
+  2. 12〜38秒：「①毎回同じ作業を書き出す → ②判断基準を言葉にする → ③確認ゲートを置いて任せる」の3段階フローを表示。
+  3. 38〜55秒：丸投げではなく「1歩手前で止めて確認する仕組み」が結局一番速いという結論で締める。
+- 話し言葉台本（全文）：
+  人に説明するより、自分でやった方が早い。
+  僕もずっとそう思っていました。
+  でも全部を1人で抱えていると、自分の時間が尽きた瞬間に成長も止まります。
+  任せるときに大事なのは、いきなり丸投げしないことです。
+  順番は3つだけ。
+  1つ目、毎週くり返している作業を書き出す。
+  2つ目、自分が良し悪しを判断している基準を言葉にする。
+  3つ目、公開や送付の1歩手前で止めて、自分が最後に確認するゲートを置く。
+  人でもAIでも同じです。
+  仕組みにして任せる順番を決めると、自分の時間が増えて本当に大事な判断に集中できるようになります。
+- キャプション案：
+  丸投げすると崩れ、全部自分でやると止まる。まずは「1歩手前で確認する仕組み」から1業務だけ手放してみてください。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="r3 優先度3（r3）：「sns発信が伸びない原因は文章力ではなく『1投稿に詰め込みすぎ』」 sns発信が伸びない原因は、文章力ではありません。1投稿に言いたいことを詰め込みすぎているだけです。 - 想定尺：45秒（9:16 縦型）
+- 狙い：発信が続かない・反応が薄い層に、1投稿1メッセージの原則を分かりやすく届ける
+- 冒頭フック（0〜3秒）：
+  sns発信が伸びない原因は、文章力ではありません。1投稿に言いたいことを詰め込みすぎているだけです。
+- 映像構成：
+  1. 0〜10秒：3つの主張が混ざった長い投稿カード（before）を提示。
+  2. 10〜30秒：主張を1つに絞り、1行目フック→根拠→1アクションへ整理されたカード（after）へ切り替え。
+  3. 30〜45秒：「今日の投稿で持ち帰ってもらう1点は何か」を書く前に1行メモする習慣を提案して締める。
+- 話し言葉台本（全文）：
+  丁寧に書いているのに、snsの反応が薄い。
+  そんな投稿を見ると、たいてい1つの投稿に言いたいことが3つも4つも入っています。
+  読み手は移動中やスキマ時間にスマホを見ています。
+  論点が散らばると、良いことが書いてあっても記憶に残りません。
+  書く前に「この投稿で持ち帰ってもらうのは、たった1つ何なのか」をメモしてみてください。
+  1投稿につき1メッセージに絞るだけで、文章は短くなり、書く負担も減って、伝わり方も一気に上がります。
+- キャプション案：
+  「良いことを全部書く」より「1つだけ持ち帰ってもらう」方が、結果的に保存も反応も増えます。">
+                <div class="item-top">
+                  <span class="id-pill">R3</span>
+                  <span class="meta-pill">45秒（9:16 縦型）</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_r_2">台本をコピー</button>
+                </div>
+                <h3>優先度3（R3）：「SNS発信が伸びない原因は文章力ではなく『1投稿に詰め込みすぎ』」</h3>
+                <p class="hook-line">冒頭フック：SNS発信が伸びない原因は、文章力ではありません。1投稿に言いたいことを詰め込みすぎているだけです。</p>
+                <details class="full-box">
+                  <summary>台本・構成の全文を開く</summary>
+                  <pre class="body-pre">- 想定尺：45秒（9:16 縦型）
+- 狙い：発信が続かない・反応が薄い層に、1投稿1メッセージの原則を分かりやすく届ける
+- 冒頭フック（0〜3秒）：
+  SNS発信が伸びない原因は、文章力ではありません。1投稿に言いたいことを詰め込みすぎているだけです。
+- 映像構成：
+  1. 0〜10秒：3つの主張が混ざった長い投稿カード（Before）を提示。
+  2. 10〜30秒：主張を1つに絞り、1行目フック→根拠→1アクションへ整理されたカード（After）へ切り替え。
+  3. 30〜45秒：「今日の投稿で持ち帰ってもらう1点は何か」を書く前に1行メモする習慣を提案して締める。
+- 話し言葉台本（全文）：
+  丁寧に書いているのに、SNSの反応が薄い。
+  そんな投稿を見ると、たいてい1つの投稿に言いたいことが3つも4つも入っています。
+  読み手は移動中やスキマ時間にスマホを見ています。
+  論点が散らばると、良いことが書いてあっても記憶に残りません。
+  書く前に「この投稿で持ち帰ってもらうのは、たった1つ何なのか」をメモしてみてください。
+  1投稿につき1メッセージに絞るだけで、文章は短くなり、書く負担も減って、伝わり方も一気に上がります。
+- キャプション案：
+  「良いことを全部書く」より「1つだけ持ち帰ってもらう」方が、結果的に保存も反応も増えます。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="threads">
+              <div class="pane-head">
+                <span class="src-note">出典ファイル：投稿案_初週5本_優先度順_20261209.md</span>
+                <input class="pane-search" type="search" placeholder="Threads投稿案を検索…" />
+              </div>
+              <div class="cards-grid">
+              <article class="item-card" data-search="t01 優先度1（t01）：入り口の1行を見直す話 良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。 - 1行目フック：良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。
+- 本文：
+  良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。
+
+  専門性が高い人ほど、機能やカリキュラムの充実度から伝えたくなります。
+  でも読み手が最初に判断するのは「これ、今の自分の話だ」と思えるかどうかです。
+
+  商品を増やす前に、lpやsnsの1行目を「誰の、どんな詰まりを解くのか」に絞ってみてください。
+  入り口が変わるだけで、同じ商品でも届き方が大きく変わります。">
+                <div class="item-top">
+                  <span class="id-pill thread">T01</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_t_0">本文をコピー</button>
+                </div>
+                <h3>優先度1（T01）：入り口の1行を見直す話</h3>
+                <p class="hook-line">良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。
+- 本文：
+  良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。
+
+  専門性が高い人ほど、機能やカリキュラムの充実度から伝えたくなります。
+  でも読み手が最初に判断するのは「これ、今の自分の話だ」と思えるかどうかです。
+
+  商品を増やす前に、LPやSNSの1行目を「誰の、どんな詰まりを解くのか」に絞ってみてください。
+  入り口が変わるだけで、同じ商品でも届き方が大きく変わります。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t02 優先度2（t02）：丸投げではなく1歩手前で止める任せ方 人にもaiにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。 - 1行目フック：人にもaiにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。
+- 本文：
+  人にもaiにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。
+
+  うまく回るチームは、下書き・調査・整理までは任せて、公開や送付の「1歩手前」で止めて最終確認する形を取っています。
+  最初から100点を任せようとせず、確認ゲートを1つ挟むだけで、品質を守りながら自分の時間を増やせます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T02</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_t_1">本文をコピー</button>
+                </div>
+                <h3>優先度2（T02）：丸投げではなく1歩手前で止める任せ方</h3>
+                <p class="hook-line">人にもAIにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：人にもAIにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。
+- 本文：
+  人にもAIにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。
+
+  うまく回るチームは、下書き・調査・整理までは任せて、公開や送付の「1歩手前」で止めて最終確認する形を取っています。
+  最初から100点を任せようとせず、確認ゲートを1つ挟むだけで、品質を守りながら自分の時間を増やせます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t03 優先度3（t03）：1投稿1メッセージの原則 sns投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。 - 1行目フック：sns投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。
+- 本文：
+  sns投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。
+
+  書いている途中で手が止まる人の多くは、1投稿に2つも3つも言いたいことを入れようとしています。
+  1投稿につき1メッセージに絞ると、構成に迷わなくなり、読み手にもすっと届きます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T03</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_t_2">本文をコピー</button>
+                </div>
+                <h3>優先度3（T03）：1投稿1メッセージの原則</h3>
+                <p class="hook-line">SNS投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：SNS投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。
+- 本文：
+  SNS投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。
+
+  書いている途中で手が止まる人の多くは、1投稿に2つも3つも言いたいことを入れようとしています。
+  1投稿につき1メッセージに絞ると、構成に迷わなくなり、読み手にもすっと届きます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t04 優先度4（t04）：仕組み化は「毎回やっている作業」の書き出しから 事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。 - 1行目フック：事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。
+- 本文：
+  事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。
+
+  ツールから入ると、結局使わなくなって終わることが多いです。
+  逆に「毎回やっている面倒な手順」が言語化できていれば、人に渡すのもaiに組ませるのも一気に進みます。">
+                <div class="item-top">
+                  <span class="id-pill thread">T04</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_t_3">本文をコピー</button>
+                </div>
+                <h3>優先度4（T04）：仕組み化は「毎回やっている作業」の書き出しから</h3>
+                <p class="hook-line">事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。
+- 本文：
+  事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。
+
+  ツールから入ると、結局使わなくなって終わることが多いです。
+  逆に「毎回やっている面倒な手順」が言語化できていれば、人に渡すのもAIに組ませるのも一気に進みます。</pre>
+                </details>
+              </article>
+              <article class="item-card" data-search="t05 優先度5（t05）：実体験と一次情報が一番の差別化になる時代 aiで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。 - 1行目フック：aiで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。
+- 本文：
+  aiで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。
+
+  一般論は数秒で生成できますが、自分が現場で試してつまずいた話や、どうやって直したかの過程は本人にしか書けません。
+  うまくいった結果だけでなく、途中の試行錯誤をそのまま残しておくことが、一番強い発信資産になります。">
+                <div class="item-top">
+                  <span class="id-pill thread">T05</span>
+                  <button class="copy-btn" data-copy-target="yuichi_tanaka1_t_4">本文をコピー</button>
+                </div>
+                <h3>優先度5（T05）：実体験と一次情報が一番の差別化になる時代</h3>
+                <p class="hook-line">AIで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。</p>
+                <details class="full-box">
+                  <summary>投稿本文・コメント欄の全文を開く</summary>
+                  <pre class="body-pre">- 1行目フック：AIで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。
+- 本文：
+  AIで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。
+
+  一般論は数秒で生成できますが、自分が現場で試してつまずいた話や、どうやって直したかの過程は本人にしか書けません。
+  うまくいった結果だけでなく、途中の試行錯誤をそのまま残しておくことが、一番強い発信資産になります。</pre>
+                </details>
+              </article></div>
+            </div>
+
+            <div class="tab-pane" data-pane="research">
+              <div class="sub-box">
+                <h3>このアカウントのリサーチ要点・方針</h3>
+                <ul class="bullet-list"><li>発信軸：オンライン講座×プロモーション×仕組み化（1人で抱えず確認ゲートを置いて任せる経営実務）</li><li>一次資産：41_リサーチ/YouTube田中/ の本人語り字幕・41_リサーチ/SNSリサーチ/リール台本の型/・海外マーケター調査を参照</li><li>運用ルール：1日3本まで。1投稿につき持ち帰りは1点に絞り、誇張や未確認の成果数字を使わず実務の言葉で書く</li></ul>
+              </div>
+              
+              
+              
+            </div>
+          </section>
+
+  <footer>
+    <span class="nowrap">田中祐一</span> SNSアカウント統合ハブ｜自動生成ツール build_sns_account_hub.py（2026-12-09）
+  </footer>
+</div>
+<script id="copyStore" type="application/json">{"sns02_r_0": "クラウド常駐AIのGrok Botを実務に入れていた11月9日、1週間のAI使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。\n11時9分から20時50分まで失敗が続き、気づいたのは21時6分。\nグループ年商10億の会社で起きた実話です。\n当時、複数AIを入れたグループチャットでは全員が反応して使用量がかさみ、指示漏れも起きていました。僕は後から「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」と振り返っています。\nそこから大きく2段階、合計4つの見直しを行いました。\nまず上限・グループ運用の対策が2つです。\n1つ目は11月10日のルール導入です。返事は指名された担当だけにして、Bot同士の往復は進展がなければ2回で止めます。\n2つ目は実務の指示を、作業別の専門Botとの1対1チャットへ移管しました。\n次にBotが増えて誰が何の担当か把握しづらくなったため、11月28日午前に体制を見直しました。\n3つ目は僕が直接やり取りする窓口のBotを6体へ絞る方針にしたことです。\nさらに同日午後、体制図だけでは部門のまとめ役Botが自分で仕事を抱え込んでいることが分かりました。\n4つ目はそのまとめ役Botへ部下名簿と振り方ルールを配ること。\n12月2日時点の記録では、約40体のBotと十数個のグループを動かしています。", "sns02_r_1": "海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（Sランク）になったのは2本だけでした。\nAIで120本の投稿と、75アカウント・1,346本の公開データを調べた実測です。\n一方で「裏技」の投稿は11本のうち8本がSランクでした。「設定」の投稿は11本中6本、「比較・格付け」の投稿は11本中4本です。\n75アカウント・1,346本のフック比較では、伸びたバズ動画192本の長さ（中央値）は45.6秒で、伸びなかった800本（58.1秒）より短い結果でした。\nまたバズ動画192本の集計では、冒頭2.1秒で画面に変化があり、実演や結果の先出しはバズ側25%に対し非バズ側14%でした。\nこの調査（各11本）の範囲で上位だった「裏技・設定・比較・格付け」のどれか1テーマを選び、冒頭に実画面を先に出す形から始めます。", "sns02_r_2": "AIに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。\n11月28日午後、グループ年商10億の会社でGrok Botの体制図ページを用意したあとの実話です。\n当時、窓口のGrok Botは「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」と説明しました。\n原因は、各まとめ役Botに「自分の部下は誰で、どう呼ぶか」を渡していなかったことでした。\nそこで窓口Botから各まとめ役へ、部下の名簿と3つのルールを直接渡しています。\n依頼は名簿から担当を選んで振る。自分で探したり本人に聞き返したりしない。結果はまとめ役が短く返す。\nするとマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しました。\n肩書きに続けて、部下名簿と振り方のルールまで直接渡した11月28日の記録です。", "sns02_r_3": "AIに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。\n11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せたときの運用です。\n航空会社のサイトへログインして空席を調べ、座席や連絡先の入力まではBotに進めさせました。\nただし、支払いと確定のボタンは押さず手前で止めて報告するよう何度も指示しており、11月29日の記録には次の言い回しが残っています。\n「支払いの直前まで進めてください」\n「支払いと確定のボタンは押さず、その手前で止めてください」\n実際にBotは支払い画面の直前で止まって報告を上げており、僕の了承が出てから決済へ進んだ例もあります。\n11月29日に僕がホテルを予約したあとも、プライベートbotが旅行botへ、重複予約がないか・カレンダーに入っているかの突き合わせ確認を依頼しました。\n下準備と予約後の確認はAIへ任せ、支払いと確定の手前で人間が確認する線引きの記録です。", "sns02_r_4": "AIツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。\n10月21日の記録では、僕が「AI社員は Claude Code とか、要は MD ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とGrok Botへ尋ねたところから設計の移植が始まりました。\nその後、10月31日の方針（11月11日に確定）で役割を2つに分けています。\n1つ目はクラウド常駐のGrok Bot。定例の見守りと日々の相談を担当します。\n2つ目は手元MacのClaude CodeやCodexなどの開発用AI。複数ファイルの編集や重いデータ処理を担当します。\n手順書はGitHubの1か所だけに置き、クラウド側も手元側も同じ手順書を読みに行く仕組みです。\n11月28日からは、書いたAIと別のAIが読み取り専用で独立検品し、最後に僕が確認するルールを自社標準にしています。", "sns02_r_5": "Grok Botの公式アカウントが公開している実務データには、複数Bot運用の共通点が出ています。\n11月17日の公式発表では、経理チームで5体のBotがフルタイムの役割を担当していると公開されました。\n10月21日の公式発表では、障害対応で204件のチケットを約10分で処理し、承認は人間1人が行う形が紹介されています。\n9月9日の公式発表には、送信前に下書きを作り、人間の承認を挟んでから送る機能が出ています。\nこの「役割を分ける」「承認は人間が1回挟む」という形は、うちの自社運用でも同じです。\nうちでは11月28日に経営陣・COO・マーケティング・営業・コミュニティの部門制を示し、僕が直接やり取りする窓口を6体へ絞る方針にしました。\n12月2日時点では約40体のBotを動かしており、公式事例と同じく役割分担と人間承認の2本立てで進めています。", "sns02_r_6": "注文済みの本の配達見守りからPDF化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。\n11月19日に仕組み化を指示し、11月20日に5冊で通した記録が残っています。\n定期実行のBotが注文済みの本の配達状況とPDF化の進みを見に行き、完成したPDFをMacへ渡して書き起こしまで自動でつなぐ流れです。\n僕への通知は3つの場面だけに絞りました。\n配送の状況が変わったとき。1冊の処理が終わったとき。自分では進められず止まったとき。\nこの3つ以外は見守りだけ続けさせ、本の注文確定だけは毎回僕がOKを出す線引きにしています。\n12月2日の朝レビューでも配達の見守りが続いており、定例の見守りと通知の絞り込みをセットにした実例です。", "sns02_t_0": "AIを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。\n\nグループ年商10億の会社でGrok Botを増やしていくと、どのBotが何の担当かはっきりしなくなりました。\nそこで11月28日午前に組織図を部門ごとに整理し、「俺が直接話すメンバーだけをピン留めして、それ以外の人はピンの解除をしてください」と指示しました。\n窓口Botからは直接話す相手を6体（営業のまとめ役ができれば7体目）と案内され、窓口を少数へ絞る方針にしています。", "sns02_t_1": "複数AIをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。\n\nクラウド常駐AIのGrok Botをグループ運用していた11月9日、週の上限へ達して定期実行が11時9分から20時50分まで約10時間止まりました。\n翌11月10日にグループのルールを次の2つに変えています。\n・返事は指名された担当だけにする\n・Bot同士の往復は進展がなければ2回で止める\n\n11月14日の振り返りでも僕の本音は「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」でした。\n11月16日にも「Grok botって、トークン激しいよね、なかなかに。どうすればいいんでしょうね。」と管理役Bot（COO）へ相談しており、実務の指示は専門Botとの1対1チャットへ移しています。", "sns02_t_2": "クラウド常駐AIと手元パソコンAIの使い分けは、動かす場所を2つに分けています。\n\n10月21日の記録では、僕は「AI社員は Claude Code とか、要は MD ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とGrok Botへ尋ね、設計を移す話が始まりました。\nその後の10月31日の方針（11月11日に確定）で、うちではAIを動かす場所を2つに分けています。\n\n・クラウド常駐（Grok Bot）：定例の見守りと日々の相談\n・手元Mac（T3 CodeやClaude Codeなどの開発用AI）：複数ファイルの編集と重いデータ処理\n\nどちらもGitHubに1か所だけ置いた手順書を、全AIが共通で読みに行く仕組みにしています。", "sns02_t_3": "AIに予約や支払いを任せるのが怖い人へ。僕は確定の1歩手前で止めて報告させます。\n\n11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せました。\nログインして家族が同じ便・同じクラスで乗れる空席を調べ、座席や連絡先の入力まではBotに進めています。\nただし「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示しました。\n\n実際に支払い直前で止まって報告が来ており、僕の了承のあとに決済へ進んだ例もあります。", "sns02_t_4": "SNSの投稿120本を調べた実測で、「○選」まとめが伸びたのは20本中2本でした。\n\n海外20・国内20の計40アカウントについて、各3本ずつ計120本の公開投稿をAIで整理した調査の結果です。\n再生数がフォロワーの5倍以上になったSランクの割合を型別に並べると、はっきり差が出ました。\n\n・裏技：11本中8本がSランク\n・設定：11本中6本がSランク\n・比較・格付け：11本中4本がSランク\n・○選：20本中2本だけ\n\n本数が多い型と、反応が伸びやすい型は一致しないという実測記録です。", "sns02_t_5": "AIに組織図だけ渡しても部下へ振りません。11月28日に配った名簿と3ルールです。\n\nグループ年商10億の会社で部門ごとの体制図ページを作った日、窓口のGrok Botからこう報告がありました。\n「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」\n\n原因は「自分の部下は誰で、どう呼ぶか」を各まとめ役Botへ渡していなかったことでした。\nこの11月28日の事例では、体制図ページだけではまとめ役Botが自分で仕事を抱え込んでいました。", "sns02_t_6": "障害対応204件を約10分で処理した公式事例でも、最後の承認は人間1人が担当します。\n\nGrok Bot公式アカウント（`@bot`）が10月21日に公開した一次データです。\n大量のチケット処理をBotが高速にさばく裏側で、承認の役目は人間1人が持つ形が紹介されています。\n\n下準備と処理はBot、承認は人間という分業です。\nうちでも支払い・確定・公開の直前は人間が確認するルールを置いています。", "sns02_t_7": "注文済みの本5冊の配達見守りから書き起こしまで自動化し、通知は3場面へ絞りました。\n\n11月19日に仕組み化を指示し、翌11月20日に5冊で通した記録があります。\n定期実行のBotが配達状況とPDF化の進みを見に行き、完成したPDFをMac側へ渡して書き起こしまで自動でつなぎます。\n\n通知は「配送の変化」「1冊が終わったとき」「自分では進められず止まったとき」の3場面だけに限定しました。\n本の注文確定だけは毎回僕がOKを出す線引きにしており、12月2日の朝レビューでも配達の見守りが続いています。", "sns02_t_8": "グループ22件を11月15日に整理し、1案件の責任者は専門Bot1体へ寄せました。\n\n11月10日の記録では、タスク管理グループに仕事を寄せた結果、窓口Botが全体管理役（COO）へ「祐一さんが『タスクが多すぎてわからなくなる』と言っています」と伝えていました。\nそこで同日から11月15日にかけて、グループの役割を見直しています。\n\n・1つの案件の責任者は1体の専門Botだけ\n・指示はそのBotとの個別チャットで出す\n・グループは数字を見て次の手を考える仕事だけに残す\n\n11月15日朝の整理では、グループ22件のうち止める候補20件・残す候補2件と分類されました。", "sns02_t_9": "11月29日に僕がホテルを予約したあと、重複確認を旅行Botへ1回頼みました。\n\nAIに予約作業そのものを全部丸投げする使い方ばかりではありません。\nこのときは僕自身がホテルを予約したあと、プライベートbotから旅行botへ次の3点の突き合わせを依頼しました。\n\n・同じ日・同じ区間で重なっている予約がないか\n・旅程がつながっているか\n・カレンダーに入っているか\n\n人間が手配したあとの「確認役」としてBotを置く使い方の実例です。", "sns02_t_10": "公式は経理チームへ5体のBotを配置。うちでも11月28日に5部門制を示しました。\n\nGrok Bot公式アカウント（`@bot`）の11月17日発表では、経理チームで5体のBotがフルタイムの役割を担当しています。\nうちでも11月28日に、会社の役割に合わせて次の5部門の形を示しました。\n\n・経営陣：法務や経理\n・全体管理（COO）：各KPIの管理\n・マーケティング：コンテンツ・SNS・リサーチなど\n・営業：セールス分析やマニュアル作り\n・コミュニティ：会員サイトの管理（システム担当と連動）\n\n人間の会社と同じように部門で分ける設計です。", "sns02_t_11": "SNS75アカウント・1,346本を調べると、伸びた動画の中央値は45.6秒でした。\n\n感覚だけで動画を作らず、AIを使って公開データ75アカウント・1,346本（バズ192本 vs 非バズ800本）を整理した自社調査の実測です。\n\n・動画の長さ（中央値）：バズ45.6秒 vs 非バズ58.1秒\n・10秒あたりのカット数：バズ2.73回 vs 非バズ1.65回\n・実演・結果の先出し：バズ25% vs 非バズ14%\n・保存の呼びかけ：バズ31% vs 非バズ22%\n\n伸びた動画は、短くテンポが速い傾向が数字で出ています。", "sns02_t_12": "管理役のAI1体へ仕事を集めた11月1日、抜け漏れが続いて監査役グループを作りました。\n\n11月1日のチャット記録で、僕は全体管理役Bot（COO）へこう伝えています。\n「COOが受け持った作業を全部、監査役が正しく一回チェックしてから俺に流すような仕組みにしよう。そうじゃないとCOOの漏れが多すぎる。今日一日だけでも相当漏れてるよ。」\n\n翌2日にも「すでに仕様が漏れまくってる気はするんだけどさ。」と指摘し、11月4日にはCOOへの直接依頼を止めました。\n最終的に11月8日、COOは「全体の監視と推奨」、実行は専門家ボットごとという役割分担へ切り替えています。", "sns02_t_13": "1つのAIに書かせてそのまま出さないため、うちは2つのAIで独立検品しています。\n\n11月28日に決定し、継続運用している自社標準のルールです。\n1つのAIに文章や設計を書かせてそのまま出さず、Claudeが書いたらGemini、Geminiが書いたらClaudeが読み取り専用・独立で検品します。\n\nそのうえで、最後に僕が確認する流れを組み込んでいます。", "sns02_t_14": "カードの解約手続き自体は僕がやり、解約後の台帳更新と整理だけをBotへ任せました。\n\n12月2日のプライベートbotとのやり取りの記録です。\n僕が「OK、解約しました。」と知らせたあと、プライベートbotが台帳を直し、支払い先の付け替えが要る定期の支払いを一覧にする動きを取りました。\n\nポイントの失効について僕が質問した際も、Botが台帳を確認して返答しています。\n人間が解約手続きをしたあとの「あと始末と台帳管理」をBotへ任せた実例です。", "sns02_t_15": "11月3日の使用量を集計すると、全体管理役COOが全体の58%を占めていました。\n\n11月3日13時5分の記録では、週間の上限のうち42.3%（うちGrok Bot分41.9%）を使用していました。\nいちばん多かった全体管理役（COO）は全体の58%を占め、そのほとんど（記録上の表記は53%）が定期業務（ルーティン）ではなく、会話・グループチャットへの返事・Bot同士のやり取りでした。\n\n当時の改善案の1番目に挙がったのが「グループチャットで返事を減らす」でした。", "sns02_t_16": "顔出し撮影なしで動くUI動画を出すため、12月8日にコードから自動生成ツールを組みました。\n\n海外で伸びている4:5・9:16のUIモーション動画を参考にし、HTML・SVG・Playwright・ffmpegを使って手元Macで完結するローカルツールを自作しています。\nJSONファイルに確認済みの実測データを入れるだけで、9:16（Instagramリール向け）も4:5（X・フィード向け）も同じデータから書き出せます。\n\n動画書き出し時に静止フレームの一覧画像も同時に出力し、音を鳴らさず文字崩れを検品する流れにしています。", "sns02_t_17": "11月23日の監査役点検では個人用Botが32体、グループが23室まで増えていました。\n\nAI社員を増やすと、いま何体が動いていてどれが定期実行されているのか分からなくなりがちです。\nうちでは11月10日に全Botの定期実行確認（外から一覧が読めた対象は26体）を行い、11月23日には監査役Botの週次点検で個人用32体・グループ23室（名前からの推定）と棚卸ししました。\n\n増やしっぱなしにせず「棚卸し担当（監査役）」を置いているのが、うちの運用の特徴です。", "sns02_t_18": "送信前の下書き承認から会議参加まで、Grok Bot公式の重要発表3件を整理します。\n\nGrok Bot公式アカウント（`@bot`）の一次発表を時系列で並べると、チーム実務向けの進化が見えます。\n・9月9日：送信前に下書きを作り、人間の承認を挟んでから送る機能\n・11月11日：Grok Bot 1.0発表（チーム共有・SlackやTeams連携・会議参加）\n・11月17日：経理チームで5体のBotがフルタイムの役割を担当\n\n単発の質問チャットから、承認つきでチーム業務へ入る設計が広がっています。", "sns02_t_19": "10月20日の記録「よく分かんないね」から、12月2日の約40体までの経過です。\n\n記録が残っている10月20日、僕はGrok Botの窓口チャットへこう話していました。\n「まず何から支援すればいいのかな？グループを作ればいいのかな？よく分かんないね。」\n続けて「Grok bot のベストプラクティスを世の中から調べてもらって、僕に必要なそれに近づけるための設定をステップバイステップで提案してくれよ。」と頼んでいます。\n\nそこからCOOの抜け漏れ（11/1）、約10時間停止（11/9）、1対1移管（11/10〜15）、部門制と名簿配布（11/28）を経て、12月2日時点で約40体になりました。", "sns02_t_20": "このSNSアカウント自体もAI分業で準備し、アカウント操作と最終確認は人が担当します。\n\nリサーチ（YouTube 30ch・X 30アカウントの監視台帳）から原稿の下書き、別AIの独立検品、UIモーション動画の自動生成まではAIの仕組みで回しています。\n一方で、アカウント作成・ログイン・確認コード入力・初期7日間の手動交流・公開前の最終確認は人間が担当する安全境界を敷いています。\n\nMetaの凍結リスクを避けつつ、裏側の制作工程をどこまでAI分業できるかをこのアカウント自体で検証していきます。", "sns01_r_0": "3秒だけ考えてみてください。\nこのチャート、高値を抜けたように見えますよね。\n次にそのまま上へ伸びるか、それとも騙しで落ちるか。\n方向感は合っているのに、入るのが早すぎて振り落とされるパターンは本当に多いです。\n注目するのは形そのものではなく、ここで一度戻ってきたときに「止まるかどうか」です。\nインジケーターをたくさん並べる必要はありません。\n見るのは水平線と移動平均線の2本だけ。\nでは動かしてみます。\n（再生）\n抜けた直後に飛び乗った人の損切りが溜まりやすい位置で一度押し戻されていますよね。\nチャートは抜けた瞬間ではなく、止まる理由を確認してから読むと迷いが減ります。\n保存して、次に同じ形が出たときに見返してみてください。", "sns01_r_1": "自分が手放した直後に、なぜかスルスル上がっていく。\nそんな経験があると、相場に見られているんじゃないかと感じますよね。\nでも実はこれ、運の悪さではなく「参加者が迷いやすい節目」がチャート上にあるためです。\nこの画面を見てください。\n多くの人が不安になって手放したくなる場所は、過去の安値が重なる水平線のすぐ下です。\nそこに損切りが集まりやすく、一巡すると反発しやすくなります。\n感情が動いた瞬間こそ、一度手を止めて「いま過去の節目に近づいていないか」だけ確認してみてください。\n線の引き方をシンプルにするだけで、振り回される回数は減っていきます。\n※個別銘柄の売買指示ではなく、チャートの節目の見方の整理です。", "sns01_r_2": "移動平均線も、RSIも、MACDも全部表示しているのに、結局いつ入ればいいか分からない。\nこれ、勉強熱心な人ほどハマりやすい状態です。\n指標を増やすと、一方は買いサイン、もう一方は様子見というように意見が割れて動けなくなります。\n一度、全部消してみてください。\n残すのは、大きな流れを見る移動平均線と、止まりやすい場所を見る水平線の2本だけ。\n方向性、今の位置、そして節目。\nこの3つだけを1日10分確認する方が、ずっとブレずに続けられます。\n引き算のチャート整理、今日から試してみてください。", "sns01_t_0": "インジケーターを5個並べるほど判断に迷います。見る線を「2本」に絞る考え方。\n\n勉強熱心な人ほど、移動平均線もRSIもMACDも画面に足してしまいがちです。\nでも指標が増えるほど、Aは上・Bは下とサインが食い違い、結局いつ動けばいいか分からなくなります。\n\nまずは全部オフにして、見る基準を2本だけに絞ってみてください。\n・大きな流れを見る移動平均線\n・過去に何度も止まった水平線\n\nチャートは足し算より引き算の方が、毎日の判断がブレにくくなります。", "sns01_t_1": "「売った直後にスルスル上がっていく」と感じる背景には、チャート上の節目があります。\n\n自分が手放した瞬間に反発すると、運が悪いように感じますよね。\nでも過去チャートを少し引いて見ると、不安が限界になりやすい場所と、過去の安値が重なる水平線がほぼ一致していることが多いです。\n\n感情が動いた瞬間ほど、すぐボタンを押さずに10秒だけチャートを引いて見てください。\n「いま過去の節目に近づいていないか」を確認するだけで、振り回される回数は減っていきます。", "sns01_t_2": "資金を50%減らすと、元に戻すのに必要なのは+50%ではなく+100%です。\n\nたとえば100が50に減ったとき、50を100に戻すには2倍（+100%）が必要になります。\nチャート分析を学ぶとき、どうしても「どこで入るか」ばかりに目が向きがちですが、最初に固めるべきなのは「大きく減らさない位置の把握」です。\n\n手法を増やす前に、この1つの数字だけでもメモに残しておくと、無理な飛び乗りを防ぎやすくなります。", "sns01_t_3": "チャートが上達しない人ほど、すべての値動きを取ろうとします。\n\n上がっているときも下がっているときも毎日ポジションを持ちたくなると、根拠の薄い場面でも入ってしまいやすいです。\n長く続けている人が最初に見るのは「どこで入るか」より「今日は入らない場所」です。\n\n方向感がはっきりしないレンジや、節目まで中途半端な位置は見送る。\n「見送る基準」を1つ決めるだけで、チャートを見るストレスはかなり減ります。", "sns01_t_4": "SNSの投資発信は怪しいと感じている人へ。このアカウントで「やらないこと」を先に書きます。\n\n・個別銘柄の推奨や売買指示はしません\n・利回り保証や派手な生活アピールはしません\n・強引なDM勧誘はしません\n\n発信するのは、過去チャートの「動き」と「止まる理由」をシンプルに読み解く型だけです。\n煽られない場所で落ち着いてチャートを学びたい人の整理メモとして使ってもらえたら嬉しいです。", "yuichi_tanaka1_r_0": "良い商品やノウハウを持っているのに、なぜか売れない。\n相談を受けていて一番多い原因は、商品の中身ではなく「最初の1行」です。\n専門性が高い人ほど、自分のやり方や機能の説明から話し始めてしまいます。\nでも読み手が最初に知りたいのは、機能の多さではなく「これは自分の悩みの話だ」と感じられるかどうかです。\n商品を新しく作り直す前に、まずはLPやSNSの1行目を見直してみてください。\n「誰の、どんな詰まりを、何に変えるのか」。\nここが1行で伝わるだけで、同じ商品でも反応は大きく変わります。", "yuichi_tanaka1_r_1": "人に説明するより、自分でやった方が早い。\n僕もずっとそう思っていました。\nでも全部を1人で抱えていると、自分の時間が尽きた瞬間に成長も止まります。\n任せるときに大事なのは、いきなり丸投げしないことです。\n順番は3つだけ。\n1つ目、毎週くり返している作業を書き出す。\n2つ目、自分が良し悪しを判断している基準を言葉にする。\n3つ目、公開や送付の1歩手前で止めて、自分が最後に確認するゲートを置く。\n人でもAIでも同じです。\n仕組みにして任せる順番を決めると、自分の時間が増えて本当に大事な判断に集中できるようになります。", "yuichi_tanaka1_r_2": "丁寧に書いているのに、SNSの反応が薄い。\nそんな投稿を見ると、たいてい1つの投稿に言いたいことが3つも4つも入っています。\n読み手は移動中やスキマ時間にスマホを見ています。\n論点が散らばると、良いことが書いてあっても記憶に残りません。\n書く前に「この投稿で持ち帰ってもらうのは、たった1つ何なのか」をメモしてみてください。\n1投稿につき1メッセージに絞るだけで、文章は短くなり、書く負担も減って、伝わり方も一気に上がります。", "yuichi_tanaka1_t_0": "良い商品なのに売れないとき、見直すべきは中身より「最初の1行」です。\n\n専門性が高い人ほど、機能やカリキュラムの充実度から伝えたくなります。\nでも読み手が最初に判断するのは「これ、今の自分の話だ」と思えるかどうかです。\n\n商品を増やす前に、LPやSNSの1行目を「誰の、どんな詰まりを解くのか」に絞ってみてください。\n入り口が変わるだけで、同じ商品でも届き方が大きく変わります。", "yuichi_tanaka1_t_1": "人にもAIにも仕事を任せるとき、失敗しやすいのは「丸投げ」か「全部自分でやる」の二択にすることです。\n\nうまく回るチームは、下書き・調査・整理までは任せて、公開や送付の「1歩手前」で止めて最終確認する形を取っています。\n最初から100点を任せようとせず、確認ゲートを1つ挟むだけで、品質を守りながら自分の時間を増やせます。", "yuichi_tanaka1_t_2": "SNS投稿を書く前に、まず「この投稿で持ち帰ってもらう1点」を決めると書く時間が半分になります。\n\n書いている途中で手が止まる人の多くは、1投稿に2つも3つも言いたいことを入れようとしています。\n1投稿につき1メッセージに絞ると、構成に迷わなくなり、読み手にもすっと届きます。", "yuichi_tanaka1_t_3": "事業を仕組み化したいなら、新しいツールを探す前に「毎週くり返している作業」を10個書き出す方が先です。\n\nツールから入ると、結局使わなくなって終わることが多いです。\n逆に「毎回やっている面倒な手順」が言語化できていれば、人に渡すのもAIに組ませるのも一気に進みます。", "yuichi_tanaka1_t_4": "AIで誰でもきれいな文章が書ける時代だからこそ、最後に残る差は「実際にやってみた記録」です。\n\n一般論は数秒で生成できますが、自分が現場で試してつまずいた話や、どうやって直したかの過程は本人にしか書けません。\nうまくいった結果だけでなく、途中の試行錯誤をそのまま残しておくことが、一番強い発信資産になります。"}</script>
+<script>
+const accBtns = document.querySelectorAll(".acc-btn");
+const accPanels = document.querySelectorAll(".acc-panel");
+function selectAccount(key) {
+  accBtns.forEach(b => b.classList.toggle("active", b.dataset.acc === key));
+  accPanels.forEach(p => p.classList.toggle("active", p.dataset.acc === key));
+  if (location.hash !== "#" + key) history.replaceState(null, "", "#" + key);
+}
+accBtns.forEach(b => b.addEventListener("click", () => selectAccount(b.dataset.acc)));
+const initHash = (location.hash || "").replace(/^#/, "");
+if (initHash && document.getElementById("panel-" + initHash)) selectAccount(initHash);
+
+accPanels.forEach(panel => {
+  const tabs = panel.querySelectorAll(".sub-tab");
+  const panes = panel.querySelectorAll(".tab-pane");
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.classList.remove("active"));
+    panes.forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    const target = panel.querySelector('.tab-pane[data-pane="' + t.dataset.tab + '"]');
+    if (target) target.classList.add("active");
+  }));
+  panel.querySelectorAll(".pane-search").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const kw = inp.value.trim().toLowerCase();
+      const pane = inp.closest(".tab-pane");
+      pane.querySelectorAll(".item-card").forEach(c => {
+        c.classList.toggle("hidden", !!kw && !(c.dataset.search || "").includes(kw));
+      });
+    });
+  });
+  const mSearch = panel.querySelector(".m-search");
+  if (mSearch) {
+    mSearch.addEventListener("input", () => {
+      const kw = mSearch.value.trim().toLowerCase();
+      panel.querySelectorAll(".motion-row").forEach(r => {
+        r.classList.toggle("hidden", !!kw && !(r.dataset.msearch || "").includes(kw));
+      });
+    });
+  }
+});
+
+const COPY_STORE = JSON.parse(document.getElementById("copyStore").textContent || "{}");
+document.querySelectorAll(".copy-btn").forEach(btn => {
+  btn.addEventListener("click", async () => {
+    const txt = COPY_STORE[btn.dataset.copyTarget];
+    if (!txt) return;
+    try {
+      await navigator.clipboard.writeText(txt);
+      const orig = btn.textContent;
+      btn.textContent = "コピー済";
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209102500395897 -->
