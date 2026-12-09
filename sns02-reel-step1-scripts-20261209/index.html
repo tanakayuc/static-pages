@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>田中祐一 sns02 リール制作 STEP 1：台本承認ボード（R1〜R7 全文）</title>
+<style>
+  :root {
+    --bg: #070c17; --surface: #0f172a; --surface-2: #162138; --border: rgba(148,163,184,0.22);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --fix: #f59e0b; --ng: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.68; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 72px; }
+  .nowrap { white-space: nowrap; }
+  .hero { background: linear-gradient(145deg, #0f172a, #172540); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
+  .kicker { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); padding: 3px 11px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 27px); }
+  .lead { margin: 0 0 14px; font-size: 14px; color: #cbd5e1; }
+  .pipeline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .pstep { background: rgba(15,23,42,0.8); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .pstep.current { background: rgba(56,189,248,0.18); border-color: var(--accent); }
+  .pnum { font-size: 11.5px; font-weight: 800; color: var(--accent); }
+  .plbl { font-size: 13px; font-weight: 800; }
+  .parrow { color: var(--muted); font-weight: 800; }
+  .summary-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(2,6,23,0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .counts { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; font-weight: 800; }
+  .c-ok { color: var(--ok); } .c-fix { color: var(--fix); } .c-ng { color: var(--ng); } .c-pend { color: var(--muted); }
+  .copy-res { background: rgba(56,189,248,0.2); color: #fff; border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+
+  .list { display: flex; flex-direction: column; gap: 18px; }
+  .script-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .rid { background: rgba(56,189,248,0.18); color: var(--accent); border: 1px solid rgba(56,189,248,0.45); border-radius: 6px; font-size: 13px; font-weight: 900; padding: 2px 10px; }
+  .dur { font-size: 12.5px; color: var(--muted); }
+  .status-pill { margin-left: auto; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #cbd5e1; }
+  .status-pill.st-ok { background: rgba(34,197,94,0.2); color: var(--ok); }
+  .status-pill.st-fix { background: rgba(245,158,11,0.2); color: var(--fix); }
+  .status-pill.st-ng { background: rgba(239,68,68,0.2); color: var(--ng); }
+  .card-title { margin: 0; font-size: 17.5px; line-height: 1.4; }
+  .reason { font-size: 13px; color: #94a3b8; }
+  .box-label { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .hook-box { background: rgba(251,191,36,0.08); border: 1px solid rgba(251,191,36,0.35); border-radius: 12px; padding: 12px 14px; }
+  .hook-text { font-size: 15px; font-weight: 800; color: #fef3c7; }
+  .script-box { background: #090f1e; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .script-text { font-size: 14.5px; color: #f1f5f9; white-space: pre-line; line-height: 1.8; }
+  details.cap-box summary { cursor: pointer; font-size: 13px; color: var(--accent); font-weight: 700; padding: 4px 0; }
+  .cap-text { margin-top: 8px; background: #0b1222; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 13.5px; white-space: pre-line; color: #cbd5e1; }
+  .judge-bar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; }
+  @media (max-width: 560px) { .judge-bar { grid-template-columns: 1fr; } }
+  .jbtn { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); color: #e2e8f0; font-size: 14px; font-weight: 800; cursor: pointer; padding: 8px 10px; }
+  .jbtn.ok.selected { background: rgba(34,197,94,0.24); border-color: var(--ok); color: #fff; }
+  .jbtn.fix.selected { background: rgba(245,158,11,0.24); border-color: var(--fix); color: #fff; }
+  .jbtn.ng.selected { background: rgba(239,68,68,0.24); border-color: var(--ng); color: #fff; }
+  .memo-input { width: 100%; min-height: 44px; background: #0b1222; color: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">SNS02 REEL PIPELINE / STEP 1 SCRIPT APPROVAL</div>
+    <h1><span class="nowrap">田中祐一</span> sns02 リール台本 承認ボード（R1〜R7 全文）</h1>
+    <p class="lead">まず台本全文を読んで「台本OK／修正／ボツ」を判定してください。台本OKになったものだけを次の STEP 2（映像イメージ承認）→ STEP 3（リール本編書き出し）へ進めます。</p>
+    
+  <div class="pipeline" aria-label="制作4ステップ">
+    <div class="pstep current"><span class="pnum">STEP 1</span><span class="plbl">台本承認（いまここ）</span></div>
+    <div class="parrow">→</div>
+    <div class="pstep"><span class="pnum">STEP 2</span><span class="plbl">映像イメージ承認</span></div>
+    <div class="parrow">→</div>
+    <div class="pstep"><span class="pnum">STEP 3</span><span class="plbl">リール本編書き出し</span></div>
+    <div class="parrow">→</div>
+    <div class="pstep"><span class="pnum">STEP 4</span><span class="plbl">投稿・展開</span></div>
+  </div>
+
+    <div class="summary-bar">
+      <div class="counts">
+        <span class="c-ok">台本OK：<span id="cntOk">0</span>本</span>
+        <span class="c-fix">台本修正：<span id="cntFix">0</span>本</span>
+        <span class="c-ng">ボツ：<span id="cntNg">0</span>本</span>
+        <span class="c-pend">未判定：<span id="cntPend">0</span>本</span>
+      </div>
+      <button type="button" id="copyResultBtn" class="copy-res">判定結果をコピー</button>
+    </div>
+  </header>
+  <section class="list">
+          <article class="script-card" data-id="R1" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R1</span>
+              <span class="dur">約80秒（早めの語り口・約450字/分換算／本文599字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R1（優先度1位）：一次失敗実録 × AI社員チーム稼働モニター型</h3>
+            <div class="reason">優先した理由：冒頭の事件性（約10時間停止）＋本人の振り返り原文＋4つの具体対応が揃う看板回</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">クラウド常駐AIのGrok Botを実務に入れていた11月9日、1週間のAI使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">クラウド常駐AIのGrok Botを実務に入れていた11月9日、1週間のAI使用量の上限に達して、決まった時刻に自動で動く処理（定期実行）が約10時間止まりました。
+11時9分から20時50分まで失敗が続き、気づいたのは21時6分。
+グループ年商10億の会社で起きた実話です。
+当時、複数AIを入れたグループチャットでは全員が反応して使用量がかさみ、指示漏れも起きていました。僕は後から「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって、あんまり僕の中で意味がなかったんですよね」と振り返っています。
+そこから大きく2段階、合計4つの見直しを行いました。
+まず上限・グループ運用の対策が2つです。
+1つ目は11月10日のルール導入です。返事は指名された担当だけにして、Bot同士の往復は進展がなければ2回で止めます。
+2つ目は実務の指示を、作業別の専門Botとの1対1チャットへ移管しました。
+次にBotが増えて誰が何の担当か把握しづらくなったため、11月28日午前に体制を見直しました。
+3つ目は僕が直接やり取りする窓口のBotを6体へ絞る方針にしたことです。
+さらに同日午後、体制図だけでは部門のまとめ役Botが自分で仕事を抱え込んでいることが分かりました。
+4つ目はそのまとめ役Botへ部下名簿と振り方ルールを配ること。
+12月2日時点の記録では、約40体のBotと十数個のグループを動かしています。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">Grok Botを実務運用していた11月上旬の約10時間停止への対策2点と、11月28日のBot増加・まとめ役抱え込みへの体制見直し2点をまとめました。
+僕自身の11月14日の振り返りでも「トークンばっかり無駄に食って、そこに指示を出してても漏れまくって」と残しています。専用Botへ移管して監視グループと組み合わせるほうが生産性が高い感触が出ています。
+複数Botを実務で回すときの見直しメモとして残しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R2" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R2</span>
+              <span class="dur">約53秒（早めの語り口・約450字/分換算／本文398字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R2（優先度2位）：自社データ検証 × ファネルX-Ray可視化型</h3>
+            <div class="reason">優先した理由：数字の意外性が強く、AIリサーチ力と可視化ダッシュボードの強みを1本で示せる</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（Sランク）になったのは2本だけでした。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">海外20・国内20の計40アカウント・120本の投稿を調べた今回の調査で、「○選」の投稿20本のうち再生数がフォロワーの5倍以上（Sランク）になったのは2本だけでした。
+AIで120本の投稿と、75アカウント・1,346本の公開データを調べた実測です。
+一方で「裏技」の投稿は11本のうち8本がSランクでした。「設定」の投稿は11本中6本、「比較・格付け」の投稿は11本中4本です。
+75アカウント・1,346本の分類データ比較では、伸びたバズ動画192本の長さ（中央値）は42.2秒で、伸びなかった800本（50.8秒）より短い結果でした。
+またバズ動画192本の集計では、冒頭2.1秒で画面に変化があり、実演や結果の先出しはバズ側21.9%に対し非バズ側12.0%でした。
+この調査（各11本）の範囲で上位だった「裏技・設定・比較・格付け」のどれか1テーマを選び、冒頭に実画面を先に出す形から始めます。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">AIで公開データ75アカウント・1,346本と国内外40アカウント・120本を整理した実測まとめです。
+海外20・国内20の120本調査では「○選」は20本中2本しかSランクに入らず、「裏技・設定・比較・格付け」が上位でした。75アカウント・1,346本の分類データ比較では、実演・結果先出しがバズ側21.9%に対し非バズ側12.0%でした。
+この動画自体も自作のローカルツールでコードから自動生成しました。次の動画テーマを決めるときの参考数字として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R3" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R3</span>
+              <span class="dur">約50秒（早めの語り口・約450字/分換算／本文375字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R3（優先度3位）：AIに役職を与えただけでは動かなかった11/28の盲点</h3>
+            <div class="reason">優先した理由：複数Botを使う人が必ずぶつかる実務の盲点で、当日中に動いた具体記録がある</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">AIに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">AIに役職や組織図を与えただけでは、部下へ仕事を振ってくれませんでした。
+11月28日午後、グループ年商10億の会社でGrok Botの体制図ページを用意したあとの実話です。
+当時、窓口のGrok Botは「まとめ役のほうが『部下に振るのが自分の仕事』だと知らないので、全部抱えて自分で作業してしまっている」と説明しました。
+原因は、各まとめ役Botに「自分の部下は誰で、どう呼ぶか」を渡していなかったことでした。
+そこで窓口Botから各まとめ役へ、部下の名簿と3つのルールを直接渡しています。
+依頼は名簿から担当を選んで振る。自分で探したり本人に聞き返したりしない。結果はまとめ役が短く返す。
+するとマーケティングのまとめ役は、その日のうちに編集担当へ仕事を振って結果を返しました。
+肩書きに続けて、部下名簿と振り方のルールまで直接渡した11月28日の記録です。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">11月28日午後、体制図ページだけではまとめ役Botが部下へ仕事を振らなかった実録です。
+窓口Botから部下名簿と3つのルールを直接渡したところ、マーケティングのまとめ役は当日のうちに編集担当へ仕事を振って返しました。
+複数AIへ役割を持たせるときに見落としやすい設定の記録です。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R4" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R4</span>
+              <span class="dur">約57秒（早めの語り口・約450字/分換算／本文428字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R4（優先度4位）：支払いと確定の1歩手前で止める承認ゲート実録</h3>
+            <div class="reason">優先した理由：自動化への不安に対して、実際の指示文2つと止まった記録をそのまま出せる</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">AIに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">AIに予約や手続きを任せるとき、僕は支払いと確定の1歩手前で止めて報告させています。
+11月28日から12月2日にかけて、プライベートbotと旅行botに航空会社の特典航空券の空席検索を任せたときの運用です。
+航空会社のサイトへログインして空席を調べ、座席や連絡先の入力まではBotに進めさせました。
+ただし、支払いと確定のボタンは押さず手前で止めて報告するよう何度も指示しており、11月29日の記録には次の言い回しが残っています。
+「支払いの直前まで進めてください」
+「支払いと確定のボタンは押さず、その手前で止めてください」
+実際にBotは支払い画面の直前で止まって報告を上げており、僕の了承が出てから決済へ進んだ例もあります。
+11月29日に僕がホテルを予約したあとも、プライベートbotが旅行botへ、重複予約がないか・カレンダーに入っているかの突き合わせ確認を依頼しました。
+下準備と予約後の確認はAIへ任せ、支払いと確定の手前で人間が確認する線引きの記録です。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">11月28日〜12月2日に特典航空券の空席検索とホテル予約後の確認をBotへ任せたときの線引きです。
+「支払いの直前まで進めてください」「支払いと確定のボタンは押さず、その手前で止めてください」と複数回指示し、実際に手前で止まって報告が来ています。
+お金や確定操作に関わる業務をAIへ任せるときの境界線として記録しておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R5" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R5</span>
+              <span class="dur">約53秒（早めの語り口・約450字/分換算／本文397字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R5（優先度5位）：クラウド常駐×手元Macの2分類と別AI独立検品体制</h3>
+            <div class="reason">優先した理由：複数AIツールが増える中で「動かす場所の2分類」と独立検品体制を明快に伝えられる</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">AIツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">AIツールが増え続けるなかで、うちでは動かす場所を2つに分ける方針を取っています。
+10月21日の記録では、僕が「AI社員は Claude Code とか、要は MD ファイルで設計してるわけじゃん。そういうのって、一つずつ移植することは可能なの？」とGrok Botへ尋ねたところから設計の移植が始まりました。
+その後、10月31日の方針（11月11日に確定）で役割を2つに分けています。
+1つ目はクラウド常駐のGrok Bot。定例の見守りと日々の相談を担当します。
+2つ目は手元MacのClaude CodeやCodexなどの開発用AI。複数ファイルの編集や重いデータ処理を担当します。
+手順書はGitHubの1か所だけに置き、クラウド側も手元側も同じ手順書を読みに行く仕組みです。
+11月28日からは、書いたAIと別のAIが読み取り専用で独立検品し、最後に僕が確認するルールを自社標準にしています。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">クラウド常駐のGrok Botと、手元MacのT3 Code・Claude Codeをどう使い分けているかの全体像です。
+共通の手順書をGitHubに1か所だけ置き、書いたAIと別のAIが読み取り専用で独立検品してから僕が確認する流れにしています。
+複数ツールをまたぐときの整理図として置いておきます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R6" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R6</span>
+              <span class="dur">約49秒（早めの語り口・約450字/分換算／本文371字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R6（優先度6位）：Grok Bot公式一次データ3選と自社約40体運用の共通点</h3>
+            <div class="reason">優先した理由：公式アカウントの一次データで社会的証明を補強しつつ自社の部門制へ接続できる</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">Grok Botの公式アカウントが公開している実務データには、複数Bot運用の共通点が出ています。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">Grok Botの公式アカウントが公開している実務データには、複数Bot運用の共通点が出ています。
+11月17日の公式発表では、経理チームで5体のBotがフルタイムの役割を担当していると公開されました。
+10月21日の公式発表では、障害対応で204件のチケットを約10分で処理し、承認は人間1人が行う形が紹介されています。
+9月9日の公式発表には、送信前に下書きを作り、人間の承認を挟んでから送る機能が出ています。
+この「役割を分ける」「承認は人間が1回挟む」という形は、うちの自社運用でも同じです。
+うちでは11月28日に経営陣・COO・マーケティング・営業・コミュニティの部門制を示し、僕が直接やり取りする窓口を6体へ絞る方針にしました。
+12月2日時点では約40体のBotを動かしており、公式事例と同じく役割分担と人間承認の2本立てで進めています。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">Grok Bot公式アカウントの一次発表3件（経理5体・障害204件を約10分と人間1人承認・送信前下書き承認）と、自社の部門制・窓口6体方針を並べました。
+公式事例でも自社運用でも、役割分担と人間の承認をセットで組んでいる点が共通しています。
+公式データを起点にチーム設計を考えるときの整理用です。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article>
+          <article class="script-card" data-id="R7" data-status="pending">
+            <div class="card-head">
+              <span class="rid">R7</span>
+              <span class="dur">約41秒（早めの語り口・約450字/分換算／本文311字）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R7（優先度7位）：注文済みの本の配達見守り→PDF化→書き起こし5冊連携と通知3条件</h3>
+            <div class="reason">優先した理由：会社経営だけでなくフリーランス・会社員にも身近な日常の定期実行実例になる</div>
+            <div class="hook-box">
+              <div class="box-label">冒頭フック（最初の1文）</div>
+              <div class="hook-text">注文済みの本の配達見守りからPDF化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。</div>
+            </div>
+            <div class="script-box">
+              <div class="box-label">話し言葉ナレーション全文（そのまま読んでチェック）</div>
+              <div class="script-text">注文済みの本の配達見守りからPDF化、書き起こしまでを定期実行でつなぐ仕組みを組んでいます。
+11月19日に仕組み化を指示し、11月20日に5冊で通した記録が残っています。
+定期実行のBotが注文済みの本の配達状況とPDF化の進みを見に行き、完成したPDFをMacへ渡して書き起こしまで自動でつなぐ流れです。
+僕への通知は3つの場面だけに絞りました。
+配送の状況が変わったとき。1冊の処理が終わったとき。自分では進められず止まったとき。
+この3つ以外は見守りだけ続けさせ、本の注文確定だけは毎回僕がOKを出す線引きにしています。
+12月2日の朝レビューでも配達の見守りが続いており、定例の見守りと通知の絞り込みをセットにした実例です。</div>
+            </div>
+            <details class="cap-box">
+              <summary>キャプション案を見る（フェーズ1・リンクなし）</summary>
+              <div class="cap-text">11月19日に指示し、翌20日に5冊で通した「本の配達見守り→PDF化→Macで書き起こし」の定期実行フローです。
+通知は「配送の変化・1冊完了・止まったとき」の3場面だけに絞り、注文の確定だけは毎回僕がOKを出しています。
+定例の見守りを静かに回すための設計例として置きます。
+※この動画のナレーションは田中祐一本人の声をもとにしたAI音声を使用しています。</div>
+            </details>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="台本OK">✓ 台本OK（映像イメージへ）</button>
+              <button type="button" class="jbtn fix" data-judge="台本修正">✎ 台本修正</button>
+              <button type="button" class="jbtn ng" data-judge="ボツ">✕ ボツ</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・言い回し指定（例：冒頭をもっと短く、ここを削る等）" />
+          </article></section>
+  <footer><span class="nowrap">田中祐一</span> sns02 プロジェクト｜STEP 1 台本承認ボード（2026-12-09）</footer>
+</div>
+<script>
+const STORAGE_KEY = "sns02_step1_scripts_v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { saved = {}; }
+
+const cards = document.querySelectorAll(".script-card");
+function updateCounts() {
+  let ok = 0, fix = 0, ng = 0, pend = 0;
+  cards.forEach(c => {
+    const st = c.dataset.status;
+    if (st === "台本OK") ok++;
+    else if (st === "台本修正") fix++;
+    else if (st === "ボツ") ng++;
+    else pend++;
+  });
+  document.getElementById("cntOk").textContent = ok;
+  document.getElementById("cntFix").textContent = fix;
+  document.getElementById("cntNg").textContent = ng;
+  document.getElementById("cntPend").textContent = pend;
+}
+
+function applyState(card, st, memo) {
+  card.dataset.status = st || "pending";
+  const pill = card.querySelector("[data-st-label]");
+  pill.textContent = st || "未判定";
+  pill.className = "status-pill " + (st === "台本OK" ? "st-ok" : st === "台本修正" ? "st-fix" : st === "ボツ" ? "st-ng" : "");
+  card.querySelectorAll(".jbtn").forEach(b => b.classList.toggle("selected", b.dataset.judge === st));
+  if (memo !== undefined) card.querySelector(".memo-input").value = memo;
+}
+
+cards.forEach(card => {
+  const id = card.dataset.id;
+  if (saved[id]) applyState(card, saved[id].status, saved[id].memo || "");
+  card.querySelectorAll(".jbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = card.dataset.status === btn.dataset.judge ? "pending" : btn.dataset.judge;
+      const memo = card.querySelector(".memo-input").value.trim();
+      applyState(card, next === "pending" ? "" : next);
+      saved[id] = { status: next === "pending" ? "" : next, memo };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+      updateCounts();
+    });
+  });
+  card.querySelector(".memo-input").addEventListener("input", e => {
+    const st = card.dataset.status === "pending" ? "" : card.dataset.status;
+    saved[id] = { status: st, memo: e.target.value.trim() };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(err) {}
+  });
+});
+
+document.getElementById("copyResultBtn").addEventListener("click", async () => {
+  const lines = ["【sns02 STEP 1 台本承認結果】"];
+  cards.forEach(c => {
+    const id = c.dataset.id;
+    const title = c.querySelector(".card-title").textContent;
+    const st = c.dataset.status === "pending" ? "未判定" : c.dataset.status;
+    const memo = c.querySelector(".memo-input").value.trim();
+    lines.push(`- ${id} [${st}] ${title}${memo ? " ／ メモ：" + memo : ""}`);
+  });
+  const out = lines.join("\n");
+  const btn = document.getElementById("copyResultBtn");
+  const orig = btn.textContent;
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(out);
+    copied = true;
+  } catch(e) {
+    const ta = document.createElement("textarea");
+    ta.value = out;
+    document.body.appendChild(ta);
+    try {
+      ta.select();
+      copied = document.execCommand("copy");
+    } catch(e2) { copied = false; } finally {
+      document.body.removeChild(ta);
+    }
+  }
+  btn.textContent = copied ? "判定結果をコピー済" : "コピーできませんでした";
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+});
+
+updateCounts();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209112203947683 -->
