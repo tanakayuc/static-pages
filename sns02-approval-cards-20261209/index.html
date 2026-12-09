@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>田中祐一 sns02 SNS全媒体モックアップ承認ボード（OK / 修正 / NG）</title>
+<style>
+  :root {
+    --bg: #070c17; --surface: #0f172a; --surface-2: #162138; --border: rgba(148,163,184,0.22);
+    --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --fix: #f59e0b; --ng: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif; line-height: 1.6; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 72px; }
+  .nowrap { white-space: nowrap; }
+  .hero { background: linear-gradient(145deg, #0f172a, #172540); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 18px; }
+  .kicker { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); padding: 3px 11px; border-radius: 999px; margin-bottom: 8px; }
+  h1 { margin: 0 0 8px; font-size: clamp(20px, 3vw, 28px); }
+  .lead { margin: 0 0 14px; font-size: 14px; color: #cbd5e1; }
+  .summary-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: rgba(2,6,23,0.65); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+  .counts { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; font-weight: 800; }
+  .c-ok { color: var(--ok); } .c-fix { color: var(--fix); } .c-ng { color: var(--ng); } .c-pend { color: var(--muted); }
+  .copy-res { background: rgba(56,189,248,0.2); color: #fff; border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; min-height: 44px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .mfilter { background: var(--surface); color: #e2e8f0; border: 1px solid var(--border); border-radius: 999px; padding: 10px 14px; min-height: 44px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .mfilter.active { background: rgba(56,189,248,0.22); border-color: var(--accent); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  .approval-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .approval-card.hidden { display: none; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .cid { background: rgba(251,191,36,0.16); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); border-radius: 6px; font-size: 12px; font-weight: 800; padding: 2px 8px; }
+  .m-badge { font-size: 11.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--accent); }
+  .prio { font-size: 12px; color: var(--muted); }
+  .status-pill { margin-left: auto; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #cbd5e1; }
+  .status-pill.st-ok { background: rgba(34,197,94,0.2); color: var(--ok); }
+  .status-pill.st-fix { background: rgba(245,158,11,0.2); color: var(--fix); }
+  .status-pill.st-ng { background: rgba(239,68,68,0.2); color: var(--ng); }
+  .card-title { margin: 0; font-size: 16px; line-height: 1.4; }
+
+  /* モックアップ共通 */
+  .mock { background: #090f1e; border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .reels-phone { position: relative; max-width: 300px; margin: 0 auto; background: #020617; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,163,184,0.28); }
+  .reel-video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; background: #020617; }
+  .reels-overlay-foot { padding: 10px 12px; background: linear-gradient(180deg, rgba(2,6,23,0.4), rgba(2,6,23,0.95)); }
+  .ig-user { font-size: 12.5px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .ig-cap { font-size: 12px; color: #cbd5e1; white-space: pre-line; }
+  .reels-side-icons { position: absolute; right: 8px; bottom: 96px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; text-shadow: 0 2px 6px rgba(0,0,0,0.8); pointer-events: none; }
+
+  .th-post, .th-reply { display: flex; gap: 10px; }
+  .th-reply { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .th-avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff; font-weight: 900; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .th-avatar.sm { width: 26px; height: 26px; font-size: 12px; }
+  .th-col { flex: 1; min-width: 0; }
+  .th-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; margin-bottom: 4px; }
+  .th-time, .muted { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .th-body { font-size: 13.5px; white-space: pre-line; color: #e2e8f0; }
+  .th-actions { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+
+  .ig-bar { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+  .feed-canvas { background: linear-gradient(145deg, #0f172a, #1e293b); border: 1px solid rgba(56,189,248,0.4); border-radius: 12px; padding: 16px; }
+  .feed-kicker { font-size: 11px; font-weight: 800; color: var(--accent); margin-bottom: 6px; }
+  .feed-cover { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 10px; line-height: 1.35; }
+  .slide-list { display: flex; flex-direction: column; gap: 6px; }
+  .slide-chip { font-size: 12.5px; background: rgba(15,23,42,0.85); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; color: #e2e8f0; }
+  .ig-actions { margin: 10px 0 6px; font-size: 15px; }
+  .feed-cap { font-size: 13px; color: #cbd5e1; }
+
+  .story-phone { max-width: 300px; margin: 0 auto; background: linear-gradient(160deg, #0f172a, #1e1b4b); border: 1px solid rgba(148,163,184,0.3); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .story-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .sbar { height: 3px; border-radius: 99px; background: rgba(255,255,255,0.25); }
+  .sbar.active { background: #fff; }
+  .story-user { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 800; }
+  .story-card { background: rgba(15,23,42,0.9); border: 1.5px solid rgba(251,191,36,0.5); border-radius: 14px; padding: 14px; text-align: center; }
+  .story-q { font-size: 15px; font-weight: 900; margin-bottom: 10px; }
+  .story-polls { display: flex; flex-direction: column; gap: 8px; }
+  .poll-opt { background: #fff; color: #0f172a; font-size: 13px; font-weight: 800; padding: 9px 12px; border-radius: 10px; }
+  .story-body { font-size: 12.5px; color: #cbd5e1; }
+
+  .fb-head { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .fb-name { font-size: 14px; font-weight: 800; }
+  .fb-sub { font-size: 12px; color: var(--muted); }
+  .fb-body { font-size: 13.5px; white-space: pre-line; color: #e2e8f0; margin-bottom: 10px; }
+  .fb-actions { display: flex; justify-content: space-around; border-top: 1px solid var(--border); padding-top: 8px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+  .card-note-line { font-size: 12px; color: var(--muted); }
+  .judge-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .jbtn { min-height: 44px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--surface-2); color: #e2e8f0; font-size: 14px; font-weight: 800; cursor: pointer; }
+  .jbtn.ok.selected { background: rgba(34,197,94,0.24); border-color: var(--ok); color: #fff; }
+  .jbtn.fix.selected { background: rgba(245,158,11,0.24); border-color: var(--fix); color: #fff; }
+  .jbtn.ng.selected { background: rgba(239,68,68,0.24); border-color: var(--ng); color: #fff; }
+  .memo-input { width: 100%; min-height: 44px; background: #0b1222; color: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 13px; }
+  footer { margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">SNS02 MULTI-MEDIA MOCKUP APPROVAL BOARD</div>
+    <h1><span class="nowrap">田中祐一</span> sns02 SNS全媒体モックアップ承認ボード（OK / 修正 / NG）</h1>
+    <p class="lead">Threads・Instagram Reels（60fps実物再生付き・自動再生なし）・Instagram フィード・ストーリーズ・Facebookを実際の投稿イメージで並べました。各カードでOK／修正／NGを押して一括判定できます。</p>
+    <div class="summary-bar">
+      <div class="counts">
+        <span class="c-ok">OK：<span id="cntOk">0</span>件</span>
+        <span class="c-fix">修正：<span id="cntFix">0</span>件</span>
+        <span class="c-ng">NG：<span id="cntNg">0</span>件</span>
+        <span class="c-pend">未判定：<span id="cntPend">0</span>件</span>
+      </div>
+      <button type="button" id="copyResultBtn" class="copy-res">判定結果をコピー（T3 Codeへ貼る用）</button>
+    </div>
+  </header>
+
+  <div class="filters">
+    <button type="button" class="mfilter active" data-mfilter="ALL">すべて（10）</button>
+    <button type="button" class="mfilter" data-mfilter="reels">Reels（5）</button>
+    <button type="button" class="mfilter" data-mfilter="threads">Threads（2）</button>
+    <button type="button" class="mfilter" data-mfilter="feed">フィード（1）</button>
+    <button type="button" class="mfilter" data-mfilter="stories">ストーリーズ（1）</button>
+    <button type="button" class="mfilter" data-mfilter="facebook">Facebook（1）</button>
+  </div>
+
+  <section class="grid">
+          <article class="approval-card" data-id="C01" data-media="reels" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C01</span>
+              <span class="m-badge m-reels">Instagram Reels</span>
+              <span class="prio">優先度1位</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R1：Grok Botを実務に入れたら約10時間止まった実話と4つの見直し</h3>
+            
+          <div class="mock mock-reels">
+            <div class="reels-phone">
+              <video class="reel-video" controls preload="metadata" playsinline poster="reel_R1_cinema_board.jpg"><source src="reel_R1_cinema_60fps_9x16.mp4" type="video/mp4" /></video>
+              <div class="reels-overlay-foot">
+                <div class="ig-user">@sns02・田中祐一｜AI社員実録</div>
+                <div class="ig-cap">Grok Botを実務運用していた11月上旬の約10時間停止への対策2点と、11月28日のBot増加・まとめ役抱え込みへの体制見直し2点をまとめました。
+※ナレーションは田中祐一本人の声をもとにしたAI音声を使用予定。</div>
+              </div>
+              <div class="reels-side-icons" aria-hidden="true">
+                <span>♡</span><span>💬</span><span>✈</span><span>🔖</span>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">フェーズ1：リンクなし／尺目安：約80秒（現在12秒UIプレビュー・Voice ID反映で完全版化）</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C02" data-media="reels" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C02</span>
+              <span class="m-badge m-reels">Instagram Reels</span>
+              <span class="prio">優先度2位</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R2：「○選」まとめは20本中2本。伸びた型をAIで丸裸にした実測</h3>
+            
+          <div class="mock mock-reels">
+            <div class="reels-phone">
+              <video class="reel-video" controls preload="metadata" playsinline poster="reel_R2_cinema_board.jpg"><source src="reel_R2_cinema_60fps_9x16.mp4" type="video/mp4" /></video>
+              <div class="reels-overlay-foot">
+                <div class="ig-user">@sns02・田中祐一｜AI社員実録</div>
+                <div class="ig-cap">海外20・国内20の計40アカウント120本では「○選」Sランク2/20（10%）、裏技8/11（73%）、設定6/11（55%）。75アカウント1,346本比較ではバズ中央値42.2秒 vs 非バズ50.8秒。</div>
+              </div>
+              <div class="reels-side-icons" aria-hidden="true">
+                <span>♡</span><span>💬</span><span>✈</span><span>🔖</span>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">フェーズ1：リンクなし／尺目安：約52秒（現在10秒UIプレビュー・Voice ID反映で完全版化）</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C03" data-media="reels" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C03</span>
+              <span class="m-badge m-reels">Instagram Reels</span>
+              <span class="prio">優先度3位（T1新テンプレ）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R3：AIに組織図だけ渡しても部下へ振らない。当日動いた4手順</h3>
+            
+          <div class="mock mock-reels">
+            <div class="reels-phone">
+              <video class="reel-video" controls preload="metadata" playsinline poster="reel_T1_zoom_R3_board.jpg"><source src="reel_T1_zoom_R3_60fps_9x16.mp4" type="video/mp4" /></video>
+              <div class="reels-overlay-foot">
+                <div class="ig-user">@sns02・田中祐一｜AI社員実録</div>
+                <div class="ig-cap">11月28日、体制図だけではまとめ役Botが自分で仕事を抱え込んでいた盲点を発見。部下名簿と振り方3ルールを配った当日中に編集担当Botへの振分けが始まりました。</div>
+              </div>
+              <div class="reels-side-icons" aria-hidden="true">
+                <span>♡</span><span>💬</span><span>✈</span><span>🔖</span>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">新テンプレート T1（cursor_macro_zoom_cinema）60fps実物プレビュー</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C04" data-media="reels" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C04</span>
+              <span class="m-badge m-reels">Instagram Reels</span>
+              <span class="prio">優先度4位（T2新テンプレ）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R4：支払いと確定の1歩手前で止める承認ゲート実録</h3>
+            
+          <div class="mock mock-reels">
+            <div class="reels-phone">
+              <video class="reel-video" controls preload="metadata" playsinline poster="reel_T2_slider_R4_board.jpg"><source src="reel_T2_slider_R4_60fps_9x16.mp4" type="video/mp4" /></video>
+              <div class="reels-overlay-foot">
+                <div class="ig-user">@sns02・田中祐一｜AI社員実録</div>
+                <div class="ig-cap">AIに予約や支払いを任せる怖さを消すため、うちでは「支払いと確定の1歩手前」で必ず止めて報告させています。下準備はAI社員、最後のGOボタンだけ人間が押す運用です。</div>
+              </div>
+              <div class="reels-side-icons" aria-hidden="true">
+                <span>♡</span><span>💬</span><span>✈</span><span>🔖</span>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">新テンプレート T2（before_after_slider_cinema）60fps実物プレビュー</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C05" data-media="reels" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C05</span>
+              <span class="m-badge m-reels">Instagram Reels</span>
+              <span class="prio">優先度5位（T3新テンプレ）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">R5：クラウド常駐×手元Mac×別AI独立検品のハイブリッド運用</h3>
+            
+          <div class="mock mock-reels">
+            <div class="reels-phone">
+              <video class="reel-video" controls preload="metadata" playsinline poster="reel_T3_terminal_R5_board.jpg"><source src="reel_T3_terminal_R5_60fps_9x16.mp4" type="video/mp4" /></video>
+              <div class="reels-overlay-foot">
+                <div class="ig-user">@sns02・田中祐一｜AI社員実録</div>
+                <div class="ig-cap">AIツールが増え続けるなかで、うちでは動かす場所をクラウド常駐（Grok Bot）と手元Mac（Claude Code / Codex / T3 Code）の2つに分け、書いたAIと別のAIで独立検品しています。</div>
+              </div>
+              <div class="reels-side-icons" aria-hidden="true">
+                <span>♡</span><span>💬</span><span>✈</span><span>🔖</span>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">新テンプレート T3（terminal_to_ui_cinema）60fps実物プレビュー</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C06" data-media="threads" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C06</span>
+              <span class="m-badge m-threads">Threads</span>
+              <span class="prio">Day1 朝（T01）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">T01：窓口を6体へ絞る方針に変えた話</h3>
+            
+          <div class="mock mock-threads">
+            <div class="th-post">
+              <div class="th-avatar">田</div>
+              <div class="th-col">
+                <div class="th-head"><span>tanaka_sns02</span><span class="th-time">たった今</span></div>
+                <div class="th-body">AIを増やして誰が何の担当か分からなくなった僕は、窓口を6体へ絞る方針に変えました。
+
+グループ年商10億の会社でGrok Botを増やしていくと、どのBotが何の担当かはっきりしなくなりました。
+そこで11月28日午前に組織図を部門ごとに整理し、「俺が直接話すメンバーだけをピン留めして、それ以外の人はピンの解除をしてください」と指示しました。
+窓口Botからは直接話す相手を6体（営業のまとめ役ができれば7体目）と案内され、窓口を少数へ絞る方針にしています。</div>
+                <div class="th-actions" aria-hidden="true">♡ 12 &nbsp; 💬 3 &nbsp; 🔁 4 &nbsp; ✈</div>
+              </div>
+            </div>
+            <div class="th-reply">
+              <div class="th-avatar sm">田</div>
+              <div class="th-col">
+                <div class="th-head"><span>tanaka_sns02</span><span class="th-time">2分後</span></div>
+                <div class="th-body">【2分後コメント欄（リンクなし）】
+11月28日に窓口Botから案内された、僕が直接話す6体の内訳です。
+1. Grok Bot（窓口）
+2. 経営参謀
+3. マーケまとめ役
+4. 経理・管理まとめ役
+5. システムまとめ役
+6. プライベートbot</div>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">【2分後コメント欄（リンクなし）】
+11月28日に窓口Botから案内された、僕が直接話す6体の内訳です。
+1. Grok Bot（窓口）
+2. 経営参謀
+3. マーケまとめ役
+4. 経理・管理まとめ役
+5. システムまとめ役
+6. プライベートbot</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C07" data-media="threads" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C07</span>
+              <span class="m-badge m-threads">Threads</span>
+              <span class="prio">Day1 昼（T02）</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">T02：週の上限に達して先に変えた2ルール</h3>
+            
+          <div class="mock mock-threads">
+            <div class="th-post">
+              <div class="th-avatar">田</div>
+              <div class="th-col">
+                <div class="th-head"><span>tanaka_sns02</span><span class="th-time">たった今</span></div>
+                <div class="th-body">複数AIをグループ運用して週の上限に達した僕が、先に変えたルールは2つあります。
+
+11月9日、週の上限に達して定期実行が約10時間止まりました（11:09〜20:50）。
+翌11月10日に24体のBotへ周知したのが次の2点です。
+・返事は指名された担当だけにする
+・Bot同士の往復は進展がなければ2回で止める
+
+複数AIを同じ部屋に入れると、放っておくと会話だけで枠を消費してしまいます。</div>
+                <div class="th-actions" aria-hidden="true">♡ 12 &nbsp; 💬 3 &nbsp; 🔁 4 &nbsp; ✈</div>
+              </div>
+            </div>
+            <div class="th-reply">
+              <div class="th-avatar sm">田</div>
+              <div class="th-col">
+                <div class="th-head"><span>tanaka_sns02</span><span class="th-time">2分後</span></div>
+                <div class="th-body">【2分後コメント欄（リンクなし）】
+このあと11月15日にはグループ22件を整理して、実務の指示は専門Botとの1対1チャットへ寄せる方針にしました。</div>
+              </div>
+            </div>
+          </div>
+            <div class="card-note-line">【2分後コメント欄（リンクなし）】
+このあと11月15日にはグループ22件を整理して、実務の指示は専門Botとの1対1チャットへ寄せる方針にしました。</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C08" data-media="feed" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C08</span>
+              <span class="m-badge m-feed">Instagram フィード（4:5）</span>
+              <span class="prio">保存狙いカルーセル案</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">F01：【保存版】AI社員チームが10時間止まった原因と4つの見直し図解</h3>
+            
+          <div class="mock mock-feed">
+            <div class="ig-bar"><span class="th-avatar sm">田</span><span>tanaka_sns02</span><span class="muted">Instagram フィード 4:5</span></div>
+            <div class="feed-canvas">
+              <div class="feed-kicker">CAROUSEL 4 SLIDES</div>
+              <div class="feed-cover">AI社員チームが約10時間止まった実話と4つの見直し</div>
+              <div class="slide-list"><div class="slide-chip">1/4 表紙：AI社員を実務に入れたら約10時間止まった実話と4つの見直し（グループ年商10億の現場ログ）</div><div class="slide-chip">2/4 原因：グループ一斉返答で週上限42.3%消費（COOの53%が会話・返答）→11/9に10時間停止</div><div class="slide-chip">3/4 対策①②：返事は指名担当のみ＋往復2回止め／実務指示は専門Botとの1対1チャットへ</div><div class="slide-chip">4/4 対策③④：直接窓口を6体へ絞る＋まとめ役へ部下名簿と振り方3ルールを配布</div></div>
+            </div>
+            <div class="ig-actions" aria-hidden="true">♡ &nbsp; 💬 &nbsp; ✈ <span style="float:right">🔖</span></div>
+            <div class="feed-cap">複数AIを実務で回すと必ずぶつかる「トークン消費・指示漏れ・抱え込み」の3つの壁と、11月に現場で直した4つの手順を4枚にまとめました。後から見返せるよう保存しておいてください。</div>
+          </div>
+            <div class="card-note-line">4:5縦長カルーセル（4枚構成・リンクなし）</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C09" data-media="stories" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C09</span>
+              <span class="m-badge m-stories">Instagram ストーリーズ</span>
+              <span class="prio">リール公開直後の導線</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">S01：AI社員の失敗実録リール告知＋アンケートスタンプ</h3>
+            
+          <div class="mock mock-stories">
+            <div class="story-phone">
+              <div class="story-bars"><span class="sbar active"></span><span class="sbar"></span></div>
+              <div class="story-user"><span class="th-avatar sm">田</span><span>tanaka_sns02</span><span class="muted">1分前</span></div>
+              <div class="story-card">
+                <div class="story-q">AIに仕事任せて『うわ、止まった…』って経験ありますか？</div>
+                <div class="story-polls"><div class="poll-opt">ある（設定でつまずいた）</div><div class="poll-opt">これから試したい</div></div>
+              </div>
+              <div class="story-body">グループ年商10億の現場でGrok Botが約10時間止まったリアルな記録と、翌日から直した4つのルールをリールにまとめました。タップして続きを見てみてください。</div>
+            </div>
+          </div>
+            <div class="card-note-line">9:16ストーリーズ（アンケートスタンプで反応率アップ・リンクなし）</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article>
+          <article class="approval-card" data-id="C10" data-media="facebook" data-status="pending">
+            <div class="card-head">
+              <span class="cid">C10</span>
+              <span class="m-badge m-facebook">Facebook</span>
+              <span class="prio">実名ロング投稿案</span>
+              <span class="status-pill" data-st-label>未判定</span>
+            </div>
+            <h3 class="card-title">FB01：AI社員を約40体まで増やして分かった「丸投げせず1歩手前で止める」運用論</h3>
+            
+      <div class="mock mock-fb">
+        <div class="fb-head">
+          <span class="th-avatar">田</span>
+          <div>
+            <div class="fb-name">田中 祐一</div>
+            <div class="fb-sub">たった今 ・ 🌐 公開</div>
+          </div>
+        </div>
+        <div class="fb-body">最近、自社でGrok BotやClaude Code・T3 Codeを組み合わせて「AI社員チーム」を実務で回しています（12月2日時点で約40体・十数グループ）。
+
+よく「AIに任せると暴走しませんか？」と聞かれますが、実際に11月9日は週の上限に達して定期実行が約10時間止まる失敗も経験しました。
+
+そこから徹底しているのが、次の3つです。
+1. 僕が直接やり取りする窓口は6体に絞る
+2. 支払い・予約・公開の「1歩手前」で必ず止めて人間が最終確認する
+3. 書いたAIとは別のAIに独立検品させてから自分の手元に上げる
+
+丸投げすると崩れ、全部自分でやると時間が尽きる。この「1歩手前ゲート」を挟むだけで、安全とスピードが両立できるようになりました。同じようにAIを実務へ組み込んでいる方と情報交換できたら嬉しいです。</div>
+        <div class="fb-actions" aria-hidden="true"><span>👍 いいね！</span><span>💬 コメントする</span><span>↗ シェア</span></div>
+      </div>
+            <div class="card-note-line">実名Facebook向け・落ち着いた経営者トーン（リンクなし）</div>
+            <div class="judge-bar">
+              <button type="button" class="jbtn ok" data-judge="OK">✓ OK</button>
+              <button type="button" class="jbtn fix" data-judge="修正">✎ 修正</button>
+              <button type="button" class="jbtn ng" data-judge="NG">✕ NG</button>
+            </div>
+            <input type="text" class="memo-input" placeholder="修正メモ・ひとこと指示（任意）" />
+          </article></section>
+
+  <footer><span class="nowrap">田中祐一</span> sns02 プロジェクト｜SNS全媒体モックアップ承認ボード（2026-12-09）</footer>
+</div>
+<script>
+const STORAGE_KEY = "sns02_approval_v1";
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch(e) { saved = {}; }
+
+const cards = document.querySelectorAll(".approval-card");
+function updateCounts() {
+  let ok = 0, fix = 0, ng = 0, pend = 0;
+  cards.forEach(c => {
+    const st = c.dataset.status;
+    if (st === "OK") ok++;
+    else if (st === "修正") fix++;
+    else if (st === "NG") ng++;
+    else pend++;
+  });
+  document.getElementById("cntOk").textContent = ok;
+  document.getElementById("cntFix").textContent = fix;
+  document.getElementById("cntNg").textContent = ng;
+  document.getElementById("cntPend").textContent = pend;
+}
+
+function applyCardState(card, st, memo) {
+  card.dataset.status = st || "pending";
+  const pill = card.querySelector("[data-st-label]");
+  pill.textContent = st || "未判定";
+  pill.className = "status-pill " + (st === "OK" ? "st-ok" : st === "修正" ? "st-fix" : st === "NG" ? "st-ng" : "");
+  card.querySelectorAll(".jbtn").forEach(b => b.classList.toggle("selected", b.dataset.judge === st));
+  if (memo !== undefined) card.querySelector(".memo-input").value = memo;
+}
+
+cards.forEach(card => {
+  const id = card.dataset.id;
+  if (saved[id]) applyCardState(card, saved[id].status, saved[id].memo || "");
+  card.querySelectorAll(".jbtn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = card.dataset.status === btn.dataset.judge ? "pending" : btn.dataset.judge;
+      const memo = card.querySelector(".memo-input").value.trim();
+      applyCardState(card, next === "pending" ? "" : next);
+      saved[id] = { status: next === "pending" ? "" : next, memo };
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(e) {}
+      updateCounts();
+    });
+  });
+  card.querySelector(".memo-input").addEventListener("input", e => {
+    const st = card.dataset.status === "pending" ? "" : card.dataset.status;
+    saved[id] = { status: st, memo: e.target.value.trim() };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch(err) {}
+  });
+});
+
+document.querySelectorAll(".mfilter").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".mfilter").forEach(x => x.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.mfilter;
+    cards.forEach(c => {
+      c.classList.toggle("hidden", target !== "ALL" && c.dataset.media !== target);
+    });
+  });
+});
+
+document.getElementById("copyResultBtn").addEventListener("click", async () => {
+  const lines = ["【sns02 SNS全媒体 承認結果】"];
+  cards.forEach(c => {
+    const id = c.dataset.id;
+    const title = c.querySelector(".card-title").textContent;
+    const st = c.dataset.status === "pending" ? "未判定" : c.dataset.status;
+    const memo = c.querySelector(".memo-input").value.trim();
+    lines.push(`- ${id} [${st}] ${title}${memo ? " ／ メモ：" + memo : ""}`);
+  });
+  const out = lines.join("\n");
+  const btn = document.getElementById("copyResultBtn");
+  const orig = btn.textContent;
+  try { await navigator.clipboard.writeText(out); } catch(e) {
+    const ta = document.createElement("textarea"); ta.value = out;
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+  }
+  btn.textContent = "判定結果をコピー済";
+  setTimeout(() => { btn.textContent = orig; }, 1600);
+});
+
+updateCounts();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261209105221136294 -->
