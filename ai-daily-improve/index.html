@@ -1,53 +1,39 @@
 <!doctype html><html lang="ja"><head>
-<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI日次改善の提案（2026-12-09）</title><style>body{font-family:-apple-system,'Hiragino Sans',sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.8;color:#222}h1{font-size:1.4rem}h2{font-size:1.2rem;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:2rem}h3{font-size:1.05rem}li{margin:.3rem 0;word-break:break-all}</style></head><body><h1>AI日次改善の提案（2026-12-09）</h1>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI日次改善の提案（2026-12-10）</title><style>body{font-family:-apple-system,'Hiragino Sans',sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.8;color:#222}h1{font-size:1.4rem}h2{font-size:1.2rem;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:2rem}h3{font-size:1.05rem}li{margin:.3rem 0;word-break:break-all}</style></head><body><h1>AI日次改善の提案（2026-12-10）</h1>
 <h2>今日の提案</h2>
-<h3>1. 【節約・Claude（Antigravity経由）】Claude（Antigravity経由）の検品・確認はClaude Sonnetで始める</h3>
+<h3>1. 【節約・Claude（Claude Code）】Claude Code の既定を Sonnet に戻し、書く・動画編集のときだけ Opus にする</h3>
 <ul>
-<li>何を：検品・審査・照合・確認の会話は、最上位ではなくClaude Sonnetで始める。書く・設計・判断の会話は今のまま。</li>
-<li>なぜ：昨日の振り返りで「上位モデルで定型作業」がClaude（Antigravity経由）で6件（重さ合計162）。例：「（会話の題は伏せ）」を opus-5-5 で実行（操作46回）。検品・確認は Claude Sonnet で足りた可能性があります。</li>
-<li>期待効果：最上位モデルの枠の消費を減らし、枠切れを遅らせる。減ったかは3日後に件数で確かめる。</li>
-<li>やり方：T3 で検品・審査・照合・確認のスレッドを立てるとき、モデルをClaude Sonnetにする（会話の題に「検品」「審査」「照合」が入るもの）。</li>
-<li>取り消し方：モデルを元に戻すだけ。設定ファイルは変えない。</li>
+<li>何を：書く作業と動画編集以外では Opus を使わない（rules/モデルの使い分け.md の決まり）。</li>
+<li>なぜ：昨日の振り返りで「Opusを書く以外に使用」がClaude（Claude Code）で3件（重さ合計665）。例：「（会話の題は伏せ）」が Claude Code 全体の41%で、主に Opus。書く・動画編集でなければ Sonnet が決まりです（rules/モデルの使い分け.md）。</li>
+<li>期待効果：Opus の週の消費が減る。11/11 に、ほぼ全部が Opus だったため週間上限の1日目に25%を使った件の再発防止。</li>
+<li>やり方：~/.claude/settings.json の既定モデルが Sonnet か確かめる。会話を始める前に /model で選ぶ。</li>
+<li>取り消し方：/model で Opus に切り替える。</li>
 <li>手間：小／実行：田中さん操作</li>
 </ul>
-<h3>2. 【節約・Gemini（Antigravity）】Gemini（Antigravity）の検品・確認はGemini 4 Carbonで始める</h3>
+<h3>2. 【節約・Gemini（Antigravity）】Gemini（Antigravity）の会話は操作が250回を超える前に新しい会話へ引き継ぐ</h3>
 <ul>
-<li>何を：検品・審査・照合・確認の会話は、最上位ではなくGemini 4 Carbonで始める。書く・設計・判断の会話は今のまま。</li>
-<li>なぜ：昨日の振り返りで「上位モデルで定型作業」がGemini（Antigravity）で5件（重さ合計636）。例：「（会話の題は伏せ）」を Gemini 4 Neon で実行（操作337回）。検品・確認は Gemini 4 Carbon で足りた可能性があります。</li>
-<li>期待効果：最上位モデルの枠の消費を減らし、枠切れを遅らせる（Gemini 4 Neon が1〜2日で尽きた件）。減ったかは3日後に件数で確かめる。</li>
-<li>やり方：T3 で検品・審査・照合・確認のスレッドを立てるとき、モデルをGemini 4 Carbonにする（会話の題に「検品」「審査」「照合」が入るもの）。</li>
-<li>取り消し方：モデルを元に戻すだけ。設定ファイルは変えない。</li>
+<li>何を：1つの会話が長くなったら、現在地メモを渡して新しい会話に移す。</li>
+<li>なぜ：昨日の振り返りで「長すぎる会話」がGemini（Antigravity）で5件（重さ合計2555）。例：「（会話の題は伏せ）」が1つの会話で操作277回（Gemini 4 Neon）。長い会話は毎回の読み込みが重くなるので、区切りの良い所で新しい会話に分けると軽くなります。</li>
+<li>期待効果：長い会話ほど毎回の読み直しが重くなるため、1回ごとの消費が減る。</li>
+<li>やり方：操作が200回を超えたら、その会話に「現在地を3行でまとめて」と頼み、新しい会話の最初に貼る（案件の現在地メモがあればそれを渡す）。</li>
+<li>取り消し方：同じ会話を使い続ける。</li>
 <li>手間：小／実行：田中さん操作</li>
-</ul>
-<h3>3. 【節約・Claude（Antigravity経由）】Claude（Antigravity経由）の審査は3周まででやめ、2周目からは差分だけ審査させる</h3>
-<ul>
-<li>何を：同じ対象の審査・検品を3回以上まわさない。最初の指示に合格基準を書き、2周目からは直した所と関連箇所だけを見させる。</li>
-<li>なぜ：昨日の振り返りで「何周も審査」がClaude（Antigravity経由）で1件（重さ合計162）。例：「（会話の題は伏せ）」系の審査を5周（opus-5-5・操作計162回）。2周目からは直した所だけを下位モデルで見て、通しの審査は最後に1回にできます。</li>
-<li>期待効果：同じ対象に何本も会話を立てる分の枠が減る。</li>
-<li>やり方：審査の依頼文に「合格基準」と「前回の指摘」を入れる。合格なら次の周に進めない。</li>
-<li>取り消し方：これまで通り全体を毎回審査する（ただし売る制作物の通し審査は既存ルールのまま）。</li>
-<li>手間：中／実行：田中さん操作</li>
 </ul>
 <h2>昨日の使い方</h2>
 <ul>
-<li>Claude Code：会話116本・Opus換算の重さ 37,089,614（sonnet-5-5 84%、opus-5-5 15%、haiku-5-5 0%）</li>
-<li>Codex：会話62本（うち自動実行59本）・256,700,479トークン・週の使用 30%（残り 70%、リセット 2026-12-10T11:26+04:00。2026-12-09T19:36時点）</li>
-<li>Gemini（Antigravity）：会話19本・操作2,962回（Gemini 4 Neon 1527、Gemini 4 Carbon 1204、opus-5-5 101）。トークンと残りは取得不可</li>
+<li>Claude Code：会話137本・Opus換算の重さ 98,383,398（sonnet-5-5 53%、opus-5-5 46%、haiku-5-5 0%）</li>
+<li>Codex：会話48本（うち自動実行32本）・398,682,958トークン・週の使用 30%（残り 70%、リセット 2026-12-10T11:26+04:00。2026-12-09T19:36時点）</li>
+<li>Gemini（Antigravity）：会話18本・操作2,636回（Gemini 4 Neon 1196、Gemini 4 Carbon 881、opus-5-5 291）。トークンと残りは取得不可</li>
 <li>Grok Bot：使用量は取得不可（Grok Bot 自身が記録を書くまで空）</li>
 <li>重かった・違ったかもしれない使い方：上位モデルで定型作業11件、何周も審査1件、長すぎる会話5件、Opusを書く以外に使用3件</li>
 </ul>
 <h2>最新のニュース・更新情報（出典つき）</h2>
 <ul>
-<li>2026-12-09 Codex：0.175.0 <a href="https://github.com/openai/codex/releases/tag/rust-v0.175.0">https://github.com/openai/codex/releases/tag/rust-v0.175.0</a></li>
-<li>2026-12-08 Claude Code：v2.1.340 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.340">https://github.com/anthropics/claude-code/releases/tag/v2.1.340</a></li>
-<li>2026-12-08 Gemini/Antigravity：Release v0.73.0 <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0">https://github.com/google-gemini/gemini-cli/releases/tag/v0.73.0</a></li>
-<li>2026-12-08 T3 Code：T3 Code v0.1.15 <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.15">https://github.com/pingdotgg/t3code/releases/tag/v0.1.15</a></li>
-<li>2026-12-08 Gemini/Antigravity：v2.39.0 Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions <a href="https://antigravity.google/docs/changelog/">https://antigravity.google/docs/changelog/</a></li>
-<li>2026-12-07 Claude Code：v2.1.339 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.339">https://github.com/anthropics/claude-code/releases/tag/v2.1.339</a></li>
-<li>2026-12-07 Gemini/Antigravity：Release v0.72.1 <a href="https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1">https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.1</a></li>
+<li>2026-12-09 Claude Code：v2.1.341 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.341">https://github.com/anthropics/claude-code/releases/tag/v2.1.341</a></li>
 </ul>
 <h2>取れなかったもの（推測では埋めていません）</h2>
 <ul>
+<li>当日（2026-12-10）の日次指摘が無く、2026-12-09 の分で作った</li>
 <li>Grok Bot・Gemini のトークンと週の残りは取得不可（記録を書く側がない／手元に残らない）</li>
 </ul></body></html>
-<!-- 確認ページを公開 20261210001120188087 -->
+<!-- 確認ページを公開 20261210083527681717 -->
