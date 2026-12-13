@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Day1 回答窓口</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--sub:#5b6676;--line:#dfe3ea;--ok:#12805c;--okbg:#e3f5ee;--ng:#b3261e;--ngbg:#fdecea;--talk:#1a56b0;--talkbg:#e6effc;--accent:#1c2430}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--card:#1d232d;--ink:#eef1f5;--sub:#a3adbb;--line:#323b49;--ok:#52d3a4;--okbg:#17392f;--ng:#ff8f86;--ngbg:#40201d;--talk:#8ab8ff;--talkbg:#1b2f4d;--accent:#eef1f5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 120px}
+h1{font-size:22px;margin:8px 0 6px;line-height:1.4}
+.lead{color:var(--sub);margin:0 0 16px;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar .count{font-weight:700}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;min-height:44px}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:700}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0}
+.q h2{font-size:17px;margin:0 0 6px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 10px;background:var(--talkbg);color:var(--talk);margin-right:6px;font-weight:700}
+.sum{color:var(--sub);font-size:14px;margin:0 0 10px}
+.ask{font-weight:600;margin:10px 0 6px}
+.plan{background:var(--bg);border-left:4px solid var(--line);padding:10px 12px;border-radius:6px;margin:8px 0 12px;font-size:15px}
+.plan b{display:block;font-size:12px;color:var(--sub);margin-bottom:2px}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices button[aria-pressed="true"].ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.choices button[aria-pressed="true"].ng{background:var(--ngbg);border-color:var(--ng);color:var(--ng);font-weight:700}
+.choices button[aria-pressed="true"].talk{background:var(--talkbg);border-color:var(--talk);color:var(--talk);font-weight:700}
+textarea{width:100%;min-height:96px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical;display:none}
+textarea.show{display:block}
+.hint{font-size:13px;color:var(--sub);margin:6px 0 0;display:none}
+.hint.show{display:block}
+.out{display:none;margin-top:16px}
+.out.show{display:block}
+.out pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.7 ui-monospace,Menlo,monospace}
+.note{font-size:13px;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Day1『セールスライティング・ハンドブック』回答窓口</h1>
+  <p class="lead">6つの質問に、ボタンで答えるだけで進められます。「OK」はAI案どおりで台本を作る、の意味です。体験談があるときだけ「体験を話す」を選んで、いつもの音声入力で枠に話してください。最後に「回答をまとめる」を押して、出てきた文を会話に貼り付ければ終わりです。</p>
+
+  <div class="bar">
+    <span class="count" id="count">0 / 6 回答済み</span>
+    <button id="allok" type="button">全部AI案でOK</button>
+    <button id="reset" type="button">やり直す</button>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="q">
+    <button class="primary" id="make" type="button">回答をまとめる</button>
+    <div class="out" id="out">
+      <p class="note">下の文を全部コピーして、会話に貼り付けてください。</p>
+      <pre id="result"></pre>
+      <button id="copy" type="button">コピーする</button>
+      <span class="note" id="copied"></span>
+    </div>
+  </div>
+  <p class="note">この窓口の回答は、このブラウザの中にだけ一時保存されます。送信はされません。あらすじ全文は <a href="../wml-day01-saleswriting-handbook/">あらすじと質問のページ</a> にあります。</p>
+</main>
+
+<script>
+const Q=[
+ {id:1,tag:"区切り1",title:"コピーの役割とヘッドライン（第1〜2章）",
+  sum:"広告の目的は「売る」こと。ヘッドラインは本文の5倍読まれ、4つのU（緊急性・独自性・具体性・有用性）で採点する。うまい言葉より、シンプルでストレートな言葉が勝つ（P23〜P24、P45〜P46、P65〜P68、P73）。",
+  ask:"「カッコつけたコピーより、ストレートな見出しの方が反応が出た」という実感や実例はありますか？",
+  plan:"柱1として、動画の最初の山場に使います。「コピーは言葉の営業」→「見出しは4つのUで採点」→「ストレートが勝つ」の順で、本の主張だけで組み立てます。",
+  talk:"ストレートな見出しが勝った（またはカッコつけが負けた）実例を、思い出せる範囲で話してください。数字があれば一緒に。"},
+ {id:2,tag:"区切り2",title:"伝える技術と売るための心理設計（第3〜4章）",
+  sum:"顧客が買うのは商品でなくベネフィット。「買わせる5ステップ」で組み立て、人は感情で買って論理で正当化する（P100、P104〜P109、P110）。大きすぎる売りは「二番手の売り」で補い、コピーの長さは感情の高さと関与の高さで決める（P120〜P122、P135〜P139）。",
+  ask:"LPやセールスで「ここは絶対に外せない」と思っている心理設計のポイントは何ですか？",
+  plan:"柱2として、動画の中心に置きます。「ベネフィット→感情で買う→二番手の売り」を、新人マーケターが最初に覚える3点として説明します。",
+  talk:"田中さんが外さない心理設計のポイントを、1つか2つ話してください。"},
+ {id:3,tag:"区切り3",title:"下準備と、紙媒体から続く普遍原則（第5〜10章）",
+  sum:"最終稿の少なくとも2倍の情報を集め、既存資料を読み込めば必要情報の9割は揃う（P150、P154）。殺鼠剤が「製品は無地の茶色の封筒で届きます」の1行で伸びた話は、顧客の本音を聞く威力の例（P305〜P306）。",
+  ask:"小さな顧客の本音を見つけて一気に売れた経験、またはリサーチ不足で外した経験はありますか？",
+  plan:"柱には入れず、柱2の途中で「茶色の封筒」の話を1つだけ短い例話として入れます。第6〜10章の媒体別の話は今回は扱いません。",
+  talk:"顧客の本音を見つけて売れた話、リサーチ不足で外した話のどちらかを話してください。"},
+ {id:4,tag:"区切り4",title:"Web・LP・メール・SNS広告の現代設計（第11〜15章）",
+  sum:"アゴラ・モデルは、権威になるサイトで無料コンテンツを渡してメールアドレスを集め、繰り返しメールで売る仕組み（P313〜P315）。LPは「1人から1人への手紙」で、ナビを置かず「反応するか、しないか」の二択にする（P335〜P338）。",
+  ask:"2020年の本が、2026年の日本でも変わらず効く原則と、今の時代に合わせて変えるべき点はどこですか？",
+  plan:"柱3として、動画の最後の山場に使います。「無料特典→リスト→メール」の流れを説明し、「今でも効く原則」と「今風にする点」を1つずつ添えます。",
+  talk:"変わらず効いていることと、変えるべきことを、1つずつ話してください。"},
+ {id:5,tag:"区切り5",title:"動画（VSL）とコンテンツマーケティング（第16〜17章）",
+  sum:"VSLは文章より情報密度を約20％下げ、最初の1分で解決策を示す（P413）。無料コンテンツは4段階あり、最高レベルは読者の手間を肩代わりする「やっておきました」（テンプレートやサンプルの配布、P421〜P422）。",
+  ask:"動画制作や無料オファーで意識していること、成果が出た具体例はありますか？",
+  plan:"VSLの細かい話は削り、「やっておきました」レベルの無料特典だけを柱3に組み込みます。VSLは1文で触れる程度にします。",
+  talk:"無料オファーや動画で、読者・視聴者の手間を肩代わりして成果が出た例を話してください。"},
+ {id:6,tag:"全体の方向",title:"動画の3つの柱",
+  sum:"約10分の動画に、新人WEBマーケターの内田くんが最初に押さえる3つの柱として凝縮します。",
+  ask:"この3本柱でよいですか？",
+  plan:"柱1：コピーは「言葉の営業」。4つのUで見出しを制する／柱2：人は感情で買って論理で正当化する。ベネフィット×買わせる5ステップ×二番手の売り／柱3：ネット時代の勝ち型。アゴラ・モデル×「やっておきました」レベルの無料特典",
+  talk:"直したい所（削りたい、足したい、内田くんに一番伝えたいこと）を話してください。"}
+];
+const KEY="wml-day01-answers-v1";
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML="";
+  Q.forEach(q=>{
+    const s=S[q.id]||{};
+    const d=document.createElement("section");d.className="q";
+    d.innerHTML=`<h2><span class="tag">${q.tag}</span>${q.title}</h2>
+      <p class="sum">${q.sum}</p>
+      <div class="plan"><b>台本での使い方（AI案）</b>${q.plan}</div>
+      <p class="ask">質問${q.id}：${q.ask}</p>
+      <div class="choices">
+        <button type="button" class="ok" data-v="ok" aria-pressed="${s.v==='ok'}">OK（AI案で進める）</button>
+        <button type="button" class="talk" data-v="talk" aria-pressed="${s.v==='talk'}">体験・考えを話す</button>
+        <button type="button" class="ng" data-v="ng" aria-pressed="${s.v==='ng'}">AI案を直したい</button>
+      </div>
+      <p class="hint ${s.v==='talk'||s.v==='ng'?'show':''}">${s.v==='ng'?'どこをどう直したいか、話してください。':q.talk}</p>
+      <textarea class="${s.v==='talk'||s.v==='ng'?'show':''}" placeholder="ここに入力（音声入力でOK）">${(s.t||"").replace(/</g,"&lt;")}</textarea>`;
+    d.querySelectorAll(".choices button").forEach(b=>b.onclick=()=>{
+      S[q.id]=Object.assign(S[q.id]||{},{v:b.dataset.v});save();render();
+    });
+    const ta=d.querySelector("textarea");
+    ta.oninput=()=>{S[q.id]=Object.assign(S[q.id]||{},{t:ta.value});save();count()};
+    list.appendChild(d);
+  });
+  count();
+}
+function done(){return Q.filter(q=>{const s=S[q.id]||{};return s.v==="ok"||((s.v==="talk"||s.v==="ng")&&(s.t||"").trim())}).length}
+function count(){document.getElementById("count").textContent=done()+" / 6 回答済み"}
+document.getElementById("allok").onclick=()=>{Q.forEach(q=>S[q.id]=Object.assign(S[q.id]||{},{v:"ok"}));save();render()};
+document.getElementById("reset").onclick=()=>{if(confirm("回答を全部消してやり直しますか？")){S={};save();render()}};
+document.getElementById("make").onclick=()=>{
+  const lab={ok:"OK（AI案で進める）",talk:"体験・考え",ng:"AI案を直したい"};
+  let t="Day1『セールスライティング・ハンドブック』質問への回答\n";
+  Q.forEach(q=>{const s=S[q.id]||{};
+    t+=`\n【質問${q.id}】${s.v?lab[s.v]:"（未回答）"}`;
+    if((s.v==="talk"||s.v==="ng")&&(s.t||"").trim())t+="\n"+s.t.trim();
+  });
+  document.getElementById("result").textContent=t;
+  document.getElementById("out").classList.add("show");
+  document.getElementById("copied").textContent="";
+};
+document.getElementById("copy").onclick=async()=>{
+  const t=document.getElementById("result").textContent;
+  try{await navigator.clipboard.writeText(t);document.getElementById("copied").textContent="コピーしました"}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("result"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.getElementById("copied").textContent="選択しました。コピー操作をしてください"}
+};
+render();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261213044829410788 -->
