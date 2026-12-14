@@ -1,57 +1,26 @@
 <!doctype html><html lang="ja"><head>
-<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI日次改善の提案（2026-12-13）</title><style>body{font-family:-apple-system,'Hiragino Sans',sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.8;color:#222}h1{font-size:1.4rem}h2{font-size:1.2rem;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:2rem}h3{font-size:1.05rem}li{margin:.3rem 0;word-break:break-all}</style></head><body><h1>AI日次改善の提案（2026-12-13）</h1>
+<meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI日次改善の提案（2026-12-14）</title><style>body{font-family:-apple-system,'Hiragino Sans',sans-serif;max-width:720px;margin:0 auto;padding:16px;line-height:1.8;color:#222}h1{font-size:1.4rem}h2{font-size:1.2rem;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:2rem}h3{font-size:1.05rem}li{margin:.3rem 0;word-break:break-all}</style></head><body><h1>AI日次改善の提案（2026-12-14）</h1>
 <h2>今日の提案</h2>
-<h3>1. 【節約・Gemini（Antigravity）】Gemini（Antigravity）の定型の検品・確認は、定期ルーチンに切り出す</h3>
+<h3>1. 【節約・Claude（Claude Code）】Claude（Claude Code）の会話は一度に3本以上立てない</h3>
 <ul>
-<li>何を：田中さん本人が考える作業（設計・書く・判断）は主力モデルのまま。同じ形で繰り返す検品・照合・数値取得だけを、決まったスクリプトか定期ジョブにして、そこでは役に合う軽いモデルを使う。確認は、作った系統と別の系統が行う（例：Astra で設計 → Neon で確認、Carbon で作る → Astra で確認）。</li>
-<li>なぜ：昨日の振り返りで「上位モデルで定型作業」がGemini（Antigravity）で1件（重さ合計123）。例：「（会話の題は伏せ）」を Gemini 4 Neon で実行（操作123回）。検品・確認は Gemini 4 Carbon で足りた可能性があります。</li>
-<li>期待効果：定型作業が主力モデルの枠を使う分が減り、本人の考える作業に枠を残せる（Gemini 4 Neon が1〜2日で尽きた件）。減ったかは3日後に件数で確かめる。</li>
-<li>やり方：昨日の定型の会話（題に「検品」「審査」「照合」「（会話の題は伏せ）」が入るもの）から、毎回同じ形のものを1つ選び、手順をスクリプトか定期ジョブにする。作った後の確認は別の系統に頼む。</li>
-<li>取り消し方：定期ジョブを止めて、これまで通り主力モデルで手で頼む。</li>
-<li>手間：中／実行：田中さん操作</li>
-</ul>
-<h3>2. 【節約・Claude（Claude Code）】Claude（Claude Code）の審査は3周まででやめ、2周目からは差分だけ審査させる</h3>
-<ul>
-<li>何を：同じ対象の審査・検品を3回以上まわさない。最初の指示に合格基準を書き、2周目からは直した所と関連箇所だけを見させる。</li>
-<li>なぜ：昨日の振り返りで「何周も審査」がClaude（Claude Code）で1件（重さ合計35）。例：「（会話の題は伏せ）」系の審査を3周（sonnet-5-5・操作計35回）。2周目からは直した所だけを下位モデルで見て、通しの審査は最後に1回にできます。</li>
-<li>期待効果：同じ対象に何本も会話を立てる分の枠が減る。</li>
-<li>やり方：審査の依頼文に「合格基準」と「前回の指摘」を入れる。合格なら次の周に進めない。</li>
-<li>取り消し方：これまで通り全体を毎回審査する（ただし売る制作物の通し審査は既存ルールのまま）。</li>
-<li>手間：中／実行：田中さん操作</li>
-</ul>
-<h3>3. 【生産性・Gemini API】書き起こしを新型に替える（効くか未確認）</h3>
-<ul>
-<li>何を：書き起こしの自動処理が Gemini の文字起こしモデル gemini-3.5-transcribe を呼んでいるか調べる。呼んでいれば、後継の gemini-transcribe-1 に替える。</li>
-<li>なぜ：Gemini API Gemini Transcribe 1 (`gemini-transcribe-（2026-12-10）によると、gemini-transcribe-1 は gemini-3.5-transcribe の置き換えとして使え、有料の単価は37%低い。書き起こしは同じ形で繰り返す自動実行なので、モデルを替えてよい種類の作業。ただし、田中さんの書き起こしが gemini-3.5-transcribe を使っているかは資料に無く、効くか未確認。推測では、リポジトリに 02_ツール/書き起こし があるので使っている可能性はある。</li>
-<li>期待効果：使っていれば単価が下がる（資料の数字は37%）。田中さんの実際の節約額は実測が無く、測れない（田中さんの感触で判断）。</li>
-<li>やり方：1) 02_ツール/書き起こし の中で gemini-3.5-transcribe という文字列を検索する。2) 見つからなければここで終わり。3) 見つかれば、まず1本の録音だけ gemini-transcribe-1 に替えて試し、結果を見比べる。話者分離は、資料では8人・15分までの条件なので、長い録音は様子を見る。4) 問題なければ全体を替える。</li>
-<li>取り消し方：書き換えたファイルのモデル名を gemini-3.5-transcribe に戻す。git で変更を戻してもよい。</li>
+<li>何を：同じ製品で会話を15分以内に3本以上立てない。まとめられる指示は1本の会話にまとめる。</li>
+<li>なぜ：昨日の振り返りで「同時起動」がClaude（Claude Code）で1件（重さ合計87）。例：12/13 13:04 から15分以内に3本を同時に起動（【セールス:全社横断】全案件、【広告:全社横断】全案件横断、【書籍:全社横断】書籍横断の）。2本までに絞ると枠の減り方が緩やかになります。</li>
+<li>期待効果：同時に走る作業が減り、枠の急な消費と、待ち・取り違えが減る。</li>
+<li>やり方：続けて頼む前に「1本で足りないか」を見る。並べて頼むのは、互いに触るファイルが重ならないときだけ。</li>
+<li>取り消し方：これまで通り並べて頼む。</li>
 <li>手間：小／実行：田中さん操作</li>
-<li>出典：<a href="https://ai.google.dev/gemini-api/docs/changelog">https://ai.google.dev/gemini-api/docs/changelog</a></li>
 </ul>
 <h2>昨日の使い方</h2>
 <ul>
-<li>Claude Code：会話27本・Opus換算の重さ 45,034,273（opus-5-5 55%、sonnet-5-5 44%、haiku-5-5 0%）</li>
-<li>Codex：会話12本（うち自動実行4本）・60,348,229トークン・週の使用 1%（残り 99%、リセット 2026-12-19T08:01+04:00。2026-12-12T13:41時点）</li>
-<li>Gemini（Antigravity）：会話5本・操作1,213回（Gemini 4 Carbon 889、Gemini 4 Neon 226、opus-5-5 98）。トークンと残りは取得不可</li>
+<li>Claude Code：会話44本・Opus換算の重さ 50,177,690（sonnet-5-5 85%、opus-5-5 14%、haiku-5-5 0%）</li>
+<li>Codex：会話10本（うち自動実行3本）・17,399,358トークン・週の使用 6%（残り 94%、リセット 2026-12-19T08:01+04:00。2026-12-13T09:02時点）</li>
+<li>Gemini（Antigravity）：会話4本・操作83回（Gemini 4 Neon 43、sonnet-5-5 31、gpt-6.2-sol 6）。トークンと残りは取得不可</li>
 <li>Grok Bot：使用量は取得不可（Grok Bot 自身が記録を書くまで空）</li>
-<li>重かった・違ったかもしれない使い方：上位モデルで定型作業1件、同時起動3件、何周も審査1件、長すぎる会話2件、Opusを書く以外に使用1件</li>
+<li>重かった・違ったかもしれない使い方：同時起動1件、Opusを書く以外に使用1件</li>
 </ul>
 <h2>最新のニュース・更新情報（出典つき）</h2>
 <ul>
-<li>2026-12-12 Codex：0.177.4 <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.4">https://github.com/openai/codex/releases/tag/rust-v0.177.4</a></li>
-<li>2026-12-12 T3 Code：T3 Code v0.1.16 <a href="https://github.com/pingdotgg/t3code/releases/tag/v0.1.16">https://github.com/pingdotgg/t3code/releases/tag/v0.1.16</a></li>
-<li>2026-12-11 Claude Code：v2.1.346 <a href="https://github.com/anthropics/claude-code/releases/tag/v2.1.346">https://github.com/anthropics/claude-code/releases/tag/v2.1.346</a></li>
-<li>2026-12-11 Codex：0.177.3 <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.3">https://github.com/openai/codex/releases/tag/rust-v0.177.3</a></li>
-<li>2026-12-11 Codex：0.177.1 <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.1">https://github.com/openai/codex/releases/tag/rust-v0.177.1</a></li>
-<li>2026-12-11 Codex：0.176.1 <a href="https://github.com/openai/codex/releases/tag/rust-v0.176.1">https://github.com/openai/codex/releases/tag/rust-v0.176.1</a></li>
-<li>2026-12-11 Codex：0.177.0 <a href="https://github.com/openai/codex/releases/tag/rust-v0.177.0">https://github.com/openai/codex/releases/tag/rust-v0.177.0</a></li>
-<li>2026-12-11 Gemini/Antigravity：v2.40.0 Built-in browser tab mute toggle, scroll to top, and new partner plugins <a href="https://antigravity.google/docs/changelog/">https://antigravity.google/docs/changelog/</a></li>
-<li>2026-12-11 OpenAI（ChatGPT・GPT）：Introducing GPT‑6.3 Astra <a href="https://openai.com/index/introducing-gpt-6-3-astra">https://openai.com/index/introducing-gpt-6-3-astra</a></li>
-<li>2026-12-11 OpenAI（ChatGPT・GPT）：How Mozilla used GPT-6 Cyber to find 146 Firefox bugs <a href="https://openai.com/business/customer-stories/mozilla-firefox-security">https://openai.com/business/customer-stories/mozilla-firefox-security</a></li>
-<li>2026-12-11 Gemini API：Upcoming Gemini 4 prompt caching updates and pricing changes (effective January 12, 2027) <a href="https://ai.google.dev/gemini-api/docs/changelog">https://ai.google.dev/gemini-api/docs/changelog</a></li>
-<li>2026-12-11 Claude（API・Platform）：The Compliance API can delete projects in the new projects experience and their files. <a href="https://platform.claude.com/docs/en/release-notes/overview">https://platform.claude.com/docs/en/release-notes/overview</a></li>
-<li>ほか11件（台帳に保存）</li>
+<li>新しい更新はありません（全出典の取得は成功）</li>
 </ul>
 <h2>採用済み・実行状況</h2>
 <ul>
@@ -60,7 +29,7 @@
 <h2>取れなかったもの（推測では埋めていません）</h2>
 <ul>
 <li>日次指摘のファイルが無かった（振り返りの Chatwork 送信が失敗した日は保存されない）ので、同じ判定を直近24時間分、その場で計算した</li>
-<li>macbookpro に 2026-12-12 の使用量記録がない</li>
+<li>macbookpro に 2026-12-13 の使用量記録がない</li>
 <li>Grok Bot・Gemini のトークンと週の残りは取得不可（記録を書く側がない／手元に残らない）</li>
 </ul></body></html>
-<!-- 確認ページを公開 20261213083548658378 -->
+<!-- 確認ページを公開 20261214083525197863 -->
