@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @media screen {
+    .viewer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 14px;
+    }
+    .viewer-bar .viewer-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .viewer-bar a, .viewer-bar button {
+      background: #0f766e;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .viewer-bar a.secondary {
+      background: #334155;
+    }
+    .slides-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 20px 0 40px;
+      width: 100%;
+    }
+    body {
+      padding: 0 !important;
+      gap: 0 !important;
+    }
+  }
+  @media print {
+    .viewer-bar { display: none !important; }
+    .slides-stage { display: block !important; padding: 0 !important; gap: 0 !important; }
+  }
+</style>
+
+<meta charset="UTF-8">
+<title>30日Threads攻略 部活動｜12/19（土）実践準備ワークショップ</title>
+<style>
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #1e293b;
+    color: #0f1c3f;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  @media screen {
+    body {
+      padding: 28px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .slide {
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.38);
+      border-radius: 6px;
+    }
+  }
+  @media print {
+    html, body {
+      background: #ffffff;
+      padding: 0;
+      margin: 0;
+    }
+    .slide {
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #f8fafc;
+    padding: 38px 54px 30px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  .slide.cover {
+    background: linear-gradient(135deg, #0b253c 0%, #0f4c5c 52%, #0f766e 100%);
+    color: #ffffff;
+    padding: 56px 72px 42px;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px solid #0f766e;
+    padding-bottom: 11px;
+    margin-bottom: 15px;
+  }
+  .badge {
+    display: inline-block;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .badge.work {
+    background: #d97706;
+  }
+  .badge.share {
+    background: #2563eb;
+  }
+  .badge.alert {
+    background: #b91c1c;
+  }
+  .slide-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f1c3f;
+    margin: 0;
+    line-height: 1.3;
+  }
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 13px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 15px 20px;
+  }
+  .card.teal {
+    border-color: #0f766e;
+    background: #f0fdfa;
+  }
+  .card.amber {
+    border-color: #d97706;
+    background: #fffbeb;
+  }
+  .card.blue {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .card.red {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 19.5px;
+    font-weight: 800;
+    color: #0f1c3f;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card.teal h3 { color: #0f766e; }
+  .card.amber h3 { color: #b45309; }
+  .card.blue h3 { color: #1d4ed8; }
+  .card.red h3 { color: #b91c1c; }
+  .card p, .card li {
+    font-size: 16px;
+    color: #1e293b;
+    margin: 0;
+    line-height: 1.5;
+  }
+  .card ul, .card ol {
+    margin: 0;
+    padding-left: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .lead-box {
+    background: #0f1c3f;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 13px 22px;
+    font-size: 17.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .lead-box span.hl {
+    color: #fde047;
+  }
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 15.5px;
+  }
+  table.clean th {
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 8.5px 14px;
+    border: 1px solid #0f766e;
+  }
+  table.clean td {
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+    color: #1e293b;
+    line-height: 1.44;
+  }
+  table.clean tr:nth-child(even) td {
+    background: #f8fafc;
+  }
+  .step-flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+  }
+  .step-item {
+    background: #ffffff;
+    border: 1.5px solid #99f6e4;
+    border-left: 6px solid #0f766e;
+    border-radius: 10px;
+    padding: 11px 15px;
+  }
+  .step-item.main-goal {
+    border-color: #fcd34d;
+    border-left-color: #d97706;
+    background: #fffbeb;
+  }
+  .step-item .num {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f766e;
+    letter-spacing: 0.04em;
+  }
+  .step-item.main-goal .num { color: #b45309; }
+  .step-item .ttl {
+    font-size: 17.5px;
+    font-weight: 800;
+    color: #0f1c3f;
+    margin: 2px 0 4px;
+  }
+  .step-item .dsc {
+    font-size: 14px;
+    color: #475569;
+    line-height: 1.4;
+  }
+  .pill-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .pill-num.amber { background: #d97706; }
+  .pill-num.blue { background: #2563eb; }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 8px;
+    margin-top: 6px;
+  }
+  .cover .footer {
+    color: rgba(255, 255, 255, 0.78);
+    border-top-color: rgba(255, 255, 255, 0.22);
+  }
+  .tag-strong {
+    color: #0f766e;
+    font-weight: 800;
+  }
+  .tag-warn {
+    color: #b91c1c;
+    font-weight: 800;
+  }
+  .tag-blue {
+    color: #1d4ed8;
+    font-weight: 800;
+  }
+  .work-banner {
+    background: #fffbeb;
+    border: 2px solid #d97706;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .share-strip {
+    background: #eff6ff;
+    border: 1.5px solid #60a5fa;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+<div class="viewer-bar">
+  <div><strong>30日Threads攻略 部活動｜12/19（土）実践準備ワークショップ スライド（全16枚）</strong></div>
+  <div class="viewer-actions">
+    <a href="./slides.pdf" target="_blank" rel="noopener">PDF版を開く / ダウンロード</a>
+    <a class="secondary" href="https://tanakayuc.github.io/static-pages/plc-threads-bukatsu-guide-20261215/" target="_blank" rel="noopener">参加ガイドへ</a>
+  </div>
+</div>
+<div class="slides-stage" id="slidesStage">
+
+
+<!-- 1枚目 -->
+<section class="slide cover">
+  <div>
+    <div style="display:inline-block;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);padding:7px 18px;border-radius:999px;font-size:16px;font-weight:700;margin-bottom:22px;">
+      PLC部活動「30日スレッズ集客部」｜2026年12月19日（土）13:00〜18:00
+    </div>
+    <h1 style="font-size:45px;font-weight:900;line-height:1.28;margin:0 0 16px;letter-spacing:-0.01em;">
+      30日Threads攻略 部活動<br>
+      <span style="color:#fde047;">スタート直前！実践準備ワークショップ</span>
+    </h1>
+    <p style="font-size:21px;line-height:1.58;margin:0 0 30px;color:rgba(255,255,255,0.93);">
+      12/3 でぷれ先生セミナーの手順をみんなで上からパッとなぞり、<br>
+      事前準備から<strong>「投稿30本ストック作成」</strong>まで今日この場でやり切る実践＆シェア会
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1020px;">
+      <div style="background:rgba(15,28,63,0.55);border:1px solid rgba(255,255,255,0.28);border-radius:12px;padding:18px 22px;">
+        <div style="font-size:14px;color:#99f6e4;font-weight:700;">部活動の本番期間（30日間）</div>
+        <div style="font-size:21px;font-weight:800;margin-top:6px;white-space:nowrap;">2026年12月21日（月）〜 2027年1月19日（火）</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);margin-top:5px;">※最終日の表示回数は翌1月20日（水）入力で集計締切</div>
+      </div>
+      <div style="background:rgba(15,28,63,0.55);border:1px solid rgba(255,255,255,0.28);border-radius:12px;padding:18px 22px;">
+        <div style="font-size:14px;color:#fde047;font-weight:700;">本日の到達ゴール（13:00〜18:00）</div>
+        <div style="font-size:21px;font-weight:800;margin-top:6px;white-space:nowrap;">事前準備一式 ＋ 投稿30本を今日作り切る！</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.82);margin-top:5px;">30日部活で競う指標：獲得した「リスト件数合計」（各自のLP）</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PLC「Threads攻略 30日部活動」実践準備ワークショップ（手順出典：2026-12-03 でぷれ先生セミナー）</span>
+    <span>01 / 16</span>
+  </div>
+</section>
+
+<!-- 2枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">OPENING</span>
+      <h2 class="slide-title">今日の進め方と最終ゴール（事前準備完了＋投稿30本作成）</h2>
+    </div>
+    <div class="content">
+      <div class="lead-box">
+        <span>進め方：<span class="hl">「上からパッと手順をなぞる → たっぷり手を動かす → やってみてどうだったかシェア会」</span>のくり返し！</span>
+      </div>
+      <div class="step-flow">
+        <div class="step-item">
+          <div class="num">導入（サッと確認）</div>
+          <div class="ttl">ゴール＆凍結防止6原則</div>
+          <div class="dsc">月30〜50リストの入口設計と、端末・電話番号・安全6原則を指差し確認</div>
+        </div>
+        <div class="step-item">
+          <div class="num">ワーク1＋シェア</div>
+          <div class="ttl">資料AI読込＆同業リサーチ</div>
+          <div class="dsc">リサーチの目的を確認→でぷれ先生資料をAIへ読込→同業アカウント＆伸びる1行目を収集</div>
+        </div>
+        <div class="step-item">
+          <div class="num">ワーク2＋シェア</div>
+          <div class="ttl">オファー・プロフ・ツリー文</div>
+          <div class="dsc">オファー無い人対策（田中アカウント実演！）＋プロフ3行・固定ツリー文・記録シート登録</div>
+        </div>
+        <div class="step-item">
+          <div class="num">ワーク3-A＋シェア</div>
+          <div class="ttl">AIに読ませる「5ファイル」</div>
+          <div class="dsc">プロフ・専門知識・参考データ・NGルール・商品導線の5枚を立ち上げる</div>
+        </div>
+        <div class="step-item">
+          <div class="num">ワーク3-B＋シェア</div>
+          <div class="ttl">1投稿＆コメント実践</div>
+          <div class="dsc">まず1本作成＆チェック通過＋同ジャンルへのコメント実践（新規垢は7日間コメント運用）</div>
+        </div>
+        <div class="step-item main-goal">
+          <div class="num">ワーク4（メイン）＋全体シェア</div>
+          <div class="ttl">投稿「30本」作成＆30日計画</div>
+          <div class="dsc">30日分の切り口を出し「3本×10セット＝30本」を一気に作成→全体シェア会！</div>
+        </div>
+      </div>
+      <div class="card teal" style="padding:11px 20px;">
+        <p><span class="tag-strong">今日の合言葉：「意識低く、基準高く」</span>　最初から100点を狙って手を止めず、まず60点の形でどんどん書いて仲間のシェアから磨いていきましょう！</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PLC「Threads攻略 30日部活動」実践準備ワークショップ（13:00〜18:00）</span>
+    <span>02 / 16</span>
+  </div>
+</section>
+
+<!-- 3枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">STEP 1-1</span>
+      <h2 class="slide-title">サッと確認！30日部活動のゴールとリスト獲得の全体設計</h2>
+    </div>
+    <div class="content">
+      <div class="lead-box">
+        <span>大原則：Threadsは<span class="hl">「集客（入口）」だけ</span>に使う。教育と販売はThreadsの外（LINE・メール）で行う！</span>
+      </div>
+      <div class="grid-3">
+        <div class="card teal">
+          <h3><span class="pill-num">1</span>止める（Threads上）</h3>
+          <p>タイムラインの「1行目（35〜45字）」で指を止め、2分後のコメント欄かプロフィールへ動かす。</p>
+        </div>
+        <div class="card teal">
+          <h3><span class="pill-num">2</span>連れ出す（各自のLP）</h3>
+          <p>警戒されたままでよいので、プロフィールまたはコメント欄から1タップで登録ページ（LP）へ通す。</p>
+        </div>
+        <div class="card amber">
+          <h3><span class="pill-num amber">3</span>火を通す（外の世界）</h3>
+          <p>Threadsのリストは<span class="tag-warn">3日で興味半減・1週間で忘れられる</span>。貯めずに1〜2週間以内に企画で販売する。</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>目指す数字の目安（でぷれ先生基準）</h3>
+          <ul>
+            <li>毎日の発信：<span class="tag-strong">1日2〜3投稿</span>（本文＋2分後のコメント欄）</li>
+            <li>表示の目安：月1万〜3万表示（まず30投稿・1投稿300表示の安定へ）</li>
+            <li>獲得の目安：<span class="tag-strong">1日1〜2リスト → 月30〜50リスト</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>部活動の共通ルール（48名全員共通）</h3>
+          <ul>
+            <li>競う数字：<span class="tag-strong">30日間（12/21〜1/19）のリスト件数合計</span></li>
+            <li>使うアカウント：新規・既存どちらも可（記録は1人1アカウント）</li>
+            <li>登録先：各自のLP（LINE・メール不問／オープンチャットは不可）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 1：ゴール確認と安全ルール</span>
+    <span>03 / 16</span>
+  </div>
+</section>
+
+<!-- 4枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge alert">STEP 1-2</span>
+      <h2 class="slide-title">サッと確認！端末・アカウントと凍結防止6原則</h2>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card">
+          <h3>事前準備 1〜2節：端末とInstagram連携の点検</h3>
+          <ul>
+            <li><span class="tag-strong">1端末に1アカウント</span>：本気で育てる垢は分ける（PC・タブレット・旧スマホ可）</li>
+            <li><span class="tag-warn">過去バン端末は使用不可</span>（作り直しても表示0〜2回で止まる）</li>
+            <li><span class="tag-strong">電話番号も分ける</span>：メールだけ分けても電話番号単位でバンが紐づく</li>
+            <li><span class="tag-strong">仕事用Instagram・歴の長い垢を優先</span>（放置垢でもOK／別ジャンル垢は作り直す）</li>
+            <li>Threads側のパスワードを自分で把握する／調査・他ジャンル閲覧は別垢で行う</li>
+          </ul>
+        </div>
+        <div class="card red">
+          <h3>事前準備 6〜7節：凍結・シャドーバン防止6原則</h3>
+          <ol>
+            <li><span class="tag-warn">本文（1投稿目）に外部URLを貼らない</span>（プロフ・コメント欄のみ）</li>
+            <li><span class="tag-warn">NGワード禁止</span>：「副業」「AI副業」「稼ぐ」「収入」「〇〇万円」</li>
+            <li>LINEや商品URLを毎回直貼りしない（間にLPを1枚はさむ・固定投稿へ誘導）</li>
+            <li><span class="tag-warn">新規開設後1週間は投稿にリンクを入れない＆予約せず手動投稿</span></li>
+            <li>AI文の丸貼り・DM大量送信・<span class="tag-warn">部活メンバー同士のいいね回し／相互フォロー禁止</span></li>
+            <li>表示1桁〜数十回が続いたら別垢から「名前全文＋ID」検索で確認（消す時は<span class="tag-strong">アーカイブ</span>）</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card amber" style="padding:10px 20px;">
+        <p><span class="tag-warn">運営ルール補足：</span>特典受け取りの条件に「いいね・再投稿・コメント」を課す釣り投稿はアカウント制限リスクがあるため使いません。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 1：事前準備チェックリスト 1節・2節・6節・7節</span>
+    <span>04 / 16</span>
+  </div>
+</section>
+
+<!-- 5枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク1＋シェア</span>
+      <h2 class="slide-title">リサーチの目的を確認し、資料のAI読込＆同業アカウントを拾う</h2>
+    </div>
+    <div class="content">
+      <div class="lead-box" style="padding:11px 20px;">
+        <span>リサーチは何のため？ → <span class="hl">①伸びる1行目・世界観をAIと自分に覚えさせる ②7日間コメント・交流する同業垢を同時に見つけるため！</span></span>
+      </div>
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>① まずPLC・でぷれ先生の資料をAIに読み込ませる</h3>
+          <ul>
+            <li>会員サイトの<span class="tag-strong">「手順ページ」「投稿テンプレート50選」「AI週15分マニュアル」</span>を自分のAIへ読み込ませる</li>
+            <li>「これから私のジャンルのThreadsを伸ばす相棒になって」とルールを共有し、AIの基準をでぷれ先生流にそろえる</li>
+            <li><span class="tag-strong">他媒体からも1行目を5〜10本収集：</span>YouTube・X等で既に反応が出ている浅い悩み・数字入り見出しをメモ（丸写しせず構成の参考にする）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② Threadsで同業の伸びているアカウントを3〜5個ピックアップ</h3>
+          <ul>
+            <li>自分のジャンルの言葉でThreads内を検索し、<span class="tag-strong">同業・類似ジャンルの伸びているアカウントを3〜5個</span>リストアップ</li>
+            <li>「プロフィール3行」「固定投稿」「どんな浅い悩みで反応が取れているか」をメモしてAIへ渡す</li>
+            <li>同じジャンルの投稿に<span class="tag-strong">10〜20いいね（5個押すごとに少し休む）＋2〜3人フォロー</span>（別ジャンルは見に行かない）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="share-strip">
+        <span>ワーク1 シェア会：「こんな同業アカウントがあった！」「この切り口・1行目が伸びていた！」を情報共有しよう</span>
+        <span>コメント相手リストも同時完成！</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>ワーク1：リサーチの目的・資料AI読込・同業アカウント抽出</span>
+    <span>05 / 16</span>
+  </div>
+</section>
+
+<!-- 6枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク2-A｜オファー＆導線（田中実演あり）</span>
+      <h2 class="slide-title">「オファー・LPが無い人」はどうする？ 田中アカウントもこの場で実演！</h2>
+    </div>
+    <div class="content">
+      <div class="work-banner">
+        <span>実は田中自身も「Grok Botの専門家」「Muse運用の専門家」はオファー・LPゼロからスタート！一緒に作る過程をお見せします</span>
+      </div>
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>A. すでに登録LP・オファーがある人</h3>
+          <ul>
+            <li>そのまま既存の登録LP（LINE登録／メルマガ登録）を使う</li>
+            <li><span class="tag-strong">計測パラメータを分ける：</span>プロフは <code>?src=prof</code>、固定投稿は <code>?src=pin</code> でどこから登録されたか追えるようにする</li>
+            <li>登録直後の1通目は長くせず、<span class="tag-strong">特典の受け取り＋小さな行動1つ</span>だけにする</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>B. まだオファー・LPが無い人の3ステップ救済ルート</h3>
+          <ol>
+            <li><span class="tag-strong">今日この場で「仮オファー」を1つ決める：</span>今の知識で作れる軽い1点もの（チェックシート／ミニ動画／無料個別診断など）</li>
+            <li><span class="tag-strong">仮オファー名でプロフ3行＆ツリー文を今日完成させる</span>（田中のGrok Bot・Muse垢の作り方をライブ実演！）</li>
+            <li><span class="tag-strong">12/27（日）までに短い1枚LPを用意して差し替える：</span>新規垢は最初の1週間リンクを貼らないため、本格投稿（12/28）まで1週間の猶予あり！</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card" style="padding:10px 20px;background:#f1f5f9;">
+        <p><span class="tag-strong">ポイント：</span>オファーが無いからと発信を止めないこと。まず「誰の何を助けるか（仮オファー）」を今日決め、走りながら第1週で1枚LPを整えれば間に合います。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>ワーク2-A：オファー・LP準備と未作成者の進め方（田中実演）</span>
+    <span>06 / 16</span>
+  </div>
+</section>
+
+<!-- 7枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク2-B＋シェア</span>
+      <h2 class="slide-title">プロフィール3行・固定ツリー文・記録シート登録をこの場で完了！</h2>
+    </div>
+    <div class="content">
+      <div class="work-banner">
+        <span>手を動かすワーク2：プロフ3行と固定投稿（ツリー文2段）を書き、記録シートに「@ID」と計測メモを入れよう！</span>
+        <span>事前準備チェック 3・4・8節</span>
+      </div>
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>① プロフィール3行＆固定投稿（ツリー文2段）</h3>
+          <ul>
+            <li><span class="tag-strong">プロフ3行：</span>①誰の何の悩み（相手の言葉） ②実在の実績1行 ③LP案内＋リンク（タイムラインに出るのはアイコンとIDだけ）</li>
+            <li><span class="tag-strong">固定投稿（ツリー文）：</span>1段目（本文）に代表主張＋「受け取りは返信欄へ↓」（URLなし） → 2段目（コメント欄）に各自の登録LP</li>
+            <li><span class="tag-warn">新規垢の注意：</span>今日はプロフ欄リンクまで。固定投稿の公開はDay8（12/28 月）に行う（ツリー文の下書きは今日作る）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>② みんなの記録シートへ登録（48名枠・更新済み）</h3>
+          <ul>
+            <li>「記録」タブの5〜52行目に<span class="tag-strong">メンバー48名の名前</span>が入っています（無い人は53行目以降の予備枠へ）</li>
+            <li><span class="tag-strong">アカウント（@ID）欄</span>に使うIDを1つ記入＋<span class="tag-strong">メモ欄</span>に「どの画面の数字でリストを数えるか」を記載</li>
+            <li>12/21（月）からは毎日<span class="tag-strong">「投稿数・表示回数（翌日入力）・リスト数」</span>の3つを入力（合計・順位列の数式は触らない）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="share-strip">
+        <span>ワーク2 シェア会：作った仮オファー・プロフ3行・固定ツリー文を共有し合おう！迷った表現はその場で磨きます</span>
+        <span>シート登録完了を確認</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>ワーク2-B：プロフィール・ツリー文・記録シート登録とシェア</span>
+    <span>07 / 16</span>
+  </div>
+</section>
+
+<!-- 8枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク3-A＋シェア</span>
+      <h2 class="slide-title">AIに読ませる「5つのファイル」を立ち上げる（量産の心臓部）</h2>
+    </div>
+    <div class="content">
+      <div class="work-banner">
+        <span>手を動かすワーク3-A：パソコンに <code>Threads運用</code> フォルダを作り、ワーク1〜2の素材を5枚に整理しよう！</span>
+        <span>事前準備チェック 5節</span>
+      </div>
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:21%;">ファイル名（各1枚）</th>
+            <th style="width:46%;">今この場で中に書き出す内容</th>
+            <th style="width:33%;">投稿作成・検品での役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① プロフィール</strong></td>
+            <td>Step 3で作ったプロフ3行（誰の何を解決する人か）＋ 一人称・普段の口調</td>
+            <td>1行目の「浅い悩み」が相手の半分以上に当てはまるかの基準</td>
+          </tr>
+          <tr>
+            <td><strong>② 専門知識</strong></td>
+            <td>自分のやり方の柱3つ ＋ <span class="tag-warn">実在する変化の事例3つ</span>（期間・人数・変化の事実）</td>
+            <td><span class="tag-strong">数字・実績の裏付け原票</span>（ここに無い数字は投稿で使わない）</td>
+          </tr>
+          <tr>
+            <td><strong>③ 参考データ</strong></td>
+            <td>Step 2で集めた他媒体の伸びた1行目メモ（目標10本）＋ お客様の実際の悩みの言葉</td>
+            <td>想像の悩みではなく、お客様の生の言葉を1行目に入れるため</td>
+          </tr>
+          <tr>
+            <td><strong>④ NGルール</strong></td>
+            <td>「副業・AI副業・稼ぐ・収入・〇〇万円」「いいね等を受け取り条件にしない」「うその限定NG」＋自分の禁止語</td>
+            <td>凍結リスク表現やキャラに合わない煽り文句を防ぐため</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 商品導線</strong></td>
+            <td>登録先LPのURL ＋ 軽い1枚特典名（30字以内）＋ 登録後1〜2週間以内に回す企画・説明会の流れ</td>
+            <td>第3週の早めのCTAと第4週の5日間企画へ自然につなぐため</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="share-strip">
+        <span>ミニシェア会：5つのファイルを作ってみてどうでしたか？「お客様の口癖」「事例の数字」で詰まった所を共有しよう</span>
+        <span>60点でまず5枚そろえる</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 4：AIに読ませる5ファイルの準備（事前準備チェック 5節）</span>
+    <span>08 / 16</span>
+  </div>
+</section>
+
+<!-- 9枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">STEP 5-1</span>
+      <h2 class="slide-title">投稿の基本ルール：「2段構成」と「1行目の5条件」</h2>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>すべての投稿は「本文＋2分後のコメント欄」の2段</h3>
+          <ul>
+            <li><span class="tag-strong">1段目：本文（1投稿目）</span><br>スマホで<span class="tag-strong">3〜8行（150〜250字目安）</span>。結論・引き・続きが気になる一言のみ。1投稿1テーマ1主張！</li>
+            <li><span class="tag-strong">2段目：コメント欄（親投稿の2分後）</span><br>1吹き出し<span class="tag-strong">500字まで</span>。具体的な手順や理由を濃く書く（3行で終わるとフォローされない）</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>指が止まる「1行目の5つの条件」</h3>
+          <ol>
+            <li><span class="tag-strong">35〜45字</span>に収める</li>
+            <li>主語は<span class="tag-strong">「読む人」か「誰にでも起きること」</span>（自分を主語にしない）</li>
+            <li>半分以上の人が自分ごとと思える<span class="tag-strong">「浅い悩み」</span>から入る</li>
+            <li><span class="tag-strong">具体的な数字を1つ</span>入れる</li>
+            <li><span class="tag-strong">言い切る</span>（「〜と思います」「〜かも」を使わない）</li>
+          </ol>
+        </div>
+      </div>
+      <div class="lead-box" style="background:#0f766e;">
+        <span>濃い人が集まる割合 ＝ <span class="hl">（役に立つ中身 8割 ＋ その人らしさ 2割）× 新しさ（原因のつなぎ直し）</span></span>
+        <span style="font-size:14.5px;white-space:nowrap;">5本中1〜2本は自分やお客様の変化を入れる</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 5：まず自分で1投稿を作ってみる</span>
+    <span>09 / 16</span>
+  </div>
+</section>
+
+<!-- 10枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク3-B＋シェア</span>
+      <h2 class="slide-title">まず「1投稿」作成＆同業アカウントへのコメントを実践してみる！</h2>
+    </div>
+    <div class="content">
+      <div class="work-banner">
+        <span>手を動かすワーク3-B：まず「1投稿」＋「同業へのコメント実践（新規垢は7日間コメント運用）」を体験しよう！</span>
+      </div>
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>最初の1本＆同業コメント実践の手順</h3>
+          <ol>
+            <li>テンプレ50選から1型選び、5ファイルで本文＋コメント欄（ツリー文2段）を1本作成</li>
+            <li>右の「投稿前チェック10項目」で検品し、語尾を自分の言葉に直す</li>
+            <li><span class="tag-strong">既存アカウントの人：</span>この場で実際に<span class="tag-strong">1投稿（＋2分後のコメント欄）</span>を出し、ワーク1で見つけた同業アカウントにも1〜3件コメントしてみよう！</li>
+            <li><span class="tag-warn">新規アカウントの人：</span>最初の7日間（12/21〜12/27）は投稿せずジャンル認知を育てる期間。1本目はDay8用に保存し、今この場で<span class="tag-strong">同業3アカウントへ自然なコメント</span>を実践！（毎日3人×7日間）</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>投稿前チェック10項目（全投稿共通ゲート）</h3>
+          <ul style="font-size:14.8px;gap:3.5px;">
+            <li>□ 本文（1投稿目）に外部URLが入っていないか</li>
+            <li>□ NGワード（副業・AI副業・稼ぐ・収入・〇〇万円）が無いか</li>
+            <li>□ 1行目が35〜45字・読む人主語・浅い悩み・数字1つ・言い切りか（型どおりなら可）</li>
+            <li>□ 本文がスマホ3〜8行（150〜250字目安）か</li>
+            <li>□ コメント欄に具体的な手順や理由が濃く書いてあるか（3行終わりNG）</li>
+            <li>□ 1投稿につき主張とテーマが1つに絞られているか</li>
+            <li>□ 5本のうち1〜2本に、自分やお客様の変化が入っているか</li>
+            <li>□ 数字と実績が、5ファイルにある実在のものだけか</li>
+            <li>□ 受け取り条件にいいね・コメント等を課していないか／うその限定が無いか</li>
+            <li>□ AIが出した文の語尾や具体例を自分の言葉に直したか</li>
+          </ul>
+        </div>
+      </div>
+      <div class="share-strip">
+        <span>ワーク3 シェア会：1投稿目とコメント実践をやってみてどうでしたか？書いた「1行目」と気づきを情報共有しよう！</span>
+        <span>次のワーク4で30本へ展開</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>ワーク3-B：最初の1投稿・同業コメント実践（7日間コメント運用）</span>
+    <span>10 / 16</span>
+  </div>
+</section>
+
+<!-- 11枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">STEP 6-1</span>
+      <h2 class="slide-title">投稿テンプレート50選（7カテゴリ）と30日分のテーマ設計</h2>
+    </div>
+    <div class="content">
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:27%;">カテゴリ</th>
+            <th style="width:11%;">番号</th>
+            <th style="width:62%;">使う場面と30日分の中での役割</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>① 断言・常識破壊</strong></td><td>01〜10</td><td>普段の主力。「断言します。〇〇は△△じゃない、□□です」で指を止める</td></tr>
+          <tr><td><strong>② しません・やらない宣言</strong></td><td>11〜17</td><td>立場や考え方を見せる。「〇〇しません。△△だからです」＋箇条書きで保存を狙う</td></tr>
+          <tr><td><strong>③ 数字・箇条書き</strong></td><td>18〜25</td><td>具体的な手順を出してコメント欄（2段目）を開かせたいとき</td></tr>
+          <tr><td><strong>④ 悩み共感・原因ずらし</strong></td><td>26〜33</td><td>浅いあるある悩みから入り、自分の専門分野へ原因をつなぎ直すとき</td></tr>
+          <tr><td><strong>⑤ 権威・実績・事例</strong></td><td>34〜40</td><td>「その人らしさ2割」の枠（5本のうち1〜2本入れて誰の発信か印象づける）</td></tr>
+          <tr><td><strong>⑥ 教育・考え方の書き換え</strong></td><td>41〜45</td><td>企画やチャレンジ募集の2〜4週間前から混ぜて行動の準備を整える</td></tr>
+          <tr><td><strong>⑦ 早めのCTA・募集</strong></td><td>46〜50</td><td>表示2,000回以上＋コメント付き投稿の返信欄・固定投稿（<span class="tag-warn">登録先は各自のLPに読み替え</span>）</td></tr>
+        </tbody>
+      </table>
+      <div class="card teal" style="padding:11px 20px;">
+        <p><span class="tag-strong">30日分のテーマ出し：</span>まずStep 2のリサーチと5ファイルの「お客様の悩みの言葉」から、<span class="tag-strong">扱う浅い悩みの切り口（ワーク目安：10〜15個）</span>を書き出そう。同じ切り口でもカテゴリ（断言／箇条書き／事例）を変えれば別の投稿として活躍します！</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 6：投稿テンプレート50選と30日分のテーマ配分</span>
+    <span>11 / 16</span>
+  </div>
+</section>
+
+<!-- 12枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">ワーク4｜本日のメインワーク</span>
+      <h2 class="slide-title">3本×10セットで「投稿30本」を今日この場で作り切る！</h2>
+    </div>
+    <div class="content">
+      <div class="work-banner">
+        <span>本日のメインチャレンジ：年末年始まで余裕で走り切れる「投稿30本ストック」を一気に作り上げよう！</span>
+        <span>でぷれ先生目安「まず30投稿」</span>
+      </div>
+      <div class="grid-2">
+        <div class="card amber">
+          <h3>質を落とさない絶対ルール：1回につき「3本まで」！</h3>
+          <ul>
+            <li><span class="tag-warn">AIに「30本まとめて書いて」と頼まない！</span>（まとめて出させると質が落ちる）</li>
+            <li>1セットの黄金配分：<br><span class="tag-strong">・カテゴリ ①〜④（主力）から 1本</span><br><span class="tag-strong">・カテゴリ ⑤（実績・事例）から 1本</span><br><span class="tag-strong">・カテゴリ ⑥（教育・書き換え）から 1本</span></li>
+            <li>この「3本セット × 10回」を回して、質の高い30本をそろえる（同じカテゴリが連続しない順に並べる）</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>1セット（3本）ごとの回し方ループ</h3>
+          <ol>
+            <li><span class="tag-strong">人が切り口を選ぶ：</span>使う型番号3つと、扱う浅い悩み（冒頭1〜2行の方向）を決める</li>
+            <li><span class="tag-strong">5ファイル＋型3つでAI生成：</span>本文（3〜8行）とコメント欄（500字以内）を3本だけ出力させる</li>
+            <li><span class="tag-strong">別の担当（別AI）で10項目チェック：</span>5ファイルに無い架空の数字やNGワードが混ざっていないか検品する</li>
+            <li><span class="tag-strong">語尾を1割だけ自分の言葉に直す：</span>手元のストック表に保存して次のセットへ進む！</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card" style="padding:10px 20px;background:#f1f5f9;">
+        <p><span class="tag-strong">進行のコツ：</span>途中で詰まったら遠慮なくチャットや音声で質問してください！「今3セット9本目！」「5セット15本通過！」などチャットで進捗を報告し合いながら進めましょう。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 6：投稿30本集中作成ワーク</span>
+    <span>12 / 16</span>
+  </div>
+</section>
+
+<!-- 13枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge share">STEP 6-3｜全体シェア会</span>
+      <h2 class="slide-title">30本チャレンジをやってみてどうでしたか？（全体シェア会）</h2>
+    </div>
+    <div class="content">
+      <div class="lead-box" style="background:#1e3a8a;">
+        <span>まずはチャット欄に<span class="hl">「今日作れた本数」と「一番手応えがある自信の1行目（1本）」</span>を書き込もう！</span>
+      </div>
+      <div class="grid-3">
+        <div class="card blue">
+          <h3><span class="pill-num blue">1</span>自信の「1行目」発表</h3>
+          <p>今日作った中で「これは指が止まりそう！」と思えた1行目と使った型番号をシェア。仲間の良い切り口を自分のジャンルにも応用しよう。</p>
+        </div>
+        <div class="card blue">
+          <h3><span class="pill-num blue">2</span>自分の言葉への直し方</h3>
+          <p>AIが出した下書きのどこに違和感があったか、語尾や具体例をどう直したら「自分らしい投稿」になったかを共有しよう。</p>
+        </div>
+        <div class="card blue">
+          <h3><span class="pill-num blue">3</span>検品で気づいたクセ</h3>
+          <p>投稿前チェック10項目を通したとき、「自分が主語になっていた」「悩みが深すぎた」「数字の裏付けが抜けていた」等の気づきを共有。</p>
+        </div>
+      </div>
+      <div class="card teal" style="padding:13px 20px;">
+        <p><span class="tag-strong">今日30本に届かなかった人も安心してください：</span>「5ファイル×3本ずつの生成×10項目チェック」の回し方は今日で完全に身につきました。明日12/20（日）に残りのセットを回せば、全員たっぷりストックを持った状態で月曜を迎えられます！</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 6：投稿30本チャレンジ 全体シェア会</span>
+    <span>13 / 16</span>
+  </div>
+</section>
+
+<!-- 14枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">STEP 7-1</span>
+      <h2 class="slide-title">来週 12/21（月）〜 1/19（火）30日間の走り方ロードマップ</h2>
+    </div>
+    <div class="content">
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:16%;">週・期間</th>
+            <th style="width:22%;">テーマ</th>
+            <th style="width:62%;">毎日の動き方と今日作った30本ストックの使い方</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>第1週</strong><br>12/21（月）〜<br>12/27（日）</td>
+            <td><strong>準備とジャンル認知</strong><br>（Day1〜Day7）</td>
+            <td>同ジャンル検索→1日10〜20いいね（5個ごとに休む）＋2〜3人フォロー。<span class="tag-strong">新規垢のみ毎日3人へコメント</span>（既存垢は不要）。既存垢は12/24（Day4）から1日1投稿でストック放出開始！</td>
+          </tr>
+          <tr>
+            <td><strong>第2週</strong><br>12/28（月）〜<br>1/3（日）</td>
+            <td><strong>当たりの型を探す</strong><br>（Day8〜Day14・年末年始）</td>
+            <td>新規垢は12/28（Day8）に固定投稿を置いて投稿開始（<span class="tag-warn">新規垢は予約NG・手動投稿／歴の長い既存垢のみ予約可</span>）。今日のストックから朝昼晩に<span class="tag-strong">計2〜3投稿（本文＋2分後のコメント欄）</span>。コメント全返信。</td>
+          </tr>
+          <tr>
+            <td><strong>第3週</strong><br>1/4（月）〜<br>1/10（日）</td>
+            <td><strong>早めの案内でリスト獲得</strong><br>（Day15〜Day21）</td>
+            <td>第2週の当たり型を中心に2〜3投稿継続。毎晩確認し、<span class="tag-strong">表示2,000回以上＋コメント付きの投稿</span>に同テーマの軽い1枚特典（30字以内）としてLP案内を置く。5万表示超えは24時間以内に4連投！目標：週10リスト。</td>
+          </tr>
+          <tr>
+            <td><strong>第4週</strong><br>1/11（月）〜<br>1/19（火）</td>
+            <td><strong>取ったリストに火を通す</strong><br>（Day22〜Day30）</td>
+            <td>1/11に企画予告→1/12〜16に5日間企画（小ワーク提出）→1/17〜18に個別相談・説明会案内（最終日は残り24h・6h・1h通知）。<span class="tag-warn">1/19（火）最終日、翌1/20（水）表示回数入力で集計締切！</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 7：30日間の走り方と週次ふりかえりルール</span>
+    <span>14 / 16</span>
+  </div>
+</section>
+
+<!-- 15枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge">STEP 7-2</span>
+      <h2 class="slide-title">週1回のふりかえり手順と困った時の見る順番</h2>
+    </div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>週次ふりかえり日：12/27・1/3・1/10・1/19</h3>
+          <ol>
+            <li><span class="tag-strong">上位3本を書き出す：</span>前日までの投稿から表示回数トップ3を選び、「テンプレ番号・1行目・テーマ・投稿時刻」を記録</li>
+            <li><span class="tag-strong">下位3本の弱点を見る：</span>ワースト3を選び、「1行目の5条件」のどれが欠けていたか＋リスト獲得日の案内位置を確認</li>
+            <li><span class="tag-strong">ストックの後半を当たり型へ寄せる：</span>今日作った30本を出しっぱなしにせず、当たった型に合わせて後半ストックを差し替え・追加（3本ずつ生成）</li>
+          </ol>
+          <p style="margin-top:8px;font-size:14.5px;color:#0f766e;font-weight:700;">★保存・登録が多かった1行目は、広告バナーやLP見出しの「わしづかみコンセプト」にそのまま転用できる！</p>
+        </div>
+        <div class="card">
+          <h3>数字が出ない時の診断順（上から順に点検）</h3>
+          <table class="clean" style="font-size:14.5px;">
+            <thead>
+              <tr><th style="width:38%;">起きている状態</th><th>まず見直す場所</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>表示が1桁〜数十回で続く</strong></td><td>別垢検索でシャドーバン確認。端末・電話番号・毎回のURL直貼りを確認</td></tr>
+              <tr><td><strong>表示はあるがプロフに来ない</strong></td><td>「1行目の5条件」と、2分後のコメント欄が薄くなっていないか</td></tr>
+              <tr><td><strong>プロフに来るが登録されない</strong></td><td>固定投稿の2段導線、伸びた投稿と特典テーマの一致、特典が重すぎないか</td></tr>
+              <tr><td><strong>登録はあるが成約しない</strong></td><td>登録から1〜2週間以内に5日間企画で火を通しているか</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Step 7：週次ふりかえりとトラブル診断</span>
+    <span>15 / 16</span>
+  </div>
+</section>
+
+<!-- 16枚目 -->
+<section class="slide">
+  <div>
+    <div class="top-bar">
+      <span class="badge work">CLOSING｜完了確認</span>
+      <h2 class="slide-title">月曜 12/21 一斉スタート前！本日の完了チェック6項目</h2>
+    </div>
+    <div class="content">
+      <div class="card teal">
+        <h3>今日この場で完了したか指差しチェック！（残りがある人は明日12/20 日曜中に仕上げよう）</h3>
+        <ul style="font-size:17px;gap:7px;margin-top:4px;">
+          <li>□ <strong>① 安全6原則の点検：</strong>使う1アカウントを決め、凍結・シャドーバン防止6原則を確認した</li>
+          <li>□ <strong>② ワーク1（資料AI読込＆同業リサーチ）：</strong>でぷれ先生資料をAIに読ませ、同業3〜5垢と伸びる1行目を拾った</li>
+          <li>□ <strong>③ ワーク2（オファー・プロフ・ツリー文・シート）：</strong>仮オファー含めプロフ3行・固定ツリー文を整え、記録シートへ登録した</li>
+          <li>□ <strong>④ ワーク3-A（AI用5ファイル）：</strong>プロフィール・専門知識・参考データ・NGルール・商品導線の5枚を立ち上げた</li>
+          <li>□ <strong>⑤ ワーク3-B（1投稿＆コメント実践）：</strong>まず1本作成＋10項目チェック＋同業アカウントへのコメントを実践した</li>
+          <li>□ <strong>⑥ ワーク4（投稿30本ストック）：</strong>3本×10セットのループで投稿ストックを作り、仲間のシェアから改善点をつかんだ</li>
+        </ul>
+      </div>
+      <div class="lead-box" style="background:linear-gradient(90deg,#0f1c3f,#0f766e);padding:17px 26px;">
+        <div>
+          <div style="font-size:14px;color:#99f6e4;">ワークショップ最後のアクション</div>
+          <div style="font-size:19px;margin-top:2px;white-space:nowrap;">部活動Chatworkルームに<span class="hl">「準備完了！投稿〇本作りました！月曜から走ります！」</span>と宣言しよう！</div>
+        </div>
+        <div style="font-size:17px;font-weight:800;color:#fde047;white-space:nowrap;">12/21（月）Day1 スタート！</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PLC「Threads攻略 30日部活動」（2026/12/21〜2027/1/19）一緒に30日間、行動を積み上げましょ！</span>
+    <span>16 / 16</span>
+  </div>
+</section>
+
+</div>
+<script>
+(function(){
+  function fitSlides(){
+    var w = window.innerWidth - 24;
+    var scale = w < 1280 ? Math.max(0.28, w / 1280) : 1;
+    document.querySelectorAll('.slide').forEach(function(el){
+      el.style.zoom = String(scale);
+    });
+  }
+  window.addEventListener('resize', fitSlides);
+  fitSlides();
+})();
+</script>
+
+</body>
+</html>
