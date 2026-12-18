@@ -6,24 +6,15 @@
 <style>
   @media screen {
     .viewer-bar {
-      position: sticky;
-      top: 0;
-      z-index: 9999;
-      width: 100%;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
-      color: #f8fafc;
-      padding: 10px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      font-size: 14px;
+      position: sticky; top: 0; z-index: 9999; width: 100%;
+      background: rgba(10, 10, 10, 0.96); backdrop-filter: blur(8px);
+      color: #ffffff; padding: 10px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.14); font-size: 14px;
     }
     .viewer-bar .viewer-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .viewer-bar a { background: #0f766e; color: #fff; text-decoration: none; border-radius: 6px; padding: 7px 14px; font-weight: 700; font-size: 13px; }
-    .viewer-bar a.secondary { background: #2563eb; }
+    .viewer-bar a { background: #f3ff52; color: #0a0a0a; text-decoration: none; border-radius: 999px; padding: 7px 16px; font-weight: 900; font-size: 13px; }
+    .viewer-bar a.secondary { background: #ffffff; color: #0a0a0a; }
     .slides-stage { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 20px 0 40px; width: 100%; }
     body { padding: 0 !important; gap: 0 !important; }
   }
@@ -48,10 +39,10 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: #273449;
-    color: #1e293b;
+    background: #18181b;
+    color: #0a0a0a;
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-    line-height: 1.55;
+    line-height: 1.4;
   }
   @media screen {
     body {
@@ -62,26 +53,19 @@
       gap: 28px;
     }
     .slide {
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
-      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      border-radius: 22px;
     }
   }
   @media print {
-    html, body {
-      background: #ffffff;
-      padding: 0;
-      margin: 0;
-    }
-    .slide {
-      box-shadow: none;
-      border-radius: 0;
-    }
+    html, body { background: #ffffff; padding: 0; margin: 0; }
+    .slide { box-shadow: none; border-radius: 0; }
   }
   .slide {
     width: 1280px;
     height: 720px;
-    background: #fafaf7;
-    padding: 44px 64px 32px;
+    background: #fafafa;
+    padding: 34px 58px 26px;
     position: relative;
     overflow: hidden;
     page-break-after: always;
@@ -90,1090 +74,1165 @@
     flex-direction: column;
     justify-content: space-between;
   }
-  .slide:last-child {
-    page-break-after: auto;
-    break-after: auto;
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .deco-tl, .deco-tr, .deco-bl, .deco-br { display: none; }
+
+  /* Subtle top-right "@ threads" brand mark on every content slide */
+  .slide::before {
+    content: "@ threads";
+    position: absolute;
+    top: 32px;
+    right: 58px;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: #0a0a0a;
+    z-index: 3;
   }
-  .slide.cover {
-    background: linear-gradient(135deg, #134e4a 0%, #0f766e 58%, #115e59 100%);
+  .slide:first-of-type::before { display: none; }
+  .slide:nth-of-type(13)::before {
+    color: rgba(255,255,255,0.92);
+  }
+
+  /* Cover slide (1st) & Break slide (13th): sleek jet-black Threads dark mode */
+  .slide:first-of-type,
+  .slide:nth-of-type(13) {
+    background: #0a0a0a;
     color: #ffffff;
-    padding: 60px 76px 40px;
   }
-  .slide.break-slide {
-    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    color: #78350f;
-    padding: 60px 76px 40px;
+  .slide:first-of-type .footer,
+  .slide:nth-of-type(13) .footer {
+    border-top-color: rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.75);
   }
-  .header {
-    margin-bottom: 24px;
-  }
-  .pill {
-    display: inline-block;
-    background: #0f766e;
-    color: #ffffff;
-    font-size: 18px;
-    font-weight: 800;
-    padding: 6px 18px;
+
+  .top-line {
+    width: 88px;
+    height: 6px;
+    background: #0a0a0a;
     border-radius: 999px;
-    margin-bottom: 12px;
-    letter-spacing: 0.03em;
+    margin: 0 0 12px;
   }
-  .pill.work { background: #d97706; }
-  .pill.share { background: #2563eb; }
-  .pill.alert { background: #dc2626; }
+  .head-wrap {
+    text-align: left;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 14px;
+    padding-right: 150px;
+    border-bottom: 2px solid #e5e5e5;
+  }
+
+  /* Threads tag pill: solid black or lemon-yellow marker like "トレンド中"! */
+  .tag-pill {
+    display: inline-block;
+    padding: 5px 18px;
+    border-radius: 999px;
+    font-size: 19px;
+    font-weight: 900;
+    color: #ffffff;
+    background: #0a0a0a;
+    margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+  .tag-pill.pink,
+  .tag-pill.yellow {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border-radius: 8px;
+  }
+  .tag-pill.mint,
+  .tag-pill.green {
+    background: #0a0a0a;
+    color: #f3ff52;
+  }
+  .tag-pill.red {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
   h2.title {
     margin: 0;
-    font-size: 40px;
+    font-size: 42px;
     font-weight: 900;
-    color: #0f172a;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
+    color: #0a0a0a;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
   }
-  .body {
+
+  .stage {
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 20px;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
   }
-  .big-msg {
+
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Threads Feed Post Card (Pure white, crisp #e5e5e5 border, rounded 24px) */
+  .w-card {
     background: #ffffff;
-    border-left: 8px solid #0f766e;
-    border-radius: 14px;
-    padding: 24px 32px;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    font-size: 29px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.5;
+    border: 2px solid #e5e5e5;
+    border-radius: 24px;
+    overflow: hidden;
+    color: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
   }
-  .big-msg.amber {
-    background: #fffbeb;
-    border-left-color: #d97706;
-    color: #78350f;
-  }
-  .big-msg.blue {
-    background: #eff6ff;
-    border-left-color: #2563eb;
-    color: #1e3a8a;
-  }
-  .big-msg.alert {
-    background: #fef2f2;
-    border-left-color: #dc2626;
-    color: #7f1d1d;
-  }
-  .cols-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-  }
-  .cols-3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 22px;
-  }
-  .box {
-    background: #ffffff;
-    border: 2px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 26px 30px;
-  }
-  .box.teal {
-    background: #f0fdfa;
-    border-color: #5eead4;
-  }
-  .box.amber {
-    background: #fffbeb;
-    border-color: #fcd34d;
-  }
-  .box.blue {
-    background: #eff6ff;
-    border-color: #93c5fd;
-  }
-  .box.red {
-    background: #fef2f2;
-    border-color: #fca5a5;
-  }
-  .box h3 {
-    margin: 0 0 14px;
-    font-size: 27px;
+  .w-card-head {
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 26px;
     font-weight: 900;
-    color: #0f172a;
-    line-height: 1.35;
+    color: #ffffff;
+    background: #0a0a0a;
   }
-  .box.teal h3 { color: #0f766e; }
-  .box.amber h3 { color: #b45309; }
-  .box.blue h3 { color: #1d4ed8; }
-  .box.red h3 { color: #b91c1c; }
-  .box p {
-    margin: 0;
-    font-size: 25px;
-    line-height: 1.6;
-    color: #334155;
+  .w-card-head.pink,
+  .w-card-head.yellow {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border-bottom: 2px solid #e5e5e5;
   }
-  ul.big-list, ol.big-list {
-    margin: 0;
-    padding-left: 1.3em;
+  .w-card-head.mint,
+  .w-card-head.green {
+    background: #18181b;
+    color: #ffffff;
+  }
+  .w-card-head.red {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .w-card-body {
+    padding: 24px 26px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .w-card-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #0a0a0a;
+    line-height: 1.32;
+    text-align: center;
+  }
+  .w-card-sub {
+    font-size: 21px;
+    font-weight: 700;
+    color: #52525b;
+    line-height: 1.45;
+    text-align: center;
+  }
+
+  /* Threads Post Block (Pure white card + pill header) */
+  .d-card {
+    background: #ffffff;
+    border: 2px solid #e5e5e5;
+    border-radius: 24px;
+    padding: 22px 28px 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    font-size: 25px;
-    line-height: 1.5;
-    color: #1e293b;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
   }
-  .step-rows {
+  .d-card.pink,
+  .d-card.yellow {
+    border-color: #0a0a0a;
+  }
+  .d-card.red {
+    border-color: #fca5a5;
+    background: #fff8f8;
+  }
+  .d-pill {
+    display: inline-block;
+    align-self: flex-start;
+    background: #0a0a0a;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 900;
+    padding: 7px 22px;
+    border-radius: 999px;
+  }
+  .d-card.pink .d-pill,
+  .d-card.yellow .d-pill {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border-radius: 10px;
+  }
+  .d-card.red .d-pill {
+    background: #dc2626;
+    color: #ffffff;
+  }
+  .d-text {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0a0a0a;
+    line-height: 1.48;
+  }
+  .d-list {
+    margin: 0;
+    padding-left: 1.15em;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 11px;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0a0a0a;
+    line-height: 1.42;
   }
-  .step-row {
+
+  /* Threads Timeline Connected Rows (authentic vertical reply line on the left!) */
+  .rows {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: relative;
+  }
+  .row-box {
     display: flex;
     align-items: center;
     gap: 22px;
     background: #ffffff;
-    border: 2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 18px 26px;
+    border: 2px solid #e5e5e5;
+    border-radius: 22px;
+    padding: 15px 26px;
+    position: relative;
   }
-  .step-row.teal {
-    background: #f0fdfa;
-    border-color: #5eead4;
+  .row-box.red {
+    border-color: #fecaca;
+    background: #fff8f8;
   }
-  .step-row.amber {
-    background: #fffbeb;
-    border-color: #fcd34d;
-  }
-  .step-row.blue {
-    background: #eff6ff;
-    border-color: #93c5fd;
-  }
-  .step-row.red {
-    background: #fef2f2;
-    border-color: #fca5a5;
-  }
-  .num-circle {
-    width: 48px;
-    height: 48px;
+  .row-num {
+    min-width: 56px;
+    height: 56px;
     border-radius: 50%;
-    background: #0f766e;
+    background: #0a0a0a;
     color: #ffffff;
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 900;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .num-circle.amber { background: #d97706; }
-  .num-circle.blue { background: #2563eb; }
-  .num-circle.red { background: #dc2626; }
-  .step-text {
-    font-size: 25px;
-    line-height: 1.45;
-    color: #1e293b;
+  .row-box.yellow .row-num,
+  .row-box.pink .row-num {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border: 2.5px solid #0a0a0a;
   }
-  .step-text strong {
-    color: #0f172a;
-    font-size: 25px;
+  .row-box.red .row-num {
+    background: #dc2626;
+    color: #ffffff;
   }
-  .time-table {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+  .row-main {
+    font-size: 28px;
+    font-weight: 900;
+    color: #0a0a0a;
+    line-height: 1.32;
   }
-  .time-row {
+  .row-sub {
+    font-size: 21px;
+    font-weight: 700;
+    color: #52525b;
+    margin-top: 4px;
+  }
+
+  /* Timetable Threads feed cards */
+  .tt-row {
     display: grid;
-    grid-template-columns: 235px 260px 1fr;
+    grid-template-columns: 230px 290px 1fr;
     align-items: center;
     gap: 18px;
     background: #ffffff;
-    border: 2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 15px 24px;
-    font-size: 21px;
-    line-height: 1.4;
+    border: 2px solid #e5e5e5;
+    border-radius: 18px;
+    padding: 13px 24px;
   }
-  .time-row.highlight-teal {
-    background: #f0fdfa;
-    border-color: #5eead4;
+  .tt-row.mint,
+  .tt-row.pink,
+  .tt-row.yellow {
+    border-color: #0a0a0a;
   }
-  .time-row.highlight-amber {
-    background: #fffbeb;
-    border-color: #fcd34d;
-  }
-  .time-row.highlight-blue {
-    background: #eff6ff;
-    border-color: #93c5fd;
-  }
-  .time-col {
+  .tt-time {
+    font-size: 24px;
     font-weight: 900;
-    color: #0f766e;
-    font-size: 25px;
+    color: #0a0a0a;
     white-space: nowrap;
   }
-  .part-col {
+  .tt-row.yellow .tt-time,
+  .tt-row.mint .tt-time {
+    background: #f3ff52;
+    padding: 2px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    width: fit-content;
+  }
+  .tt-part { font-size: 25px; font-weight: 900; color: #0a0a0a; }
+  .tt-desc { font-size: 22px; font-weight: 700; color: #3f3f46; }
+
+  /* Bottom action pill: exact "+ 新しいスレッド" jet-black pill OR Threads yellow highlight bar! */
+  .punch {
+    background: #0a0a0a;
+    color: #ffffff;
+    font-size: 26px;
     font-weight: 900;
-    color: #0f172a;
-    font-size: 25px;
+    text-align: center;
+    padding: 15px 30px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
   }
-  .desc-col {
-    color: #334155;
-    font-size: 20.5px;
+  .punch.yellow,
+  .punch.pink {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border: 2.5px solid #0a0a0a;
   }
-  .note-strip {
-    background: #f1f5f9;
-    border-radius: 12px;
-    padding: 14px 24px;
-    font-size: 20px;
-    font-weight: 700;
-    color: #334155;
+  .punch.green,
+  .punch.mint,
+  .punch.blue {
+    background: #0a0a0a;
+    color: #ffffff;
   }
-  .note-strip.blue {
-    background: #eff6ff;
-    color: #1e3a8a;
+
+  /* 5-card grid (3 top + 2 bottom, crisp Threads cards) */
+  .five-top { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .five-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 72%; margin: 0 auto; }
+  .mini-d {
+    background: #ffffff;
+    border: 2px solid #e5e5e5;
+    border-radius: 22px;
+    padding: 16px 20px 18px;
+    text-align: center;
   }
-  .note-strip.amber {
-    background: #fffbeb;
-    color: #92400e;
+  .mini-d.pink,
+  .mini-d.yellow { border-color: #0a0a0a; }
+  .mini-num {
+    display: inline-block;
+    min-width: 78px;
+    background: #0a0a0a;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 900;
+    padding: 4px 16px;
+    border-radius: 999px;
+    margin-bottom: 10px;
   }
-  .em { color: #0f766e; font-weight: 900; }
-  .em-amber { color: #b45309; font-weight: 900; }
-  .em-red { color: #b91c1c; font-weight: 900; }
-  .em-blue { color: #1d4ed8; font-weight: 900; }
+  .mini-d.pink .mini-num,
+  .mini-d.yellow .mini-num {
+    background: #f3ff52;
+    color: #0a0a0a;
+    border: 2px solid #0a0a0a;
+  }
+  .mini-ttl { font-size: 26px; font-weight: 900; color: #0a0a0a; margin-bottom: 6px; }
+  .mini-sub { font-size: 20px; font-weight: 700; color: #52525b; }
+
+  /* Threads "トレンド中" highlighter marker for inline emphasis! */
+  .hl-y {
+    background: #f3ff52;
+    color: #0a0a0a;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-weight: 900;
+  }
+  .hl-m {
+    background: #f3ff52;
+    color: #0a0a0a;
+    padding: 0 6px;
+    border-radius: 4px;
+    font-weight: 900;
+  }
+  .hl-p {
+    color: #dc2626;
+    font-weight: 900;
+  }
+
   .footer {
+    border-top: 1.5px solid #e5e5e5;
+    padding-top: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 16px;
-    color: #64748b;
-    border-top: 1px solid #e2e8f0;
-    padding-top: 10px;
-    margin-top: 10px;
-  }
-  .cover .footer {
-    color: rgba(255,255,255,0.82);
-    border-top-color: rgba(255,255,255,0.25);
-  }
-  .break-slide .footer {
-    color: #92400e;
-    border-top-color: rgba(146,64,14,0.22);
+    font-size: 17px;
+    font-weight: 800;
+    color: #71717a;
+    position: relative;
+    z-index: 2;
   }
 </style>
 </head>
 <body>
 <div class="viewer-bar">
-  <div><strong>30日Threads攻略 部活動｜12/19（土）13:00〜18:00 実践準備ワークショップ（全25枚・大文字版）</strong></div>
+  <div><strong>@ threads ｜ 12/19（土）13:00〜18:00 実践準備ワークショップ（全25枚・Threads公式UI風）</strong></div>
   <div class="viewer-actions">
-    <a class="secondary" href="https://tanakayuc.github.io/static-pages/plc-threads-bukatsu-guide-20261215/#ws-prompts" target="_blank" rel="noopener">コピペ用プロンプト集へ</a>
-    <a href="./slides.pdf" target="_blank" rel="noopener">PDF版を開く</a>
+    <a href="https://tanakayuc.github.io/static-pages/plc-threads-bukatsu-guide-20261215/#ws-prompts" target="_blank" rel="noopener">コピペ用プロンプト集へ</a>
+    <a class="secondary" href="./slides.pdf" target="_blank" rel="noopener">PDF版を開く</a>
   </div>
 </div>
 <div class="slides-stage" id="slidesStage">
 
 
 <!-- 01 -->
-<section class="slide cover">
-  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;">
-    <div style="display:inline-block;align-self:flex-start;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.38);padding:9px 22px;border-radius:999px;font-size:20px;font-weight:800;margin-bottom:26px;">
-      PLC部活動「30日スレッズ集客部」｜2026年12月19日（土）13:00〜18:00
+<section class="slide">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;position:relative;z-index:2;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:4px;">
+      <div style="width:76px;height:76px;border-radius:20px;background:#ffffff;color:#0a0a0a;font-size:52px;font-weight:900;display:flex;align-items:center;justify-content:center;">@</div>
+      <div style="font-size:46px;font-weight:900;letter-spacing:-0.03em;color:#ffffff;">threads <span style="font-size:26px;font-weight:800;color:#a1a1aa;">× PLC部活動</span></div>
     </div>
-    <h1 style="font-size:52px;font-weight:900;line-height:1.25;margin:0 0 22px;">
-      30日Threads攻略 部活動<br>
-      <span style="color:#fde047;">スタート直前！実践準備ワークショップ</span>
-    </h1>
-    <p style="font-size:25px;line-height:1.6;margin:0 0 36px;color:rgba(255,255,255,0.95);">
-      みんなで手を動かしながら、事前準備と「投稿30本」を作り切る5時間！
-    </p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1060px;">
-      <div style="background:rgba(15,23,42,0.35);border:1px solid rgba(255,255,255,0.3);border-radius:14px;padding:22px 26px;">
-        <div style="font-size:17px;color:#99f6e4;font-weight:800;">部活動の本番期間（30日間）</div>
-        <div style="font-size:25px;font-weight:900;margin-top:8px;">12月21日（月）〜 1月19日（火）</div>
-      </div>
-      <div style="background:rgba(15,23,42,0.35);border:1px solid rgba(255,255,255,0.3);border-radius:14px;padding:22px 26px;">
-        <div style="font-size:17px;color:#fde047;font-weight:800;">今日のゴール</div>
-        <div style="font-size:25px;font-weight:900;margin-top:8px;">準備完了 ＋ 投稿30本 ＋ 2回転交流！</div>
-      </div>
+    <h1 style="font-size:66px;font-weight:900;margin:0;line-height:1.18;color:#ffffff;">30日Threads攻略 部活動</h1>
+    <div style="font-size:40px;font-weight:900;color:#0a0a0a;background:#f3ff52;padding:8px 34px;border-radius:12px;">
+      スタート直前！実践準備ワークショップ
+    </div>
+    <div style="font-size:27px;font-weight:800;color:#e4e4e7;margin-top:4px;">
+      2026年12月19日（土）13:00〜18:00 ｜ 本番：12/21（月）〜 1/19（火）
+    </div>
+    <div style="display:flex;gap:22px;margin-top:14px;font-size:22px;font-weight:800;">
+      <span style="border:1.5px solid rgba(255,255,255,0.35);padding:9px 22px;border-radius:999px;color:#ffffff;">冒頭：田中ビジネスシェア</span>
+      <span style="border:1.5px solid rgba(255,255,255,0.35);padding:9px 22px;border-radius:999px;color:#ffffff;">ワーク1〜4＋投稿30本</span>
+      <span style="border:1.5px solid rgba(255,255,255,0.35);padding:9px 22px;border-radius:999px;color:#f3ff52;">最後：2回転 情報交換会</span>
     </div>
   </div>
   <div class="footer">
-    <span>PLC「Threads攻略 30日部活動」実践準備ワークショップ</span>
+    <span>@ threads ｜ PLC 30日Threads攻略 部活動</span>
     <span>01 / 25</span>
   </div>
 </section>
 
 <!-- 02 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">OPENING｜今日のゴール</span>
-    <h2 class="title">今日は「聞く」より「みんなで手を動かす」5時間！</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div><div class="deco-bl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <div class="top-line"></div>
+    <h2 class="title">今日は「聞く」より「動かす」3ステップ！</h2>
   </div>
-  <div class="body">
-    <div class="cols-3">
-      <div class="box teal">
-        <h3>① 冒頭（20分）</h3>
-        <p><strong>田中のビジネス近況シェア</strong>からスタート！今の最新実践を共有します。</p>
+  <div class="stage">
+    <div class="grid-3">
+      <div class="w-card">
+        <div class="w-card-head blue">01 冒頭20分</div>
+        <div class="w-card-body">
+          <div class="w-card-title">田中ビジネス<br>近況シェア</div>
+          <div class="w-card-sub">今の最新実践からスタート！</div>
+        </div>
       </div>
-      <div class="box amber">
-        <h3>② ワーク1〜4</h3>
-        <p>手順をパッとなぞる → 手を動かす → <strong>毎回シェア会</strong>で投稿30本まで作成！</p>
+      <div class="w-card">
+        <div class="w-card-head pink">02 ワーク1〜4</div>
+        <div class="w-card-body">
+          <div class="w-card-title">準備完了 ＋<br>投稿30本作成</div>
+          <div class="w-card-sub">シートにポチッとチェック＆毎回シェア！</div>
+        </div>
       </div>
-      <div class="box blue">
-        <h3>③ ラスト30分</h3>
-        <p>いつも好評の<strong>2回転・情報交換会</strong>！お互いのビジネスを交流しよう。</p>
+      <div class="w-card">
+        <div class="w-card-head yellow">03 最後30分</div>
+        <div class="w-card-body">
+          <div class="w-card-title">2回転シャッフル<br>情報交換会</div>
+          <div class="w-card-sub">お互いのビジネスを交流しよう</div>
+        </div>
       </div>
     </div>
-    <div class="big-msg">
-      今日の合言葉：<span class="em">「意識低く、基準高く」</span><br>
-      最初から100点を目指さず、まず60点でどんどん形にしていきましょう！
-    </div>
+    <div class="punch">合言葉は「意識低く、基準高く」まず60点でどんどん作ろう！</div>
   </div>
   <div class="footer">
-    <span>オープニング：今日の進め方</span>
+    <span>OPENING｜今日の全体像</span>
     <span>02 / 25</span>
   </div>
 </section>
 
 <!-- 03 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">タイムテーブル｜前半（13:00〜15:10）</span>
-    <h2 class="title">前半の流れ：近況シェア → リサーチ → プロフ完成</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill">前半タイムテーブル｜13:00〜15:10</span>
+    <h2 class="title">前半：近況シェア → リサーチ → プロフ完成</h2>
   </div>
-  <div class="body">
-    <div class="time-table">
-      <div class="time-row highlight-teal">
-        <div class="time-col">13:00〜13:20</div>
-        <div class="part-col">田中ビジネスシェア</div>
-        <div class="desc-col">今動かしている最新ビジネス近況 ＋ 今日のゴール確認</div>
-      </div>
-      <div class="time-row">
-        <div class="time-col">13:20〜13:35</div>
-        <div class="part-col">導入（ルール確認）</div>
-        <div class="desc-col">30日部活のゴールと、安全ルール6つをサッと確認</div>
-      </div>
-      <div class="time-row highlight-blue">
-        <div class="time-col">13:35〜14:15</div>
-        <div class="part-col">ワーク1＋シェア</div>
-        <div class="desc-col">でぷれ先生資料をAIへ読込 ＋ 同業アカウント3〜5人を探す</div>
-      </div>
-      <div class="time-row highlight-blue">
-        <div class="time-col">14:15〜15:00</div>
-        <div class="part-col">ワーク2＋シェア</div>
-        <div class="desc-col">オファー無い人対策（田中実演！）＋ プロフ・固定投稿・シート登録</div>
-      </div>
-      <div class="time-row highlight-amber">
-        <div class="time-col">15:00〜15:10</div>
-        <div class="part-col">小休憩（10分）</div>
-        <div class="desc-col">コーヒー・お茶でひと息つきましょう</div>
-      </div>
+  <div class="stage">
+    <div class="rows" style="gap:12px;">
+      <div class="tt-row mint"><div class="tt-time">13:00〜13:20</div><div class="tt-part">田中ビジネスシェア</div><div class="tt-desc">最新の取り組み共有 ＋ 本日のゴール</div></div>
+      <div class="tt-row blue"><div class="tt-time">13:20〜13:35</div><div class="tt-part">導入（安全ルール）</div><div class="tt-desc">30日部活のゴールと安全ルール6つ</div></div>
+      <div class="tt-row pink"><div class="tt-time">13:35〜14:15</div><div class="tt-part">ワーク1＋シェア</div><div class="tt-desc">資料をAIへ読込 ＋ 同業3〜5人を探す</div></div>
+      <div class="tt-row pink"><div class="tt-time">14:15〜15:00</div><div class="tt-part">ワーク2＋シェア</div><div class="tt-desc">オファー対策（田中実演！）＋ プロフ・シート登録</div></div>
+      <div class="tt-row yellow"><div class="tt-time">15:00〜15:10</div><div class="tt-part">☕ 小休憩（10分）</div><div class="tt-desc">お茶・コーヒーでリフレッシュ！</div></div>
     </div>
   </div>
   <div class="footer">
-    <span>本日のタイムテーブル（前半）</span>
+    <span>TIMETABLE｜前半（13:00〜15:10）</span>
     <span>03 / 25</span>
   </div>
 </section>
 
 <!-- 04 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">タイムテーブル｜後半（15:10〜18:00）</span>
-    <h2 class="title">後半の流れ：1投稿実践 → 30本作成 → 2回転情報交換会</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">後半タイムテーブル｜15:10〜18:00</span>
+    <h2 class="title">後半：1投稿実践 → 30本作成 → 2回転交流！</h2>
   </div>
-  <div class="body">
-    <div class="time-table" style="gap:11px;">
-      <div class="time-row highlight-blue" style="padding:12px 24px;">
-        <div class="time-col">15:10〜15:40</div>
-        <div class="part-col">ワーク3-A＋シェア</div>
-        <div class="desc-col">AIに読ませる「5つのファイル」を立ち上げる</div>
-      </div>
-      <div class="time-row highlight-blue" style="padding:12px 24px;">
-        <div class="time-col">15:40〜16:15</div>
-        <div class="part-col">ワーク3-B＋シェア</div>
-        <div class="desc-col">まず1投稿づくり ＋ 同業さんへのコメント実践</div>
-      </div>
-      <div class="time-row highlight-amber" style="padding:12px 24px;">
-        <div class="time-col">16:15〜17:15</div>
-        <div class="part-col">ワーク4（メイン）</div>
-        <div class="desc-col"><strong>投稿30本ストックを一気に作成</strong> → 自信の1行目シェア</div>
-      </div>
-      <div class="time-row" style="padding:12px 24px;">
-        <div class="time-col">17:15〜17:25</div>
-        <div class="part-col">30日の走り方</div>
-        <div class="desc-col">月曜からの4週間の流れと週1ふりかえりを確認</div>
-      </div>
-      <div class="time-row highlight-teal" style="padding:12px 24px;">
-        <div class="time-col">17:25〜17:55</div>
-        <div class="part-col">情報交換会（2回転）</div>
-        <div class="desc-col"><strong>15分×2回転！</strong>お互いのビジネスと取り組みを交流しよう</div>
-      </div>
-      <div class="time-row" style="padding:12px 24px;">
-        <div class="time-col">17:55〜18:00</div>
-        <div class="part-col">クロージング</div>
-        <div class="desc-col">完了チェック ＋ Chatworkで一斉スタート宣言！</div>
-      </div>
+  <div class="stage">
+    <div class="rows" style="gap:10px;">
+      <div class="tt-row blue" style="padding:10px 24px;"><div class="tt-time">15:10〜15:40</div><div class="tt-part">ワーク3-A＋シェア</div><div class="tt-desc">AIに読ませる「5つのファイル」作成</div></div>
+      <div class="tt-row blue" style="padding:10px 24px;"><div class="tt-time">15:40〜16:15</div><div class="tt-part">ワーク3-B＋シェア</div><div class="tt-desc">まず1投稿 ＋ 同業さんへコメント実践</div></div>
+      <div class="tt-row yellow" style="padding:10px 24px;"><div class="tt-time">16:15〜17:15</div><div class="tt-part">ワーク4（メイン）</div><div class="tt-desc">投稿30本ストック一気作成 → 全体シェア</div></div>
+      <div class="tt-row" style="padding:10px 24px;"><div class="tt-time">17:15〜17:25</div><div class="tt-part">30日の走り方</div><div class="tt-desc">12/21〜1/19の4週間ルート確認</div></div>
+      <div class="tt-row mint" style="padding:10px 24px;"><div class="tt-time">17:25〜17:55</div><div class="tt-part">情報交換会（2回転）</div><div class="tt-desc">15分×2回転！お互いのビジネスを交流</div></div>
+      <div class="tt-row green" style="padding:10px 24px;"><div class="tt-time">17:55〜18:00</div><div class="tt-part">クロージング</div><div class="tt-desc">完了チェック ＋ Chatwork一斉宣言！</div></div>
     </div>
   </div>
   <div class="footer">
-    <span>本日のタイムテーブル（後半）</span>
+    <span>TIMETABLE｜後半（15:10〜18:00）</span>
     <span>04 / 25</span>
   </div>
 </section>
 
 <!-- 05 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">導入①｜13:20〜13:35</span>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill">導入①｜13:20〜13:35</span>
     <h2 class="title">Threadsは「集客の入口」だけ！やることは3つ</h2>
   </div>
-  <div class="body">
-    <div class="cols-3">
-      <div class="box teal">
-        <h3>1. 止める</h3>
-        <p><strong>1行目</strong>で相手の指を止める。ここがいちばん大事！</p>
+  <div class="stage">
+    <div class="grid-3">
+      <div class="w-card">
+        <div class="w-card-head blue">01 止める</div>
+        <div class="w-card-body">
+          <div class="w-card-title">「1行目」で<br>指を止める</div>
+          <div class="w-card-sub">ここがいちばん大事！</div>
+        </div>
       </div>
-      <div class="box teal">
-        <h3>2. 連れ出す</h3>
-        <p>プロフやコメント欄から<strong>1タップ</strong>で自分のLPへ案内。</p>
+      <div class="w-card">
+        <div class="w-card-head mint">02 連れ出す</div>
+        <div class="w-card-body">
+          <div class="w-card-title">1タップで<br>登録先へ案内</div>
+          <div class="w-card-sub">プロフ・コメント欄から</div>
+        </div>
       </div>
-      <div class="box teal">
-        <h3>3. 火を通す</h3>
-        <p>登録から<strong>1〜2週間以内</strong>にミニ企画で仲良くなり販売へ。</p>
+      <div class="w-card">
+        <div class="w-card-head yellow">03 火を通す</div>
+        <div class="w-card-body">
+          <div class="w-card-title">1〜2週間以内に<br>ミニ企画へ</div>
+          <div class="w-card-sub">寝かせず仲良くなる！</div>
+        </div>
       </div>
     </div>
-    <div class="big-msg amber">
-      30日部活で競うのは「フォロワー数」ではありません。<br>
-      <span class="em-amber">「30日間で獲得したリスト件数」</span>（目安：月30〜50件）を目指します！
-    </div>
+    <div class="punch blue">競うのはフォロワー数ではなく「30日間のリスト件数（目標30〜50件）」</div>
   </div>
   <div class="footer">
-    <span>導入：30日部活動のゴール</span>
+    <span>STEP 0｜30日部活動のゴール</span>
     <span>05 / 25</span>
   </div>
 </section>
 
 <!-- 06 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill alert">導入②｜アカウントを守る安全ルール（前半）</span>
-    <h2 class="title">ここだけ注意！アカウント凍結を防ぐ3つの約束</h2>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill red">導入②｜アカウントを守る安全ルール（1〜3）</span>
+    <h2 class="title">凍結を防ぐ！絶対に守る3つの約束</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row red">
-        <div class="num-circle red">1</div>
-        <div class="step-text"><strong>本文（1投稿目）に外部URLを貼らない</strong><br>リンクを置くのは「プロフィール」と「コメント欄」だけにする</div>
+  <div class="stage">
+    <div class="rows">
+      <div class="row-box red">
+        <div class="row-num">01</div>
+        <div><div class="row-main">本文（1投稿目）に外部URLを貼らない</div><div class="row-sub">リンクは「プロフィール」と「コメント欄」だけ！</div></div>
       </div>
-      <div class="step-row red">
-        <div class="num-circle red">2</div>
-        <div class="step-text"><strong>NGワード5語を使わない</strong><br>「副業」「AI副業」「稼ぐ」「収入」「〇〇万円」は使わない</div>
+      <div class="row-box red">
+        <div class="row-num">02</div>
+        <div><div class="row-main">NGワード5語を使わない</div><div class="row-sub">「副業」「AI副業」「稼ぐ」「収入」「〇〇万円」はNG</div></div>
       </div>
-      <div class="step-row red">
-        <div class="num-circle red">3</div>
-        <div class="step-text"><strong>LINEや商品URLを毎回そのまま貼らない</strong><br>間に自分の登録LPを1枚はさみ、固定投稿から案内する</div>
+      <div class="row-box red">
+        <div class="row-num">03</div>
+        <div><div class="row-main">LINEや商品URLを毎回そのまま貼らない</div><div class="row-sub">間に1枚LPをはさみ、固定投稿から案内する</div></div>
       </div>
     </div>
   </div>
   <div class="footer">
-    <span>導入：凍結・表示停止を防ぐルール（1〜3）</span>
+    <span>SAFETY RULES｜1〜3</span>
     <span>06 / 25</span>
   </div>
 </section>
 
 <!-- 07 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill alert">導入③｜アカウントを守る安全ルール（後半）</span>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill red">導入③｜アカウントを守る安全ルール（4〜6）</span>
     <h2 class="title">もう3つだけ！長く伸ばすための大事な約束</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row red">
-        <div class="num-circle red">4</div>
-        <div class="step-text"><strong>新規アカウントは最初の7日間リンクなし＆手動投稿</strong><br>複数アカウントを持つ人は「1スマホ1アカウント」が安心</div>
+  <div class="stage">
+    <div class="rows">
+      <div class="row-box yellow">
+        <div class="row-num">04</div>
+        <div><div class="row-main">新規アカウントは最初の7日間リンクなし＆手動</div><div class="row-sub">複数運用は「1スマホ1アカウント」が安心</div></div>
       </div>
-      <div class="step-row red">
-        <div class="num-circle red">5</div>
-        <div class="step-text"><strong>AIの文をそのまま貼らない・部活内のいいね回し禁止</strong><br>部活仲間同士でいいねし合うと、AIがジャンルを勘違いして伸びません</div>
+      <div class="row-box yellow">
+        <div class="row-num">05</div>
+        <div><div class="row-main">AI文の丸貼り・部活内のいいね回し禁止</div><div class="row-sub">仲間同士のいいね回しはジャンル認識が崩れます</div></div>
       </div>
-      <div class="step-row red">
-        <div class="num-circle red">6</div>
-        <div class="step-text"><strong>消したい投稿は削除せず「アーカイブ」にする</strong><br>表示が急に減ったら、別のアカウントから自分の名前を検索して確認</div>
+      <div class="row-box yellow">
+        <div class="row-num">06</div>
+        <div><div class="row-main">消したい投稿は削除せず「アーカイブ」にする</div><div class="row-sub">表示が止まったら別アカウントから検索チェック</div></div>
       </div>
     </div>
+    <div class="punch green">📋 確認できたらシート「土曜WS進捗」① にポチッとチェック！</div>
   </div>
   <div class="footer">
-    <span>終わったらスプレッドシート「土曜WS進捗」の ① にチェック！</span>
+    <span>SAFETY RULES｜4〜6（シート ① 連動）</span>
     <span>07 / 25</span>
   </div>
 </section>
 
 <!-- 08 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク1｜13:35〜14:15（目的の確認）</span>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">ワーク1｜13:35〜14:15（まずは目的確認）</span>
     <h2 class="title">そもそも「リサーチ」は何のためにやるの？</h2>
   </div>
-  <div class="body">
-    <div class="cols-2">
-      <div class="box teal">
-        <h3>目的① AIと自分の「基準」をそろえる</h3>
-        <p>自分のジャンルで<strong>実際に読まれている1行目や雰囲気</strong>を、AIにも自分にも先に覚えてもらうため。</p>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card">
+        <div class="d-pill">目的① 基準をそろえる</div>
+        <div class="d-text" style="text-align:center;padding:18px 8px;">
+          自分のジャンルで伸びる<br><span class="hl-y">「1行目と雰囲気」</span>を<br>AIと自分に覚えさせる！
+        </div>
       </div>
-      <div class="box blue">
-        <h3>目的② コメントしに行く「相手」を見つける</h3>
-        <p>これから毎日コメント・交流しに行く<strong>同業の伸びているアカウント</strong>を、同時にリストアップするため。</p>
+      <div class="d-card mint">
+        <div class="d-pill">目的② コメント相手探し</div>
+        <div class="d-text" style="text-align:center;padding:18px 8px;">
+          これから7日間コメントする<br><span class="hl-m">「同業の伸びている人」</span>を<br>同時に見つけておく！
+        </div>
       </div>
     </div>
-    <div class="note-strip">
-      ポイント：なんとなく眺めるのはNG！「マネする型」と「コメントしに行く相手」の2つを拾います。
-    </div>
+    <div class="punch blue">なんとなく眺めるのはNG！「マネする型」と「コメント相手」を拾おう</div>
   </div>
   <div class="footer">
-    <span>ワーク1：リサーチの目的</span>
+    <span>WORK 1｜リサーチの目的</span>
     <span>08 / 25</span>
   </div>
 </section>
 
 <!-- 09 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク1＋シェア｜手を動かそう！</span>
-    <h2 class="title">資料をAIに読ませて、同業アカウントを3〜5人拾おう</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">ワーク1＋シェア｜手を動かそう！</span>
+    <h2 class="title">資料をAIへ読ませて、同業さんを3〜5人拾おう</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row teal">
-        <div class="num-circle">1</div>
-        <div class="step-text"><strong>PLC・でぷれ先生の資料を自分のAIに読み込ませる</strong><br>「手順ページ」「テンプレート50選」「AI週15分マニュアル」をAIへ渡す</div>
+  <div class="stage">
+    <div class="rows">
+      <div class="row-box blue">
+        <div class="row-num">②</div>
+        <div><div class="row-main">PLC・でぷれ先生資料を自分のAIに読み込ませる</div><div class="row-sub">手順ページ・テンプレ50選・AI週15分マニュアル（プロンプトは参加ガイドからコピー！）</div></div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">2</div>
-        <div class="step-text"><strong>Threadsで同業の伸びている人を3〜5人見つける</strong><br>プロフ3行・固定投稿・伸びた1行目をメモ ＋ 10〜20いいね（5個ごとに休む）</div>
+      <div class="row-box mint">
+        <div class="row-num">③</div>
+        <div><div class="row-main">Threadsで同業の伸びている人を3〜5人ピックアップ</div><div class="row-sub">プロフ・固定投稿・伸びた1行目をメモ ＋ 10〜20いいね（5個ごとに休む）</div></div>
       </div>
     </div>
-    <div class="note-strip blue">
-      📋 終わったらシート「土曜WS進捗」②③にチェック！　※AI用プロンプトは「参加ガイド」からコピペ
-    </div>
+    <div class="punch pink">📋 終わったらシート「土曜WS進捗」②③にチェック！ → ワーク1シェア会</div>
   </div>
   <div class="footer">
-    <span>ワーク1：資料AI読込＆同業アカウント抽出</span>
+    <span>WORK 1｜プロンプトは参加ガイドから1タップコピー（シート ②③ 連動）</span>
     <span>09 / 25</span>
   </div>
 </section>
 
 <!-- 10 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク2-A｜14:15〜15:00（田中アカウントも実演！）</span>
-    <h2 class="title">「まだオファー・LPが無い人」はどうすればいい？</h2>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill yellow">ワーク2-A｜14:15〜15:00（田中アカウント実演！）</span>
+    <h2 class="title">オファーが無い人は「すぐ使える実物」を置こう！</h2>
   </div>
-  <div class="body">
-    <div class="big-msg amber">
-      実は田中自身も<span class="em-amber">「Grok Botの専門家」「Muse運用の専門家」</span>は<br>
-      オファー・LPゼロからスタート！今日この場で一緒に作る過程をお見せします！
-    </div>
-    <div class="step-rows">
-      <div class="step-row teal">
-        <div class="num-circle">1</div>
-        <div class="step-text"><strong>今日「仮オファー」を1つだけ決める</strong>（チェック表・ミニ動画・無料診断など軽い1点）</div>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card pink">
+        <div class="d-pill">田中の実演モデル</div>
+        <div class="d-text" style="padding:6px 4px;">
+          「Grok Bot」「Muse」も<span class="hl-y">ゼロから作成！</span><br><br>
+          <span class="hl-m">『絶対外せない設定10の掟』</span><br>
+          そのままAIに貼って使える<br>初期設定ファイルを登録先に置く！
+        </div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">2</div>
-        <div class="step-text"><strong>12月27日（日）までに短い1枚LPを用意する</strong>（新規垢は最初の1週間リンク不要なので間に合う！）</div>
+      <div class="d-card mint">
+        <div class="d-pill">登録するメリット3案</div>
+        <ul class="d-list" style="padding-top:6px;">
+          <li><span class="hl-y">実物ファイル・テンプレ</span>（すぐ使える！）</li>
+          <li><span class="hl-m">1枚チェック表・無料診断</span></li>
+          <li>オープンチャットやLINEで<span class="hl-p">最新実践ログ</span>を配信（12/27までに1枚LPも用意！）</li>
+        </ul>
       </div>
     </div>
+    <div class="punch yellow">📋 仮オファーが決まったらシート「土曜WS進捗」④ にチェック！</div>
   </div>
   <div class="footer">
-    <span>決まったらシート「土曜WS進捗」④ にチェック！（詳しい手順は参加ガイドへ）</span>
+    <span>WORK 2-A｜オファーが無い人の最短ルート（シート ④ 連動）</span>
     <span>10 / 25</span>
   </div>
 </section>
 
 <!-- 11 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク2-B｜プロフ＆固定投稿を作ろう</span>
-    <h2 class="title">プロフィール3行と、固定投稿（2段）を整えよう</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">ワーク2-B｜プロフ＆固定投稿を作ろう</span>
+    <h2 class="title">プロフィール3行 ＆ 固定投稿（2段）を完成！</h2>
   </div>
-  <div class="body">
-    <div class="cols-2">
-      <div class="box teal">
-        <h3>プロフィール3行の型</h3>
-        <ol class="big-list" style="font-size:21px;gap:10px;">
-          <li><strong>誰のどんな悩み</strong>を助けるか（相手の言葉で）</li>
-          <li><strong>自分の実在の実績</strong>を1行だけ</li>
-          <li><strong>特典の案内</strong> ＋ 自分のLPリンク</li>
-        </ol>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="w-card">
+        <div class="w-card-head blue">プロフィール3行の型</div>
+        <div class="w-card-body" style="align-items:flex-start;text-align:left;gap:14px;">
+          <div style="font-size:26px;font-weight:900;">① 誰のどんな悩みか</div>
+          <div style="font-size:26px;font-weight:900;">② 実在の実績を1行だけ</div>
+          <div style="font-size:26px;font-weight:900;">③ 特典案内 ＋ リンク</div>
+        </div>
       </div>
-      <div class="box amber">
-        <h3>固定投稿は「2段」で作る</h3>
-        <ul class="big-list" style="font-size:21px;gap:10px;">
-          <li><strong>1段目（本文）：</strong>代表メッセージ＋「受け取りはコメント欄へ↓」（URLなし）</li>
-          <li><strong>2段目（コメント欄）：</strong>自分の登録LPリンク</li>
-          <li>※新規アカウントは今日「下書き」まで。公開は12/28（月）！</li>
-        </ul>
+      <div class="w-card">
+        <div class="w-card-head pink">固定投稿は「2段」</div>
+        <div class="w-card-body" style="align-items:flex-start;text-align:left;gap:14px;">
+          <div style="font-size:25px;font-weight:900;">1段目：主張＋「続きはコメント欄↓」</div>
+          <div style="font-size:25px;font-weight:900;">2段目：登録LPの案内リンク</div>
+          <div style="font-size:21px;font-weight:800;color:#b91c1c;">※新規垢は今日下書きまで（12/28公開）</div>
+        </div>
       </div>
     </div>
+    <div class="punch blue">📋 AIプロンプトは「参加ガイド」からコピー → できたらシート ⑤ にチェック！</div>
   </div>
   <div class="footer">
-    <span>できたらシート「土曜WS進捗」⑤ にチェック！（AIプロンプトは参加ガイドからコピペ）</span>
+    <span>WORK 2-B｜プロフィール＆固定投稿（シート ⑤ 連動）</span>
     <span>11 / 25</span>
   </div>
 </section>
 
 <!-- 12 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク2-C＋シェア｜記録シート登録</span>
-    <h2 class="title">「みんなの記録シート」に自分のIDを登録しよう！</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill mint">ワーク2-C＋シェア｜シート登録</span>
+    <h2 class="title">みんなの「記録シート」にIDを登録しよう！</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row teal">
-        <div class="num-circle">1</div>
-        <div class="step-text"><strong>「記録」タブから自分の名前を探す</strong>（参加者48名分の行を用意済み）</div>
+  <div class="stage">
+    <div class="rows">
+      <div class="row-box mint">
+        <div class="row-num">01</div>
+        <div><div class="row-main">「記録」タブで自分の名前を探す（48名分あり）</div></div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">2</div>
-        <div class="step-text"><strong>「アカウント（@ID）」欄に使うIDを1つ書く</strong> ＋ リストの数え方メモを入れる</div>
+      <div class="row-box blue">
+        <div class="row-num">02</div>
+        <div><div class="row-main">「アカウント（@ID）」欄に使うIDを1つ書く</div></div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">3</div>
-        <div class="step-text"><strong>12/21（月）からは毎日3つ入力</strong>（投稿数・表示回数［翌日］・リスト数）</div>
+      <div class="row-box yellow">
+        <div class="row-num">03</div>
+        <div><div class="row-main">月曜 12/21から毎日3つ入力（投稿数・表示・リスト数）</div></div>
       </div>
     </div>
-    <div class="note-strip blue">
-      📋 登録できたらシート「土曜WS進捗」⑥ にチェック！ → ワーク2 みんなでシェア会！
-    </div>
+    <div class="punch mint">📋 登録できたら「土曜WS進捗」⑥ にチェック！ → ワーク2シェア会</div>
   </div>
   <div class="footer">
-    <span>ワーク2-C：みんなの記録シート登録＆シェア会</span>
+    <span>WORK 2-C｜記録シート登録（シート ⑥ 連動）</span>
     <span>12 / 25</span>
   </div>
 </section>
 
 <!-- 13 -->
-<section class="slide break-slide">
-  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;">
-    <div style="background:#d97706;color:#ffffff;font-size:22px;font-weight:900;padding:10px 28px;border-radius:999px;">
+<section class="slide">
+  <div class="deco-tl"></div><div class="deco-tr"></div><div class="deco-bl"></div><div class="deco-br"></div>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:24px;position:relative;z-index:2;">
+    <div style="background:#f3ff52;color:#0a0a0a;font-size:28px;font-weight:900;padding:10px 36px;border-radius:999px;">
       15:00 〜 15:10（10分間）
     </div>
-    <h1 style="font-size:58px;font-weight:900;margin:0;color:#78350f;">☕ ちょっとひと息（小休憩）</h1>
-    <p style="font-size:28px;font-weight:700;margin:0;color:#92400e;line-height:1.6;">
+    <h1 style="font-size:66px;font-weight:900;margin:0;color:#ffffff;">☕ 小休憩タイム</h1>
+    <div style="font-size:32px;font-weight:800;color:#f4f4f5;line-height:1.5;">
       飲み物を用意してリフレッシュしましょう！<br>
-      15:10から後半（AI設定 → 投稿30本づくり → 情報交換会）スタートです
-    </p>
+      15:10から「AI設定 → 投稿30本 → 情報交換会」スタート！
+    </div>
   </div>
   <div class="footer">
-    <span>小休憩（15:00〜15:10）</span>
+    <span>BREAK TIME｜15:00〜15:10</span>
     <span>13 / 25</span>
   </div>
 </section>
 
 <!-- 14 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク3-A＋シェア｜15:10〜15:40</span>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill">ワーク3-A＋シェア｜15:10〜15:40</span>
     <h2 class="title">AIに読ませる「5つのファイル」を立ち上げよう</h2>
   </div>
-  <div class="body">
-    <div class="step-rows" style="gap:11px;">
-      <div class="step-row teal" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">1</div>
-        <div class="step-text" style="font-size:21px;"><strong>自己紹介・経歴</strong>（実在の数字・失敗談・口ぐせ）</div>
-      </div>
-      <div class="step-row teal" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">2</div>
-        <div class="step-text" style="font-size:21px;"><strong>専門知識・考え方</strong>（普段お客様によく伝える話・事例）</div>
-      </div>
-      <div class="step-row teal" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">3</div>
-        <div class="step-text" style="font-size:21px;"><strong>参考データ</strong>（ワーク1で拾った同業さんの伸びる1行目）</div>
-      </div>
-      <div class="step-row teal" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">4</div>
-        <div class="step-text" style="font-size:21px;"><strong>NGルール</strong>（使わない5語・うその数字を書かない決まり）</div>
-      </div>
-      <div class="step-row teal" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">5</div>
-        <div class="step-text" style="font-size:21px;"><strong>商品・特典の案内</strong>（ワーク2で決めたオファーと登録先）</div>
-      </div>
+  <div class="stage" style="gap:16px;">
+    <div class="five-top">
+      <div class="mini-d"><span class="mini-num">01</span><div class="mini-ttl">自己紹介・経歴</div><div class="mini-sub">実在の数字・失敗談</div></div>
+      <div class="mini-d mint"><span class="mini-num">02</span><div class="mini-ttl">専門知識・考え方</div><div class="mini-sub">よく伝える話・事例</div></div>
+      <div class="mini-d green"><span class="mini-num">03</span><div class="mini-ttl">参考データ</div><div class="mini-sub">同業の伸びる1行目</div></div>
     </div>
+    <div class="five-bot">
+      <div class="mini-d pink"><span class="mini-num">04</span><div class="mini-ttl">NGルール</div><div class="mini-sub">禁止5語・うそ禁止</div></div>
+      <div class="mini-d yellow"><span class="mini-num">05</span><div class="mini-ttl">商品・特典案内</div><div class="mini-sub">ワーク2のオファー</div></div>
+    </div>
+    <div class="punch blue">📋 質問形式で一気に作れるプロンプトは「参加ガイド」へ → 終わったらシート ⑦！</div>
   </div>
   <div class="footer">
-    <span>📋 5ファイル作成プロンプトは「参加ガイド」からコピペ → 終わったらシート ⑦ にチェック！</span>
+    <span>WORK 3-A｜AI用5ファイル作成（シート ⑦ 連動）</span>
     <span>14 / 25</span>
   </div>
 </section>
 
 <!-- 15 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">ワーク3-B①｜15:40〜16:15（投稿の基本）</span>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill">ワーク3-B①｜15:40〜16:15</span>
     <h2 class="title">Threadsの投稿は「2段構成」が基本！</h2>
   </div>
-  <div class="body">
-    <div class="cols-2">
-      <div class="box teal">
-        <h3>1段目：本文（親投稿）</h3>
-        <ul class="big-list" style="font-size:22px;">
-          <li><strong>スマホで3〜8行</strong>（読みやすい短さ）</li>
-          <li><strong>1行目で指を止める</strong></li>
-          <li>最後に「続きはコメント欄へ↓」</li>
-          <li><span class="em-red">外部URLは入れない</span></li>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card">
+        <div class="d-pill">1段目：本文（親投稿）</div>
+        <ul class="d-list">
+          <li>スマホで<span class="hl-y">3〜8行</span>の短さ</li>
+          <li><span class="hl-m">1行目</span>で指を止める</li>
+          <li>最後に「続きはコメント欄↓」</li>
+          <li><span class="hl-p">外部URLは入れない！</span></li>
         </ul>
       </div>
-      <div class="box amber">
-        <h3>2段目：コメント欄（2分後に出す）</h3>
-        <ul class="big-list" style="font-size:22px;">
-          <li><strong>「なぜ？」「どうやる？」を具体的に</strong>書く</li>
-          <li>3行だけで終わらせず、役立つ中身を入れる</li>
+      <div class="d-card mint">
+        <div class="d-pill">2段目：コメント欄（2分後）</div>
+        <ul class="d-list">
+          <li><span class="hl-y">「なぜ？」「やり方」</span>を濃く書く</li>
+          <li>3行だけで終わらせない</li>
           <li>必要なときだけLPリンクをここに置く</li>
         </ul>
       </div>
     </div>
-    <div class="note-strip">
-      コツ：本文を短くしてコメント欄を開いてもらうと、Threadsから「人気投稿」と評価されやすくなります！
-    </div>
+    <div class="punch mint">コメント欄を開いてもらうと「人気投稿」と評価されやすい！</div>
   </div>
   <div class="footer">
-    <span>ワーク3-B：投稿の2段構成</span>
+    <span>WORK 3-B｜投稿の2段構成</span>
     <span>15 / 25</span>
   </div>
 </section>
 
 <!-- 16 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">ワーク3-B②｜いちばん大事な「1行目」</span>
-    <h2 class="title">指が止まる「1行目」の5つのコツ</h2>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill yellow">ワーク3-B②｜いちばん大事な1行目</span>
+    <h2 class="title">指が止まる「1行目」5つのコツ</h2>
   </div>
-  <div class="body">
-    <div class="step-rows" style="gap:11px;">
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">1</div>
-        <div class="step-text" style="font-size:22px;"><strong>長さは35〜45文字</strong>（スマホでちょうど2行に収まる）</div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">2</div>
-        <div class="step-text" style="font-size:22px;"><strong>「私」ではなく「読む人」を主語にする</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">3</div>
-        <div class="step-text" style="font-size:22px;"><strong>専門用語ではなく、日常の「浅い悩み」から入る</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">4</div>
-        <div class="step-text" style="font-size:22px;"><strong>具体的な「数字」を1つ入れる</strong>（例：3分で／50代から）</div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle" style="width:40px;height:40px;font-size:20px;">5</div>
-        <div class="step-text" style="font-size:22px;"><strong>「〜かも」ではなく、はっきり言い切る</strong></div>
-      </div>
+  <div class="stage" style="gap:16px;">
+    <div class="five-top">
+      <div class="mini-d"><span class="mini-num">01</span><div class="mini-ttl">35〜45文字</div><div class="mini-sub">スマホでちょうど2行</div></div>
+      <div class="mini-d mint"><span class="mini-num">02</span><div class="mini-ttl">読む人が主語</div><div class="mini-sub">「私」ではなく相手！</div></div>
+      <div class="mini-d green"><span class="mini-num">03</span><div class="mini-ttl">浅い悩み</div><div class="mini-sub">日常のモヤモヤから</div></div>
     </div>
+    <div class="five-bot">
+      <div class="mini-d pink"><span class="mini-num">04</span><div class="mini-ttl">数字を1つ</div><div class="mini-sub">例：3分で／50代から</div></div>
+      <div class="mini-d yellow"><span class="mini-num">05</span><div class="mini-ttl">言い切る</div><div class="mini-sub">「〜かも」を使わない</div></div>
+    </div>
+    <div class="punch yellow">迷ったら「読む人主語 ＋ 数字1つ ＋ 言い切り」の3点だけ意識しよう！</div>
   </div>
   <div class="footer">
-    <span>ワーク3-B：読まれる1行目の5条件</span>
+    <span>WORK 3-B｜1行目の5条件</span>
     <span>16 / 25</span>
   </div>
 </section>
 
 <!-- 17 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク3-B③＋シェア｜まず1投稿＆コメント実践！</span>
-    <h2 class="title">1本つくって、同業さんへのコメントも体験しよう</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">ワーク3-B③＋シェア｜実践タイム！</span>
+    <h2 class="title">まず1投稿づくり ＆ 同業コメントを体験しよう！</h2>
   </div>
-  <div class="body">
-    <div class="cols-2">
-      <div class="box teal">
-        <h3>既存アカウントの人</h3>
-        <ul class="big-list" style="font-size:22px;">
-          <li>テンプレ50選から1つ選んで<strong>1投稿</strong>作る</li>
-          <li>語尾を自分の言葉に直して<strong>この場で投稿！</strong>（2分後にコメント欄）</li>
-          <li>見つけた同業さんに<strong>1〜3件コメント</strong>してみよう</li>
-        </ul>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="w-card">
+        <div class="w-card-head blue">既存アカウントの人</div>
+        <div class="w-card-body" style="align-items:flex-start;text-align:left;gap:12px;">
+          <div style="font-size:25px;font-weight:900;">① 1投稿作ってこの場で公開！</div>
+          <div style="font-size:25px;font-weight:900;">② 2分後にコメント欄を追加</div>
+          <div style="font-size:25px;font-weight:900;">③ 同業さんへ1〜3件コメント</div>
+        </div>
       </div>
-      <div class="box amber">
-        <h3>新規アカウントの人</h3>
-        <ul class="big-list" style="font-size:22px;">
-          <li>まず<strong>1本だけ作って下書き保存</strong>（投稿は12/28から）</li>
-          <li>今この場で<strong>同業3人へ自然なコメント</strong>を実践！</li>
-          <li>この「毎日3人コメント」を最初の<strong>7日間</strong>続けます</li>
-        </ul>
+      <div class="w-card">
+        <div class="w-card-head yellow">新規アカウントの人</div>
+        <div class="w-card-body" style="align-items:flex-start;text-align:left;gap:12px;">
+          <div style="font-size:25px;font-weight:900;">① 1本だけ作って下書き保存</div>
+          <div style="font-size:25px;font-weight:900;">② 今、同業3人へコメント実践！</div>
+          <div style="font-size:22px;font-weight:800;color:#b45309;">→ 最初の7日間毎日3人コメント！</div>
+        </div>
       </div>
     </div>
-    <div class="note-strip blue">
-      📋 終わったらシート「土曜WS進捗」⑧⑨ にチェック！ → ワーク3 みんなでシェア会！（プロンプトは参加ガイドへ）
-    </div>
+    <div class="punch pink">📋 プロンプトは参加ガイドへ → 終わったらシート ⑧⑨ にチェック＆シェア会！</div>
   </div>
   <div class="footer">
-    <span>ワーク3-B：最初の1投稿＆同業コメント実践</span>
+    <span>WORK 3-B｜最初の1投稿＆同業コメント（シート ⑧⑨ 連動）</span>
     <span>17 / 25</span>
   </div>
 </section>
 
 <!-- 18 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill alert">ワーク3-B④｜出す前のチェック</span>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill red">ワーク3-B④｜出す前の指差し確認</span>
     <h2 class="title">投稿前にここだけ見よう！「大事な5つ」</h2>
   </div>
-  <div class="body">
-    <div class="step-rows" style="gap:11px;">
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle amber" style="width:40px;height:40px;font-size:20px;">✓</div>
-        <div class="step-text" style="font-size:22px;"><strong>本文（1段目）に外部URLが入っていないか</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle amber" style="width:40px;height:40px;font-size:20px;">✓</div>
-        <div class="step-text" style="font-size:22px;"><strong>NG5語（副業・AI副業・稼ぐ・収入・〇〇万円）が無いか</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle amber" style="width:40px;height:40px;font-size:20px;">✓</div>
-        <div class="step-text" style="font-size:22px;"><strong>AIが出した文の語尾を「自分の話し方」に直したか</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle amber" style="width:40px;height:40px;font-size:20px;">✓</div>
-        <div class="step-text" style="font-size:22px;"><strong>書いている数字や実績は、本当にあったものだけか</strong></div>
-      </div>
-      <div class="step-row" style="padding:12px 24px;">
-        <div class="num-circle amber" style="width:40px;height:40px;font-size:20px;">✓</div>
-        <div class="step-text" style="font-size:22px;"><strong>1投稿につきテーマが1つに絞れているか</strong>（全10項目は参加ガイド参照）</div>
-      </div>
+  <div class="stage" style="gap:16px;">
+    <div class="five-top">
+      <div class="mini-d pink"><span class="mini-num">✓ 1</span><div class="mini-ttl">本文にURLなし</div><div class="mini-sub">リンクはコメント欄だけ</div></div>
+      <div class="mini-d pink"><span class="mini-num">✓ 2</span><div class="mini-ttl">NG5語なし</div><div class="mini-sub">副業・稼ぐ等ゼロ</div></div>
+      <div class="mini-d mint"><span class="mini-num">✓ 3</span><div class="mini-ttl">自分の話し方</div><div class="mini-sub">AIの語尾を1割直す</div></div>
     </div>
+    <div class="five-bot">
+      <div class="mini-d green"><span class="mini-num">✓ 4</span><div class="mini-ttl">実在の数字だけ</div><div class="mini-sub">架空の実績はNG</div></div>
+      <div class="mini-d yellow"><span class="mini-num">✓ 5</span><div class="mini-ttl">1投稿1テーマ</div><div class="mini-sub">詰め込みすぎない</div></div>
+    </div>
+    <div class="punch blue">詳しい全10項目チェック表は「参加ガイド」に置いてあります！</div>
   </div>
   <div class="footer">
-    <span>ワーク3-B：投稿前チェック（重要5項目）</span>
+    <span>PRE-POST CHECK｜重要5項目</span>
     <span>18 / 25</span>
   </div>
 </section>
 
 <!-- 19 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク4①｜16:15〜17:15（メインワーク）</span>
-    <h2 class="title">テンプレート50選から「30日分のテーマ」を並べよう</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill yellow">ワーク4①｜16:15〜17:15（メインワーク）</span>
+    <h2 class="title">テンプレ50選から「30本」をどう作る？</h2>
   </div>
-  <div class="body">
-    <div class="big-msg">
-      でぷれ先生の「投稿テンプレート50選」（7つの型）から、<br>
-      自分のジャンルに合う型を選んで<span class="em">30本分のテーマ</span>を先に並べます！
-    </div>
-    <div class="cols-2">
-      <div class="box teal">
-        <h3>よく使うおすすめカテゴリ</h3>
-        <ul class="big-list" style="font-size:21px;gap:10px;">
-          <li><strong>共感・悩み系</strong>（あるあるで指が止まる）</li>
-          <li><strong>手順・チェック系</strong>（保存されやすい）</li>
-          <li><strong>ビフォーアフター系</strong>（変化が伝わる）</li>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card">
+        <div class="d-pill">まず30テーマを並べる</div>
+        <ul class="d-list">
+          <li><span class="hl-y">共感・悩み系</span>（指が止まる）</li>
+          <li><span class="hl-m">手順・チェック系</span>（保存される）</li>
+          <li><span class="hl-p">ビフォーアフター系</span>（変化が伝わる）</li>
         </ul>
       </div>
-      <div class="box amber">
-        <h3>AIに頼むときの鉄則</h3>
-        <ul class="big-list" style="font-size:21px;gap:10px;">
-          <li><strong>「10本まとめて」は禁止！</strong>質が落ちます</li>
-          <li><strong>「3本ずつ」</strong>作ってもらうとすごく自然</li>
+      <div class="d-card pink">
+        <div class="d-pill">AIへ頼むときの鉄則</div>
+        <ul class="d-list">
+          <li><span class="hl-y">「10本まとめ出し」は禁止！</span></li>
+          <li><span class="hl-m">「3本ずつ」</span>作ると質が落ちない</li>
           <li>5本に1〜2本は自分の実体験を入れる</li>
         </ul>
       </div>
     </div>
+    <div class="punch yellow">30本あれば年末年始まるごと安心！今日ここで一気に作ろう！</div>
   </div>
   <div class="footer">
-    <span>ワーク4：テンプレート50選と30本テーマ設計</span>
+    <span>WORK 4｜テンプレート50選の使い方</span>
     <span>19 / 25</span>
   </div>
 </section>
 
 <!-- 20 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">ワーク4②｜集中タイム！</span>
-    <h2 class="title">「3本 × 10セット ＝ 投稿30本」を一気に作り切ろう！</h2>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill yellow">ワーク4②｜集中タイム！</span>
+    <h2 class="title">「3本 × 10セット ＝ 投稿30本」をやり切ろう！</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row amber">
-        <div class="num-circle amber">1</div>
-        <div class="step-text"><strong>5ファイル＋型番号を渡して、AIに「3本だけ」作らせる</strong></div>
+  <div class="stage">
+    <div class="grid-3">
+      <div class="w-card">
+        <div class="w-card-head blue">STEP 1</div>
+        <div class="w-card-body">
+          <div class="w-card-title">AIに「3本だけ」<br>書かせる</div>
+          <div class="w-card-sub">参加ガイドのプロンプトをコピー！</div>
+        </div>
       </div>
-      <div class="step-row amber">
-        <div class="num-circle amber">2</div>
-        <div class="step-text"><strong>大事な5つをチェックして、語尾を1割だけ自分の言葉に直す</strong></div>
+      <div class="w-card">
+        <div class="w-card-head pink">STEP 2</div>
+        <div class="w-card-body">
+          <div class="w-card-title">5つをチェック＆<br>語尾を1割直す</div>
+          <div class="w-card-sub">自分らしい言葉に整える</div>
+        </div>
       </div>
-      <div class="step-row amber">
-        <div class="num-circle amber">3</div>
-        <div class="step-text"><strong>手元のメモ・表に保存して、次の3本へ！これをくり返す</strong></div>
+      <div class="w-card">
+        <div class="w-card-head green">STEP 3</div>
+        <div class="w-card-body">
+          <div class="w-card-title">メモに保存して<br>次の3本へ！</div>
+          <div class="w-card-sub">チャットで本数報告し合おう</div>
+        </div>
       </div>
     </div>
-    <div class="note-strip amber">
-      📋 3本生成プロンプトは「参加ガイド」から1タップコピー！ → できた本数をシート ⑩ へ入力しよう！
-    </div>
+    <div class="punch yellow">📋 今日作れた本数をシート「土曜WS進捗」⑩ へ入力しよう！</div>
   </div>
   <div class="footer">
-    <span>ワーク4：投稿30本 集中作成ワーク</span>
+    <span>WORK 4｜30本集中作成（シート ⑩ 連動）</span>
     <span>20 / 25</span>
   </div>
 </section>
 
 <!-- 21 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill share">ワーク4③｜全体シェア会</span>
-    <h2 class="title">30本チャレンジどうでしたか？みんなでシェアしよう！</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill mint">ワーク4③｜全体シェア会</span>
+    <h2 class="title">30本チャレンジどうでしたか？シェアしよう！</h2>
   </div>
-  <div class="body">
-    <div class="big-msg blue">
-      まずはZoomのチャット欄に、下の2つを書き込んでください！<br>
-      ① 今日作れた本数　　② いちばん自信のある「1行目」を1つ
-    </div>
-    <div class="cols-2">
-      <div class="box blue">
-        <h3>シェアしたいこと</h3>
-        <ul class="big-list" style="font-size:21px;gap:10px;">
-          <li>「これは読まれそう！」と思えた1行目</li>
-          <li>AIの文をどう直すと自分らしくなったか</li>
-        </ul>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card mint">
+        <div class="d-pill">チャットに2つ書こう！</div>
+        <div class="d-text" style="padding:14px 10px;line-height:1.6;">
+          ① 今日作れた<span class="hl-y">本数</span><br>
+          ② 一番自信のある<span class="hl-m">「1行目」</span>を1本！
+        </div>
       </div>
-      <div class="box teal">
-        <h3>30本に届かなかった方も安心！</h3>
-        <p style="font-size:21px;">「3本ずつ作って直す」流れが今日身につきました！明日12/20（日）に残りを回せば月曜に間に合います。</p>
+      <div class="d-card yellow">
+        <div class="d-pill">途中で止まっても安心！</div>
+        <div class="d-text" style="padding:14px 10px;line-height:1.55;">
+          「3本ずつ作る」回し方は今日マスター済み！<br>
+          残りは<span class="hl-y">明日12/20（日）</span>に回せば間に合います！
+        </div>
       </div>
     </div>
+    <div class="punch mint">仲間の「伸びそうな1行目」からアイデアをどんどん取り入れよう！</div>
   </div>
   <div class="footer">
-    <span>ワーク4：30本チャレンジ 全体シェア会</span>
+    <span>WORK 4｜全体シェア会</span>
     <span>21 / 25</span>
   </div>
 </section>
 
 <!-- 22 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">30日間の走り方｜17:15〜17:25</span>
-    <h2 class="title">月曜 12/21 〜 1/19 の4週間の流れ</h2>
+  <div class="deco-tl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill">30日間の走り方｜17:15〜17:25</span>
+    <h2 class="title">12/21（月）〜 1/19（火）4週間の流れ</h2>
   </div>
-  <div class="body">
-    <div class="cols-2" style="gap:20px;">
-      <div class="box teal" style="padding:20px 26px;">
-        <h3>第1週（12/21〜12/27）慣らし</h3>
-        <p style="font-size:20px;">同ジャンルへいいね＆フォロー。<br><strong>新規垢は毎日3人コメント</strong>。既存垢は12/24から投稿開始！</p>
+  <div class="stage">
+    <div class="grid-2" style="gap:18px;">
+      <div class="d-card" style="padding:16px 22px;">
+        <div class="d-pill" style="font-size:24px;padding:7px 14px;">第1週（12/21〜27）慣らし</div>
+        <div class="d-text" style="font-size:23px;">同業へいいね＆フォロー。<span class="hl-y">新規垢は毎日3人コメント</span>。既存垢は12/24から投稿開始！</div>
       </div>
-      <div class="box amber" style="padding:20px 26px;">
-        <h3>第2週（12/28〜1/3）毎日投稿</h3>
-        <p style="font-size:20px;">新規垢も12/28から手動投稿スタート！<br>今日のストックから<strong>1日2〜3投稿</strong>＆コメント全返信。</p>
+      <div class="d-card yellow" style="padding:16px 22px;">
+        <div class="d-pill" style="font-size:24px;padding:7px 14px;">第2週（12/28〜1/3）毎日投稿</div>
+        <div class="d-text" style="font-size:23px;">新規垢も12/28から手動投稿！ストックから<span class="hl-y">1日2〜3投稿</span>＆コメント全返信。</div>
       </div>
-      <div class="box blue" style="padding:20px 26px;">
-        <h3>第3週（1/4〜1/10）リスト獲得</h3>
-        <p style="font-size:20px;"><strong>表示2,000回＋コメント付き投稿</strong>に、軽い特典LPの案内を置く。目標：週10リスト！</p>
+      <div class="d-card mint" style="padding:16px 22px;">
+        <div class="d-pill" style="font-size:24px;padding:7px 14px;">第3週（1/4〜10）リスト獲得</div>
+        <div class="d-text" style="font-size:23px;"><span class="hl-m">表示2,000回＋コメント投稿</span>に軽い特典LPを案内！目標：週10リスト。</div>
       </div>
-      <div class="box" style="padding:20px 26px;border-color:#0f766e;">
-        <h3>第4週（1/11〜1/19）5日間企画</h3>
-        <p style="font-size:20px;">集まった人へミニ企画を届けて個別相談へ！<br><strong>1/20（水）に最終集計締切</strong>です。</p>
+      <div class="d-card pink" style="padding:16px 22px;">
+        <div class="d-pill" style="font-size:24px;padding:7px 14px;">第4週（1/11〜19）5日間企画</div>
+        <div class="d-text" style="font-size:23px;">集まった人へミニ企画 → 個別相談へ！<span class="hl-p">1/20（水）に最終集計締切！</span></div>
       </div>
     </div>
   </div>
   <div class="footer">
-    <span>30日間ロードマップ（詳細は参加ガイドにも掲載）</span>
+    <span>30-DAY ROADMAP｜詳細は参加ガイドにも掲載</span>
     <span>22 / 25</span>
   </div>
 </section>
 
 <!-- 23 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill">週1回のふりかえり｜12/27・1/3・1/10・1/19</span>
-    <h2 class="title">週に1回だけ数字を見て、当たり型に寄せよう！</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div>
+  <div class="head-wrap">
+    <span class="tag-pill green">週1回のふりかえり｜12/27・1/3・1/10・1/19</span>
+    <h2 class="title">週1回だけ数字を見て「当たり型」へ寄せよう！</h2>
   </div>
-  <div class="body">
-    <div class="step-rows">
-      <div class="step-row teal">
-        <div class="num-circle">1</div>
-        <div class="step-text"><strong>いちばん読まれた「上位3本」</strong>の型番号と1行目をメモする</div>
+  <div class="stage">
+    <div class="grid-3">
+      <div class="w-card">
+        <div class="w-card-head blue">01 上位3本</div>
+        <div class="w-card-body">
+          <div class="w-card-title">伸びた投稿の<br>型と1行目をメモ</div>
+        </div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">2</div>
-        <div class="step-text"><strong>伸びなかった「下位3本」</strong>を見て、1行目のコツが抜けていないか確認</div>
+      <div class="w-card">
+        <div class="w-card-head pink">02 下位3本</div>
+        <div class="w-card-body">
+          <div class="w-card-title">1行目のコツ抜けを<br>1つだけ確認</div>
+        </div>
       </div>
-      <div class="step-row teal">
-        <div class="num-circle">3</div>
-        <div class="step-text"><strong>後半のストックを「当たった型」に寄せて書き換える</strong></div>
+      <div class="w-card">
+        <div class="w-card-head green">03 差し替え</div>
+        <div class="w-card-body">
+          <div class="w-card-title">後半ストックを<br>当たり型へ寄せる</div>
+        </div>
       </div>
     </div>
-    <div class="note-strip">
-      ★反応が良かった1行目は、そのまま広告やLPの見出し（わしづかみコンセプト）にも使えます！
-    </div>
+    <div class="punch green">伸びた1行目はそのまま広告・LPの「わしづかみコンセプト」にも使える！</div>
   </div>
   <div class="footer">
-    <span>週次ふりかえり手順（困ったときの診断表は参加ガイド参照）</span>
+    <span>WEEKLY REVIEW｜困ったときの診断表は参加ガイド参照</span>
     <span>23 / 25</span>
   </div>
 </section>
 
 <!-- 24 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill share">17:25〜17:55｜情報交換会ワークショップ（30分・2回転）</span>
-    <h2 class="title">お互いのビジネス＆取り組みをシェアしよう！（2回転）</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div><div class="deco-bl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill pink">17:25〜17:55｜情報交換会ワークショップ（30分・2回転）</span>
+    <h2 class="title">お互いのビジネスをシェアしよう！（2回転）</h2>
   </div>
-  <div class="body">
-    <div class="cols-2">
-      <div class="box blue">
-        <h3>進め方（15分 × 2回転）</h3>
-        <ul class="big-list" style="font-size:22px;">
-          <li><strong>1回転目（17:25〜17:40）：</strong>3〜4人のグループで1人3〜4分ずつシェア</li>
-          <li><strong>2回転目（17:40〜17:55）：</strong>メンバーを入れ替えてもう1回交流！</li>
-          <li>最初に<strong>時間係</strong>を1人決めるとスムーズです</li>
+  <div class="stage">
+    <div class="grid-2">
+      <div class="d-card">
+        <div class="d-pill">15分 × 2回転シャッフル</div>
+        <ul class="d-list">
+          <li><span class="hl-y">1回転目（17:25〜17:40）</span>3〜4人で1人3〜4分</li>
+          <li><span class="hl-m">2回転目（17:40〜17:55）</span>メンバー入れ替え！</li>
+          <li>最初に<span class="hl-p">時間係</span>を1人決めよう</li>
         </ul>
       </div>
-      <div class="box teal">
-        <h3>話すテーマ（自由に3つから）</h3>
-        <ol class="big-list" style="font-size:22px;">
-          <li>今やっている<strong>ビジネスの近況</strong></li>
-          <li>今回の30日部活で狙う<strong>テーマ＆特典</strong></li>
-          <li>仲間に<strong>聞いてみたいこと・応援し合えること</strong></li>
-        </ol>
+      <div class="d-card mint">
+        <div class="d-pill">話すテーマ（3つから）</div>
+        <ul class="d-list">
+          <li>① 今やっている<span class="hl-y">ビジネス近況</span></li>
+          <li>② 30日部活の<span class="hl-m">テーマ＆特典</span></li>
+          <li>③ 仲間に<span class="hl-p">聞いてみたいこと</span></li>
+        </ul>
       </div>
     </div>
-    <div class="note-strip blue">
-      17:55にメインルームへ集合！　※部活内のいいね回し・相互フォローだけはNGです
-    </div>
+    <div class="punch pink">17:55にメインルーム集合！ ※部活内のいいね回し・相互フォローはNG</div>
   </div>
   <div class="footer">
-    <span>情報交換会ワークショップ（15分×2回転）</span>
+    <span>EXCHANGE WORKSHOP｜15分×2回転</span>
     <span>24 / 25</span>
   </div>
 </section>
 
 <!-- 25 -->
 <section class="slide">
-  <div class="header">
-    <span class="pill work">CLOSING｜17:55〜18:00</span>
-    <h2 class="title">おつかれさまでした！最後にChatworkでスタート宣言！</h2>
+  <div class="deco-tl"></div><div class="deco-tr"></div><div class="deco-bl"></div><div class="deco-br"></div>
+  <div class="head-wrap">
+    <span class="tag-pill green">CLOSING｜17:55〜18:00</span>
+    <h2 class="title">おつかれさまでした！Chatworkで一斉宣言！</h2>
   </div>
-  <div class="body">
-    <div class="box teal" style="padding:22px 30px;">
-      <h3 style="margin-bottom:10px;">今日の完了チェック（残りは明日12/20 日曜に仕上げよう）</h3>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 28px;font-size:21px;line-height:1.5;">
-        <div>□ ① 安全ルール6つを確認</div>
-        <div>□ ② 資料AI読込＆同業3〜5人</div>
-        <div>□ ③ プロフ3行・固定投稿・シート登録</div>
-        <div>□ ④ AI用5ファイル作成</div>
-        <div>□ ⑤ 1投稿＆同業コメント実践</div>
-        <div>□ ⑥ 投稿30本ストックづくり</div>
+  <div class="stage">
+    <div class="d-card mint" style="padding:20px 30px;">
+      <div class="d-pill" style="font-size:25px;">シート「土曜WS進捗」完了チェック（残りは明日日曜に！）</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:25px;font-weight:900;color:#101010;padding-top:6px;">
+        <div>□ ① 安全ルール6つ確認</div>
+        <div>□ ②③ 資料AI読込＆同業3〜5人</div>
+        <div>□ ④⑤ 仮オファー・プロフ・固定投稿</div>
+        <div>□ ⑥ 記録シートへ@ID登録</div>
+        <div>□ ⑦⑧⑨ 5ファイル・1投稿・コメント</div>
+        <div>□ ⑩ 投稿ストック本数入力</div>
       </div>
     </div>
-    <div style="background:linear-gradient(90deg,#134e4a,#0f766e);color:#ffffff;border-radius:16px;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
-      <div>
-        <div style="font-size:17px;color:#99f6e4;font-weight:800;">今すぐ部活動Chatworkルームへ書き込もう！</div>
-        <div style="font-size:24px;font-weight:900;margin-top:6px;">「準備完了！投稿〇本作りました！月曜から走ります！」</div>
-      </div>
-      <div style="font-size:22px;font-weight:900;color:#fde047;white-space:nowrap;">12/21（月）開始！</div>
-    </div>
+    <div class="punch yellow">今すぐChatworkへ！「準備完了！投稿〇本作りました！月曜から走ります！」（シート ⑪ ✓）</div>
   </div>
   <div class="footer">
-    <span>📋 宣言できたらシート「土曜WS進捗」⑪ にチェック！ 12/21〜1/19 一緒に楽しみましょう！</span>
+    <span>PLC 30-DAY THREADS BOOTCAMP｜12/21（月）スタート！</span>
     <span>25 / 25</span>
   </div>
 </section>
