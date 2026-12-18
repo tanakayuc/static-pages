@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Muse 絶対に外せない初期設定「10の掟」＆ 最強AIパートナー稼働スターターキット</title>
+<title>Muse 絶対に外せない初期設定「10の掟」＆ 頼れるAIパートナー稼働スターターキット</title>
 <style>
   * { box-sizing: border-box; }
   body {
@@ -68,8 +68,8 @@
 <div class="wrap">
   <div class="hero">
     <div class="badge">公式LINE配布特典｜Muse版</div>
-    <h1>Muse 絶対に外せない初期設定「10の掟」＆ 最強AIパートナー稼働スターターキット</h1>
-    <p>黒い画面なし！コピーしてMuseに貼るだけで、設定済みを自動スキップしてあなた専用の最強Museに育てます</p>
+    <h1>Muse 絶対に外せない初期設定「10の掟」＆ 頼れるAIパートナー稼働スターターキット</h1>
+    <p>黒い画面なし！コピーしてMuseに貼るだけで、設定済みを自動スキップしてあなた専用の頼れるMuseに整えます</p>
   </div>
 
   <div class="sec">
@@ -82,7 +82,7 @@
       <button class="btn btn-primary" onclick="copyMainPrompt(this)">📋 プロンプトを1タップでコピー</button>
       <button class="btn btn-secondary" onclick="downloadPrompt()">⬇️ テキスト(.txt)でダウンロード</button>
     </div>
-    <pre class="prompt" id="mainPrompt">あなたは私の専属「最強Muse 初期設定パートナー」です。
+    <pre class="prompt" id="mainPrompt">あなたは私の専属「やさしいMuse 初期設定パートナー」です。
 専門用語や難しいIT用語は使わず、やさしい日本語で、これから私と一緒に「Muse 絶対に外せない初期設定 10の掟」を私の環境に合わせてセットアップしてください。
 
 【絶対に守る進め方ルール】
@@ -128,9 +128,9 @@
     <h2 class="sec-title">今日から実際に動き出す！最小5ステップ手順</h2>
     <div class="step-card"><div class="s-tag">STEP 1</div><div class="s-ttl">下の対話型プロンプトを貼って10分で基本ルールを作る</div><div class="s-desc">既に設定済みの項目は自動で飛ばされ、足りない項目だけA/B選択で決まります。</div></div>
 <div class="step-card"><div class="s-tag">STEP 2</div><div class="s-ttl">「毎日ちょっと面倒な作業」を1つだけテスト依頼する</div><div class="s-desc">テーマの公開情報まとめ、SNSの1行目アイデア出し、案内文の下書きなどがおすすめ。</div></div>
-<div class="step-card"><div class="s-tag">STEP 3</div><div class="s-ttl">「1歩手前で止めて確認する」動きを1回体験する</div><div class="s-desc">勝手に送られず確認カードで止まる安心感を体感すると、一気に任せやすくなります。</div></div>
+<div class="step-card"><div class="s-tag">STEP 3</div><div class="s-ttl">「1歩手前で止めて確認する」動きを1回体験する</div><div class="s-desc">勝手に送られず確認カードで止まる安心感を体感すると、安心して任せやすくなります。</div></div>
 <div class="step-card"><div class="s-tag">STEP 4</div><div class="s-ttl">うまくいった頼み方を自分用メモに1行残す</div><div class="s-desc">良かった指示文を使い回すことで、毎日ゼロから悩まず動かせます。</div></div>
-<div class="step-card"><div class="s-tag">STEP 5</div><div class="s-ttl">週1回だけ「こうしてほしい」を1行足して育てる</div><div class="s-desc">新人スタッフに教える感覚で育てるのが、最強Museへの一番の近道です。</div></div>
+<div class="step-card"><div class="s-tag">STEP 5</div><div class="s-ttl">週1回だけ「こうしてほしい」を1行足して育てる</div><div class="s-desc">新人スタッフに教える感覚で育てるのが、頼れるMuseへの一番の近道です。</div></div>
   </div>
 
   <footer>
@@ -141,12 +141,28 @@
 <script>
 function copyMainPrompt(btn) {
   var txt = document.getElementById('mainPrompt').innerText;
-  navigator.clipboard.writeText(txt).then(function() {
-    var orig = btn.innerText;
+  var orig = btn.innerText;
+  function onOk() {
     btn.innerText = '✅ コピーしました！そのままAIへ貼ってください';
     btn.classList.add('copied');
     setTimeout(function() { btn.innerText = orig; btn.classList.remove('copied'); }, 2500);
-  });
+  }
+  function onFail() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { onOk(); return; }
+    } catch (e) {}
+    alert('自動コピーに対応していないブラウザです。下の枠内を長押し（または全選択）してコピーしてください。');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(onOk).catch(onFail);
+  } else {
+    onFail();
+  }
 }
 function downloadPrompt() {
   var txt = document.getElementById('mainPrompt').innerText;

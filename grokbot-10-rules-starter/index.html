@@ -127,7 +127,7 @@
   <div class="sec">
     <h2 class="sec-title">今日から実際に動き出す！最小5ステップ手順</h2>
     <div class="step-card"><div class="s-tag">STEP 1</div><div class="s-ttl">毎日30分奪われている「1つの定例作業」を決める</div><div class="s-desc">毎朝のネタ収集、会議メモの下書き化、未対応の洗い出しなど1つに絞ります。</div></div>
-<div class="step-card"><div class="s-tag">STEP 2</div><div class="s-ttl">「相談・進行役」と「実務作業役」の2つに分ける</div><div class="s-desc">1つのチャットに混ぜないだけで、返答のブレが一気に減ります。</div></div>
+<div class="step-card"><div class="s-tag">STEP 2</div><div class="s-ttl">「相談・進行役」と「実務作業役」の2つに分ける</div><div class="s-desc">1つのチャットに混ぜないだけで、出力のブレを抑えやすくなります。</div></div>
 <div class="step-card"><div class="s-tag">STEP 3</div><div class="s-ttl">「1歩手前停止ゲート」を指示文の先頭に固定する</div><div class="s-desc">送信・公開・決済の1歩手前で止めて選択肢を出す一文を必ず入れます。</div></div>
 <div class="step-card"><div class="s-tag">STEP 4</div><div class="s-ttl">「別AIでの検品」を1回だけ挟む流れを作る</div><div class="s-desc">書いたAIとは別のAIに元ネタとのズレだけ見てもらいます。</div></div>
 <div class="step-card"><div class="s-tag">STEP 5</div><div class="s-ttl">まず60点で動かし、週1回だけルールを1行足す</div><div class="s-desc">つまずいた箇所を1行ずつ追記するだけで、1か月後に手放せないAI社員に育ちます。</div></div>
@@ -141,12 +141,28 @@
 <script>
 function copyMainPrompt(btn) {
   var txt = document.getElementById('mainPrompt').innerText;
-  navigator.clipboard.writeText(txt).then(function() {
-    var orig = btn.innerText;
+  var orig = btn.innerText;
+  function onOk() {
     btn.innerText = '✅ コピーしました！そのままAIへ貼ってください';
     btn.classList.add('copied');
     setTimeout(function() { btn.innerText = orig; btn.classList.remove('copied'); }, 2500);
-  });
+  }
+  function onFail() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) { onOk(); return; }
+    } catch (e) {}
+    alert('自動コピーに対応していないブラウザです。下の枠内を長押し（または全選択）してコピーしてください。');
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(onOk).catch(onFail);
+  } else {
+    onFail();
+  }
 }
 function downloadPrompt() {
   var txt = document.getElementById('mainPrompt').innerText;
