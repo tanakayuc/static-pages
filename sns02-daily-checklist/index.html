@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>田中祐一専用｜Threads 30日部活動 毎日行動チェックシート（@yuichi_grokbot2）</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border: none;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 20px; font-weight: 900; line-height: 1.38; }
+  .hero p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
+  .quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .qbtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.32);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .qbtn.primary {
+    background: #facc15;
+    color: #0f172a;
+    border-color: #facc15;
+  }
+  .sec-title {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .day-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .day-select {
+    font-size: 14px;
+    font-weight: 800;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: inherit;
+  }
+  .week-pill {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  .prog-txt {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #059669;
+    margin-left: auto;
+  }
+  .task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background: #ffffff;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+  .task-item.done {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .task-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    accent-color: #059669;
+    flex-shrink: 0;
+  }
+  .task-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .task-item.done .task-title {
+    text-decoration: line-through;
+    color: #475569;
+  }
+  .task-sub {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+  }
+  .badge-time {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    margin-right: 6px;
+  }
+  .ng-box {
+    background: #fef2f2;
+    border: 1.5px solid #fecaca;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .ng-box h3 { margin: 0 0 8px; font-size: 14px; font-weight: 900; color: #b91c1c; }
+  .ng-list { margin: 0; padding-left: 18px; font-size: 12.5px; color: #7f1d1d; }
+  .ng-list li { margin-bottom: 4px; }
+
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    appearance: none;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: #1d4ed8;
+    color: #ffffff;
+    border-color: #1d4ed8;
+  }
+  .acc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .acc-card {
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .acc-card.followed {
+    background: #f0fdf4;
+    border-color: #86efac;
+  }
+  .acc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .acc-day {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    white-space: nowrap;
+  }
+  .acc-stats {
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 700;
+  }
+  .acc-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .acc-reason {
+    font-size: 12px;
+    color: #475569;
+  }
+  .acc-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+  }
+  .open-btn {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    background: #0f172a;
+    text-decoration: none;
+    padding: 5px 11px;
+    border-radius: 8px;
+  }
+  .fl-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    cursor: pointer;
+  }
+  .cmt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .cmt-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12.5px;
+  }
+  .cmt-box strong { display: block; margin-bottom: 4px; color: #1d4ed8; font-size: 12px; }
+  @media (max-width: 680px) {
+    .acc-grid, .cmt-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card hero">
+    <h1>田中祐一専用｜Threads 30日部活動 毎日行動チェックシート</h1>
+    <p>@yuichi_grokbot2（Grok Bot攻略の専門家） ／ 期間：2026/12/21（月・Day1）〜 2027/1/19（火・Day30） ／ 前日OK → 朝セットで毎日3投稿</p>
+    <div class="quick-bar">
+      <a class="qbtn primary" href="https://tanakayuc.github.io/static-pages/sns-stock-hub/" target="_blank" rel="noopener noreferrer">投稿ストック統合一覧（コピペ用） ↗</a>
+      <a class="qbtn" href="https://tanakayuc.github.io/static-pages/lp-grokbot-10-rules/" target="_blank" rel="noopener noreferrer">無料配布LP（10の掟） ↗</a>
+      <a class="qbtn" href="https://tanakayuc.github.io/static-pages/grokbot-10-rules-starter/" target="_blank" rel="noopener noreferrer">配布特典ページ本体 ↗</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title">
+      <span>1. 今日の行動チェックリスト（ブラウザに自動保存）</span>
+      <span class="prog-txt" id="progTxt">0 / 0 完了</span>
+    </div>
+    <div class="day-bar">
+      <select class="day-select" id="daySelect"></select>
+      <span class="week-pill" id="weekPill"></span>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title">
+      <span>2. フォロー・いいね・コメント回りする厳選18アカウント（実在確認済み）</span>
+      <span style="font-size:12px;color:#64748b;" id="flCount">フォロー済：0 / 18</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">
+      第1週（Day1〜7）は <strong>1日2〜3人フォロー ／ 1日10〜20いいね（5個ごとに休憩） ／ 1日3件コメント</strong> が目安です。部活内の相互いいね回しは禁止のため、AI・1人起業ジャンルの外部アカウントだけを厳選しています。
+    </p>
+    <div class="filter-row" id="accFilters"></div>
+    <div class="acc-grid" id="accGrid"></div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><span>3. 1日3件コメントの自然な3つの型（第1週用）</span></div>
+    <div class="cmt-grid">
+      <div class="cmt-box"><strong>① 学び共感型</strong>「〇〇の視点めちゃくちゃ分かります！自分の環境でもまさにそこで詰まっていました。」</div>
+      <div class="cmt-box"><strong>② 実体験ひとこと型</strong>「これ本当に大事ですよね。うちでも〇〇を分けてから一気に回り始めました。」</div>
+      <div class="cmt-box"><strong>③ 保存宣言型</strong>「すごく分かりやすい整理ありがとうございます！見返せるように保存しました。」</div>
+    </div>
+  </section>
+
+  <section class="ng-box">
+    <h3>4. 凍結・シャドーバンを防ぐ絶対NG 6ルール</h3>
+    <ul class="ng-list">
+      <li>本文（1投稿目）に外部URLを貼らない（リンクは初期10日間完了＆手応え確認後かつ開設8日目以降のプロフィール欄・固定投稿コメント欄・伸びた投稿のコメント欄のみ）</li>
+      <li>NG5語を使わない（副業・AI副業・稼ぐ・収入・〇〇万円）</li>
+      <li>LINEや商品のURLを毎投稿へ直貼りしない（必ずLPを1枚挟む）</li>
+      <li>部活内の相互いいね回し・相互フォロー企画をしない</li>
+      <li>投稿を消したいときは「削除」せず「アーカイブ」にする</li>
+      <li>週1回、別アカウントから名前全文・IDで検索して最上位に出るかシャドーバン確認する</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const START = new Date(2026, 11, 21); // 2026-12-21
+const WDAYS = ["日","月","火","水","木","金","土"];
+
+const ACCOUNTS = [
+  { id:"mato_11234", day:"Day1", grp:"ai", name:"まと｜AI×デザイン", stats:"FL 12.9K ・ 1.8K投稿", reason:"AI社員×1人起業ど真ん中。読者層が完全一致" },
+  { id:"usutaku_copilot", day:"Day1", grp:"ai", name:"usutaku｜AI仕事術", stats:"FL 27.6K ・ 122投稿", reason:"ビジネス実務層のAI関心ユーザーが最も濃い" },
+  { id:"masahirochaen", day:"Day1", grp:"ai", name:"チャエン｜Digirise CEO", stats:"FL 1.8K ・ 669投稿", reason:"最新AIツール・海外テック速報で高頻度稼働" },
+  { id:"jerry_ai00", day:"Day2", grp:"ai", name:"じぇりー｜1分AI活用術", stats:"FL 13.4K ・ 88投稿", reason:"初心者〜中級者の実務AI層が集まる" },
+  { id:"ai_creator_zen", day:"Day2", grp:"ai", name:"AIディレクターZEN", stats:"FL 960 ・ 1.7K投稿", reason:"投稿頻度が非常に高く、丁寧コメントへの反応が返りやすい" },
+  { id:"ki__aikatuyou", day:"Day2", grp:"ai", name:"きっしー｜AI在宅ワーク", stats:"FL 4.2K ・ 493投稿", reason:"個人でAIを仕事に活かしたい実務層が濃い" },
+  { id:"kyoheiai", day:"Day3", grp:"ai", name:"キョウヘイ｜最新AI活用", stats:"FL 735 ・ 78投稿", reason:"AI導入・最新ツールの実務派。同規模帯で絡みやすい" },
+  { id:"riko_insta_ai", day:"Day3", grp:"ai", name:"りこ｜コンテンツ作成×AI", stats:"FL 8.6K ・ 2.5K投稿", reason:"超アクティブ。発信×AIの個人起業層" },
+  { id:"shi3z", day:"Day3", grp:"ai", name:"清水 亮", stats:"FL 889 ・ 535投稿", reason:"AI開発・実践者の最新トピックに敏感な層" },
+  { id:"ochyai", day:"Day4", grp:"ai", name:"Yoichi Ochiai", stats:"FL 35.4K ・ 693投稿", reason:"日本のAI・テクノロジー関心層の最大ハブ" },
+  { id:"mon_guchi", day:"Day4", grp:"biz", name:"門口 拓也｜AI×SNS運用", stats:"FL 51.7K ・ 2.4K投稿", reason:"AI×SNS運用を学ぶ個人起業家・発信者が大量に集まる" },
+  { id:"ryukenmind", day:"Day4", grp:"biz", name:"やまもと りゅうけん", stats:"FL 14.0K ・ 1.8K投稿", reason:"30代前後・会社員から独立したいコア層が濃い" },
+  { id:"ayumu_kodama", day:"Day5", grp:"biz", name:"小玉 歩｜ファンマーケ", stats:"FL 18.4K ・ 601投稿", reason:"会社員から独立・個人起業志望者が非常に濃い" },
+  { id:"hika_marke_", day:"Day5", grp:"biz", name:"ひかる｜インスタマーケ", stats:"FL 13.2K ・ 1.7K投稿", reason:"少数精鋭の発信者・スモールビジネス層が活発" },
+  { id:"naotaro_lifehack", day:"Day5", grp:"biz", name:"なおたろ｜PC＆スマホ便利術", stats:"FL 80.2K ・ 210投稿", reason:"仕事の時短・効率化に関心が高い会社員・独立層" },
+  { id:"danmartell", day:"Day6", grp:"global", name:"Dan Martell（海外）", stats:"FL 376.6K ・ 4.2K投稿", reason:"経営者の業務委任＆AI秘書活用の超アクティブ海外源" },
+  { id:"rowancheung", day:"Day6", grp:"global", name:"Rowan Cheung（海外）", stats:"FL 216.4K ・ 209投稿", reason:"海外AI最新ニュース・ツール速報（翻訳ネタに直結）" },
+  { id:"sabrina_ramonov", day:"Day7", grp:"global", name:"Sabrina Ramonov（海外）", stats:"FL 66.8K ・ 2.2K投稿", reason:"非エンジニア向けのやさしいAI自動化手順の宝庫" }
+];
+
+function tasksForDay(day) {
+  const base = [
+    { id:"t_am", time:"朝", title:"Threads 1本目を手動投稿 → 2分後にコメント欄（返信）を投稿", sub:"語尾だけ1割自分の言葉へ整える。初期10日間（Day1〜10）はリンクなし。" },
+    { id:"t_noon", time:"昼", title:"Threads 2本目を手動投稿 → 2分後にコメント欄を投稿", sub:"朝・昼・晩で数時間空けて発信。" },
+    { id:"t_pm", time:"夜", title:"Threads 3本目を手動投稿 → 2分後にコメント欄を投稿", sub:"Instagramできない日もThreads 3本は必ず完走。" },
+    { id:"t_reply", time:"日中〜夜", title:"自分の投稿に付いたコメントへ全件返信する", sub:"初期の会話数が表示回数の伸びを左右します。" }
+  ];
+  if (day === 1) {
+    base.unshift({ id:"t_r1", time:"初回", title:"Instagram Reels 1本目（R1動画）を手運用で投稿する", sub:"プロフィール表示名・リンクなしプロフ文を確認して発信。" });
+  }
+  if (day <= 7) {
+    base.push(
+      { id:"t_like", time:"第1週", title:"同ジャンル（AI・1人起業）の投稿へ 10〜20いいね（5個ごとに休憩）", sub:"連打厳禁。下の厳選18アカウントの最新投稿から回ると確実。" },
+      { id:"t_fl", time:"第1週", title:"下のリストから 2〜3人フォローする", sub:`今日の推奨：Day${day} のアカウントを中心にフォロー。` },
+      { id:"t_cmt", time:"第1週", title:"同ジャンルの投稿へ 丁寧なコメントを3件書く", sub:"新規アカウントのジャンル認知を早める第1週限定ミッション。" }
+    );
+  }
+  if (day === 4) {
+    base.push({ id:"t_tl", time:"Day4確認", title:"タイムラインの9割がAI・起業系に染まったか確認する", sub:"別ジャンルが混ざっていたら閲覧を控えて同ジャンルだけを見る。" });
+  }
+  if (day === 11) {
+    base.push({ id:"t_pin", time:"フェーズ2判定", title:"初期10日間の手応えを確認し、OKならプロフィールLP＆固定投稿（2分後コメント欄にURL）を解禁", sub:"初期10日間完了＋手応え確認後（かつ開設8日目以降）が解禁条件。手応え前ならリンクなし継続。" });
+  }
+  if (day >= 15 && day <= 21) {
+    base.push({ id:"t_cta", time:"第3週・夜", title:"表示2,000回以上＆コメント付きの投稿があればコメント欄へLP案内を置く", sub:"表示1万回を待たず、反応が出た投稿へ早めに案内を置きます。" });
+  }
+  if (day === 22) {
+    base.push({ id:"t_w4_pre", time:"Day22・第4週", title:"たまったリストへ1週間の企画（チャレンジやミニローンチ）を予告する", sub:"第4週は集めたリストに火を通すフェーズに入ります。" });
+  }
+  if (day >= 23 && day <= 27) {
+    base.push({ id:"t_w4_run", time:"第4週・企画", title:"企画を回す（毎日15分の小さな提出と他の参加者の声が見える場を作る）", sub:"日々のThreads 3投稿も並行して継続します。" });
+  }
+  if (day === 28) {
+    base.push({ id:"t_w4_offer", time:"Day28・案内", title:"個別相談・説明会・本案内を開始する", sub:"企画で温まったリストへ丁寧に案内を出します。" });
+  }
+  if (day === 29) {
+    base.push({ id:"t_w4_close", time:"Day29・最終日", title:"案内最終日のリマインドを出す（残り24時間・6時間・1時間）", sub:"締切前の最終フォローを忘れずに実施します。" });
+  }
+  if (day === 30) {
+    base.push({ id:"t_w4_end", time:"Day30・締切", title:"30日分の最終記入（投稿数・リスト数／表示回数は翌日1/20）＆当たった1行目を書き出す", sub:"反応が強かった1行目を広告バナーやLP見出しへ転用します。" });
+  }
+  if (day === 7 || day === 14 || day === 21) {
+    base.push({ id:"t_rev", time:"週次", title:"上位3本・下位3本をAIで振り返り、次週の当たり型を決める", sub:"シャドーバン確認（別アカウントからID検索）も同時に実施。" });
+  }
+  base.push(
+    { id:"t_next", time:"夜・前日OK", title:"明日分の Threads 3本（＋IG/X）を確認して「OK」を出す", sub:"前日夜にOKを出しておき、翌朝すぐセットできる状態にする。" },
+    { id:"t_log", time:"翌日同時刻", title:"前日分の投稿数・表示回数・リスト数をAIへ送る（シート自動記入）", sub:"各投稿の「表示〇回」の合計をチャットへ送れば部活動シート5行目へ自動反映。" }
+  );
+  return base;
+}
+
+const KEY_TASK = "sns02_daily_tasks_v1";
+const KEY_FL = "sns02_followed_v1";
+let savedTasks = {};
+let savedFl = {};
+try { savedTasks = JSON.parse(localStorage.getItem(KEY_TASK) || "{}"); } catch(e) {}
+try { savedFl = JSON.parse(localStorage.getItem(KEY_FL) || "{}"); } catch(e) {}
+
+const sel = document.getElementById("daySelect");
+for (let d = 1; d <= 30; d++) {
+  const dt = new Date(START.getTime() + (d - 1) * 86400000);
+  const opt = document.createElement("option");
+  opt.value = String(d);
+  opt.textContent = `Day ${d}　${dt.getMonth()+1}/${dt.getDate()}（${WDAYS[dt.getDay()]}）`;
+  sel.appendChild(opt);
+}
+
+// 今日が期間内なら自動でそのDayを選択、期間前ならDay1
+const now = new Date();
+const diffDays = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - START) / 86400000) + 1;
+let curDay = (diffDays >= 1 && diffDays <= 30) ? diffDays : 1;
+sel.value = String(curDay);
+let accFilter = "all";
+
+function weekLabel(d) {
+  if (d <= 7) return "第1週：ジャンル認知＆初動手運用（いいね10〜20・フォロー2〜3・コメント3／リンクなし）";
+  if (d <= 14) return "第2週：毎日3投稿で当たりの型を探す（初期10日間完了＆手応え確認後にLP解禁）";
+  if (d <= 21) return "第3週：表示2,000回＋コメント投稿へ早めCTAでリスト獲得";
+  return "第4週：取ったリストへ火を通す＆30日まとめ";
+}
+
+function renderTasks() {
+  const d = Number(sel.value);
+  document.getElementById("weekPill").textContent = weekLabel(d);
+  const list = tasksForDay(d);
+  const el = document.getElementById("taskList");
+  let doneCount = 0;
+  el.innerHTML = list.map(t => {
+    const k = `d${d}_${t.id}`;
+    const ck = !!savedTasks[k];
+    if (ck) doneCount++;
+    return `
+      <label class="task-item ${ck ? "done" : ""}">
+        <input type="checkbox" data-k="${k}" ${ck ? "checked" : ""}>
+        <div>
+          <div class="task-title"><span class="badge-time">${t.time}</span>${t.title}</div>
+          <div class="task-sub">${t.sub}</div>
+        </div>
+      </label>`;
+  }).join("");
+  document.getElementById("progTxt").textContent = `${doneCount} / ${list.length} 完了`;
+  el.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      savedTasks[cb.dataset.k] = cb.checked;
+      try { localStorage.setItem(KEY_TASK, JSON.stringify(savedTasks)); } catch(e) {}
+      renderTasks();
+    });
+  });
+}
+
+function renderAccounts() {
+  const fEl = document.getElementById("accFilters");
+  const cats = [["all","すべて（18）"],["ai","最優先：国内AI活用（10）"],["biz","30代独立・マーケ（5）"],["global","海外AI一次源（3）"]];
+  fEl.innerHTML = cats.map(([k, lbl]) =>
+    `<button type="button" class="chip ${accFilter===k?"active":""}" data-f="${k}">${lbl}</button>`
+  ).join("");
+  fEl.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { accFilter = b.dataset.f; renderAccounts(); }));
+
+  const flDone = ACCOUNTS.filter(a => savedFl[a.id]).length;
+  document.getElementById("flCount").textContent = `フォロー済：${flDone} / ${ACCOUNTS.length}`;
+
+  const list = ACCOUNTS.filter(a => accFilter === "all" || a.grp === accFilter);
+  const gEl = document.getElementById("accGrid");
+  gEl.innerHTML = list.map(a => {
+    const ck = !!savedFl[a.id];
+    return `
+      <div class="acc-card ${ck ? "followed" : ""}">
+        <div class="acc-top">
+          <span class="acc-day">${a.day} 推奨</span>
+          <span class="acc-stats">${a.stats}</span>
+        </div>
+        <div class="acc-name">${a.name}（@${a.id}）</div>
+        <div class="acc-reason">${a.reason}</div>
+        <div class="acc-actions">
+          <a class="open-btn" href="https://www.threads.com/@${a.id}" target="_blank" rel="noopener noreferrer">Threadsを開く ↗</a>
+          <label class="fl-check"><input type="checkbox" data-aid="${a.id}" ${ck ? "checked" : ""}> フォロー済</label>
+        </div>
+      </div>`;
+  }).join("");
+  gEl.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      savedFl[cb.dataset.aid] = cb.checked;
+      try { localStorage.setItem(KEY_FL, JSON.stringify(savedFl)); } catch(e) {}
+      renderAccounts();
+    });
+  });
+}
+
+sel.addEventListener("change", renderTasks);
+renderTasks();
+renderAccounts();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261220040125688257 -->
