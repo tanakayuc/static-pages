@@ -273,8 +273,106 @@
     font-size: 12.5px;
   }
   .cmt-box strong { display: block; margin-bottom: 4px; color: #1d4ed8; font-size: 12px; }
+  .today-guide {
+    margin-top: 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .tg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tg-title { font-size: 14px; font-weight: 900; color: #1e3a8a; }
+  .tg-badge {
+    font-size: 11px;
+    font-weight: 800;
+    background: #1d4ed8;
+    color: #fff;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .tg-targets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .tg-target {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tg-target-name { font-size: 12.5px; font-weight: 800; color: #0f172a; }
+  .tg-target-note { font-size: 11.5px; color: #475569; }
+  .tg-reply-box {
+    background: #ffffff;
+    border: 1px dashed #93c5fd;
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .tg-reply-txt { font-size: 12.5px; color: #1e293b; flex: 1; min-width: 220px; }
+  .copy-mini {
+    appearance: none;
+    border: 1px solid #1d4ed8;
+    background: #1d4ed8;
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .copy-mini.ok { background: #059669; border-color: #059669; }
+  .road-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .road-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 600px;
+  }
+  .road-tbl th, .road-tbl td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .road-tbl th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 800;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+  .day-jump {
+    appearance: none;
+    border: 1px solid #bfdbfe;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-weight: 800;
+    font-size: 11.5px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
   @media (max-width: 680px) {
-    .acc-grid, .cmt-grid { grid-template-columns: 1fr; }
+    .acc-grid, .cmt-grid, .tg-targets { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -300,22 +398,45 @@
       <span class="week-pill" id="weekPill"></span>
     </div>
     <div class="task-list" id="taskList"></div>
+    <div class="today-guide" id="todayGuide"></div>
   </section>
 
   <section class="card">
     <div class="sec-title">
-      <span>2. フォロー・いいね・コメント回りする厳選18アカウント（実在確認済み）</span>
+      <span>2. 初期10日間の日別ポチポチ指示＆後半20日間ロードマップ</span>
+      <span style="font-size:12px;color:#64748b;">Dayボタンで上のチェックリストへ移動</span>
+    </div>
+    <p style="margin:0 0 10px;font-size:12.5px;color:#475569;">
+      <strong>前半10日間（Day1〜10）</strong>は人の手でフォロー・いいね・丁寧返信を毎日回してジャンル認知を固めます。<strong>後半20日間（Day11〜30）</strong>は当たり型の倍増 → LP解禁 → リスト獲得 → 第4週の企画・案内へ段階的に進めます。
+    </p>
+    <div class="road-wrap">
+      <table class="road-tbl">
+        <thead>
+          <tr>
+            <th>期間 / Day</th>
+            <th>今日開く指定アカウント（フォロー＆返信先）</th>
+            <th>その日の重点アクション</th>
+          </tr>
+        </thead>
+        <tbody id="roadmapBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title">
+      <span>3. フォロー・いいね・コメント回りする厳選18アカウント（実在確認済み）</span>
       <span style="font-size:12px;color:#64748b;" id="flCount">フォロー済：0 / 18</span>
     </div>
     <p style="margin:0 0 12px;font-size:12.5px;color:#475569;">
-      第1週（Day1〜7）は <strong>1日2〜3人フォロー ／ 1日10〜20いいね（5個ごとに休憩） ／ 1日3件コメント</strong> が目安です。部活内の相互いいね回しは禁止のため、AI・1人起業ジャンルの外部アカウントだけを厳選しています。
+      初期10日間（Day1〜10）は <strong>1日2〜3人フォロー（Day7で18名完了・Day8〜10は2周目返信） ／ 1日10〜20いいね（5個ごとに休憩） ／ 1日3件コメント</strong> が目安です。部活内の相互いいね回しは禁止のため、AI・1人起業ジャンルの外部アカウントだけを厳選しています。
     </p>
     <div class="filter-row" id="accFilters"></div>
     <div class="acc-grid" id="accGrid"></div>
   </section>
 
   <section class="card">
-    <div class="sec-title"><span>3. 1日3件コメントの自然な3つの型（第1週用）</span></div>
+    <div class="sec-title"><span>4. 1日3件コメントの自然な3つの型（初期10日間用）</span></div>
     <div class="cmt-grid">
       <div class="cmt-box"><strong>① 学び共感型</strong>「〇〇の視点めちゃくちゃ分かります！自分の環境でもまさにそこで詰まっていました。」</div>
       <div class="cmt-box"><strong>② 実体験ひとこと型</strong>「これ本当に大事ですよね。うちでも〇〇を分けてから一気に回り始めました。」</div>
@@ -324,7 +445,7 @@
   </section>
 
   <section class="ng-box">
-    <h3>4. 凍結・シャドーバンを防ぐ絶対NG 6ルール</h3>
+    <h3>5. 凍結・シャドーバンを防ぐ絶対NG 6ルール</h3>
     <ul class="ng-list">
       <li>本文（1投稿目）に外部URLを貼らない（リンクは初期10日間完了＆手応え確認後かつ開設8日目以降のプロフィール欄・固定投稿コメント欄・伸びた投稿のコメント欄のみ）</li>
       <li>NG5語を使わない（副業・AI副業・稼ぐ・収入・〇〇万円）</li>
@@ -361,6 +482,87 @@ const ACCOUNTS = [
   { id:"sabrina_ramonov", day:"Day7", grp:"global", name:"Sabrina Ramonov（海外）", stats:"FL 66.8K ・ 2.2K投稿", reason:"非エンジニア向けのやさしいAI自動化手順の宝庫" }
 ];
 
+const DAY_GUIDES = {
+  1: {
+    badge: "初期10日間・Day1（初回フォロー3＋返信3）",
+    targets: ["mato_11234", "usutaku_copilot", "masahirochaen"],
+    action: "上記3名をフォロー → 各最新投稿を5個ごとに休憩しながら合計10〜20いいね → 1人1件ずつ計3件の丁寧返信を送る。",
+    replyDraft: "これめちゃくちゃ実務視点で刺さりました！うちでもAIを1体に詰め込むのをやめて役割分担してから一気に回り始めたので、すごく共感しました。"
+  },
+  2: {
+    badge: "初期10日間・Day2（フォロー3＋返信3）",
+    targets: ["jerry_ai00", "ai_creator_zen", "ki__aikatuyou"],
+    action: "上記3名をフォロー → 各最新投稿へいいね（計10〜20件・休憩あり）→ 実務でのAI下準備や時短の切り口で計3件返信する。",
+    replyDraft: "とても分かりやすい整理ありがとうございます！いきなり全自動を狙うより、まず下準備だけAIに預ける視点が本当に大事ですよね。見返せるように保存しました。"
+  },
+  3: {
+    badge: "初期10日間・Day3（フォロー3＋返信3）",
+    targets: ["kyoheiai", "riko_insta_ai", "shi3z"],
+    action: "上記3名をフォロー → 最新投稿へいいね（計10〜20件）→ 実務導入や発信の工夫へ計3件返信する。",
+    replyDraft: "この視点めちゃくちゃ勉強になりました！現場で実際に試している人のリアルな気づきが一番参考になります。自分の環境でも試してみます。"
+  },
+  4: {
+    badge: "初期10日間・Day4（フォロー3＋返信3＋タイムライン点検）",
+    targets: ["ochyai", "mon_guchi", "ryukenmind"],
+    action: "上記3名をフォロー → いいね＆計3件返信 → タイムラインの9割がAI・1人起業系になったか確認する。",
+    replyDraft: "1人で全部抱えずに仕組み化する視点、本当に大事ですよね。独立初期ほどここを知っているかで毎日の余裕がガラッと変わると感じています。"
+  },
+  5: {
+    badge: "初期10日間・Day5（フォロー3＋返信3）",
+    targets: ["ayumu_kodama", "hika_marke_", "naotaro_lifehack"],
+    action: "上記3名をフォロー → いいね＆計3件返信（時短・独立・ファンマーケの観点で一言添える）。",
+    replyDraft: "要点がスッキリまとまっていて読みやすかったです！毎日の細かい作業を減らす工夫、さっそく自分の手順にも取り入れてみます。"
+  },
+  6: {
+    badge: "初期10日間・Day6（海外2フォロー＋国内1再訪返信）",
+    targets: ["danmartell", "rowancheung", "mato_11234"],
+    action: "海外2名をフォローしてネタになりそうな投稿を保存＆いいね → 国内は反応の良い投稿（例：@mato_11234等）へ丁寧返信を1〜3件。",
+    replyDraft: "海外の実例や最新ツールを実務へ落とす視点、とても参考になります！日本向けのわかりやすい手順づくりにも活かさせていただきます。"
+  },
+  7: {
+    badge: "初期10日間・Day7（海外1フォローで18名完了＋週次点検）",
+    targets: ["sabrina_ramonov", "ai_creator_zen", "riko_insta_ai"],
+    action: "@sabrina_ramonov をフォロー（厳選18名完了）→ 第1週で反応が良かった国内アカウントへ計3件返信 → 第1週の上位3本・下位3本振り返り＆シャドーバン確認。",
+    replyDraft: "いつも実践ベースの発信ありがとうございます！初心者でも迷わず試せる順番のまとめ方が本当に勉強になります。"
+  },
+  8: {
+    badge: "初期10日間・Day8（2周目返信で関係構築・リンクはまだ貼らない）",
+    targets: ["mato_11234", "ai_creator_zen", "riko_insta_ai"],
+    action: "18名のフォローは完了済み。投稿頻度が高く反応が返りやすい3名の最新投稿へ2周目の丁寧返信＋10〜15いいね。第1週で一番伸びた型を今日3本へ横展開。",
+    replyDraft: "前回の投稿もすごく参考になりましたが、今回の切り口もドンピシャでした！実際に運用しているとまさにここが分岐点になりますよね。"
+  },
+  9: {
+    badge: "初期10日間・Day9（2周目返信＋当たり投稿の続編仕込み）",
+    targets: ["usutaku_copilot", "mon_guchi", "ki__aikatuyou"],
+    action: "実務派3名の最新投稿へ2周目の丁寧返信＋10〜15いいね。自分の投稿で保存・コメントが付いたテーマの続編（深掘り版）を翌日分へ仕込む。",
+    replyDraft: "現場でそのまま使える具体例ありがとうございます！この流れを押さえておくだけでAIへの頼み方が一段ラクになりますね。"
+  },
+  10: {
+    badge: "初期10日間・Day10（フェーズ1最終日・明日LP解禁の判定）",
+    targets: ["masahirochaen", "ryukenmind", "hika_marke_"],
+    action: "3名へ丁寧返信 → 10日間の表示回数・いいね・コメント数を集計し、手応えを確認。OKなら明日Day11からプロフィールURL（無料配布LP）を解禁する準備を完了。",
+    replyDraft: "毎回スピード感ある整理ありがとうございます！実務へ落とし込むときの判断軸としてとても参考になりました。"
+  }
+};
+
+const ROADMAP_ROWS = [
+  { day: 1, label: "Day 1（12/21）", accs: "@mato_11234 / @usutaku_copilot / @masahirochaen", focus: "IG R1初回投稿 ＋ Threads 3本 ＋ 3名フォロー＆10〜20いいね＆3件返信（リンクなし）" },
+  { day: 2, label: "Day 2（12/22）", accs: "@jerry_ai00 / @ai_creator_zen / @ki__aikatuyou", focus: "Day1数値共有 ＋ Threads 3本 ＋ 3名フォロー＆いいね＆3件返信" },
+  { day: 3, label: "Day 3（12/23）", accs: "@kyoheiai / @riko_insta_ai / @shi3z", focus: "Threads 3本 ＋ 3名フォロー＆いいね＆3件返信" },
+  { day: 4, label: "Day 4（12/24）", accs: "@ochyai / @mon_guchi / @ryukenmind", focus: "Threads 3本 ＋ 3名フォロー＆返信 ＋ タイムライン9割AI/起業化チェック" },
+  { day: 5, label: "Day 5（12/25）", accs: "@ayumu_kodama / @hika_marke_ / @naotaro_lifehack", focus: "Threads 3本 ＋ 3名フォロー＆いいね＆3件返信" },
+  { day: 6, label: "Day 6（12/26）", accs: "@danmartell / @rowancheung ＋ 国内再訪", focus: "海外2名フォロー＆ネタ保存 ＋ 国内1〜3件返信 ＋ Threads 3本" },
+  { day: 7, label: "Day 7（12/27）", accs: "@sabrina_ramonov ＋ 国内上位再訪", focus: "18名フォロー完了 ＋ 第1週の上位3・下位3振り返り ＋ シャドーバン確認" },
+  { day: 8, label: "Day 8（12/28）", accs: "@mato_11234 / @ai_creator_zen / @riko_insta_ai", focus: "2周目返信で関係構築 ＋ 第1週の当たり型を倍増（まだリンクなし）" },
+  { day: 9, label: "Day 9（12/29）", accs: "@usutaku_copilot / @mon_guchi / @ki__aikatuyou", focus: "2周目返信 ＋ 反応の良かった自投稿の続編（深掘り版）を仕込む" },
+  { day: 10, label: "Day 10（12/30）", accs: "@masahirochaen / @ryukenmind / @hika_marke_", focus: "初期10日間最終日：返信3件 ＋ 10日間の手応え集計（明日LP解禁を判定）" },
+  { day: 11, label: "Day 11〜14（後半①）", accs: "自分へのコメント全返信へ集中", focus: "【フェーズ2解禁】手応えOKならプロフURL＆固定投稿コメント欄へ無料配布LPを設置。毎日3投稿＋Day14週次分析" },
+  { day: 15, label: "Day 15〜21（後半②）", accs: "伸びた自投稿のコメント欄へ早めCTA", focus: "表示2,000回＋コメント付き投稿へLP案内を設置。海外バズ翻訳＋比較・実録でリスト獲得を加速。Day21週次分析" },
+  { day: 22, label: "Day 22〜27（後半③）", accs: "たまったリスト×Threads連動", focus: "Day22で1週間企画を予告 → Day23〜27で企画運用（毎日15分の小さな提出＋参加者の声共有）＋Threads 3投稿継続" },
+  { day: 28, label: "Day 28〜29（後半④）", accs: "企画参加者＆見込み客へ丁寧フォロー", focus: "Day28に本案内開始 → Day29最終日は残り24時間・6時間・1時間の締切リマインドを実施" },
+  { day: 30, label: "Day 30（1/19・締切）", accs: "30日完了＆当たり1行目の資産化", focus: "30日分の最終記入（表示回数は翌日1/20）＋ 反応が強かった1行目を広告バナー・LP見出しへ転用" }
+];
+
 function tasksForDay(day) {
   const base = [
     { id:"t_am", time:"朝", title:"Threads 1本目を手動投稿 → 2分後にコメント欄（返信）を投稿", sub:"語尾だけ1割自分の言葉へ整える。初期10日間（Day1〜10）はリンクなし。" },
@@ -373,13 +575,21 @@ function tasksForDay(day) {
   }
   if (day <= 7) {
     base.push(
-      { id:"t_like", time:"第1週", title:"同ジャンル（AI・1人起業）の投稿へ 10〜20いいね（5個ごとに休憩）", sub:"連打厳禁。下の厳選18アカウントの最新投稿から回ると確実。" },
-      { id:"t_fl", time:"第1週", title:"下のリストから 2〜3人フォローする", sub:`今日の推奨：Day${day} のアカウントを中心にフォロー。` },
-      { id:"t_cmt", time:"第1週", title:"同ジャンルの投稿へ 丁寧なコメントを3件書く", sub:"新規アカウントのジャンル認知を早める第1週限定ミッション。" }
+      { id:"t_like", time:"初期10日", title:"同ジャンル（AI・1人起業）の投稿へ 10〜20いいね（5個ごとに休憩）", sub:"連打厳禁。下の『今日のポチポチ指示』の指定アカウントから回ると確実。" },
+      { id:"t_fl", time:"初期10日", title:"下の『今日のポチポチ指示』の指定アカウントをフォローする", sub:`Day${day} の指定アカウントをワンタップで開いてフォロー。` },
+      { id:"t_cmt", time:"初期10日", title:"指定アカウントの最新投稿へ 丁寧なコメントを3件書く", sub:"下のコピペ叩き台に一言足して送るだけでOK。" }
+    );
+  } else if (day <= 10) {
+    base.push(
+      { id:"t_like10", time:"初期10日", title:"同ジャンル投稿へ 10〜15いいね（5個ごとに休憩）", sub:"フォロー済み18名のタイムラインから反応の良い投稿へ。" },
+      { id:"t_cmt10", time:"初期10日", title:"下の指定3アカウントへ2周目の丁寧な返信コメントを書く", sub:"10日間の関係づくりで認知を定着させます（まだリンクなし）。" }
     );
   }
   if (day === 4) {
     base.push({ id:"t_tl", time:"Day4確認", title:"タイムラインの9割がAI・起業系に染まったか確認する", sub:"別ジャンルが混ざっていたら閲覧を控えて同ジャンルだけを見る。" });
+  }
+  if (day === 10) {
+    base.push({ id:"t_d10", time:"Day10判定", title:"初期10日間の表示回数・反応を集計し、明日Day11のLP解禁を判定する", sub:"手応えがあれば明日からフェーズ2（プロフィールLP＆固定投稿コメント欄URL）へ移行。" });
   }
   if (day === 11) {
     base.push({ id:"t_pin", time:"フェーズ2判定", title:"初期10日間の手応えを確認し、OKならプロフィールLP＆固定投稿（2分後コメント欄にURL）を解禁", sub:"初期10日間完了＋手応え確認後（かつ開設8日目以降）が解禁条件。手応え前ならリンクなし継続。" });
@@ -391,7 +601,7 @@ function tasksForDay(day) {
     base.push({ id:"t_w4_pre", time:"Day22・第4週", title:"たまったリストへ1週間の企画（チャレンジやミニローンチ）を予告する", sub:"第4週は集めたリストに火を通すフェーズに入ります。" });
   }
   if (day >= 23 && day <= 27) {
-    base.push({ id:"t_w4_run", time:"第4週・企画", title:"企画を回す（毎日15分の小さな提出と他の参加者の声が見える場を作る）", sub:"日々のThreads 3投稿も並行して継続します。" });
+    base.push({ id:"t_w4_run", time:"Day23〜27・企画", title:"企画を回す（毎日15分の小さな提出と他の参加者の声が見える場を作る）", sub:"日々のThreads 3投稿も並行して継続します。" });
   }
   if (day === 28) {
     base.push({ id:"t_w4_offer", time:"Day28・案内", title:"個別相談・説明会・本案内を開始する", sub:"企画で温まったリストへ丁寧に案内を出します。" });
@@ -407,7 +617,7 @@ function tasksForDay(day) {
   }
   base.push(
     { id:"t_next", time:"夜・前日OK", title:"明日分の Threads 3本（＋IG/X）を確認して「OK」を出す", sub:"前日夜にOKを出しておき、翌朝すぐセットできる状態にする。" },
-    { id:"t_log", time:"翌日同時刻", title:"前日分の投稿数・表示回数・リスト数をAIへ送る（シート自動記入）", sub:"各投稿の「表示〇回」の合計をチャットへ送れば部活動シート5行目へ自動反映。" }
+    { id:"t_log", time:"翌日同時刻", title:"前日分の数値をスプレッドシートへ反映（インサイトスクショ1枚送信 or 公式API自動同期）", sub:"開通前はインサイト画面スクショ1枚を送るだけ。公式API開通後はMac miniが毎朝07:05 JSTに自動同期。" }
   );
   return base;
 }
@@ -436,10 +646,116 @@ sel.value = String(curDay);
 let accFilter = "all";
 
 function weekLabel(d) {
-  if (d <= 7) return "第1週：ジャンル認知＆初動手運用（いいね10〜20・フォロー2〜3・コメント3／リンクなし）";
-  if (d <= 14) return "第2週：毎日3投稿で当たりの型を探す（初期10日間完了＆手応え確認後にLP解禁）";
-  if (d <= 21) return "第3週：表示2,000回＋コメント投稿へ早めCTAでリスト獲得";
-  return "第4週：取ったリストへ火を通す＆30日まとめ";
+  if (d <= 7) return "第1週（初期10日間）：ジャンル認知＆初動手運用（フォロー2〜3・いいね10〜20・返信3／リンクなし）";
+  if (d <= 10) return "初期10日間・仕上げ期（Day8〜10）：2周目返信＋当たり型倍増（まだリンクなし）";
+  if (d <= 14) return "後半①（Day11〜14）：手応え確認後にLP解禁＆当たり型を毎日3投稿で検証";
+  if (d <= 21) return "後半②（Day15〜21）：表示2,000回＋コメント投稿へ早めCTAでリスト獲得";
+  return "後半③〜④（Day22〜30）：集めたリストへ企画→案内→30日まとめ";
+}
+
+function copyMini(btn, txt) {
+  const orig = btn.textContent;
+  const done = () => {
+    btn.textContent = "コピー完了";
+    btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove("ok"); }, 1600);
+  };
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function renderTodayGuide(d) {
+  const box = document.getElementById("todayGuide");
+  const g = DAY_GUIDES[d];
+  if (g) {
+    const cards = g.targets.map(id => {
+      const a = ACCOUNTS.find(x => x.id === id);
+      if (!a) return "";
+      const ck = !!savedFl[a.id];
+      return `
+        <div class="tg-target">
+          <div class="tg-target-name">${a.name}（@${a.id}）</div>
+          <div class="tg-target-note">${a.reason}</div>
+          <div class="acc-actions" style="margin-top:auto;">
+            <a class="open-btn" href="https://www.threads.com/@${a.id}" target="_blank" rel="noopener noreferrer">開く ↗</a>
+            <label class="fl-check"><input type="checkbox" data-guide-fl="${a.id}" ${ck ? "checked" : ""}> フォロー済</label>
+          </div>
+        </div>`;
+    }).join("");
+    box.innerHTML = `
+      <div class="tg-head">
+        <span class="tg-title">今日のポチポチ指示（Day ${d}：開く相手＆返信の叩き台）</span>
+        <span class="tg-badge">${g.badge}</span>
+      </div>
+      <p style="margin:0 0 10px;font-size:12.5px;color:#1e3a8a;">${g.action}</p>
+      <div class="tg-targets">${cards}</div>
+      <div class="tg-reply-box">
+        <div class="tg-reply-txt"><strong>今日の返信コメント叩き台（相手の本文に合わせて1語だけ変えて使用）：</strong><br>${g.replyDraft}</div>
+        <button type="button" class="copy-mini" id="copyGuideReply">叩き台をコピー</button>
+      </div>`;
+    box.querySelectorAll("input[data-guide-fl]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        savedFl[cb.dataset.guideFl] = cb.checked;
+        try { localStorage.setItem(KEY_FL, JSON.stringify(savedFl)); } catch(e) {}
+        renderAccounts();
+      });
+    });
+    const cpBtn = document.getElementById("copyGuideReply");
+    if (cpBtn) cpBtn.addEventListener("click", () => copyMini(cpBtn, g.replyDraft));
+  } else {
+    let phaseTitle = "後半①（Day11〜14）：プロフィールLP解禁＆当たり型倍増期";
+    let phaseDesc = "新規のフォロー回りは不要です。自分の投稿に付いたコメントへの全件返信と、初期10日間で反応が強かった型での毎日3投稿に集中します。Day11で手応えOKならプロフィールURLと固定投稿コメント欄に無料配布LPを設置します。";
+    if (d >= 15 && d <= 21) {
+      phaseTitle = "後半②（Day15〜21）：表示2,000回＋コメント投稿へ早めCTA期";
+      phaseDesc = "表示2,000回以上かつコメントが付いた投稿が出たら、そのコメント欄へ無料配布LP（10の掟）の案内を置きます。海外バズ翻訳＋実録・比較の型でリスト獲得を伸ばします。";
+    } else if (d >= 22 && d <= 27) {
+      phaseTitle = "後半③（Day22〜27）：集めたリストへ1週間企画を実施";
+      phaseDesc = "Day22で企画を予告し、Day23〜27で毎日15分の小さな提出と参加者の声が見える場を作ります。Threads 3投稿も並行して継続し、新規リスト流入を止めません。";
+    } else if (d >= 28 && d <= 29) {
+      phaseTitle = "後半④（Day28〜29）：本案内＆締切リマインド（24h・6h・1h）";
+      phaseDesc = "Day28に個別相談・説明会・本案内を開始。Day29の最終日は残り24時間・6時間・1時間の3回リマインドを出して取りこぼしを防ぎます。";
+    } else if (d === 30) {
+      phaseTitle = "Day 30（最終日）：30日まとめ＆当たり1行目の資産化";
+      phaseDesc = "30日間の投稿数・リスト数を確定記入し（最終日の表示回数は翌日1/20に記入）、30日間で一番反応が強かった1行目トップ5を広告バナーやLP見出しへ転用します。";
+    }
+    box.innerHTML = `
+      <div class="tg-head">
+        <span class="tg-title">後半20日間の重点ミッション（Day ${d}）</span>
+        <span class="tg-badge">${phaseTitle}</span>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:#1e3a8a;line-height:1.7;">${phaseDesc}</p>`;
+  }
+}
+
+function renderRoadmap() {
+  const tb = document.getElementById("roadmapBody");
+  tb.innerHTML = ROADMAP_ROWS.map(r => `
+    <tr>
+      <td><button type="button" class="day-jump" data-jump-day="${r.day}">${r.label}</button></td>
+      <td>${r.accs}</td>
+      <td>${r.focus}</td>
+    </tr>
+  `).join("");
+  tb.querySelectorAll("button[data-jump-day]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sel.value = btn.dataset.jumpDay;
+      renderTasks();
+      document.getElementById("daySelect").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
 }
 
 function renderTasks() {
@@ -469,6 +785,7 @@ function renderTasks() {
       renderTasks();
     });
   });
+  renderTodayGuide(d);
 }
 
 function renderAccounts() {
@@ -505,14 +822,16 @@ function renderAccounts() {
       savedFl[cb.dataset.aid] = cb.checked;
       try { localStorage.setItem(KEY_FL, JSON.stringify(savedFl)); } catch(e) {}
       renderAccounts();
+      renderTodayGuide(Number(sel.value));
     });
   });
 }
 
 sel.addEventListener("change", renderTasks);
+renderRoadmap();
 renderTasks();
 renderAccounts();
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261220040125688257 -->
+<!-- 確認ページを公開 20261221021845902351 -->
