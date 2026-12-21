@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Japan Business Files — オーナー承認チェックリスト＆チャンネルデザイン確認ボード</title>
+<style>
+:root {
+  --bg: #0b0d13;
+  --panel: #131722;
+  --panel-2: #191f2e;
+  --line: rgba(255,255,255,0.11);
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --gold: #ffe047;
+  --red: #d9232e;
+  --green: #22c55e;
+  --amber: #f59e0b;
+  --blue: #38bdf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  line-height: 1.65;
+}
+a { color: var(--gold); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 1380px; margin: 0 auto; padding: 24px 18px 120px; }
+.hero {
+  background: linear-gradient(135deg, #161b28 0%, #0f121b 100%);
+  border: 1px solid rgba(255,224,71,0.35);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 22px;
+}
+.kicker {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.35; }
+.hero-sub { margin: 0; color: #d1d5db; font-size: 15px; }
+.stat-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.stat-num { font-size: 26px; font-weight: 900; }
+.stat-lbl { font-size: 13px; color: var(--muted); }
+.nav-pills {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 24px;
+}
+.nav-pills a {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.nav-pills a:hover { border-color: var(--gold); color: var(--gold); text-decoration: none; }
+
+.sec {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 22px 26px;
+  margin-bottom: 24px;
+}
+.sec h2 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-lead { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { border-bottom: 1px solid var(--line); padding: 11px 10px; vertical-align: top; text-align: left; }
+th { background: rgba(255,255,255,0.04); color: #e5e7eb; font-weight: 800; white-space: nowrap; }
+.c-id { font-family: ui-monospace, monospace; color: var(--gold); font-weight: 700; white-space: nowrap; }
+.c-name { font-weight: 800; min-width: 190px; }
+.c-date { white-space: nowrap; color: #cbd5e1; font-size: 12.5px; }
+.sub-note { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.b-ok { background: rgba(34,197,94,0.16); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+.b-rev { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.48); }
+.b-wait { background: rgba(148,163,184,0.12); color: #94a3b8; border: 1px solid rgba(148,163,184,0.25); }
+
+.mini-link {
+  display: inline-block;
+  background: rgba(255,224,71,0.12);
+  border: 1px solid rgba(255,224,71,0.4);
+  color: var(--gold);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ep-head { min-width: 240px; max-width: 290px; }
+.ep-code { font-weight: 900; color: var(--gold); font-size: 14px; }
+.ep-slot { font-size: 11.5px; color: #7dd3fc; font-weight: 700; }
+.ep-theme { font-size: 12.5px; color: #d1d5db; margin-top: 3px; }
+
+.video-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+  gap: 16px;
+}
+.v-card {
+  background: var(--panel-2);
+  border: 1px solid rgba(255,224,71,0.28);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.v-card h3 { margin: 6px 0 8px; font-size: 16px; line-height: 1.4; }
+.v-card p { margin: 0 0 14px; font-size: 13px; color: #cbd5e1; }
+.btn-watch {
+  display: block;
+  text-align: center;
+  background: var(--gold);
+  color: #111827;
+  font-weight: 900;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.btn-watch:hover { background: #fde047; text-decoration: none; }
+
+/* YouTube Live Channel Mockup */
+.yt-mock {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.yt-switch-bar {
+  background: #1b2234;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+.sw-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sw-btn {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.sw-btn.active { background: var(--gold); color: #111827; border-color: var(--gold); }
+.yt-banner-crop {
+  width: 100%;
+  aspect-ratio: 6.2 / 1;
+  overflow: hidden;
+  position: relative;
+  background: #090a0f;
+}
+.yt-banner-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 50%;
+  display: block;
+}
+.yt-ch-header {
+  padding: 18px 24px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.yt-avatar {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255,255,255,0.18);
+  flex-shrink: 0;
+}
+.yt-ch-info h3 { margin: 0; font-size: 22px; font-weight: 900; }
+.yt-handle { font-size: 13px; color: #aaa; margin: 2px 0 6px; }
+.yt-bio { font-size: 13px; color: #ccc; max-width: 720px; margin: 0; }
+.yt-sub-pill {
+  margin-left: auto;
+  background: #f1f1f1;
+  color: #0f0f0f;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 999px;
+}
+.yt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 18px 24px 24px;
+}
+@media (max-width: 960px) {
+  .yt-grid { grid-template-columns: repeat(2, 1fr); }
+  .yt-banner-crop { aspect-ratio: 3.6 / 1; }
+}
+@media (max-width: 560px) {
+  .yt-grid { grid-template-columns: 1fr; }
+}
+.yt-item-thumb {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: #18181b;
+}
+.yt-item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-dur {
+  position: absolute;
+  right: 7px; bottom: 7px;
+  background: rgba(0,0,0,0.86);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.yt-item-title {
+  margin: 8px 0 3px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #f1f1f1;
+}
+.yt-item-meta { font-size: 12px; color: #aaa; }
+
+.brand-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  margin-top: 14px;
+}
+.design-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+}
+.design-card h4 { margin: 0 0 8px; font-size: 15px; }
+.icon-preview-row {
+  display: flex; align-items: center; gap: 16px; margin: 10px 0;
+}
+.icon-sq { width: 110px; height: 110px; border-radius: 14px; object-fit: cover; border: 1px solid var(--line); }
+.icon-cir-lg { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); }
+.icon-cir-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.banner-full { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; margin: 8px 0; }
+
+.thumb-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.thumb-box {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.thumb-img-wrap { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 16 / 9; }
+.thumb-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-mobile-row { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.thumb-mobile-img { width: 148px; aspect-ratio: 16 / 9; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+
+.choice-bar {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(255,224,71,0.07);
+  border: 1px solid rgba(255,224,71,0.28);
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.choice-bar label {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+pre.cap-pre {
+  background: #0b0e15;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 13px;
+  color: #e2e8f0;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.copy-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+.sticky-bar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: rgba(13, 17, 26, 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--gold);
+  padding: 12px 18px;
+  z-index: 90;
+}
+.sticky-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.btn-copy-all {
+  background: var(--gold);
+  color: #111827;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 14.5px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="kicker">JAPAN BUSINESS FILES // OWNER APPROVAL CONTROL CENTER</span>
+    <h1>オーナー承認チェックリスト ＆ チャンネルブランド・全4話サムネ確認ボード</h1>
+    <p class="hero-sub">「どこまで見て何にOKを出したか」「今回どこをチェックすればよいか」をこの1ページにすべて集約しています。各項目のラジオボタンを選んで一番下のボタンを押すと、決定内容をそのままチャット返信用のテキストとしてコピーできます。</p>
+    <div class="stat-bar">
+      <div class="stat-card">
+        <div class="stat-num" style="color:#4ade80">13 項目</div>
+        <div class="stat-lbl">✓ 田中さん承認済（確定）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#fbbf24">15 項目</div>
+        <div class="stat-lbl">● 今回ご確認待ち（動画・ブランド・サムネ）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#94a3b8">7 項目</div>
+        <div class="stat-lbl">— 後続工程（パイロットOK後の本編描画・R2保管）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:#ffe047">初回4本同時</div>
+        <div class="stat-lbl">開設時4本同時公開 → 以降 週1本ペース</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-pills">
+    <a href="#sec-videos">1. 今回できた動画4本（第1話修復版＋第2〜4話冒頭パイロット）</a>
+    <a href="#sec-matrix">2. 全項目の承認ステータス一覧表</a>
+    <a href="#sec-brand">3. チャンネルアイコン＆チャンネルアート（YouTube画面着せ替え）</a>
+    <a href="#sec-thumbnails">4. 第1話〜第4話 サムネイル案一覧</a>
+    <a href="#sec-captions">5. 英語タイトル・概要欄（キャプション）・チャンネル概要文</a>
+  </div>
+
+  <!-- 1. 動画4本への直通カード -->
+  <section class="sec" id="sec-videos">
+    <h2>1. 今回ご確認いただく動画プレイヤー（倍速1.0x〜3.0x ＆ リアルタイム日本語字幕付き）</h2>
+    <p class="sec-lead">すべて新しいタブで開き、再生ボタンを押したときだけ音が出ます。1.5倍〜2.5倍速＋日本語字幕ドックでサクッと確認できます。</p>
+    <div class="video-cards">
+      <div class="v-card">
+        <div>
+          <span class="badge b-rev">● 5:53プツプツ完全修復済</span>
+          <h3>FILE #01：味の素（ABF）フル本編 12分34秒</h3>
+          <p>ご指摘いただいた5分53秒前後の映像切れ（実写動画シーク時の別絵柄フラッシュ計21フレーム）を全22,631フレーム走査して0件へ完全修復し、差し替え済みです。</p>
+        </div>
+        <div>
+          <a class="btn-watch" href="https://tanakayuc.github.io/static-pages/jbf-ep1-v7-review/" target="_blank" rel="noopener">第1話 フル本編プレイヤーを開く ↗</a>
+          <div class="choice-bar" style="margin-top:10px">
+            <label><input type="radio" name="dec_ep1_video" value="第1話本編（12分34秒・修復版）：OK" checked> 本編OK</label>
+            <label><input type="radio" name="dec_ep1_video" value="第1話本編：修正あり"> 修正メモあり</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div>
+          <span class="badge b-rev">● 新規完成（冒頭1分37秒）</span>
+          <h3>FILE #02：セブン-イレブン逆買収 冒頭パイロット</h3>
+          <p>世界86,000店・有報100%議決権表の現物ズーム解剖・米国ガソリン58.9% vs 日本食品68.0%比較・1973→1991→2005逆転年表・10.43兆円と国内FCの光と影。</p>
+        </div>
+        <div>
+          <a class="btn-watch" href="https://tanakayuc.github.io/static-pages/jbf-ep2-pilot-review/" target="_blank" rel="noopener">第2話 冒頭パイロットを開く ↗</a>
+          <div class="choice-bar" style="margin-top:10px">
+            <label><input type="radio" name="dec_ep2_pilot" value="第2話（セブン）冒頭パイロット：OK（フル本編制作へ進行）" checked> パイロットOK（本編へ）</label>
+            <label><input type="radio" name="dec_ep2_pilot" value="第2話パイロット：修正あり"> 修正メモあり</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div>
+          <span class="badge b-rev">● 新規完成（冒頭1分38秒）</span>
+          <h3>FILE #03：富士フイルム vs コダック 冒頭パイロット</h3>
+          <p>統合報告書P18フィルム需要急減グラフ・過去最高3.36兆円決算資料・「写真を捨てた」通説を覆す写真部門1,600億円/利益率25.5%首位と半導体材料の二重逆転。</p>
+        </div>
+        <div>
+          <a class="btn-watch" href="https://tanakayuc.github.io/static-pages/jbf-ep3-pilot-review/" target="_blank" rel="noopener">第3話 冒頭パイロットを開く ↗</a>
+          <div class="choice-bar" style="margin-top:10px">
+            <label><input type="radio" name="dec_ep3_pilot" value="第3話（富士フイルム）冒頭パイロット：OK（フル本編制作へ進行）" checked> パイロットOK（本編へ）</label>
+            <label><input type="radio" name="dec_ep3_pilot" value="第3話パイロット：修正あり"> 修正メモあり</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="v-card">
+        <div>
+          <span class="badge b-rev">● 新規完成（冒頭1分31秒）</span>
+          <h3>FILE #04：日本の100年企業×伊那食品工業 冒頭パイロット</h3>
+          <p>新人研修「100年カレンダー」図解・トヨタイムズ「私の教科書」＆右折禁止通勤・帝国データバンク4万6,708社（3.11%）調査・2005年寒天ブーム40%増の危機と現地体験。</p>
+        </div>
+        <div>
+          <a class="btn-watch" href="https://tanakayuc.github.io/static-pages/jbf-ep4-pilot-review/" target="_blank" rel="noopener">第4話 冒頭パイロットを開く ↗</a>
+          <div class="choice-bar" style="margin-top:10px">
+            <label><input type="radio" name="dec_ep4_pilot" value="第4話（100年企業×伊那食品）冒頭パイロット：OK（フル本編制作へ進行）" checked> パイロットOK（本編へ）</label>
+            <label><input type="radio" name="dec_ep4_pilot" value="第4話パイロット：修正あり"> 修正メモあり</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 承認チェックリスト一覧表 -->
+  <section class="sec" id="sec-matrix">
+    <h2>2. オーナー承認ステータス総覧（「どこまでOK済みか」の正本台帳）</h2>
+    <p class="sec-lead">第1話のサムネイルとタイトル・概要欄（キャプション）はまだ田中さんのご承認前でしたので、正直に「確認待ち（未承認）」として記録しています。今後OKをいただいた項目から承認日入りで「承認済」へ更新されます。</p>
+
+    <h3 style="font-size:16px;margin:10px 0 8px;color:var(--gold)">A. チャンネル全体設計・ブランド基盤（7項目）</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>管理ID</th><th>項目</th><th>現在の状態</th><th>承認・更新日</th><th>決定内容・備考</th></tr></thead>
+        <tbody><tr>
+              <td class="c-id">CH-01</td>
+              <td class="c-name">英語チャンネル名</td>
+              <td><span class="badge b-ok">✓ 承認済</span></td>
+              <td class="c-date">2026-12-20</td>
+              <td class="c-desc">Japan Business Files（1本＝1調査ファイル形式：FILE #01, FILE #02…）<div class="sub-note">製造拠点が日本全国に広がる世界観と合致し、一次資料（Files）の強みが直結するため採用。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-02</td>
+              <td class="c-name">YouTubeアカウント運用方針</td>
+              <td><span class="badge b-ok">✓ 承認済</span></td>
+              <td class="c-date">2026-12-21</td>
+              <td class="c-desc">既存の日本語事業アカウントとは切り離した「新規専用のGoogle / YouTubeアカウント」を開設<div class="sub-note">視聴者属性（英語圏ビジネス層）の学習データ混線を防ぎ、将来的な権限委譲もしやすくする。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-03</td>
+              <td class="c-name">制作コスト・公開ペース・段階確認ルール</td>
+              <td><span class="badge b-ok">✓ 承認済</span></td>
+              <td class="c-date">2026-12-21</td>
+              <td class="c-desc">外注費0円（Storyblocks月9,900円＋Epidemic月2,590円＝月12,490円）・初回4本同時リリース＋以降週1本・8本目で年払い半額切替案内<div class="sub-note">各話は「①日本語台本OK → ②冒頭約1分パイロット動画OK → ③フル本編＋倍速プレイヤー確認OK」の順で進める。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-04</td>
+              <td class="c-name">初回10投稿ラインナップ（FILE #01〜#10）</td>
+              <td><span class="badge b-ok">✓ 承認済</span></td>
+              <td class="c-date">2026-12-21</td>
+              <td class="c-desc">#01 味の素 → #02 セブン-イレブン → #03 富士フイルム → #04 日本の100年企業×伊那食品工業（初回4本同時）→ #05 信越化学/SUMCO → #06 キーエンス → #07 シマノ → #08 私鉄モデル → #09 YKK → #10 村田製作所<div class="sub-note">第4話に日本の100年企業（全国4万6,708社・具体老舗6社）と現地工場見学した伊那食品工業（年輪経営）を組み込み確定。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-05</td>
+              <td class="c-name">チャンネルアイコン（800×800px 丸抜き対応・3案）</td>
+              <td><span class="badge b-rev">● 確認待ち</span></td>
+              <td class="c-date">今回ご確認</td>
+              <td class="c-desc">A案（第1推奨：ダークスレート×赤タブ＆金JBF章）／B案（公文書クリーム紙面×報道印JBF）／C案（濃紺設計図グリッド×金フォルダー紋章）<div class="sub-note">スマホの36px小円アイコンでも文字が潰れず一目で調査報道チャンネルと分かる3案を制作。A/B/Cから選択。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-06</td>
+              <td class="c-name">チャンネルアート／バナー（2560×1440px・全端末安全領域準拠・3案）</td>
+              <td><span class="badge b-rev">● 確認待ち</span></td>
+              <td class="c-date">今回ご確認</td>
+              <td class="c-desc">A案（第1推奨：日本語一次IR暗調コラージュ×金赤タイポ）／B案（ウォーム報道デスク×ゴールド罫線）／C案（産業サプライチェーン設計図×東京夜景）<div class="sub-note">スマホ・PC・TVの全端末で文字が切れない中央安全領域（1546×423px）に完全準拠。実際のYouTube画面モックアップ付き。</div></td>
+            </tr><tr>
+              <td class="c-id">CH-07</td>
+              <td class="c-name">ハンドル名・英語チャンネル概要文（About欄）</td>
+              <td><span class="badge b-rev">● 確認待ち</span></td>
+              <td class="c-date">今回ご確認</td>
+              <td class="c-desc">第1候補 @JapanBusinessFiles（予備 @JapanBusinessDossier）＋ 一次資料主義を明記した英語概要文<div class="sub-note">新規アカウント開設時にそのままコピー＆ペーストして設定できる確定ドラフト。</div></td>
+            </tr></tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:16px;margin:22px 0 8px;color:var(--gold)">B. 初回同時リリース全4話 工程別承認マトリクス（4話×7ゲート＝28項目）</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>エピソード</th>
+            <th>① 事前質問・体験</th><th>② 日本語台本</th><th>③ 冒頭1分動画</th><th>④ フル本編動画</th><th>⑤ サムネイル</th><th>⑥ タイトル・概要欄</th><th>⑦ R2保管・公開</th>
+          </tr>
+        </thead>
+        <tbody><tr><td class="ep-head"><div class="ep-code">FILE #01</div><div class="ep-slot">初回4本同時リリース ①</div><div class="ep-theme">味の素（ABF）：うま味調味料会社の化学子会社が営業利益率53.9%を稼ぎ出す理由</div></td><td title="食卓の赤瓶と懐疑派・主流派の肌感覚、お弁当・冷凍ギョーザ常備、日本人でも半導体材料と知らない驚き、ドバイ冷食比較を反映済"><span class="badge b-ok">✓ 承認済</span></td><td title="全15章・12分34秒構成（冒頭54%利益率フック＆一次体験4パート統合済）"><span class="badge b-ok">✓ 承認済</span></td><td title="冒頭フック承認済・フル本編V7へ統合完了"><span class="badge b-ok">✓ 承認済</span></td><td title="ご指摘の5:53前後の映像プツプツ切れ（全編21フレームのシーク未完了フラッシュ）を根本修復し、全22,631フレームで混入0件を検証して差し替え公開済"><span class="badge b-rev">● 修復済・確認待ち</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep1-v7-review/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="サムネ3案（A案：台所小瓶→~100% PC CPU FILM ／ B案：食卓 vs 1.8x機能材料利益 ／ C案：BENEATH YOUR CPU + 53.9% UNIT）。本ページ下部で比較確認"><span class="badge b-rev">● 確認待ち（未承認）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-thumbnails">下部で確認 ↓</a></div></td><td title="英語タイトル候補3案（第1推奨 53文字）＋ チャプター秒数一致の英語概要欄・出典・会計基準注記・タグ一式"><span class="badge b-rev">● 確認待ち（未承認）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-captions">下部で確認 ↓</a></div></td><td title="本編・サムネ・キャプション承認後に完成マスターMP4のみをCloudflare R2へ保管"><span class="badge b-wait">— 前工程待ち</span></td></tr><tr><td class="ep-head"><div class="ep-code">FILE #02</div><div class="ep-slot">初回4本同時リリース ②</div><div class="ep-theme">セブン-イレブン日米逆転買収：1973年に教えを請うた日本の加盟側が米国本家を100%子会社にするまでと現在の壁</div></td><td title="全5問回答受領（スーパー＋薬局の生活拠点とセブンカフェ、ドバイ/シンガポール比較、師弟逆転への経営観、1982年POS仮説検証、飽和とFC利益配分の課題）"><span class="badge b-ok">✓ 承認済</span></td><td title="「全部良さそうなんで、案1いきましょう」にて全15章・13分45秒の日本語台本承認済"><span class="badge b-ok">✓ 承認済</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep2-script-ja/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭1分37秒（B1〜B5・有報100%議決権＆日米売上構成表＆10.43兆円決算短信の現物マーカー解剖＋実写＋倍速・日本語字幕プレイヤー）公開済"><span class="badge b-rev">● 確認待ち（完成）</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep2-pilot-review/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭パイロット動画のトーン・テンポOK後に残りS03〜S12を連結して13分45秒フル本編をレンダリング"><span class="badge b-wait">— パイロットOK後制作</span></td><td title="A案（BOUGHT BY JAPAN / 100% U.S. 7-ELEVEN）・B案（LICENSEE -&gt; OWNER / 69.98% TO 100%）を先行デザイン済"><span class="badge b-rev">● 確認待ち（先行2案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-thumbnails">下部で確認 ↓</a></div></td><td title="英語タイトル第1推奨（55文字）＋ 一次資料6件出典付き英語概要欄ドラフトを掲載"><span class="badge b-rev">● 確認待ち（先行案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-captions">下部で確認 ↓</a></div></td><td title="フル本編完成・承認後にCloudflare R2へ保管"><span class="badge b-wait">— 前工程待ち</span></td></tr><tr><td class="ep-head"><div class="ep-code">FILE #03</div><div class="ep-slot">初回4本同時リリース ③</div><div class="ep-theme">富士フイルム vs コダック：「写真を捨てた」通説を覆す写真部門・利益率25.5%最大復活と売上3.36兆円の二重逆転</div></td><td title="5項目回答受領（写真事業の超高収益復活への驚き、必要パーツM&amp;Aの先見性、コダックとの企業文化の差、旧富士ゼロックスの一流印象、世界活躍への誇り）"><span class="badge b-ok">✓ 承認済</span></td><td title="「全部良さそうなんで、案1いきましょう」にて全15章・13分40秒の日本語台本承認済"><span class="badge b-ok">✓ 承認済</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep3-script-ja/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭1分38秒（B1〜B5・統合報告書P18フィルム急減図・過去最高3.36兆円資料・イメージング利益率25.5%短信表・P19技術ツリーの現物解剖）公開済"><span class="badge b-rev">● 確認待ち（完成）</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep3-pilot-review/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭パイロット動画OK後に13分40秒フル本編をレンダリング"><span class="badge b-wait">— パイロットOK後制作</span></td><td title="A案（ABANDONED PHOTO? 打消し＋25.5% #1 PROFIT）・B案（KODAK FELL vs ¥3.36T RECORD）を先行デザイン済"><span class="badge b-rev">● 確認待ち（先行2案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-thumbnails">下部で確認 ↓</a></div></td><td title="英語タイトル第1推奨（58文字）＋ 一次資料7件出典付き英語概要欄ドラフトを掲載"><span class="badge b-rev">● 確認待ち（先行案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-captions">下部で確認 ↓</a></div></td><td title="フル本編完成・承認後にCloudflare R2へ保管"><span class="badge b-wait">— 前工程待ち</span></td></tr><tr><td class="ep-head"><div class="ep-code">FILE #04</div><div class="ep-slot">初回4本同時リリース ④</div><div class="ep-theme">日本の100年企業4万6,708社（具体老舗6社）の秘密 × トヨタ社長が「私の教科書」と呼んだ伊那食品工業『年輪経営』</div></td><td title="長野・伊那の現地工場見学ツアー体験（新人研修100年カレンダー・右折回避Uターン左折入場・ガーデンの居心地と社員の自負）＋増産反動の記憶を反映済"><span class="badge b-ok">✓ 承認済</span></td><td title="「全部良さそうなんで、案1いきましょう」にて全15章・13分50秒の日本語台本承認済"><span class="badge b-ok">✓ 承認済</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep4-script-ja/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭1分31秒（B1〜B5・100年カレンダー図解・JMA塚越氏インタビュー・トヨタイムズ「私の教科書」・帝国データバンク46,708社調査の現物解剖）公開済"><span class="badge b-rev">● 確認待ち（完成）</span><div style="margin-top:6px"><a class="mini-link" href="https://tanakayuc.github.io/static-pages/jbf-ep4-pilot-review/" target="_blank" rel="noopener">開いて確認 ↗</a></div></td><td title="冒頭パイロット動画OK後に13分50秒フル本編をレンダリング"><span class="badge b-wait">— パイロットOK後制作</span></td><td title="A案（TOYOTA&#x27;S &quot;TEXTBOOK&quot; / NO CORP. QUOTAS / 48-YR STREAK）・B案（46,708 CENTURY FIRMS / WHY JAPAN ENDURES）を先行デザイン済"><span class="badge b-rev">● 確認待ち（先行2案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-thumbnails">下部で確認 ↓</a></div></td><td title="英語タイトル第1推奨（58文字）＋ 一次資料12件出典・設立1958年事実境界注記付き英語概要欄ドラフトを掲載"><span class="badge b-rev">● 確認待ち（先行案）</span><div style="margin-top:6px"><a class="mini-link" href="#sec-captions">下部で確認 ↓</a></div></td><td title="フル本編完成・承認後にCloudflare R2へ保管"><span class="badge b-wait">— 前工程待ち</span></td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. チャンネルアイコン＆チャンネルアート（YouTube実画面着せ替えモック付き） -->
+  <section class="sec" id="sec-brand">
+    <h2>3. チャンネルアイコン（800×800）＆ チャンネルアート（2560×1440）デザイン3案</h2>
+    <p class="sec-lead">下の切替ボタンを押すと、実際のYouTubeチャンネル画面（初回4本が並んだ状態）でアイコンとバナーの組み合わせをその場で着せ替えて比較できます。</p>
+
+    <div class="yt-mock">
+      <div class="yt-switch-bar">
+        <div class="sw-group">
+          <span style="font-size:13px;font-weight:800;color:var(--gold)">アイコン切替：</span>
+          <button type="button" class="sw-btn active" onclick="setMockIcon('a', this)">アイコンA（推奨・濃紺JBF章）</button>
+          <button type="button" class="sw-btn" onclick="setMockIcon('b', this)">アイコンB（公文書クリーム印）</button>
+          <button type="button" class="sw-btn" onclick="setMockIcon('c', this)">アイコンC（設計図ネイビー）</button>
+        </div>
+        <div class="sw-group">
+          <span style="font-size:13px;font-weight:800;color:var(--gold)">チャンネルアート切替：</span>
+          <button type="button" class="sw-btn active" onclick="setMockBanner('a', this)">バナーA（推奨・一次IR暗調コラージュ）</button>
+          <button type="button" class="sw-btn" onclick="setMockBanner('b', this)">バナーB（報道紙面フレーム）</button>
+          <button type="button" class="sw-btn" onclick="setMockBanner('c', this)">バナーC（産業設計図グリッド）</button>
+        </div>
+      </div>
+
+      <div class="yt-banner-crop">
+        <img id="mockBannerImg" src="banner_a_2560x1440.jpg" alt="Channel Banner Preview">
+      </div>
+      <div class="yt-ch-header">
+        <img id="mockIconImg" class="yt-avatar" src="icon_a_800x800.png" alt="Channel Avatar">
+        <div class="yt-ch-info">
+          <h3>Japan Business Files</h3>
+          <div class="yt-handle">@JapanBusinessFiles ‧ 4 videos</div>
+          <p class="yt-bio">Investigative documentaries on Japanese hidden monopolies, corporate turnarounds, and 100-year business systems—built directly from primary Japanese filings.</p>
+        </div>
+        <div class="yt-sub-pill">Subscribe</div>
+      </div>
+      <div class="yt-grid">
+        <div>
+          <div class="yt-item-thumb"><img id="mockEp1Thumb" src="thumb_ep1_a.jpg" alt="EP1"><span class="yt-dur">12:34</span></div>
+          <div class="yt-item-title">Ajinomoto ABF: How Its Chemical Unit Hit a 54% Margin</div>
+          <div class="yt-item-meta">Japan Business Files • Launch Episode 1</div>
+        </div>
+        <div>
+          <div class="yt-item-thumb"><img id="mockEp2Thumb" src="thumb_ep2_a.jpg" alt="EP2"><span class="yt-dur">13:45</span></div>
+          <div class="yt-item-title">7-Eleven: How Japan's Licensee Bought Its U.S. Licensor</div>
+          <div class="yt-item-meta">Japan Business Files • Launch Episode 2</div>
+        </div>
+        <div>
+          <div class="yt-item-thumb"><img id="mockEp3Thumb" src="thumb_ep3_a.jpg" alt="EP3"><span class="yt-dur">13:40</span></div>
+          <div class="yt-item-title">Fujifilm vs. Kodak: How a Dying Film Maker Rebuilt Itself</div>
+          <div class="yt-item-meta">Japan Business Files • Launch Episode 3</div>
+        </div>
+        <div>
+          <div class="yt-item-thumb"><img id="mockEp4Thumb" src="thumb_ep4_a.jpg" alt="EP4"><span class="yt-dur">13:50</span></div>
+          <div class="yt-item-title">Why Japan Has 46,708 Century-Old Firms (And Toyota's Guru)</div>
+          <div class="yt-item-meta">Japan Business Files • Launch Episode 4</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px;margin:18px 0 8px">チャンネルアイコン3案（原寸800×800px ＋ YouTube丸抜き80px / スマホ36px実寸チェック）</h3>
+    <div class="brand-grid-3">
+      <div class="design-card">
+        <h4>アイコンA案（第1推奨）：ダークスレート調査ファイル章</h4>
+        <div class="icon-preview-row">
+          <img class="icon-sq" src="icon_a_800x800.png" alt="Icon A">
+          <img class="icon-cir-lg" src="icon_a_800x800.png" alt="Icon A Circle">
+          <img class="icon-cir-sm" src="icon_a_800x800.png" alt="Icon A 36px">
+        </div>
+        <div class="sub-note">濃紺背景に赤の機密ファイルタブと金の極太「JBF」。スマホの36px丸アイコンでも最もくっきり読めます。</div>
+      </div>
+      <div class="design-card">
+        <h4>アイコンB案：公文書クリーム紙面×報道印</h4>
+        <div class="icon-preview-row">
+          <img class="icon-sq" src="icon_b_800x800.png" alt="Icon B">
+          <img class="icon-cir-lg" src="icon_b_800x800.png" alt="Icon B Circle">
+          <img class="icon-cir-sm" src="icon_b_800x800.png" alt="Icon B 36px">
+        </div>
+        <div class="sub-note">有価証券報告書の紙面色×漆黒スタンプ×赤ドット。ダークモードのYouTube画面で白系アイコンとして目立ちます。</div>
+      </div>
+      <div class="design-card">
+        <h4>アイコンC案：産業設計図ブループリント</h4>
+        <div class="icon-preview-row">
+          <img class="icon-sq" src="icon_c_800x800.png" alt="Icon C">
+          <img class="icon-cir-lg" src="icon_c_800x800.png" alt="Icon C Circle">
+          <img class="icon-cir-sm" src="icon_c_800x800.png" alt="Icon C 36px">
+        </div>
+        <div class="sub-note">半導体・サプライチェーン解剖のエンジニアリング感を強調した濃紺×シアン方眼デザイン。</div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">アイコンの選択：</span>
+      <label><input type="radio" name="dec_icon" value="チャンネルアイコン：A案（推奨・濃紺JBF調査ファイル章）でOK" checked> A案（推奨）でOK</label>
+      <label><input type="radio" name="dec_icon" value="チャンネルアイコン：B案（公文書クリーム印）でOK"> B案でOK</label>
+      <label><input type="radio" name="dec_icon" value="チャンネルアイコン：C案（設計図ネイビー）でOK"> C案でOK</label>
+      <label><input type="radio" name="dec_icon" value="チャンネルアイコン：別案リクエスト"> 修正リクエスト</label>
+    </div>
+
+    <h3 style="font-size:16px;margin:22px 0 8px">チャンネルアート（バナー）3案（2560×1440px フル全体像・中央1546×423px安全領域準拠）</h3>
+    <div class="brand-grid-3">
+      <div class="design-card">
+        <h4>バナーA案（第1推奨）：日本語一次IR暗調コラージュ×金赤</h4>
+        <a href="banner_a_2560x1440.jpg" target="_blank" rel="noopener"><img class="banner-full" src="banner_a_2560x1440.jpg" alt="Banner A"></a>
+        <div class="sub-note">背景に実際の決算短信・有報・統合報告書の透かしを敷き、中央安全領域にチャンネル名と3本柱を配置（クリックで原寸拡大）。</div>
+      </div>
+      <div class="design-card">
+        <h4>バナーB案：エディトリアル調査紙面フレーム</h4>
+        <a href="banner_b_2560x1440.jpg" target="_blank" rel="noopener"><img class="banner-full" src="banner_b_2560x1440.jpg" alt="Banner B"></a>
+        <div class="sub-note">調査デスク背景にクリーム紙面カードを置いたFinancial Times / Economist調の重厚な報道トーン。</div>
+      </div>
+      <div class="design-card">
+        <h4>バナーC案：産業サプライチェーン設計図トーン</h4>
+        <a href="banner_c_2560x1440.jpg" target="_blank" rel="noopener"><img class="banner-full" src="banner_c_2560x1440.jpg" alt="Banner C"></a>
+        <div class="sub-note">ウェハー実写×設計図グリッドのテック・産業ドキュメンタリートーン。</div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">チャンネルアートの選択：</span>
+      <label><input type="radio" name="dec_banner" value="チャンネルアート（バナー）：A案（推奨・一次IR暗調コラージュ）でOK" checked> A案（推奨）でOK</label>
+      <label><input type="radio" name="dec_banner" value="チャンネルアート（バナー）：B案（報道紙面フレーム）でOK"> B案でOK</label>
+      <label><input type="radio" name="dec_banner" value="チャンネルアート（バナー）：C案（産業設計図）でOK"> C案でOK</label>
+      <label><input type="radio" name="dec_banner" value="チャンネルアート（バナー）：別案リクエスト"> 修正リクエスト</label>
+    </div>
+  </section>
+
+  <!-- 4. 全4話サムネイル比較 -->
+  <section class="sec" id="sec-thumbnails">
+    <h2>4. 初回同時リリース全4話 サムネイル確認（1280×720 ＋ スマホ一覧での見え方）</h2>
+    <p class="sec-lead">YouTube公式の「テストと比較（最大3枚のサムネA/Bテスト機能）」にそのまま投入できるよう、右下の再生時間バッジ（12:34等）と文字が一切重ならない安全レイアウトで制作しています。</p>
+
+    <!-- EP1 -->
+    <h3 style="font-size:17px;margin:14px 0 6px;color:var(--gold)">FILE #01（味の素 ABF）：サムネイル3案（未承認 → 今回ご確認）</h3>
+    <div class="thumb-row">
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第1話 A案（第1推奨）：台所から主要PCほぼ100%</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep1_a.jpg" alt="EP1 A"><span class="yt-dur">12:34</span></div>
+        <div class="thumb-mobile-row"><img class="thumb-mobile-img" src="thumb_ep1_a.jpg" alt="EP1 A mobile"><div class="sub-note">スマホ小画面表示チェック：タイトルの「54% Margin」と重複せず「~100% PC CPU FILM」で補完。</div></div>
+      </div>
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第1話 B案：同じ会社で食卓 vs 機能材料1.8倍増益</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep1_b.jpg" alt="EP1 B"><span class="yt-dur">12:34</span></div>
+        <div class="thumb-mobile-row"><img class="thumb-mobile-img" src="thumb_ep1_b.jpg" alt="EP1 B mobile"><div class="sub-note">日常の餃子・うま味と半導体材料のギャップを左右分割で対比。</div></div>
+      </div>
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第1話 C案：BENEATH YOUR CPU ＋ 53.9% UNIT</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep1_c.jpg" alt="EP1 C"><span class="yt-dur">12:34</span></div>
+        <div class="thumb-mobile-row"><img class="thumb-mobile-img" src="thumb_ep1_c.jpg" alt="EP1 C mobile"><div class="sub-note">CPU基板ルーペ拡大×赤キャップ小瓶のマクロ調査報道トーン。</div></div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">第1話サムネの決定：</span>
+      <label><input type="radio" name="dec_ep1_thumb" value="第1話サムネ：A/B/C 3枚ともOK（YouTube A/Bテスト投入・メインA案）" checked> 3枚ともOK（YouTube比較テスト投入・メインA案）</label>
+      <label><input type="radio" name="dec_ep1_thumb" value="第1話サムネ：A案単体でOK"> A案単体でOK</label>
+      <label><input type="radio" name="dec_ep1_thumb" value="第1話サムネ：B案単体でOK"> B案単体でOK</label>
+      <label><input type="radio" name="dec_ep1_thumb" value="第1話サムネ：C案単体でOK"> C案単体でOK</label>
+      <label><input type="radio" name="dec_ep1_thumb" value="第1話サムネ：修正希望"> 修正希望</label>
+    </div>
+
+    <!-- EP2 -->
+    <h3 style="font-size:17px;margin:24px 0 6px;color:var(--gold)">FILE #02（セブン-イレブン逆買収）：先行サムネイル2案</h3>
+    <div class="thumb-row">
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第2話 A案（推奨）：BOUGHT BY JAPAN / 100% U.S. 7-ELEVEN</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep2_a.jpg" alt="EP2 A"><span class="yt-dur">13:45</span></div>
+      </div>
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第2話 B案：1973 STUDENT vs 2005 OWNER（32年逆転対比）</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep2_b.jpg" alt="EP2 B"><span class="yt-dur">13:45</span></div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">第2話サムネの方向性：</span>
+      <label><input type="radio" name="dec_ep2_thumb" value="第2話サムネ：A案・B案ともOK（メインA案）" checked> A・B両案ともOK（メインA案）</label>
+      <label><input type="radio" name="dec_ep2_thumb" value="第2話サムネ：B案をメインにする"> B案メイン</label>
+      <label><input type="radio" name="dec_ep2_thumb" value="第2話サムネ：修正希望"> 修正希望</label>
+    </div>
+
+    <!-- EP3 -->
+    <h3 style="font-size:17px;margin:24px 0 6px;color:var(--gold)">FILE #03（富士フイルム vs コダック）：先行サムネイル2案</h3>
+    <div class="thumb-row">
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第3話 A案（推奨）："QUIT PHOTO?" 打消し ＋ 25.5% PHOTO PROFIT</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep3_a.jpg" alt="EP3 A"><span class="yt-dur">13:40</span></div>
+      </div>
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第3話 B案：KODAK 2012 vs FUJIFILM ¥3.36T ALL-TIME RECORD</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep3_b.jpg" alt="EP3 B"><span class="yt-dur">13:40</span></div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">第3話サムネの方向性：</span>
+      <label><input type="radio" name="dec_ep3_thumb" value="第3話サムネ：A案・B案ともOK（メインA案）" checked> A・B両案ともOK（メインA案）</label>
+      <label><input type="radio" name="dec_ep3_thumb" value="第3話サムネ：B案をメインにする"> B案メイン</label>
+      <label><input type="radio" name="dec_ep3_thumb" value="第3話サムネ：修正希望"> 修正希望</label>
+    </div>
+
+    <!-- EP4 -->
+    <h3 style="font-size:17px;margin:24px 0 6px;color:var(--gold)">FILE #04（日本の100年企業×伊那食品工業）：先行サムネイル2案</h3>
+    <div class="thumb-row">
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第4話 A案（推奨）：TOYOTA’S "TEXTBOOK" / NO CORP. QUOTAS / 48-YR STREAK</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep4_a.jpg" alt="EP4 A"><span class="yt-dur">13:50</span></div>
+      </div>
+      <div class="thumb-box">
+        <div style="font-weight:800;margin-bottom:6px">第4話 B案：46,708 CENTURY FIRMS / 1 IN 32 IN JAPAN</div>
+        <div class="thumb-img-wrap"><img src="thumb_ep4_b.jpg" alt="EP4 B"><span class="yt-dur">13:50</span></div>
+      </div>
+    </div>
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">第4話サムネの方向性：</span>
+      <label><input type="radio" name="dec_ep4_thumb" value="第4話サムネ：A案・B案ともOK（メインA案）" checked> A・B両案ともOK（メインA案）</label>
+      <label><input type="radio" name="dec_ep4_thumb" value="第4話サムネ：B案をメインにする"> B案メイン</label>
+      <label><input type="radio" name="dec_ep4_thumb" value="第4話サムネ：修正希望"> 修正希望</label>
+    </div>
+  </section>
+
+  <!-- 5. キャプション（英語タイトル・概要欄・チャンネル概要） -->
+  <section class="sec" id="sec-captions">
+    <h2>5. チャンネル概要文（About欄）＆ 全4話の英語タイトル・概要欄（キャプション）</h2>
+    <p class="sec-lead">新規YouTubeアカウント開設時および各話アップロード時にそのままコピーして使える確定ドラフトです。</p>
+
+    <div class="design-card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h4 style="margin:0;color:var(--gold)">チャンネル基本設定（ハンドル候補 ＆ About欄 英語紹介文）</h4>
+        <button type="button" class="copy-btn" onclick="copyPre('preChAbout', this)">チャンネル紹介文をコピー</button>
+      </div>
+      <div class="sub-note" style="margin:6px 0">推奨ハンドル第1候補：<strong>@JapanBusinessFiles</strong>（空きがない場合の予備：<strong>@JapanBusinessDossier</strong> / <strong>@JapanBusinessArchive</strong>）</div>
+      <pre class="cap-pre" id="preChAbout">Japan Business Files investigates the Japanese companies, supply chains, turnarounds, and century-old management systems that quietly shape global industry.
+
+Every episode is built directly from primary Japanese corporate disclosures—earnings releases (Kessan Tanshin), annual securities reports (Yuho), integrated reports, official company histories, and national statistical surveys—paired with first-hand perspective from inside Japan&#x27;s business and everyday consumer culture.
+
+New investigative dossier weekly.</pre>
+    </div>
+
+    
+    <div class="design-card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h4 style="margin:0;color:var(--gold)">FILE #01 英語タイトル ＆ 概要欄（キャプション）</h4>
+        <button type="button" class="copy-btn" onclick="copyPre('preCap1', this)">概要欄をコピー</button>
+      </div>
+      <div style="margin:8px 0;font-size:14px">
+        <div><strong>第1推奨タイトル：</strong><code>Ajinomoto ABF: How Its Chemical Unit Hit a 54% Margin</code>（53文字）</div>
+        <div class="sub-note">控え案：Ajinomoto ABF: The 54%-Margin Chemical Unit Riding AI Demand ／ Why Ajinomoto&#x27;s Chip-Film Unit Earns 54% Margins in the AI Era</div>
+      </div>
+      <pre class="cap-pre" id="preCap1">Out of every 100 yen in revenue, Ajinomoto&#x27;s chemical subsidiary (Ajinomoto Fine-Techno) kept nearly 54 yen as standalone operating profit in the fiscal year ended March 2026.
+
+Even inside Japan, almost nobody thinks of Ajinomoto as a semiconductor materials player. Most people picture its iconic red-capped umami seasoning bottle, Cook Do stir-fry sauces, or no-oil frozen gyoza stocked in family freezers for daily bento lunchboxes. Yet beneath your computer&#x27;s processor sits Ajinomoto Build-up Film (ABF), an insulating film that bridges microscopic chip circuits to the motherboard.
+
+In File #01 of Japan Business Files, we combine primary Japanese corporate filings with everyday context from inside and outside Japan—from Japan&#x27;s nuanced relationship with MSG and its highly convenient Frozen Foods segment (2.9% IFRS business margin) behind daily bento culture, to its official chemical timeline (1967 epoxy curing agents, 1977 fermentation byproduct utilization, 1995 insulating ink, and 1999 ABF film), a planned ¥21.5 billion Gunma plant expansion, a scheduled April 2027 parent-company merger, and our management look at corporate ambidexterity under Ajinomoto President &amp; CEO Shigeo Nakamura.
+
+CHAPTERS
+0:00 53.9% Operating Margin: Even in Japan, Known Only for Food
+1:29 Chapter 1: Why Bare Silicon Needs an IC Package Substrate
+2:29 Chapter 2: Liquid Insulating Ink (1995) vs. Preset Film Sheet
+3:07 1908 Umami, Modern Japan&#x27;s MSG Nuance &amp; 1967–1995 Chemical Timeline
+4:40 Chapter 3: 1998 Ajinomoto Fine-Techno &amp; 1999 ABF Launch
+5:27 Three Potential Barriers to Switching Materials
+6:38 Chapter 4: Frozen Foods at 2.9% and AFT at 53.9%: Two Accounting Bases
+9:13 FY26 H1 Acceleration, Gunma ¥21.5B Plan &amp; Scheduled April 2027 Merger
+10:37 Chapter 5: From 1996 ABF Lab to CEO Shigeo Nakamura &amp; Corporate Ambidexterity
+12:09 Next Dossier Preview — File #02: The 7-Eleven Cross-Border Reversal
+
+PRIMARY SOURCES (JAPANESE CORPORATE DISCLOSURES &amp; HISTORY)
+- Ajinomoto Co., Inc. FY2025 Consolidated Financial Results (IFRS, Fiscal Year Ended March 31, 2026)
+- Ajinomoto Co., Inc. Notice Regarding Absorption-Type Merger (Simplified/Short-Form) of Wholly Owned Subsidiary Ajinomoto Fine-Techno Co., Inc. (November 26, 2026; standalone J-GAAP results &amp; scheduled April 1, 2027 effective date)
+- Ajinomoto Co., Inc. FY2026 H1 Earnings Presentation Materials (Functional Materials YoY results driven by AI/server/networking ABF demand &amp; Gunma ABF varnish plant investment plan)
+- Ajinomoto Co., Inc. Official CEO Message 2025 (Shigeo Nakamura: 1992 joined Ajinomoto functional materials R&amp;D, 1996 began ABF development, 1999 ABF mass production, served as President of Ajinomoto Fine-Techno, appointed President &amp; CEO of Ajinomoto Co., Inc. on February 3, 2025)
+- U.S. Food and Drug Administration (FDA), Questions and Answers on Monosodium Glutamate (MSG) (GRAS classification)
+- Ajinomoto Group &amp; Ajinomoto Fine-Techno Official Corporate History &amp; Product Documentation
+
+ACCOUNTING &amp; SCOPE NOTE
+IFRS segment business profit margins (Seasonings &amp; Foods 15.3%, Frozen Foods 2.9%, Healthcare &amp; Others 19.4%, before unallocated corporate expenses) and Ajinomoto Fine-Techno&#x27;s standalone J-GAAP operating margin (53.9%, which includes functional chemicals) follow different accounting standards and scopes and are not directly comparable. Market-share scope (~100% of interlayer insulation in major personal computers worldwide) reflects Ajinomoto Fine-Techno&#x27;s official product statement; AI chip share is undisclosed.</pre>
+    </div>
+    
+    <div class="design-card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h4 style="margin:0;color:var(--gold)">FILE #02 英語タイトル ＆ 概要欄（キャプション）</h4>
+        <button type="button" class="copy-btn" onclick="copyPre('preCap2', this)">概要欄をコピー</button>
+      </div>
+      <div style="margin:8px 0;font-size:14px">
+        <div><strong>第1推奨タイトル：</strong><code>7-Eleven: How Japan&#x27;s Licensee Bought Its U.S. Licensor</code>（55文字）</div>
+        <div class="sub-note">控え案：How Seven-Eleven Japan Ended Up Owning U.S. 7-Eleven 100% ／ 7-Eleven&#x27;s Reversal: From 1973 Licensee to ¥10.4T Parent</div>
+      </div>
+      <pre class="cap-pre" id="preCap2">7-Eleven was born in Texas in 1927 and now spans roughly 86,000 stores across 19 countries and regions. Yet according to Seven &amp; i Holdings&#x27; latest Japanese securities report (FY2026), U.S. headquarters 7-Eleven, Inc. is 100.0% indirectly owned from Tokyo.
+
+In File #02 of Japan Business Files, we examine how a Japanese retail team that signed an area licensing agreement in November 1973 went on to acquire 69.98% of Southland Corporation&#x27;s issued shares in March 1991 and make U.S. 7-Eleven a wholly owned subsidiary in November 2005—and why Japan&#x27;s convenience-store giant now faces domestic saturation, franchise profit-split debates, and a planned North American IPO.
+
+PRIMARY SOURCES: Seven &amp; i Holdings FY2026 Consolidated Financial Results &amp; 21st Annual Securities Report (J-GAAP), August 2025 Transformation Presentation, and Official Corporate Histories of Seven &amp; i Holdings, Seven-Eleven Japan, and 7-Eleven, Inc.</pre>
+    </div>
+    
+    <div class="design-card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h4 style="margin:0;color:var(--gold)">FILE #03 英語タイトル ＆ 概要欄（キャプション）</h4>
+        <button type="button" class="copy-btn" onclick="copyPre('preCap3', this)">概要欄をコピー</button>
+      </div>
+      <div style="margin:8px 0;font-size:14px">
+        <div><strong>第1推奨タイトル：</strong><code>Fujifilm vs. Kodak: How a Dying Film Maker Rebuilt Itself</code>（57文字）</div>
+        <div class="sub-note">控え案：Fujifilm&#x27;s Double Reversal: Record ¥3.36T Sales &amp; 25.5% Photo Margin ／ Why Kodak Struggled While Fujifilm Revived Photography at 25.5%</div>
+      </div>
+      <pre class="cap-pre" id="preCap3">Conventional business wisdom says Fujifilm survived the collapse of photographic film by abandoning photography for healthcare and cosmetics. Yet Fujifilm Holdings&#x27; full-year earnings release for the year ended March 2026 tells a surprising story: across all four divisions, its largest operating profit earner (¥160.0 billion at a 25.5% operating margin) is Imaging—its photography and camera division.
+
+In File #03 of Japan Business Files, we examine how Fujifilm achieved all-time highs in revenue (¥3.36 trillion), operating income (¥350.2 billion), and attributable net income (¥276.7 billion), while scaling semiconductor materials in Electronics (22.1% margin in FY2026; 24.5% in H1 FY2027)—and how leadership and corporate culture separated Fujifilm from Eastman Kodak.
+
+PRIMARY SOURCES: Fujifilm Holdings Integrated Report 2026 (Pages 18–20), FY2026 Full-Year &amp; FY2027 H1 Earnings Releases (U.S. GAAP), and Eastman Kodak Official Company Milestones.</pre>
+    </div>
+    
+    <div class="design-card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <h4 style="margin:0;color:var(--gold)">FILE #04 英語タイトル ＆ 概要欄（キャプション）</h4>
+        <button type="button" class="copy-btn" onclick="copyPre('preCap4', this)">概要欄をコピー</button>
+      </div>
+      <div style="margin:8px 0;font-size:14px">
+        <div><strong>第1推奨タイトル：</strong><code>Why Japan Has 46,708 Century-Old Firms (And Toyota&#x27;s Guru)</code>（58文字）</div>
+        <div class="sub-note">控え案：No Sales Quotas: The Japanese Firm Akio Toyoda Called His Textbook ／ Why 46,708 Japanese Companies Last 100+ Years | Tree-Ring Management</div>
+      </div>
+      <pre class="cap-pre" id="preCap4">According to Teikoku Databank&#x27;s nationwide survey as of December 2025, Japan is home to 46,708 companies over 100 years old—3.11% of all firms, or roughly 1 in every 32 businesses.
+
+In File #04 of Japan Business Files, we pair six concrete century-old Japanese companies—from Kongo Gumi (578 AD) and Keiunkan (705 AD) to Toraya, Sumitomo, Yamasa, and Nintendo (1889)—with an on-site visit to Ina Food Industry in Nagano Prefecture (founded in June 1958). Though not yet 100 years old itself, this agar maker built a 48-year streak of rising sales and profits without company-wide sales quotas, starts new-hire training with a 100-year life calendar, and inspired then-Toyota president Akio Toyoda to call its builder Hiroshi Tsukakoshi &quot;my textbook.&quot;
+
+PRIMARY SOURCES: Teikoku Databank 2025 Century-Old Firm Survey, Official Histories of Kongo Gumi, Keiunkan, Toraya, Sumitomo, Yamasa &amp; Nintendo, Ina Food Industry Official Philosophy, Toyota Times (June 24, 2019), and Japan Management Association (JMA) Official Interview.</pre>
+    </div>
+    
+
+    <div class="choice-bar">
+      <span style="font-weight:900;color:var(--gold)">タイトル・概要欄（キャプション）の確認：</span>
+      <label><input type="radio" name="dec_captions" value="チャンネル紹介文＆第1〜4話タイトル・概要欄：第1推奨案でOK" checked> 第1推奨案で一括OK</label>
+      <label><input type="radio" name="dec_captions" value="タイトル・概要欄：一部調整希望"> 一部調整希望（下のメモ欄へ）</label>
+    </div>
+
+    <div style="margin-top:16px">
+      <label style="font-weight:800;font-size:14px;display:block;margin-bottom:6px">追加の修正指示・ひとことメモ（任意）：</label>
+      <textarea id="ownerFreeMemo" rows="3" style="width:100%;background:#0b0e15;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px" placeholder="気になった点があれば自由に書いてください（下のコピーボタンに自動で含まれます）"></textarea>
+    </div>
+  </section>
+</div>
+
+<div class="sticky-bar">
+  <div class="sticky-inner">
+    <div style="font-size:13.5px;color:#e2e8f0">各項目の選択内容は自動保存されます。確認が終わったら右のボタンを押してチャットへ貼り付けるだけでOKです。</div>
+    <button type="button" class="btn-copy-all" id="copyAllBtn" onclick="copyAllDecisions()">✓ 選んだ承認・チェック結果をまとめてコピー</button>
+  </div>
+</div>
+
+<script>
+function setMockIcon(code, btn) {
+  document.getElementById('mockIconImg').src = 'icon_' + code + '_800x800.png';
+  btn.parentElement.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function setMockBanner(code, btn) {
+  document.getElementById('mockBannerImg').src = 'banner_' + code + '_2560x1440.jpg';
+  btn.parentElement.querySelectorAll('.sw-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function copyPre(id, btn) {
+  const txt = document.getElementById(id).textContent || '';
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'コピーしました！';
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+function copyAllDecisions() {
+  const names = [
+    'dec_ep1_video', 'dec_ep2_pilot', 'dec_ep3_pilot', 'dec_ep4_pilot',
+    'dec_icon', 'dec_banner',
+    'dec_ep1_thumb', 'dec_ep2_thumb', 'dec_ep3_thumb', 'dec_ep4_thumb',
+    'dec_captions'
+  ];
+  const lines = ['【Japan Business Files オーナー確認結果】'];
+  names.forEach(n => {
+    const el = document.querySelector('input[name="' + n + '"]:checked');
+    if (el) lines.push('・' + el.value);
+  });
+  const memo = (document.getElementById('ownerFreeMemo').value || '').trim();
+  if (memo) lines.push('・メモ：' + memo);
+  navigator.clipboard.writeText(lines.join('\n')).then(() => {
+    const btn = document.getElementById('copyAllBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ コピー完了！そのままチャットに貼り付けてください';
+    setTimeout(() => { btn.textContent = orig; }, 2400);
+  });
+}
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261221203440724698 -->
