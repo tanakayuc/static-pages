@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files — FILE #01：味の素（ABF）最新版 V7｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files — FILE #01：味の素（ABF）最新版 V7</h1>
+      <div class="en-ttl">Ajinomoto ABF: How Its Chemical Unit Hit a 54% Margin（本編尺 12:34）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">12:34</span></button><button type="button" class="sp-btn" data-rate="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">10:03</span></button><button type="button" class="sp-btn active" data-rate="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">8:22</span></button><button type="button" class="sp-btn" data-rate="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">7:11</span></button><button type="button" class="sp-btn" data-rate="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">6:17</span></button><button type="button" class="sp-btn" data-rate="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">5:01</span></button><button type="button" class="sp-btn" data-rate="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">4:11</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 8:22</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep1-v7-poster.jpg">
+            <source src="ep1-v7.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 12:34</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">Out of every one hundred yen in revenue, this Japanese company kept nearly fifty-four as operating profit.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="6.60" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:06（7秒）</span>
+              </div>
+              <div class="ch-title">導入フック①：売上100円のうち54円が営業利益（53.9%衝撃フック）</div>
+              <div class="ch-ja">売上100円のうち、ほぼ54円を営業利益として手元に残した日本企業がある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Out of every one hundred yen in revenue, this Japanese company kept nearly fifty-four as operating profit.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="6.60" data-end="21.02" onclick="jumpToSec(6.60)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:06 – 0:21（14秒）</span>
+              </div>
+              <div class="ch-title">導入フック②：日本人ですら知らない「表の食品ブランド」と「裏の半導体化学子会社」（14.4秒凝縮）</div>
+              <div class="ch-ja">シリコンバレーの半導体巨人ではない。日本国内ですら、味の素といえば赤いキャップの小瓶や冷凍ギョーザの食品会社として知られ、半導体の顔はほとんど知られていない。ところがその54%の利益率は、味の素の化学子会社から生まれている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Not a Silicon Valley chip giant. Even in Japan, people know Ajinomoto for red-capped seasoning bottles and frozen gyoza, not semiconductors. Yet that 54 percent margin comes from Ajinomoto&#x27;s chemical subsidiary.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="21.02" data-end="39.92" onclick="jumpToSec(21.02)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:21 – 0:39（19秒）</span>
+              </div>
+              <div class="ch-title">導入フック③：CPU直下の絶縁シートABFと主要PCほぼ100%シェア</div>
+              <div class="ch-ja">主力製品のひとつが、目には見えない極小のシート「ABF」だ。パソコンのプロセッサ直下で、極小のチップ回路とマザーボードをショートさせずに橋渡しする絶縁フィルムである。同社は、世界の主要なパソコン向け層間絶縁材でほぼ100%を握ると公表している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">One of its flagship products is a microscopic sheet you will never see: A-B-F, an insulating film beneath your computer’s processor that bridges tiny chip circuits to the motherboard without shorting out. The company states it holds nearly one hundred percent of interlayer insulation in major personal computers worldwide.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="39.92" data-end="62.17" onclick="jumpToSec(39.92)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:39 – 1:02（22秒）</span>
+              </div>
+              <div class="ch-title">導入フック④：最新日本語IR開示の3連衝撃（上期利益1.8倍・群馬215億円・2027年本体吸収合併）</div>
+              <div class="ch-ja">さらに日本の最新開示資料を見ると、動きが加速している。機能性素材部門の上期利益は前年の1.8倍へ急伸。群馬では約215億円の新工場が計画され、取締役会は2027年4月にこの子会社を親会社本体へ直接吸収合併すると決議した。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">And inside Japan’s latest corporate filings, the pace is accelerating. Half-year profit in Ajinomoto’s functional materials division jumped to one point eight times the prior year. A twenty-one point five billion yen plant is planned in Gunma. And the board just resolved to merge this subsidiary straight back into the parent company in April twenty twenty-seven.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="62.17" data-end="89.69" onclick="jumpToSec(62.17)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:02 – 1:29（28秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤：何が巨大事業の種になるかわからない化学年表とFILE #01開幕</div>
+              <div class="ch-ja">なぜお惣菜と調味料の会社が、コンピュータ産業が頼る素材を生み出せたのか。ビジネスにおいて、どの研究開発が次の成長柱の種になるかは誰にもわからない。同社の化成品の年表は、1967年のエポキシ樹脂硬化剤と1977年の発酵副生成物の有効利用から、1995年の層間絶縁インク、そして1999年のABFへと連なっている。Japan Business Files へようこそ。FILE 01 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How did a household food maker build a material the computer industry relies on? In business, you never know which research thread will grow into a major pillar. Its official chemical timeline runs from epoxy resin curing agents in 1967 and MSG byproduct utilization in 1977, to insulating ink in 1995 and ABF film in 1999. Welcome to Japan Business Files. This is File Zero One.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="89.69" data-end="127.06" onclick="jumpToSec(89.69)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">1:29 – 2:07（37秒）</span>
+              </div>
+              <div class="ch-title">第1章前半：CPUパッケージ基板の5層分解（概念図）</div>
+              <div class="ch-ja">まず、なぜ調味料メーカーのフィルムがチップに必要なのか。<br/>半導体の「中身」を1段階だけ拡大して見てみよう。<br/><br/>多くの人は、半導体というと「小さなシリコンのチップ」だけを想像する。<br/>だが、シリコンチップ単体では、パソコンのマザーボードに載せることも、<br/>そのまま電気をやり取りすることもできない。<br/><br/>シリコン上の回路は、目に見えないほど極めて微細な幅で描かれている。<br/>一方、パソコン側のマザーボードの配線は、それよりはるかに太い。<br/><br/>この大きさの違う配線をどうつなぐのか。<br/>間に入るのが「半導体パッケージ基板」だ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">To see why a food company&#x27;s film matters to PC processors, we need to zoom in one layer beneath the headline silicon. When most people picture a computer chip, they imagine a tiny square of etched silicon. But on its own, a bare silicon die cannot simply plug into a motherboard or exchange signals directly with the rest of the computer. The circuitry etched onto silicon is microscopically fine. Meanwhile, the wiring on a PC motherboard is built on a vastly larger scale. Bridging that massive scale gap requires a specialized layer called an IC package substrate.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="127.06" data-end="149.57" onclick="jumpToSec(127.06)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">2:07 – 2:29（23秒）</span>
+              </div>
+              <div class="ch-title">第1章後半：多層銅配線の断面と短絡リスク（概念図）</div>
+              <div class="ch-ja">一般的な断面図で考えてみよう。ビルの階のように銅の配線を何層も重ねる。<br/>つながってはいけない配線同士が接触すれば、ショートを起こすおそれがある。<br/><br/>だからこそ、銅の配線と配線のあいだに挟み込む<br/>「絶縁材料」の品質が、チップ全体の性能と歩留まりを左右するのだ。<br/><br/>では、絶縁材料を均一に挟むには、どうしたらいいのだろう。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Picture a simplified cross section. Copper traces run on several levels, like the floors of a building. If two traces that should stay separate touch, they can short out. That means the insulating material sandwiched between every layer of copper plays a decisive role in chip performance and manufacturing yield. So how would you lay down a consistent layer of insulation?</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="149.57" data-end="187.31" onclick="jumpToSec(149.57)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">2:29 – 3:07（38秒）</span>
+              </div>
+              <div class="ch-title">第2章前半：液体塗布とシート貼付の思考実験（仮説例）</div>
+              <div class="ch-ja">ここでは、1990年代の実際の工場で起きたこととは分けて、塗装の例で考えてみよう。<br/>液状のインクを板に広げる。端に液がたまったら、そこだけ厚くなる。<br/>乾くまでにホコリが落ちたら、表面に小さな突起ができるかもしれない。<br/>細い線を引くときに、こうしたムラはどう影響するだろう。<br/><br/>先に厚みを決めたフィルムを用意して貼る方法なら、板の上で液を均一に広げる手間を減らせそうだ。<br/>これは二つの方法の違いを考えるための例だ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Try a thought experiment. This is an illustration, not a record of defects at a factory in the 1990s. Imagine spreading a liquid across a flat panel. Watch the edges. What happens if a little extra liquid collects along one side? What if a speck of dust lands before the coating dries? Even a small bump could matter if you needed to draw a very fine line across that spot. Now imagine that someone hands you a sheet with the thickness already set. Instead of spreading liquid evenly across the panel, you need to attach the sheet. The practical question changes. Can you make it stick everywhere, even around the copper?</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="187.31" data-end="280.79" onclick="jumpToSec(187.31)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">3:07 – 4:40（93秒）</span>
+              </div>
+              <div class="ch-title">第2章後半：1908年うま味発見〜現代日本のリアルな食卓感（懐疑派と主流派）〜1995年絶縁インク</div>
+              <div class="ch-ja">実際に味の素グループが何を作ってきたか、社史を開いてみよう。<br/>1908年、東京帝国大学の池田菊苗博士は、湯豆腐の昆布だしをきっかけに、味成分が「グルタミン酸」であることを発見し、「うま味」と名付けた。翌1909年5月、二代鈴木三郎助のもとで、世界初のうま味調味料「味の素」が発売される。<br/>興味深いのは、現代の日本におけるリアルな距離感だ。日本国内でも健康面を疑う一部の一派は存在し、そうした声を気にして「化学調味料不使用」を掲げる食品会社もある。もっとも、米国FDAが通常の食品添加を一般に安全と認めるなど、公的な評価で通常の食事量での有害性は確認されていない。ナトリウムを含む以上、塩と同じで過剰摂取が問題なのであって、適量なら問題ないという現実的な見方が主流だ。実際、家庭で赤いキャップの小瓶そのものはあまり使わない家も多いが、料理番組のレシピや『Cook Do』、お弁当の隠し味を通じて、味の素は日本の食生活に空気のように馴染んでいる。<br/>では、その表の食品事業の裏で、化学の年表はどう動いたのか。1967年にはエポキシ樹脂の硬化剤を作り始め、1977年には調味料製造の副生成物を有効利用した化学製品を生み出し、1995年に層間絶縁インクの製造を開始した。社史には副生成物の利用と絶縁材製造の両方が残るが、副生成物そのものがフィルムの原料だと読み取ることはできない。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">To see what Ajinomoto actually built, open its company history. In 1908, Professor Kikunae Ikeda at Tokyo Imperial University studied kombu seaweed broth for boiled tofu, identified glutamate as its savory core, and named that fifth taste umami. In May 1909, entrepreneur the second Saburosuke Suzuki launched the world&#x27;s first umami seasoning: Ajinomoto. Yet inside modern Japan, everyday attitudes carry real nuance. A skeptical camp still questions whether added MSG is healthy, prompting some food makers to advertise products without it. Food safety reviews, including the U.S. FDA&#x27;s generally recognized as safe classification, have found no harms in normal culinary amounts; because MSG contains sodium, most people treat it like table salt, where only excessive intake is the issue. Many Japanese households rarely shake the red-capped bottle itself. Even so, through TV cooking shows, Cook Do sauces, and hidden seasoning inside daily bento dishes, Ajinomoto is woven into everyday life. Now flip to the hidden chemical timeline. In 1967, the company began producing epoxy resin curing agents. In 1977, it began manufacturing products that utilized byproducts from MSG fermentation. And in 1995, production of interlayer insulating ink began. The timeline records both the use of fermentation byproducts and the production of insulation. It does not tell us that the byproducts themselves went into the film.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="280.79" data-end="327.08" onclick="jumpToSec(280.79)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">4:40 – 5:27（46秒）</span>
+              </div>
+              <div class="ch-title">第3章前半：1998年AFT設立・1999年ABF製造開始と公式シェア範囲カード</div>
+              <div class="ch-ja">1998年、味の素はファインケミカル事業の中核を担う企業として<br/>「味の素ファインテクノ」を設立する。<br/><br/>そして翌1999年。<br/>層間絶縁インクの発展型として、層間絶縁フィルム<br/>「味の素ビルドアップフィルム」、通称「ABF」の製造を開始した。<br/><br/>味の素ファインテクノ（AFT）公式の記載によれば、ABFはPCのCPU用絶縁材に使われ、全世界の主要なパソコンなどの層間絶縁材でほぼ100%のシェアを占める。AIチップ向けのシェアは未確認。<br/><br/>もしあなたが基板を作る会社で材料の購入を任されたら、どんな条件で仕入れ先を変えるだろう。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In 1998, Ajinomoto established Ajinomoto Fine-Techno as the core company for its fine chemicals business. One year later, in 1999, it began manufacturing an evolution of its insulating ink: Ajinomoto Build-up Film, known simply as ABF. According to Ajinomoto Fine-Techno, ABF is used to insulate PC CPUs and holds nearly 100 percent of the market for interlayer insulation in major personal computers and similar applications worldwide. This is the company&#x27;s own claim. It gives no market share for AI chips. Suppose you buy materials for a substrate manufacturer. A new supplier offers a lower price. What would you want to know before signing a contract?</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="327.08" data-end="398.77" onclick="jumpToSec(327.08)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">5:27 – 6:38（72秒）</span>
+              </div>
+              <div class="ch-title">第3章後半：切り替えを難しくする「3つの壁」（分析仮説＋公式製品世代履歴）</div>
+              <div class="ch-ja">ここからは私たちの分析だ。切り替えをためらう理由を「3つの壁」として考えてみる。<br/><br/>1つ目は配合だ。たとえば熱を加えても変形しにくく、銅に密着し、折れにくい膜が欲しい。<br/>一つの試験に合格しても、別の条件で問題が出たら再調整が必要になる。これは配合を考えるための仮定だ。<br/><br/>2つ目の壁は「次世代チップに向けた継続的な世代更新」だ。<br/>味の素ファインテクノの公式沿革を見ると、<br/>2001年のSH 9Kに続いて2004年にGXが登場した。<br/>2007年はGZ、2009年はGC。<br/>2014年のLE、2015年のGLと、数年おきに新シリーズを投入し続けている。<br/><br/>ここまでは沿革で確認できる。仮に新しい世代ごとに顧客の要求が変わるなら、競合はどの時点の仕様を目指すだろう。<br/><br/>3つ目は、切り替えた後のリスクだ。<br/>仕入れ価格が少し下がっても、新しい材料のテストに時間がかかるかもしれない。<br/>出荷後の不具合で製品を回収したら、節約額を上回る費用がかかり得る。<br/>あなたなら、その可能性をどこまで調べてから契約するだろう。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">From a buyer&#x27;s point of view, three potential barriers stand out. These are our hypotheses. First, formulation. Suppose you need a sheet that grips copper, resists cracking, and keeps its shape when heated. A sample might pass one test and fail another. How many rounds of adjustments would that take? Second, continuous generational upgrades. Ajinomoto Fine-Techno&#x27;s official product history shows steady releases every few years. It introduced ABF SH 9K in 2001, GX in 2004, and GZ in 2007, followed by GC in 2009, LE in 2014, and GL in 2015. Those dates come from the company history. Now suppose customer requirements change with each generation. Which specification would a new supplier choose to match? Third, the risk of switching. Suppose the savings on a new film are small compared with the cost of testing it. If a substrate maker switches to a cheaper substitute and later has to recall products over defects found after shipping, the cost can exceed the savings. How much evidence would you need before taking that risk?</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="398.77" data-end="553.61" onclick="jumpToSec(398.77)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">6:38 – 9:13（155秒）</span>
+              </div>
+              <div class="ch-title">第4章前半：FY25公式決算・海外と比べた日本の冷凍食品お弁当技術（利益率2.9%の現実）とAFT単体53.9%</div>
+              <div class="ch-ja">では、電子材料事業は味の素の収益の中でどれほどの重みを持つのか。2026年3月期の公式決算短信と適時開示資料を見てみよう。<br/>味の素グループ全体の連結売上高は1兆5,837億1,900万円で前期比3.5%増。連結事業利益は1,811億6,300万円で前期比13.7%増となった。<br/>報告セグメント別（IFRSの事業利益、全社共通費425億9,700万円は各セグメントへ配分せず別途計上）で見ると、本業の「調味料・食品」は外部売上高9,369億2,600万円、事業利益1,430億3,600万円で利益率は約15.3%。<br/>一方、「冷凍食品」は外部売上高2,903億800万円に対し、事業利益は84億5,700万円（前期比65.0%）。利益率は約2.9%にとどまる。<br/>ここからは、東京とドバイの暮らしを行き来する私たちの実感だ。ドバイや欧米の都市で暮らしてみると、冷凍食品でも結局油で揚げる手間がかかる製品が少なくない。対して日本の冷凍食品は調理技術が発達しており、家庭の冷凍庫に常備したギョーザを油も水もなしでパリッと焼いたり、電子レンジで温めるだけで美味しいお弁当を手軽に作れたりする。味の素の冷凍ギョーザをはじめとする冷凍食品は、日々のお弁当文化を支える身近な存在だが、これほど利便性を磨き上げた事業であっても、決算上のセグメント利益率は2.9%にとどまっているのだ。<br/>その対極で伸びているのが、ABFなどの電子材料を含む「ヘルスケア等」セグメントである。外部売上高3,415億400万円、事業利益は前期比45.1%増の662億200万円で、利益率は約19.4%。<br/>さらに2026年11月26日の適時開示に記載された子会社「味の素ファインテクノ」単体（日本基準）の2026年3月期実績を見ると、売上高983億8,300万円に対し、営業利益は530億1,200万円。単体の売上高営業利益率は約53.9%に達している。<br/>もちろん、会計上のルールは厳密に区別しなければならない。親会社の各部門はIFRSの事業利益、子会社単体は日本基準の営業利益であり、機能化学品も含むため、直接比較したり53.9%をABF単品の利益率として扱うことはできない。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">So how significant is this materials business inside Ajinomoto&#x27;s finances? Let&#x27;s look directly at Ajinomoto&#x27;s official disclosures for the fiscal year ended March 2026. Across the entire group, consolidated revenue reached 1,583.7 billion yen, up 3.5 percent year on year. Consolidated business profit hit 181.2 billion yen, up 13.7 percent. Now look at the IFRS reporting segments, before 42.6 billion yen in unallocated corporate expenses. Seasonings and Foods generated 936.9 billion yen in external revenue and 143.0 billion yen in business profit, a 15.3 percent margin. Frozen Foods brought in 290.3 billion yen in external revenue, and 8.5 billion yen in business profit: a razor-thin 2.9 percent margin. Spending time between Tokyo and Dubai makes that tiny 2.9 percent figure stand out. In Dubai or Western cities, many frozen meals still demand messy deep-frying or tedious prep. In Japan, frozen food engineering is remarkably convenient: families keep frozen gyoza stocked at home that crisp up in a pan with no oil or water, and microwave-ready dishes make daily bento lunchboxes effortless. Frozen staples like Ajinomoto&#x27;s gyoza play a major role in Japan&#x27;s daily bento culture, yet in the financial statements, the Frozen Foods segment posted just a 2.9 percent margin. Now contrast that with Healthcare and Others, which includes Functional Materials like ABF. It recorded 341.5 billion yen in external revenue and 66.2 billion yen in business profit, up 45.1 percent year on year, for a 19.4 percent margin. Next, look at the November 26, 2026 merger filing for Ajinomoto Fine-Techno standalone, for the fiscal year ended March 2026 under Japanese accounting standards: 98.4 billion yen in revenue, and 53.0 billion yen in operating profit. A standalone operating profit margin of 53.9 percent. Keep one accounting rule in mind. Standalone operating profit under Japanese standards and IFRS segment business profit use different definitions and scopes. The subsidiary also sells functional chemicals, so we cannot compare these margins directly or assign 53.9 percent to ABF alone.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="553.61" data-end="637.04" onclick="jumpToSec(553.61)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">9:13 – 10:37（83秒）</span>
+              </div>
+              <div class="ch-title">第4章後半：FY26中間期実績・群馬新ワニス工場計画・2027年4月親会社吸収合併予定</div>
+              <div class="ch-ja">さらに2027年3月期の中間期説明会資料では、電子材料などのファンクショナルマテリアルズが前年同期比で売上高163%、事業利益181%と伸びている。<br/>会社側の資料では、AIサーバーや高性能CPU・GPU・ASICの搭載量増加に加え、パッケージ基板の大型化と多層化によってABFの使用量増加が期待されると説明されている。<br/><br/>生産体制と組織も動いている。味の素ファインテクノの沿革には2007年の群馬工場新設が記録されており、味の素グループの中間期決算説明会資料では、2023〜2030年の投資枠250億円（うち2025年に稼働した新工場への投資額は約100億円）の注記とともに、既存の群馬工場敷地内に2029年度完工・2030年度の量産開始を見込む新たなABFワニス工場（投資予定額約215億円）を建設する決定と、岐阜県可児市での新工場向け用地取得が公表されている。<br/>そして2026年11月26日、親会社の味の素株式会社は、2027年4月1日を効力発生予定日として味の素ファインテクノを吸収合併し、本体へ統合することを決議した。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Momentum continued into the first half of the fiscal year ending March 2027. Ajinomoto reported that Functional Materials revenue jumped to 163 percent of the prior-year period, while business profit reached 181 percent. Management pointed to strong ABF sales for AI, servers, and networking. As the total number of CPUs, GPUs, and ASICs grows, and package substrates get larger with more layers, the company expects ABF usage to increase. Capacity and corporate structure are shifting too. Ajinomoto Fine-Techno&#x27;s history records a Gunma plant built in 2007. At the group level, Ajinomoto set a 25 billion yen investment framework for 2023 through 2030, including roughly 10 billion yen for a new plant that began operating in 2025. It also plans to invest about 21.5 billion yen in a new ABF varnish plant at the existing Gunma site. Completion is planned for fiscal 2029, with mass production expected in fiscal 2030. Separately, the company has already acquired land in Kani City, Gifu, for demand beyond 2030. Then, on November 26, 2026, parent company Ajinomoto resolved to absorb Ajinomoto Fine-Techno. The merger is scheduled to take effect on April 1, 2027, as a planned integration into the parent company.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="637.04" data-end="729.50" onclick="jumpToSec(637.04)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">10:37 – 12:09（92秒）</span>
+              </div>
+              <div class="ch-title">第5章：1992年入社・中村茂雄氏の本社社長CEO就任と『両利きの経営』・イノベーションのジレンマ突破</div>
+              <div class="ch-ja">最後に、冒頭の問いへ戻ろう。なぜ調味料の会社が、このフィルムを生み出せたのか。<br/>社史と2025年の公式社長メッセージを辿ると、長年の化学研究の蓄積が見えてくる。食品づくりの裏側で、1967年のエポキシ樹脂硬化剤や1977年の発酵副生成物の有効利用、1995年の層間絶縁インクへと化成品研究が続けられてきた。<br/>そして人の物語も一巡した。公式の『社長メッセージ2025』によれば、1992年に味の素へ入社し研究所でアミノ酸ベースの機能性材料研究に従事した中村茂雄氏は、1996年にABFの開発を開始した。途中、『コア事業ではない』と何度もテーマ存続の危機に直面しながらも1999年の量産開始へこぎつけ、味の素ファインテクノ社長や本社化成品部長などを経て、2025年2月3日に親会社・味の素株式会社の代表執行役社長に就任している。<br/>ここからは私たちの経営視点での見立てだ。日本の経営者の間で注目される『両利きの経営』、つまり成熟した表の本業を深掘りしながら隣接する化学技術から裏の成長柱を育てる戦略は、写真フィルムから医療や素材へ広げた富士フイルムとも重なる。かつて『コア事業ではない』と言われた電子材料の開発者をグループ全体のトップに据える姿勢からは、赤い小瓶の古風な印象とは裏腹に、『イノベーションのジレンマ』を乗り越えようとする極めて先進的な成長戦略が見えてくる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Finally, return to our opening question. How could a seasoning maker build this film? Company history and the CEO&#x27;s official 2025 message trace decades of chemical accumulation: alongside food, Ajinomoto built fine-chemical capabilities spanning epoxy resin curing agents in 1967, MSG byproduct utilization in 1977, and insulating ink in 1995. And the human story came full circle. According to his official 2025 CEO message, Shigeo Nakamura joined Ajinomoto in 1992 to research amino-acid-based functional materials, and began developing ABF in 1996. Even though the project repeatedly faced cancellation because it was not seen as a core business, his team reached mass production in 1999. After later serving as president of Ajinomoto Fine-Techno, Nakamura became president and CEO of parent company Ajinomoto on February 3, 2025. Viewed through our management lens, this reflects what business scholars call corporate ambidexterity: deepening a mature front-stage food business while scaling new back-stage engines from adjacent chemistry, much like Fujifilm did beyond photographic film. Elevating the researcher who built a once-questioned electronic material to lead a century-old group sends an unmistakable signal. Far from an old-fashioned food maker, Ajinomoto is executing a remarkably forward-looking playbook against the innovator&#x27;s dilemma.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="729.50" data-end="754.38" onclick="jumpToSec(729.50)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">12:09 – 12:34（25秒）</span>
+              </div>
+              <div class="ch-title">結び・次回予告：FILE #01完了と次回FILE #02（セブン-イレブン逆買収）予告</div>
+              <div class="ch-ja">次にパソコンを開いたら、CPUの下で銅の配線を隔てる一枚の膜を思い出してほしい。<br/><br/>世界の市場を裏側で動かす日本企業のファイルは、まだ始まったばかりだ。<br/>次回は、アメリカの象徴的なブランド「セブン-イレブン」を、<br/>なぜ日本のフランチャイズ加盟店が逆に買収するに至ったのか。<br/>その逆転劇を開示資料と歴史から解き明かす。<br/><br/>もしこの調査ファイルが参考になったなら、チャンネル登録をして次のファイルを待っていてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The next time you open a laptop, picture that insulating sheet separating the layers of copper underneath the CPU. This is only the first file in our look at the hidden engines of Japanese business. Next time, we examine one of retail history&#x27;s most unusual reversals: how Japan&#x27;s local licensee ended up taking control of America&#x27;s iconic 7-Eleven parent company. Subscribe so you don&#x27;t miss the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 6.45, "ja": "売上100円のうち、ほぼ54円を営業利益として手元に残した日本企業がある。", "en": "Out of every one hundred yen in revenue, this Japanese company kept nearly fifty-four as operating profit."}, {"chapter_index": 2, "chapter_id": "B2", "start": 6.6, "end": 8.89, "ja": "シリコンバレーの半導体巨人ではない。", "en": "Not a Silicon Valley chip giant."}, {"chapter_index": 2, "chapter_id": "B2", "start": 8.89, "end": 16.66, "ja": "日本国内ですら、味の素といえば赤いキャップの小瓶や冷凍ギョーザの食品会社として知られ、半導体の顔はほとんど知られていない。", "en": "Even in Japan, people know Ajinomoto for red-capped seasoning bottles and frozen gyoza, not semiconductors."}, {"chapter_index": 2, "chapter_id": "B2", "start": 16.66, "end": 20.87, "ja": "ところがその54%の利益率は、味の素の化学子会社から生まれている。", "en": "Yet that 54 percent margin comes from Ajinomoto's chemical subsidiary."}, {"chapter_index": 3, "chapter_id": "B3", "start": 21.02, "end": 25.63, "ja": "主力製品のひとつが、目には見えない極小のシート「ABF」だ。", "en": "One of its flagship products is a microscopic sheet you will never see: A-B-F, an insulating film beneath your computer’s processor that bridges tiny chip circuits to the motherboard without shorting out."}, {"chapter_index": 3, "chapter_id": "B3", "start": 25.63, "end": 33.78, "ja": "パソコンのプロセッサ直下で、極小のチップ回路とマザーボードをショートさせずに橋渡しする絶縁フィルムである。", "en": "The company states it holds nearly one hundred percent of interlayer insulation in major personal computers worldwide."}, {"chapter_index": 3, "chapter_id": "B3", "start": 33.78, "end": 39.77, "ja": "同社は、世界の主要なパソコン向け層間絶縁材でほぼ100%を握ると公表している。", "en": "The company states it holds nearly one hundred percent of interlayer insulation in major personal computers worldwide."}, {"chapter_index": 4, "chapter_id": "B4", "start": 39.92, "end": 45.35, "ja": "さらに日本の最新開示資料を見ると、動きが加速している。", "en": "And inside Japan’s latest corporate filings, the pace is accelerating."}, {"chapter_index": 4, "chapter_id": "B4", "start": 45.35, "end": 50.17, "ja": "機能性素材部門の上期利益は前年の1.8倍へ急伸。", "en": "Half-year profit in Ajinomoto’s functional materials division jumped to one point eight times the prior year. A twenty-one point five billion yen plant is planned in Gunma."}, {"chapter_index": 4, "chapter_id": "B4", "start": 50.17, "end": 62.02, "ja": "群馬では約215億円の新工場が計画され、取締役会は2027年4月にこの子会社を親会社本体へ直接吸収合併すると決議した。", "en": "And the board just resolved to merge this subsidiary straight back into the parent company in April twenty twenty-seven."}, {"chapter_index": 5, "chapter_id": "B5", "start": 62.17, "end": 67.25, "ja": "なぜお惣菜と調味料の会社が、コンピュータ産業が頼る素材を生み出せたのか。", "en": "How did a household food maker build a material the computer industry relies on?"}, {"chapter_index": 5, "chapter_id": "B5", "start": 67.25, "end": 72.47, "ja": "ビジネスにおいて、どの研究開発が次の成長柱の種になるかは誰にもわからない。", "en": "In business, you never know which research thread will grow into a major pillar."}, {"chapter_index": 5, "chapter_id": "B5", "start": 72.47, "end": 84.04, "ja": "同社の化成品の年表は、1967年のエポキシ樹脂硬化剤と1977年の発酵副生成物の有効利用から、1995年の層間絶縁インク、そして1999年のABFへと連なっている。", "en": "Its official chemical timeline runs from epoxy resin curing agents in 1967 and MSG byproduct utilization in 1977, to insulating ink in 1995 and ABF film in 1999."}, {"chapter_index": 5, "chapter_id": "B5", "start": 84.04, "end": 87.85, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 87.85, "end": 89.54, "ja": "FILE 01 を開く。", "en": "This is File Zero One."}, {"chapter_index": 6, "chapter_id": "S03", "start": 89.69, "end": 93.96, "ja": "まず、なぜ調味料メーカーのフィルムがチップに必要なのか。", "en": "To see why a food company's film matters to PC processors, we need to zoom in one layer beneath the headline silicon."}, {"chapter_index": 6, "chapter_id": "S03", "start": 93.96, "end": 97.62, "ja": "半導体の「中身」を1段階だけ拡大して見てみよう。", "en": "When most people picture a computer chip, they imagine a tiny square of etched silicon."}, {"chapter_index": 6, "chapter_id": "S03", "start": 97.62, "end": 102.81, "ja": "多くの人は、半導体というと「小さなシリコンのチップ」だけを想像する。", "en": "When most people picture a computer chip, they imagine a tiny square of etched silicon."}, {"chapter_index": 6, "chapter_id": "S03", "start": 102.81, "end": 107.99, "ja": "だが、シリコンチップ単体では、パソコンのマザーボードに載せることも、", "en": "But on its own, a bare silicon die cannot simply plug into a motherboard or exchange signals directly with the rest of the computer."}, {"chapter_index": 6, "chapter_id": "S03", "start": 107.99, "end": 111.2, "ja": "そのまま電気をやり取りすることもできない。", "en": "The circuitry etched onto silicon is microscopically fine."}, {"chapter_index": 6, "chapter_id": "S03", "start": 111.2, "end": 116.23, "ja": "シリコン上の回路は、目に見えないほど極めて微細な幅で描かれている。", "en": "The circuitry etched onto silicon is microscopically fine."}, {"chapter_index": 6, "chapter_id": "S03", "start": 116.23, "end": 120.96, "ja": "一方、パソコン側のマザーボードの配線は、それよりはるかに太い。", "en": "Meanwhile, the wiring on a PC motherboard is built on a vastly larger scale."}, {"chapter_index": 6, "chapter_id": "S03", "start": 120.96, "end": 123.86, "ja": "この大きさの違う配線をどうつなぐのか。", "en": "Bridging that massive scale gap requires a specialized layer called an IC package substrate."}, {"chapter_index": 6, "chapter_id": "S03", "start": 123.86, "end": 126.91, "ja": "間に入るのが「半導体パッケージ基板」だ。", "en": "Bridging that massive scale gap requires a specialized layer called an IC package substrate."}, {"chapter_index": 7, "chapter_id": "S04", "start": 127.06, "end": 129.25, "ja": "一般的な断面図で考えてみよう。", "en": "Picture a simplified cross section."}, {"chapter_index": 7, "chapter_id": "S04", "start": 129.25, "end": 132.17, "ja": "ビルの階のように銅の配線を何層も重ねる。", "en": "Copper traces run on several levels, like the floors of a building."}, {"chapter_index": 7, "chapter_id": "S04", "start": 132.17, "end": 137.44, "ja": "つながってはいけない配線同士が接触すれば、ショートを起こすおそれがある。", "en": "If two traces that should stay separate touch, they can short out."}, {"chapter_index": 7, "chapter_id": "S04", "start": 137.44, "end": 140.65, "ja": "だからこそ、銅の配線と配線のあいだに挟み込む", "en": "If two traces that should stay separate touch, they can short out."}, {"chapter_index": 7, "chapter_id": "S04", "start": 140.65, "end": 145.33, "ja": "「絶縁材料」の品質が、チップ全体の性能と歩留まりを左右するのだ。", "en": "That means the insulating material sandwiched between every layer of copper plays a decisive role in chip performance and manufacturing yield."}, {"chapter_index": 7, "chapter_id": "S04", "start": 145.33, "end": 149.42, "ja": "では、絶縁材料を均一に挟むには、どうしたらいいのだろう。", "en": "So how would you lay down a consistent layer of insulation?"}, {"chapter_index": 8, "chapter_id": "S05", "start": 149.57, "end": 157.27, "ja": "ここでは、1990年代の実際の工場で起きたこととは分けて、塗装の例で考えてみよう。", "en": "Try a thought experiment. This is an illustration, not a record of defects at a factory in the 1990s."}, {"chapter_index": 8, "chapter_id": "S05", "start": 157.27, "end": 163.29, "ja": "液状のインクを板に広げる。端に液がたまったら、そこだけ厚くなる。", "en": "Imagine spreading a liquid across a flat panel. Watch the edges."}, {"chapter_index": 8, "chapter_id": "S05", "start": 163.29, "end": 169.49, "ja": "乾くまでにホコリが落ちたら、表面に小さな突起ができるかもしれない。", "en": "What happens if a little extra liquid collects along one side? What if a speck of dust lands before the coating dries?"}, {"chapter_index": 8, "chapter_id": "S05", "start": 169.49, "end": 174.57, "ja": "細い線を引くときに、こうしたムラはどう影響するだろう。", "en": "Even a small bump could matter if you needed to draw a very fine line across that spot."}, {"chapter_index": 8, "chapter_id": "S05", "start": 174.57, "end": 183.21, "ja": "先に厚みを決めたフィルムを用意して貼る方法なら、板の上で液を均一に広げる手間を減らせそうだ。", "en": "Now imagine that someone hands you a sheet with the thickness already set. Instead of spreading liquid evenly across the panel, you need to attach the sheet."}, {"chapter_index": 8, "chapter_id": "S05", "start": 183.21, "end": 187.16, "ja": "これは二つの方法の違いを考えるための例だ。", "en": "The practical question changes. Can you make it stick everywhere, even around the copper?"}, {"chapter_index": 9, "chapter_id": "S06", "start": 187.31, "end": 192.12, "ja": "実際に味の素グループが何を作ってきたか、社史を開いてみよう。", "en": "To see what Ajinomoto actually built, open its company history."}, {"chapter_index": 9, "chapter_id": "S06", "start": 192.12, "end": 203.19, "ja": "1908年、東京帝国大学の池田菊苗博士は、湯豆腐の昆布だしをきっかけに、味成分が「グルタミン酸」であることを発見し、「うま味」と名付けた。", "en": "In 1908, Professor Kikunae Ikeda at Tokyo Imperial University studied kombu seaweed broth for boiled tofu, identified glutamate as its savory core, and named that fifth taste umami. In May 1909, entrepreneur the second Saburosuke Suzuki launched the world's first umami seasoning: Ajinomoto."}, {"chapter_index": 9, "chapter_id": "S06", "start": 203.19, "end": 210.08, "ja": "翌1909年5月、二代鈴木三郎助のもとで、世界初のうま味調味料「味の素」が発売される。", "en": "Yet inside modern Japan, everyday attitudes carry real nuance."}, {"chapter_index": 9, "chapter_id": "S06", "start": 210.08, "end": 214.09, "ja": "興味深いのは、現代の日本におけるリアルな距離感だ。", "en": "A skeptical camp still questions whether added MSG is healthy, prompting some food makers to advertise products without it."}, {"chapter_index": 9, "chapter_id": "S06", "start": 214.09, "end": 222.75, "ja": "日本国内でも健康面を疑う一部の一派は存在し、そうした声を気にして「化学調味料不使用」を掲げる食品会社もある。", "en": "Food safety reviews, including the U.S. FDA's generally recognized as safe classification, have found no harms in normal culinary amounts; because MSG contains sodium, most people treat it like table salt, where only excessive intake is the issue."}, {"chapter_index": 9, "chapter_id": "S06", "start": 222.75, "end": 232.05, "ja": "もっとも、米国FDAが通常の食品添加を一般に安全と認めるなど、公的な評価で通常の食事量での有害性は確認されていない。", "en": "Many Japanese households rarely shake the red-capped bottle itself. Even so, through TV cooking shows, Cook Do sauces, and hidden seasoning inside daily bento dishes, Ajinomoto is woven into everyday life."}, {"chapter_index": 9, "chapter_id": "S06", "start": 232.05, "end": 240.39, "ja": "ナトリウムを含む以上、塩と同じで過剰摂取が問題なのであって、適量なら問題ないという現実的な見方が主流だ。", "en": "Now flip to the hidden chemical timeline."}, {"chapter_index": 9, "chapter_id": "S06", "start": 240.39, "end": 254.5, "ja": "実際、家庭で赤いキャップの小瓶そのものはあまり使わない家も多いが、料理番組のレシピや『Cook Do』、お弁当の隠し味を通じて、味の素は日本の食生活に空気のように馴染んでいる。", "en": "In 1967, the company began producing epoxy resin curing agents."}, {"chapter_index": 9, "chapter_id": "S06", "start": 254.5, "end": 259.15, "ja": "では、その表の食品事業の裏で、化学の年表はどう動いたのか。", "en": "In 1977, it began manufacturing products that utilized byproducts from MSG fermentation."}, {"chapter_index": 9, "chapter_id": "S06", "start": 259.15, "end": 271.82, "ja": "1967年にはエポキシ樹脂の硬化剤を作り始め、1977年には調味料製造の副生成物を有効利用した化学製品を生み出し、1995年に層間絶縁インクの製造を開始した。", "en": "And in 1995, production of interlayer insulating ink began. The timeline records both the use of fermentation byproducts and the production of insulation."}, {"chapter_index": 9, "chapter_id": "S06", "start": 271.82, "end": 280.64, "ja": "社史には副生成物の利用と絶縁材製造の両方が残るが、副生成物そのものがフィルムの原料だと読み取ることはできない。", "en": "It does not tell us that the byproducts themselves went into the film."}, {"chapter_index": 10, "chapter_id": "S07", "start": 280.79, "end": 286.44, "ja": "1998年、味の素はファインケミカル事業の中核を担う企業として", "en": "In 1998, Ajinomoto established Ajinomoto Fine-Techno as the core company for its fine chemicals business."}, {"chapter_index": 10, "chapter_id": "S07", "start": 286.44, "end": 289.73, "ja": "「味の素ファインテクノ」を設立する。", "en": "One year later, in 1999, it began manufacturing an evolution of its insulating ink: Ajinomoto Build-up Film, known simply as ABF."}, {"chapter_index": 10, "chapter_id": "S07", "start": 289.73, "end": 295.74, "ja": "そして翌1999年。層間絶縁インクの発展型として、層間絶縁フィルム", "en": "According to Ajinomoto Fine-Techno, ABF is used to insulate PC CPUs and holds nearly 100 percent of the market for interlayer insulation in major personal computers and similar applications worldwide."}, {"chapter_index": 10, "chapter_id": "S07", "start": 295.74, "end": 301.58, "ja": "「味の素ビルドアップフィルム」、通称「ABF」の製造を開始した。", "en": "This is the company's own claim. It gives no market share for AI chips."}, {"chapter_index": 10, "chapter_id": "S07", "start": 301.58, "end": 315.99, "ja": "味の素ファインテクノ（AFT）公式の記載によれば、ABFはPCのCPU用絶縁材に使われ、全世界の主要なパソコンなどの層間絶縁材でほぼ100%のシェアを占める。", "en": "Suppose you buy materials for a substrate manufacturer."}, {"chapter_index": 10, "chapter_id": "S07", "start": 315.99, "end": 318.9, "ja": "AIチップ向けのシェアは未確認。", "en": "A new supplier offers a lower price."}, {"chapter_index": 10, "chapter_id": "S07", "start": 318.9, "end": 326.93, "ja": "もしあなたが基板を作る会社で材料の購入を任されたら、どんな条件で仕入れ先を変えるだろう。", "en": "What would you want to know before signing a contract?"}, {"chapter_index": 11, "chapter_id": "S08", "start": 327.08, "end": 333.66, "ja": "ここからは私たちの分析だ。切り替えをためらう理由を「3つの壁」として考えてみる。", "en": "From a buyer's point of view, three potential barriers stand out."}, {"chapter_index": 11, "chapter_id": "S08", "start": 333.66, "end": 340.56, "ja": "1つ目は配合だ。たとえば熱を加えても変形しにくく、銅に密着し、折れにくい膜が欲しい。", "en": "These are our hypotheses."}, {"chapter_index": 11, "chapter_id": "S08", "start": 340.56, "end": 345.99, "ja": "一つの試験に合格しても、別の条件で問題が出たら再調整が必要になる。", "en": "First, formulation."}, {"chapter_index": 11, "chapter_id": "S08", "start": 345.99, "end": 348.62, "ja": "これは配合を考えるための仮定だ。", "en": "Suppose you need a sheet that grips copper, resists cracking, and keeps its shape when heated."}, {"chapter_index": 11, "chapter_id": "S08", "start": 348.62, "end": 353.23, "ja": "2つ目の壁は「次世代チップに向けた継続的な世代更新」だ。", "en": "A sample might pass one test and fail another."}, {"chapter_index": 11, "chapter_id": "S08", "start": 353.23, "end": 356.52, "ja": "味の素ファインテクノの公式沿革を見ると、", "en": "How many rounds of adjustments would that take?"}, {"chapter_index": 11, "chapter_id": "S08", "start": 356.52, "end": 361.29, "ja": "2001年のSH 9Kに続いて2004年にGXが登場した。", "en": "Second, continuous generational upgrades."}, {"chapter_index": 11, "chapter_id": "S08", "start": 361.29, "end": 364.25, "ja": "2007年はGZ、2009年はGC。", "en": "Ajinomoto Fine-Techno's official product history shows steady releases every few years. It introduced ABF SH 9K in 2001, GX in 2004, and GZ in 2007, followed by GC in 2009, LE in 2014, and GL in 2015."}, {"chapter_index": 11, "chapter_id": "S08", "start": 364.25, "end": 370.66, "ja": "2014年のLE、2015年のGLと、数年おきに新シリーズを投入し続けている。", "en": "Those dates come from the company history."}, {"chapter_index": 11, "chapter_id": "S08", "start": 370.66, "end": 372.96, "ja": "ここまでは沿革で確認できる。", "en": "Now suppose customer requirements change with each generation."}, {"chapter_index": 11, "chapter_id": "S08", "start": 372.96, "end": 379.54, "ja": "仮に新しい世代ごとに顧客の要求が変わるなら、競合はどの時点の仕様を目指すだろう。", "en": "Which specification would a new supplier choose to match?"}, {"chapter_index": 11, "chapter_id": "S08", "start": 379.54, "end": 382.34, "ja": "3つ目は、切り替えた後のリスクだ。", "en": "Third, the risk of switching."}, {"chapter_index": 11, "chapter_id": "S08", "start": 382.34, "end": 388.42, "ja": "仕入れ価格が少し下がっても、新しい材料のテストに時間がかかるかもしれない。", "en": "Suppose the savings on a new film are small compared with the cost of testing it."}, {"chapter_index": 11, "chapter_id": "S08", "start": 388.42, "end": 393.85, "ja": "出荷後の不具合で製品を回収したら、節約額を上回る費用がかかり得る。", "en": "If a substrate maker switches to a cheaper substitute and later has to recall products over defects found after shipping, the cost can exceed the savings."}, {"chapter_index": 11, "chapter_id": "S08", "start": 393.85, "end": 398.62, "ja": "あなたなら、その可能性をどこまで調べてから契約するだろう。", "en": "How much evidence would you need before taking that risk?"}, {"chapter_index": 12, "chapter_id": "S09", "start": 398.77, "end": 404.21, "ja": "では、電子材料事業は味の素の収益の中でどれほどの重みを持つのか。", "en": "So how significant is this materials business inside Ajinomoto's finances?"}, {"chapter_index": 12, "chapter_id": "S09", "start": 404.21, "end": 409.14, "ja": "2026年3月期の公式決算短信と適時開示資料を見てみよう。", "en": "Let's look directly at Ajinomoto's official disclosures for the fiscal year ended March 2026."}, {"chapter_index": 12, "chapter_id": "S09", "start": 409.14, "end": 416.11, "ja": "味の素グループ全体の連結売上高は1兆5,837億1,900万円で前期比3.5%増。", "en": "Across the entire group, consolidated revenue reached 1,583.7 billion yen, up 3.5 percent year on year."}, {"chapter_index": 12, "chapter_id": "S09", "start": 416.11, "end": 422.06, "ja": "連結事業利益は1,811億6,300万円で前期比13.7%増となった。", "en": "Consolidated business profit hit 181.2 billion yen, up 13.7 percent."}, {"chapter_index": 12, "chapter_id": "S09", "start": 422.06, "end": 441.95, "ja": "報告セグメント別（IFRSの事業利益、全社共通費425億9,700万円は各セグメントへ配分せず別途計上）で見ると、本業の「調味料・食品」は外部売上高9,369億2,600万円、事業利益1,430億3,600万円で利益率は約15.3%。", "en": "Now look at the IFRS reporting segments, before 42.6 billion yen in unallocated corporate expenses."}, {"chapter_index": 12, "chapter_id": "S09", "start": 441.95, "end": 451.47, "ja": "一方、「冷凍食品」は外部売上高2,903億800万円に対し、事業利益は84億5,700万円（前期比65.0%）。", "en": "Seasonings and Foods generated 936.9 billion yen in external revenue and 143.0 billion yen in business profit, a 15.3 percent margin."}, {"chapter_index": 12, "chapter_id": "S09", "start": 451.47, "end": 454.02, "ja": "利益率は約2.9%にとどまる。", "en": "Frozen Foods brought in 290.3 billion yen in external revenue, and 8.5 billion yen in business profit: a razor-thin 2.9 percent margin."}, {"chapter_index": 12, "chapter_id": "S09", "start": 454.02, "end": 459.12, "ja": "ここからは、東京とドバイの暮らしを行き来する私たちの実感だ。", "en": "Spending time between Tokyo and Dubai makes that tiny 2.9 percent figure stand out."}, {"chapter_index": 12, "chapter_id": "S09", "start": 459.12, "end": 466.93, "ja": "ドバイや欧米の都市で暮らしてみると、冷凍食品でも結局油で揚げる手間がかかる製品が少なくない。", "en": "In Dubai or Western cities, many frozen meals still demand messy deep-frying or tedious prep. In Japan, frozen food engineering is remarkably convenient: families keep frozen gyoza stocked at home that crisp up in a pan with no oil or water, and microwave-ready dishes make daily bento lunchboxes effortless."}, {"chapter_index": 12, "chapter_id": "S09", "start": 466.93, "end": 481.38, "ja": "対して日本の冷凍食品は調理技術が発達しており、家庭の冷凍庫に常備したギョーザを油も水もなしでパリッと焼いたり、電子レンジで温めるだけで美味しいお弁当を手軽に作れたりする。", "en": "Frozen staples like Ajinomoto's gyoza play a major role in Japan's daily bento culture, yet in the financial statements, the Frozen Foods segment posted just a 2.9 percent margin."}, {"chapter_index": 12, "chapter_id": "S09", "start": 481.38, "end": 497.02, "ja": "味の素の冷凍ギョーザをはじめとする冷凍食品は、日々のお弁当文化を支える身近な存在だが、これほど利便性を磨き上げた事業であっても、決算上のセグメント利益率は2.9%にとどまっているのだ。", "en": "Now contrast that with Healthcare and Others, which includes Functional Materials like ABF."}, {"chapter_index": 12, "chapter_id": "S09", "start": 497.02, "end": 504.33, "ja": "その対極で伸びているのが、ABFなどの電子材料を含む「ヘルスケア等」セグメントである。", "en": "It recorded 341.5 billion yen in external revenue and 66.2 billion yen in business profit, up 45.1 percent year on year, for a 19.4 percent margin."}, {"chapter_index": 12, "chapter_id": "S09", "start": 504.33, "end": 513.51, "ja": "外部売上高3,415億400万円、事業利益は前期比45.1%増の662億200万円で、利益率は約19.4%。", "en": "Next, look at the November 26, 2026 merger filing for Ajinomoto Fine-Techno standalone, for the fiscal year ended March 2026 under Japanese accounting standards: 98.4 billion yen in revenue, and 53.0 billion yen in operating profit."}, {"chapter_index": 12, "chapter_id": "S09", "start": 513.51, "end": 530.34, "ja": "さらに2026年11月26日の適時開示に記載された子会社「味の素ファインテクノ」単体（日本基準）の2026年3月期実績を見ると、売上高983億8,300万円に対し、営業利益は530億1,200万円。", "en": "A standalone operating profit margin of 53.9 percent."}, {"chapter_index": 12, "chapter_id": "S09", "start": 530.34, "end": 534.59, "ja": "単体の売上高営業利益率は約53.9%に達している。", "en": "Keep one accounting rule in mind."}, {"chapter_index": 12, "chapter_id": "S09", "start": 534.59, "end": 539.35, "ja": "もちろん、会計上のルールは厳密に区別しなければならない。", "en": "Standalone operating profit under Japanese standards and IFRS segment business profit use different definitions and scopes."}, {"chapter_index": 12, "chapter_id": "S09", "start": 539.35, "end": 553.46, "ja": "親会社の各部門はIFRSの事業利益、子会社単体は日本基準の営業利益であり、機能化学品も含むため、直接比較したり53.9%をABF単品の利益率として扱うことはできない。", "en": "The subsidiary also sells functional chemicals, so we cannot compare these margins directly or assign 53.9 percent to ABF alone."}, {"chapter_index": 13, "chapter_id": "S10", "start": 553.61, "end": 567.03, "ja": "さらに2027年3月期の中間期説明会資料では、電子材料などのファンクショナルマテリアルズが前年同期比で売上高163%、事業利益181%と伸びている。", "en": "Momentum continued into the first half of the fiscal year ending March 2027. Ajinomoto reported that Functional Materials revenue jumped to 163 percent of the prior-year period, while business profit reached 181 percent."}, {"chapter_index": 13, "chapter_id": "S10", "start": 567.03, "end": 582.28, "ja": "会社側の資料では、AIサーバーや高性能CPU・GPU・ASICの搭載量増加に加え、パッケージ基板の大型化と多層化によってABFの使用量増加が期待されると説明されている。", "en": "Management pointed to strong ABF sales for AI, servers, and networking. As the total number of CPUs, GPUs, and ASICs grows, and package substrates get larger with more layers, the company expects ABF usage to increase. Capacity and corporate structure are shifting too."}, {"chapter_index": 13, "chapter_id": "S10", "start": 582.28, "end": 584.82, "ja": "生産体制と組織も動いている。", "en": "Ajinomoto Fine-Techno's history records a Gunma plant built in 2007. At the group level, Ajinomoto set a 25 billion yen investment framework for 2023 through 2030, including roughly 10 billion yen for a new plant that began operating in 2025."}, {"chapter_index": 13, "chapter_id": "S10", "start": 584.82, "end": 622.38, "ja": "味の素ファインテクノの沿革には2007年の群馬工場新設が記録されており、味の素グループの中間期決算説明会資料では、2023〜2030年の投資枠250億円（うち2025年に稼働した新工場への投資額は約100億円）の注記とともに、既存の群馬工場敷地内に2029年度完工・2030年度の量産開始を見込む新たなABFワニス工場（投資予定額約215億円）を建設する決定と、岐阜県可児市での新工場向け用地取得が公表されている。", "en": "It also plans to invest about 21.5 billion yen in a new ABF varnish plant at the existing Gunma site. Completion is planned for fiscal 2029, with mass production expected in fiscal 2030. Separately, the company has already acquired land in Kani City, Gifu, for demand beyond 2030."}, {"chapter_index": 13, "chapter_id": "S10", "start": 622.38, "end": 636.89, "ja": "そして2026年11月26日、親会社の味の素株式会社は、2027年4月1日を効力発生予定日として味の素ファインテクノを吸収合併し、本体へ統合することを決議した。", "en": "Then, on November 26, 2026, parent company Ajinomoto resolved to absorb Ajinomoto Fine-Techno. The merger is scheduled to take effect on April 1, 2027, as a planned integration into the parent company."}, {"chapter_index": 14, "chapter_id": "S11", "start": 637.04, "end": 639.28, "ja": "最後に、冒頭の問いへ戻ろう。", "en": "Finally, return to our opening question."}, {"chapter_index": 14, "chapter_id": "S11", "start": 639.28, "end": 643.26, "ja": "なぜ調味料の会社が、このフィルムを生み出せたのか。", "en": "How could a seasoning maker build this film?"}, {"chapter_index": 14, "chapter_id": "S11", "start": 643.26, "end": 649.64, "ja": "社史と2025年の公式社長メッセージを辿ると、長年の化学研究の蓄積が見えてくる。", "en": "Company history and the CEO's official 2025 message trace decades of chemical accumulation: alongside food, Ajinomoto built fine-chemical capabilities spanning epoxy resin curing agents in 1967, MSG byproduct utilization in 1977, and insulating ink in 1995."}, {"chapter_index": 14, "chapter_id": "S11", "start": 649.64, "end": 661.28, "ja": "食品づくりの裏側で、1967年のエポキシ樹脂硬化剤や1977年の発酵副生成物の有効利用、1995年の層間絶縁インクへと化成品研究が続けられてきた。", "en": "And the human story came full circle."}, {"chapter_index": 14, "chapter_id": "S11", "start": 661.28, "end": 676.58, "ja": "そして人の物語も一巡した。公式の『社長メッセージ2025』によれば、1992年に味の素へ入社し研究所でアミノ酸ベースの機能性材料研究に従事した中村茂雄氏は、1996年にABFの開発を開始した。", "en": "According to his official 2025 CEO message, Shigeo Nakamura joined Ajinomoto in 1992 to research amino-acid-based functional materials, and began developing ABF in 1996. Even though the project repeatedly faced cancellation because it was not seen as a core business, his team reached mass production in 1999."}, {"chapter_index": 14, "chapter_id": "S11", "start": 676.58, "end": 694.44, "ja": "途中、『コア事業ではない』と何度もテーマ存続の危機に直面しながらも1999年の量産開始へこぎつけ、味の素ファインテクノ社長や本社化成品部長などを経て、2025年2月3日に親会社・味の素株式会社の代表執行役社長に就任している。", "en": "After later serving as president of Ajinomoto Fine-Techno, Nakamura became president and CEO of parent company Ajinomoto on February 3, 2025."}, {"chapter_index": 14, "chapter_id": "S11", "start": 694.44, "end": 697.63, "ja": "ここからは私たちの経営視点での見立てだ。", "en": "Viewed through our management lens, this reflects what business scholars call corporate ambidexterity: deepening a mature front-stage food business while scaling new back-stage engines from adjacent chemistry, much like Fujifilm did beyond photographic film."}, {"chapter_index": 14, "chapter_id": "S11", "start": 697.63, "end": 712.61, "ja": "日本の経営者の間で注目される『両利きの経営』、つまり成熟した表の本業を深掘りしながら隣接する化学技術から裏の成長柱を育てる戦略は、写真フィルムから医療や素材へ広げた富士フイルムとも重なる。", "en": "Elevating the researcher who built a once-questioned electronic material to lead a century-old group sends an unmistakable signal."}, {"chapter_index": 14, "chapter_id": "S11", "start": 712.61, "end": 729.35, "ja": "かつて『コア事業ではない』と言われた電子材料の開発者をグループ全体のトップに据える姿勢からは、赤い小瓶の古風な印象とは裏腹に、『イノベーションのジレンマ』を乗り越えようとする極めて先進的な成長戦略が見えてくる。", "en": "Far from an old-fashioned food maker, Ajinomoto is executing a remarkably forward-looking playbook against the innovator's dilemma."}, {"chapter_index": 15, "chapter_id": "S12", "start": 729.5, "end": 734.47, "ja": "次にパソコンを開いたら、CPUの下で銅の配線を隔てる一枚の膜を思い出してほしい。", "en": "The next time you open a laptop, picture that insulating sheet separating the layers of copper underneath the CPU."}, {"chapter_index": 15, "chapter_id": "S12", "start": 734.47, "end": 738.7, "ja": "世界の市場を裏側で動かす日本企業のファイルは、まだ始まったばかりだ。", "en": "This is only the first file in our look at the hidden engines of Japanese business."}, {"chapter_index": 15, "chapter_id": "S12", "start": 738.7, "end": 742.3, "ja": "次回は、アメリカの象徴的なブランド「セブン-イレブン」を、", "en": "This is only the first file in our look at the hidden engines of Japanese business."}, {"chapter_index": 15, "chapter_id": "S12", "start": 742.3, "end": 745.91, "ja": "なぜ日本のフランチャイズ加盟店が逆に買収するに至ったのか。", "en": "Next time, we examine one of retail history's most unusual reversals: how Japan's local licensee ended up taking control of America's iconic 7-Eleven parent company."}, {"chapter_index": 15, "chapter_id": "S12", "start": 745.91, "end": 748.52, "ja": "その逆転劇を開示資料と歴史から解き明かす。", "en": "Subscribe so you don't miss the next file."}, {"chapter_index": 15, "chapter_id": "S12", "start": 748.52, "end": 754.23, "ja": "もしこの調査ファイルが参考になったなら、チャンネル登録をして次のファイルを待っていてほしい。", "en": "Subscribe so you don't miss the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "導入フック①：売上100円のうち54円が営業利益（53.9%衝撃フック）", "start": 0.0, "end": 6.6}, {"idx": 2, "id": "B2", "title": "導入フック②：日本人ですら知らない「表の食品ブランド」と「裏の半導体化学子会社」（14.4秒凝縮）", "start": 6.6, "end": 21.02}, {"idx": 3, "id": "B3", "title": "導入フック③：CPU直下の絶縁シートABFと主要PCほぼ100%シェア", "start": 21.02, "end": 39.92}, {"idx": 4, "id": "B4", "title": "導入フック④：最新日本語IR開示の3連衝撃（上期利益1.8倍・群馬215億円・2027年本体吸収合併）", "start": 39.92, "end": 62.17}, {"idx": 5, "id": "B5", "title": "導入フック⑤：何が巨大事業の種になるかわからない化学年表とFILE #01開幕", "start": 62.17, "end": 89.69}, {"idx": 6, "id": "S03", "title": "第1章前半：CPUパッケージ基板の5層分解（概念図）", "start": 89.69, "end": 127.06}, {"idx": 7, "id": "S04", "title": "第1章後半：多層銅配線の断面と短絡リスク（概念図）", "start": 127.06, "end": 149.57}, {"idx": 8, "id": "S05", "title": "第2章前半：液体塗布とシート貼付の思考実験（仮説例）", "start": 149.57, "end": 187.31}, {"idx": 9, "id": "S06", "title": "第2章後半：1908年うま味発見〜現代日本のリアルな食卓感（懐疑派と主流派）〜1995年絶縁インク", "start": 187.31, "end": 280.79}, {"idx": 10, "id": "S07", "title": "第3章前半：1998年AFT設立・1999年ABF製造開始と公式シェア範囲カード", "start": 280.79, "end": 327.08}, {"idx": 11, "id": "S08", "title": "第3章後半：切り替えを難しくする「3つの壁」（分析仮説＋公式製品世代履歴）", "start": 327.08, "end": 398.77}, {"idx": 12, "id": "S09", "title": "第4章前半：FY25公式決算・海外と比べた日本の冷凍食品お弁当技術（利益率2.9%の現実）とAFT単体53.9%", "start": 398.77, "end": 553.61}, {"idx": 13, "id": "S10", "title": "第4章後半：FY26中間期実績・群馬新ワニス工場計画・2027年4月親会社吸収合併予定", "start": 553.61, "end": 637.04}, {"idx": 14, "id": "S11", "title": "第5章：1992年入社・中村茂雄氏の本社社長CEO就任と『両利きの経営』・イノベーションのジレンマ突破", "start": 637.04, "end": 729.5}, {"idx": 15, "id": "S12", "title": "結び・次回予告：FILE #01完了と次回FILE #02（セブン-イレブン逆買収）予告", "start": 729.5, "end": 754.38}];
+const TOTAL_DUR = 754.38;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261221171845872707 -->
