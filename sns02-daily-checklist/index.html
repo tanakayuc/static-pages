@@ -314,6 +314,29 @@
   }
   .tg-target-name { font-size: 12.5px; font-weight: 800; color: #0f172a; }
   .tg-target-note { font-size: 11.5px; color: #475569; }
+  .tg-subhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 12px 0 6px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #0f172a;
+  }
+  .slot-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 3px;
+    align-self: flex-start;
+  }
+  .slot-th { background: #e0e7ff; color: #1d4ed8; }
+  .slot-ig { background: #fce7f3; color: #be185d; }
+  .open-btn.ig-btn { background: #be185d; }
   .tg-reply-box {
     background: #ffffff;
     border: 1px dashed #93c5fd;
@@ -379,8 +402,8 @@
 <body>
 <div class="wrap">
   <section class="card hero">
-    <h1>田中祐一専用｜Threads 30日部活動 毎日行動チェックシート</h1>
-    <p>@yuichi_grokbot2（Grok Bot攻略の専門家） ／ 期間：2026/12/21（月・Day1）〜 2027/1/19（火・Day30） ／ 前日OK → 朝セットで毎日3投稿</p>
+    <h1>田中祐一専用｜Threads ＆ Instagram 10日間＋30日部活動 毎日行動チェックシート</h1>
+    <p>@yuichi_grokbot2（Grok Bot攻略の専門家） ／ 初期10日間は Threads・Instagram とも「朝・昼・晩 各1フォロー＋5いいね＋1コメント」で完全分散運用</p>
     <div class="quick-bar">
       <a class="qbtn primary" href="https://tanakayuc.github.io/static-pages/sns-stock-hub/" target="_blank" rel="noopener noreferrer">投稿ストック統合一覧（コピペ用） ↗</a>
       <a class="qbtn" href="https://tanakayuc.github.io/static-pages/lp-grokbot-10-rules/" target="_blank" rel="noopener noreferrer">無料配布LP（10の掟） ↗</a>
@@ -494,6 +517,40 @@ const ACCOUNTS = [
   { id:"grok", day:"Day10", grp:"global", name:"Grok公式（xAI）", stats:"FL 22.2K ・ 14投稿", reason:"Grok・Grok Bot公式発表の一次ソース" }
 ];
 
+const IG_ACCOUNTS = [
+  { id:"usutaku_copilot", day:1, slot:"朝", name:"usutaku｜AI仕事術", stats:"FL 33.5万", reason:"国内最大のAI実務アカウント" },
+  { id:"ai_creator_zen", day:1, slot:"昼", name:"AIディレクターZEN", stats:"FL 1.1万", reason:"実務AI発信・丁寧コメントが返りやすい" },
+  { id:"ki__aikatuyou", day:1, slot:"晩", name:"きっしー｜AI在宅ワーク", stats:"FL 4.6万", reason:"個人実務のAI活用層が濃い" },
+  { id:"jerry_ai00", day:2, slot:"朝", name:"じぇりー｜1分AI活用術", stats:"FL 4.3万", reason:"1分で学べるAI活用リールが人気" },
+  { id:"kyoheiai", day:2, slot:"昼", name:"キョウヘイ｜最新AI活用", stats:"FL 7.4万", reason:"最新AI実務・導入系フォロワーが濃い" },
+  { id:"chatgpt_dojo", day:2, slot:"晩", name:"おくやま｜AI活用スクール", stats:"FL 9.4万", reason:"AI活用・自動化関心層が集まる" },
+  { id:"posi_aiskill", day:3, slot:"朝", name:"ポジ夫婦｜AI×SNSスキル", stats:"FL 2.2万", reason:"仕事時短のAIリールで高再生実績" },
+  { id:"yukemuri_insta_ai", day:3, slot:"昼", name:"ゆけむり｜AI×インスタ運用", stats:"FL 3.8万", reason:"AI×発信の実務層が濃い" },
+  { id:"mio_ai_insta_", day:3, slot:"晩", name:"みお｜AI×インスタ", stats:"FL 4.9万", reason:"非属人・顔出しなしAI発信の好事例" },
+  { id:"shota.kiuchi_ai", day:4, slot:"朝", name:"木内翔大｜SHIFT AI", stats:"FL 5.3万", reason:"日本のAI学習・ビジネス層の大手ハブ" },
+  { id:"abe_chatgpt", day:4, slot:"昼", name:"あべむつき｜AI活用法", stats:"FL 4.2万", reason:"初心者向けAI活用フォロワーが多い" },
+  { id:"mainichi.1min.ai", day:4, slot:"晩", name:"毎日1分で成長｜AI活用術", stats:"FL 123", reason:"同ジャンル新興・相互認知が起きやすい" },
+  { id:"mon_guchi", day:5, slot:"朝", name:"門口 拓也｜SNS×AI", stats:"FL 9.5万", reason:"発信×AIを学ぶ個人起業家層が濃い" },
+  { id:"hika_marke_", day:5, slot:"昼", name:"ひかる｜インスタマーケ", stats:"FL 5.3万", reason:"少数精鋭の個人ビジネス層が活発" },
+  { id:"riko_insta_ai", day:5, slot:"晩", name:"りこ｜AI×インスタ活用", stats:"FL 4.4万", reason:"AIで発信を時短したい層が濃い" },
+  { id:"sakisns_ad", day:6, slot:"朝", name:"saki｜インスタの大学", stats:"FL 11.3万", reason:"SNS発信・起業志望層が集まる" },
+  { id:"yoshiken_entertainment", day:6, slot:"昼", name:"よしけんP｜ショート動画", stats:"FL 6.8万", reason:"リール制作・発信者層が濃い" },
+  { id:"akimorimura", day:6, slot:"晩", name:"森村アキ｜インスタマーケ", stats:"FL 7.7万", reason:"個人起業家の発信運用層が濃い" },
+  { id:"naotaro_lifehack", day:7, slot:"朝", name:"なおたろ｜PC＆スマホ便利術", stats:"FL 55.1万", reason:"時短・効率化ニーズの会社員層が圧倒的" },
+  { id:"benteku4900", day:7, slot:"昼", name:"ベンテク｜仕事術", stats:"FL 34.5万", reason:"業務効率化に関心が高い実務層" },
+  { id:"yoidea", day:7, slot:"晩", name:"ラムダ技術部", stats:"FL 8.2万", reason:"テック・効率化リテラシーが高い層" },
+  { id:"rina.excel", day:8, slot:"朝", name:"レナ｜Excel仕事術", stats:"FL 11.7万", reason:"デスクワーク時短ニーズの会社員層" },
+  { id:"nzk.mh", day:8, slot:"昼", name:"はましま｜パワポ時短術", stats:"FL 10.2万", reason:"資料作成を効率化したいビジネス層" },
+  { id:"it_susume", day:8, slot:"晩", name:"エクセルお姉さん", stats:"FL 44.9万", reason:"日々の事務作業を減らしたい層が濃い" },
+  { id:"tnb_iphone_view", day:9, slot:"朝", name:"TTNB｜iPhone仕事術", stats:"FL 16.6万", reason:"スマホ時短・便利ツール好き層" },
+  { id:"_kentaiphone", day:9, slot:"昼", name:"けんた｜iPhone活用術", stats:"FL 10.3万", reason:"日常のデジタル効率化に関心が高い層" },
+  { id:"ryosuke_iphonecamera", day:9, slot:"晩", name:"りょうすけ｜iPhone撮影術", stats:"FL 12.6万", reason:"動画発信・クリエイター関心層" },
+  { id:"aaa_tsushi_", day:10, slot:"朝", name:"あああつし｜仕事術", stats:"FL 66.5万", reason:"デジタル活用・時短系の巨大ハブ" },
+  { id:"gregisenberg", day:10, slot:"昼", name:"Greg Isenberg（海外AI）", stats:"FL 16.0万", reason:"Grok Bot・1人起業×AIの海外一次源" },
+  { id:"sabrina_ramonov", day:10, slot:"晩", name:"Sabrina Ramonov（海外AI）", stats:"FL 121.4万", reason:"非エンジニア向けAI自動化の海外大手" }
+];
+const IG_REPLY_DRAFT = "すごく分かりやすい実演ありがとうございます！うちでもAIを実務に組み込んでいるので、めちゃくちゃ参考になりました。見返せるように保存します！";
+
 const DAY_GUIDES = {
   1: {
     badge: "初期10日間・Day1（国内AI 3名・重複ゼロ）",
@@ -587,9 +644,9 @@ function tasksForDay(day) {
   }
   if (day <= 10) {
     base.push(
-      { id:"t_like", time:"初期10日", title:"同ジャンル（AI・1人起業）の投稿へ 10〜20いいね（5個ごとに休憩）", sub:"連打厳禁。下の『今日のポチポチ指示』の指定アカウントや検索結果から分散して回る。" },
-      { id:"t_fl", time:"初期10日", title:"下の『今日のポチポチ指示』の新規3アカウントをフォローする", sub:`Day${day} の指定3アカウント（10日間30名・重複ゼロ）をワンタップで開いてフォロー。` },
-      { id:"t_cmt", time:"初期10日", title:"指定3アカウント（または検索の初見投稿）へ 丁寧なコメントを3件分散して書く", sub:"同じ人に何度も返信する必要なし。下のコピペ叩き台に一言足して送るだけでOK。" }
+      { id:"t_am_act", time:"朝ルーチン", title:"【朝】Threads 1名 ＆ Instagram 1名へ（各1フォロー＋5いいね＋1コメント＋IG保存）", sub:`Day${day} 朝枠の指定アカウントを下の『今日のポチポチ指示』からワンタップで開く。` },
+      { id:"t_noon_act", time:"昼ルーチン", title:"【昼】Threads 1名 ＆ Instagram 1名へ（各1フォロー＋5いいね＋1コメント＋IG保存）", sub:`Day${day} 昼枠の指定アカウントを1人ずつ。連打せず分散して実施。` },
+      { id:"t_pm_act", time:"晩ルーチン", title:"【晩】Threads 1名 ＆ Instagram 1名へ（各1フォロー＋5いいね＋1コメント＋IG保存）", sub:`Day${day} 晩枠の指定アカウントを1人ずつ。1日合計 各3フォロー・15いいね・3コメント（10日間重複ゼロ）。` }
     );
   }
   if (day === 4) {
@@ -631,10 +688,13 @@ function tasksForDay(day) {
 
 const KEY_TASK = "sns02_daily_tasks_v1";
 const KEY_FL = "sns02_followed_v1";
+const KEY_IG_FL = "sns02_ig_followed_v1";
 let savedTasks = {};
 let savedFl = {};
+let savedIgFl = {};
 try { savedTasks = JSON.parse(localStorage.getItem(KEY_TASK) || "{}"); } catch(e) {}
 try { savedFl = JSON.parse(localStorage.getItem(KEY_FL) || "{}"); } catch(e) {}
+try { savedIgFl = JSON.parse(localStorage.getItem(KEY_IG_FL) || "{}"); } catch(e) {}
 
 const sel = document.getElementById("daySelect");
 for (let d = 1; d <= 30; d++) {
@@ -688,30 +748,54 @@ function renderTodayGuide(d) {
   const box = document.getElementById("todayGuide");
   const g = DAY_GUIDES[d];
   if (g) {
-    const cards = g.targets.map(id => {
+    const slots = ["朝", "昼", "晩"];
+    const thCards = g.targets.map((id, idx) => {
       const a = ACCOUNTS.find(x => x.id === id);
       if (!a) return "";
       const ck = !!savedFl[a.id];
       return `
         <div class="tg-target">
+          <span class="slot-tag slot-th">Threads・${slots[idx]}（1FL＋5いいね＋1返信）</span>
           <div class="tg-target-name">${a.name}（@${a.id}）</div>
           <div class="tg-target-note">${a.reason}</div>
           <div class="acc-actions" style="margin-top:auto;">
-            <a class="open-btn" href="https://www.threads.com/@${a.id}" target="_blank" rel="noopener noreferrer">開く ↗</a>
-            <label class="fl-check"><input type="checkbox" data-guide-fl="${a.id}" ${ck ? "checked" : ""}> フォロー済</label>
+            <a class="open-btn" href="https://www.threads.com/@${a.id}" target="_blank" rel="noopener noreferrer">Threads ↗</a>
+            <label class="fl-check"><input type="checkbox" data-guide-fl="${a.id}" ${ck ? "checked" : ""}> 完了</label>
+          </div>
+        </div>`;
+    }).join("");
+    const igList = IG_ACCOUNTS.filter(x => x.day === d);
+    const igDoneTotal = IG_ACCOUNTS.filter(x => savedIgFl[x.id]).length;
+    const igCards = igList.map(a => {
+      const ck = !!savedIgFl[a.id];
+      return `
+        <div class="tg-target">
+          <span class="slot-tag slot-ig">Instagram・${a.slot}（1FL＋5いいね＋1返信＋保存）</span>
+          <div class="tg-target-name">${a.name}（@${a.id}）</div>
+          <div class="tg-target-note">${a.stats} ／ ${a.reason}</div>
+          <div class="acc-actions" style="margin-top:auto;">
+            <a class="open-btn ig-btn" href="https://www.instagram.com/${a.id}/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <label class="fl-check"><input type="checkbox" data-guide-ig="${a.id}" ${ck ? "checked" : ""}> 完了</label>
           </div>
         </div>`;
     }).join("");
     box.innerHTML = `
       <div class="tg-head">
-        <span class="tg-title">今日のポチポチ指示（Day ${d}：開く相手＆返信の叩き台）</span>
+        <span class="tg-title">今日の朝・昼・晩ポチポチ指示（Day ${d}：Threads 3名 ＆ Instagram 3名）</span>
         <span class="tg-badge">${g.badge}</span>
       </div>
-      <p style="margin:0 0 10px;font-size:12.5px;color:#1e3a8a;">${g.action}</p>
-      <div class="tg-targets">${cards}</div>
+      <p style="margin:0 0 8px;font-size:12.5px;color:#1e3a8a;">朝・昼・晩に1人ずつ「1フォロー＋5いいね＋1コメント（Instagramはリール最後まで視聴＋保存も）」を回します。10日間すべて重複ゼロです。</p>
+      <div class="tg-subhead"><span>① Threads（朝・昼・晩 各1名）</span><span style="color:#475569;font-weight:700;">${g.action}</span></div>
+      <div class="tg-targets">${thCards}</div>
+      <div class="tg-reply-box" style="margin-bottom:10px;">
+        <div class="tg-reply-txt"><strong>Threads用 返信コメント叩き台（1語だけ変えて使用）：</strong><br>${g.replyDraft}</div>
+        <button type="button" class="copy-mini" id="copyGuideReply">Threads叩き台コピー</button>
+      </div>
+      <div class="tg-subhead"><span>② Instagram（朝・昼・晩 各1名・重複ゼロ30名）</span><span style="color:#be185d;" id="igFlCount">IG完了：${igDoneTotal} / 30</span></div>
+      <div class="tg-targets">${igCards}</div>
       <div class="tg-reply-box">
-        <div class="tg-reply-txt"><strong>今日の返信コメント叩き台（相手の本文に合わせて1語だけ変えて使用）：</strong><br>${g.replyDraft}</div>
-        <button type="button" class="copy-mini" id="copyGuideReply">叩き台をコピー</button>
+        <div class="tg-reply-txt"><strong>Instagram用 リールコメント叩き台（1語だけ変えて使用）：</strong><br>${IG_REPLY_DRAFT}</div>
+        <button type="button" class="copy-mini" id="copyIgReply" style="background:#be185d;border-color:#be185d;">IG叩き台コピー</button>
       </div>`;
     box.querySelectorAll("input[data-guide-fl]").forEach(cb => {
       cb.addEventListener("change", () => {
@@ -720,8 +804,19 @@ function renderTodayGuide(d) {
         renderAccounts();
       });
     });
+    box.querySelectorAll("input[data-guide-ig]").forEach(cb => {
+      cb.addEventListener("change", () => {
+        savedIgFl[cb.dataset.guideIg] = cb.checked;
+        try { localStorage.setItem(KEY_IG_FL, JSON.stringify(savedIgFl)); } catch(e) {}
+        const cnt = IG_ACCOUNTS.filter(x => savedIgFl[x.id]).length;
+        const el = document.getElementById("igFlCount");
+        if (el) el.textContent = `IG完了：${cnt} / 30`;
+      });
+    });
     const cpBtn = document.getElementById("copyGuideReply");
     if (cpBtn) cpBtn.addEventListener("click", () => copyMini(cpBtn, g.replyDraft));
+    const cpIg = document.getElementById("copyIgReply");
+    if (cpIg) cpIg.addEventListener("click", () => copyMini(cpIg, IG_REPLY_DRAFT));
   } else {
     let phaseTitle = "後半①（Day11〜14）：プロフィールLP解禁＆当たり型倍増期";
     let phaseDesc = "新規のフォロー回りは不要です。自分の投稿に付いたコメントへの全件返信と、初期10日間で反応が強かった型での毎日3投稿に集中します。Day11で手応えOKならプロフィールURLと固定投稿コメント欄に無料配布LPを設置します。";
@@ -841,4 +936,4 @@ renderAccounts();
 </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261221032740686099 -->
+<!-- 確認ページを公開 20261221053305569105 -->
