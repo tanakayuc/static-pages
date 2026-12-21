@@ -25,6 +25,11 @@
     .back { font-size:13px; color:var(--accent); text-decoration:none; font-weight:700; }
     @media (max-width:740px) { header, section { padding:18px 16px; } h1 { font-size:18px; } }
   </style>
+<style data-video-speed-controls="style">.thelead-speed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:6px 10px;background:#f4f7f6;border:1px solid #d5e0dc;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+.thelead-speed-label{font-size:12px;font-weight:700;color:#475569;margin-right:4px;white-space:nowrap}
+.thelead-speed-bar button.thelead-speed-btn{width:auto;min-width:46px;min-height:32px;margin:0;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#1f2937;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.thelead-speed-bar button.thelead-speed-btn:hover{border-color:#0f766e;color:#0f766e}
+.thelead-speed-bar button.thelead-speed-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#ffffff}</style>
 </head>
 <body>
   <div class="wrap">
@@ -88,6 +93,97 @@
       });
     });
   </script>
+
+<script data-video-speed-controls="script">(function(){
+  if (window.__theleadVideoSpeedInit) { window.__theleadVideoSpeedInit(); return; }
+  var RATES = [1, 1.5, 2, 2.5, 3];
+  var KEY = "thelead_video_playback_rate";
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var num = Number(raw);
+      return RATES.indexOf(num) >= 0 ? num : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+  function saveRate(rate) {
+    try { window.localStorage.setItem(KEY, String(rate)); } catch (e) {}
+  }
+  function updateButtons(bar, rate) {
+    bar.querySelectorAll("button[data-video-speed]").forEach(function(btn){
+      var v = Number(btn.getAttribute("data-video-speed"));
+      btn.setAttribute("aria-pressed", Math.abs(v - rate) < 0.01 ? "true" : "false");
+    });
+  }
+  function applyRateToVideo(video, rate) {
+    video.defaultPlaybackRate = rate;
+    try { video.playbackRate = rate; } catch (e) {}
+    if (video.__theleadSpeedBar) updateButtons(video.__theleadSpeedBar, rate);
+  }
+  function syncAllVideos(rate, persist) {
+    if (persist) saveRate(rate);
+    document.querySelectorAll("video").forEach(function(v){
+      if (v.dataset && v.dataset.speedManaged === "react") return;
+      applyRateToVideo(v, rate);
+    });
+  }
+  function findAnchor(video) {
+    var parent = video.parentElement;
+    if (parent && parent.classList && (parent.classList.contains("video-frame") || parent.classList.contains("reels-phone"))) {
+      return parent;
+    }
+    return video;
+  }
+  function attachOne(video) {
+    if (!video || (video.dataset && (video.dataset.speedAttached === "1" || video.dataset.speedManaged === "react"))) return;
+    if (video.dataset) video.dataset.speedAttached = "1";
+    var bar = document.createElement("div");
+    bar.className = "thelead-speed-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "再生速度");
+    bar.setAttribute("data-video-speed-controls", "bar");
+    var label = document.createElement("span");
+    label.className = "thelead-speed-label";
+    label.textContent = "再生速度";
+    bar.appendChild(label);
+    var saved = readSaved();
+    RATES.forEach(function(rate){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thelead-speed-btn";
+      btn.setAttribute("data-video-speed", String(rate));
+      btn.setAttribute("aria-pressed", Math.abs(rate - saved) < 0.01 ? "true" : "false");
+      btn.textContent = rate + "x";
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        syncAllVideos(rate, true);
+      });
+      bar.appendChild(btn);
+    });
+    video.__theleadSpeedBar = bar;
+    var anchor = findAnchor(video);
+    if (anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
+    applyRateToVideo(video, saved);
+    video.addEventListener("loadedmetadata", function(){ applyRateToVideo(video, readSaved()); });
+    video.addEventListener("play", function(){
+      var want = readSaved();
+      if (Math.abs((video.playbackRate || 1) - want) > 0.01) applyRateToVideo(video, want);
+    });
+    video.addEventListener("ratechange", function(){
+      updateButtons(bar, video.playbackRate || 1);
+    });
+  }
+  function attachAll() {
+    document.querySelectorAll("video").forEach(attachOne);
+  }
+  window.__theleadVideoSpeedInit = attachAll;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll, { once: true });
+  } else {
+    attachAll();
+  }
+})();</script>
 </body>
 </html>
-<!-- 確認ページを公開 20261221184811151294 -->
+<!-- 確認ページを公開 20261221191422272675 -->
