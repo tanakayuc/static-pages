@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files　FILE #03　富士フイルム vs コダック｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+<style data-video-speed-controls="style">.thelead-speed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:6px 10px;background:#f4f7f6;border:1px solid #d5e0dc;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+.thelead-speed-label{font-size:12px;font-weight:700;color:#475569;margin-right:4px;white-space:nowrap}
+.thelead-speed-bar button.thelead-speed-btn{width:auto;min-width:46px;min-height:32px;margin:0;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#1f2937;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.thelead-speed-bar button.thelead-speed-btn:hover{border-color:#0f766e;color:#0f766e}
+.thelead-speed-bar button.thelead-speed-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#ffffff}</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files　FILE #03　富士フイルム vs コダック</h1>
+      <div class="en-ttl">Fujifilm vs. Kodak: How a Dying Film Maker Rebuilt Itself（本編尺 13:52）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">13:52</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">11:06</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">9:15</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">7:55</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">6:56</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">5:33</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">4:37</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 9:15</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep3-full-poster.jpg">
+            <source src="ep3-full.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 13:52</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">From 2000 onward, the photographic film market shrank rapidly.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="11.82" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:11（12秒）</span>
+              </div>
+              <div class="ch-title">導入フック①：写真フィルム市場の急速な縮小と、日米2大メーカーの分岐</div>
+              <div class="ch-ja">2000年以降、本業である写真フィルムの市場が急速に縮小した。1975年に世界初のデジタルカメラを自ら発明していたアメリカの巨人コダックは、2012年に事業再編とデジタルカメラ撤退へ追い込まれた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">From 2000 onward, the photographic film market shrank rapidly. Eastman Kodak, which invented the world&#x27;s first digital camera in 1975, reorganized and began phasing out its digital capture business in 2012.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="11.82" data-end="21.33" onclick="jumpToSec(11.82)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:11 – 0:21（10秒）</span>
+              </div>
+              <div class="ch-title">導入フック②：2026年3月期、売上高3兆3,570億円・営業利益3,502億円で過去最高を更新した富士フイルム</div>
+              <div class="ch-ja">一方、日本の富士フイルムホールディングスは、2026年3月期に売上高、営業利益、当社株主帰属純利益のすべてで過去最高を更新した。連結売上高は3兆3,569億6,900万円、営業利益は3,502億1,000万円、当社株主帰属純利益は2,767億3,500万円だ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Meanwhile, Japan&#x27;s Fujifilm Holdings set March 2026 records in revenue, operating income, and attributable net income, led by 3.36 trillion yen in revenue.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="21.33" data-end="49.08" onclick="jumpToSec(21.33)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:21 – 0:49（28秒）</span>
+              </div>
+              <div class="ch-title">導入フック③：「写真を捨てて生き残った」という通説を覆す、写真部門・営業利益率25.5%の最大復活</div>
+              <div class="ch-ja">ビジネスの世界では「富士フイルムは写真を捨てて医療と化粧品の会社に変わって生き残った」というのが通説だ。だが最新の決算短信を部門別に開くと、日本人ですら「そんなことがあるのか」と驚く数字が出てくる。全4部門のなかで最大の営業利益1,600億円、利益率25.5%を叩き出しているのは、一度消えかけたはずの写真部門「イメージング」なのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Conventional business wisdom says Fujifilm survived by abandoning photography for healthcare and cosmetics. Yet its full-year earnings release for the year ended March 2026 reveals a number that surprises even people in Japan. Across all four divisions, the largest profit earner—generating 160.0 billion yen at a 25.5 percent operating margin—is Imaging, its photography and camera division.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="49.08" data-end="76.59" onclick="jumpToSec(49.08)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:49 – 1:16（28秒）</span>
+              </div>
+              <div class="ch-title">導入フック④：AI半導体材料（利益率22.1%→24.5%）から医療・チェキ1億台まで繋いだ「技術の棚卸し」</div>
+              <div class="ch-ja">しかもそれだけではない。フィルムの化学技術を棚卸しし、半導体向けの研磨剤、現像液やカラーフィルター材料を扱うエレクトロニクス部門でも営業利益率22.1%、最新の中間期では24.5%を稼ぎ出している。事業をピボットしただけでなく、元の写真事業まで超高収益で蘇らせる二重の逆転が起きていた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">And that is not all. After taking inventory of its film chemistry, Fujifilm grew an Electronics division supplying semiconductor polishing slurries, developers, and color filter materials. That unit earned a 22.1 percent operating margin in the year ended March 2026, and 24.5 percent in the six months ended September 2026. Fujifilm pivoted into new fields while reviving photography at high margins.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="76.59" data-end="97.67" onclick="jumpToSec(76.59)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:16 – 1:37（21秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤：なぜコダックは過去の成功に縛られ、富士フイルムは必要なパーツを買い揃えられたのか</div>
+              <div class="ch-ja">なぜデジタルカメラの生みの親であるコダックが苦しみ、後発だった日本のフィルムメーカーが海外売上比率65%超の巨大企業へ進化できたのか。統合報告書2026と最新決算短信から、経営と企業文化の分岐点を解き明かす。Japan Business Files へようこそ。FILE 03 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why did the inventor of the digital camera struggle, while Japan&#x27;s latecomer evolved into a global enterprise earning over 65 percent of revenue overseas? Using Integrated Report 2026 and its latest earnings filings, let&#x27;s examine how leadership and corporate culture diverged. Welcome to Japan Business Files. This is File Zero Three.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="97.67" data-end="158.62" onclick="jumpToSec(97.67)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">1:37 – 2:38（61秒）</span>
+              </div>
+              <div class="ch-title">第1章前半：1888年創業の絶対王者コダックと、1934年に国産化から挑んだ富士フイルム</div>
+              <div class="ch-ja">時計の針を19世紀へ戻そう。米国イーストマン・コダックの公式年表によれば、「あなたはボタンを押すだけ、あとは私たちがやります」というスローガンとともに初代コダックカメラが発売されたのは1888年のことだった。以来1世紀以上にわたり、コダックは世界の写真フィルム市場に君臨する王者だった。一方、日本の富士写真フイルムが創立されたのは、それから46年後の1934年1月である。公式沿革が記すとおり、写真フィルム製造の国産工業化計画に基づき、大日本セルロイドの写真フィルム部門を分離継承して出発した挑戦者だった。そして後の大転換を支える重要な布石が、1962年2月、英国ランク・ゼロックスとの合弁による「富士ゼロックス」の設立である。デジタル化の嵐が来る何十年も前から、写真以外のオフィス・システム領域にもう一つの柱を育てていたことが、のちに大きな意味を持つ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Turn the clock back to the nineteenth century. According to Eastman Kodak&#x27;s official milestones, the original Kodak camera went on sale in 1888 under the famous slogan, You press the button, we do the rest. For more than a century after that launch, Kodak towered over the global photographic film market as the undisputed industry king. Japan&#x27;s Fuji Photo Film arrived forty-six years later, in January 1934. As its official corporate history records, the company began as a domestic challenger, spun off from Dainippon Celluloid&#x27;s photographic film division under a national plan to localize film manufacturing. Then in February 1962, it formed Fuji Xerox as a joint venture with Britain&#x27;s Rank Xerox. Planting that second pillar in office documents and systems decades before digital cameras threatened film would later prove pivotal, culminating in a holding-company structure in October 2006.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="158.62" data-end="208.66" onclick="jumpToSec(158.62)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">2:38 – 3:28（50秒）</span>
+              </div>
+              <div class="ch-title">第1章後半：1975年に世界初のデジカメを発明したコダックのジレンマと、2000年以降の写真フィルム市場の縮小</div>
+              <div class="ch-ja">歴史の皮肉は1975年に起きていた。コダック自身の公式年表に明記されているとおり、トースターほどの大きさで約1万画素の白黒画像を記録する「世界初のデジタルカメラ」を発明したのは、他ならぬコダック自身だったのである。しかし、フィルムと印画紙、現像薬品が繰り返し売れ続けるビジネスモデルで莫大な利益を上げていた王者にとって、フィルムを不要にするデジタルへの本格転換は、自らの稼ぎ頭を壊す痛みを意味した。富士フイルムの統合報告書2026の誌面18ページによれば、2000年以降、本業である写真フィルムの市場が急速に縮小した。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">History&#x27;s sharpest irony arrived in 1975. As Kodak&#x27;s own official milestones state, Kodak itself invented the world&#x27;s first digital camera. That 1975 prototype was the size of a toaster and captured black-and-white images at a resolution of 10,000 pixels, or 0.01 megapixels. Engineering talent was never what Kodak lacked. Yet for an incumbent earning massive recurring margins every time consumers bought film rolls, photo paper, and processing chemicals, embracing film-free digital photography meant cannibalizing its own profit engine. Then the cliff arrived. As page 18 of Fujifilm&#x27;s Integrated Report 2026 documents, from 2000 onward, demand in its core photographic film market shrank rapidly.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="208.66" data-end="270.68" onclick="jumpToSec(208.66)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">3:28 – 4:30（62秒）</span>
+              </div>
+              <div class="ch-title">第2章前半：統合報告書2026が記す「技術の棚卸し」— 完成品ではなく裏側のコア技術を洗い出す</div>
+              <div class="ch-ja">本業の市場が急速に縮むなか、富士フイルムが選んだのは単なる縮小均衡ではなかった。統合報告書2026の誌面18ページが記す「技術の棚卸し」である。写真感光材料を中心に培ってきた技術を徹底的に洗い出し、新しい事業の種になり得るコア技術を明確にしたのだ。統合報告書の誌面19ページを開くと、写真フィルムの裏側にどれほど高度な化学技術が詰まっていたかがわかる。ベースとなったゼラチンの研究と製造から、有機化合物を設計・合成する「機能性分子技術」、高機能材料をフィルム上にミクロン単位で多層均一にコーティングする「精密塗布技術」、ナノサイズの微粒子を安定的に液中に分散させる「ナノ分散技術」、そして有機・無機化合物の連続的な反応をコントロールする「酸化還元制御技術」。写真フィルムの市場が縮んでも、この化学と塗布の技術群は世界の別産業が喉から手が出るほど欲しがる武器だった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">As its core market contracted rapidly, Fujifilm refused to settle for passive downsizing. Instead, page 18 of Integrated Report 2026 describes how management conducted a rigorous inventory of technologies. Engineers audited every capability built around photosensitive film to identify core technologies that could seed new growth domains, from healthcare to semiconductor materials. Open page 19 of that report, and you see how much deep chemistry hid inside a thin roll of film. Starting from gelatin research and manufacturing, Fujifilm mastered functional molecule technology to design and synthesize organic compounds, alongside precision coating technology to lay uniform micron-scale multi-layers onto film. It also built nano-dispersion technology to keep nano-sized particles stable in liquid, and redox control technology to govern continuous organic and inorganic reactions. Film rolls were fading, but global industries needed that chemistry.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="270.68" data-end="341.68" onclick="jumpToSec(270.68)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">4:30 – 5:41（71秒）</span>
+              </div>
+              <div class="ch-title">第2章後半：ナノ分散技術から化粧品へ、さらに医薬品・米国32億ドル計画のバイオCDMOへ</div>
+              <div class="ch-ja">同じ技術棚卸しの図を追うと、意外な越境のロジックが見えてくる。たとえばフィルムの塗膜液を安定させる「ナノ分散技術」は、染料やインクだけでなく、化粧品の高機能化・高品質化にも貢献する技術として活かされ、化粧品事業への参入につながった。同じ図には、有機化合物や無機化合物の連続的な反応をコントロールする酸化還元制御技術も載っている。さらに2008年3月には富山化学工業を株式公開買付で連結子会社化し、医薬品事業にも本格参入する。さらに医療への投資は巨大化していく。2011年3月にはバイオ医薬品の受託製造会社であるMSD Biologics（UK）Limited社およびDiosynth RTP Inc.社を買収し、2017年4月には和光純薬工業を連結子会社化。2021年3月には日立製作所の画像診断関連事業も買収した。統合報告書2026によれば、米国ノースカロライナ州のバイオ医薬品製造工場には一連の総投資額32億ドルを計画するなど、世界の製薬開発を支える製造基盤へと領域を広げている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Follow that technology tree on page 19, and seemingly unrelated pivots click into logical focus. Nano-dispersion technology, originally honed to stabilize film coating liquids, contributes to higher performance across dyes, inks, and cosmetics—backing Fujifilm&#x27;s entry into skincare. The same page also highlights redox control technology, controlling continuous reactions across organic and inorganic compounds. And in March 2008, Fujifilm acquired Toyama Chemical via tender offer to enter pharmaceuticals in earnest. From there, healthcare capital deployment scaled dramatically. In March 2011, Fujifilm acquired contract biologics manufacturers MSD Biologics UK Limited and Diosynth RTP Inc. In April 2017, it made reagent maker Wako Pure Chemical Industries a consolidated subsidiary, and in March 2021 it acquired Hitachi&#x27;s diagnostic imaging business. According to page 68 of Integrated Report 2026, Fujifilm plans a total investment of 3.2 billion U.S. dollars across its North Carolina biopharmaceutical facility, expanding its manufacturing base for global drug development.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="341.68" data-end="423.99" onclick="jumpToSec(341.68)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">5:41 – 7:03（82秒）</span>
+              </div>
+              <div class="ch-title">第3章：2012年コダックの事業再編と、両社を分けた「経営者・企業文化」の教訓</div>
+              <div class="ch-ja">同じ時期、アメリカのコダックはどうなったのか。公式年表によれば、コダックは2012年に商業市場へ集中するための事業再編に入り、デジタルカメラ事業から撤退、翌2013年には消費者向け画像特許の売却と事業分離を余儀なくされた。経営やマーケティングに携わる私たちの目線でこの分岐点を見ると、技術力以上に「経営者と企業文化」の差が浮かび上がる。過去に大成功した商品をずっと擦り続けるだけでは、市場が変わったときに必ず厳しくなる。頭ではわかっていても、今まさに利益を生んでいるモデルから離れて常に新しくピボットし続けるのは、私たち自身のビジネスでも日々直面するほど難しい。イノベーションを一度の発明で終わらせず、事業を作り替え続ける企業文化を持てるかどうかが生死を分けたのだ。そしてもう一つ唸らされるのが、連続買収に踏み切った先見の明である。当時の個別の買収劇をリアルタイムで詳しく知らなかったとしても、振り返れば医療や半導体材料といった別分野の会社は、すべて将来の成長戦略に必要なパーツだった。ビジネスでは「この人材やパーツが必要だ」と気づいても、実際に声をかけて資金を投じる最初の一歩が出ないことが多い。しかし一歩を踏み出して必要なパーツを揃え、自社の攻撃力を引き上げた決断こそが、後の最高益への土台となった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">During those same years, what happened to Eastman Kodak? According to Kodak&#x27;s official milestones, in 2012 the company entered reorganization to focus on commercial markets, phasing out its digital capture business and selling Kodak Gallery assets. In 2013, Kodak sold its consumer imaging patents and spun off its Personalized Imaging and Document Imaging businesses. Looking at this divergence from our perspective in business management and marketing, the decisive gap lay in leadership and corporate culture even more than engineering. Keep relying on a past blockbuster product forever, and a shifting market will eventually corner you. Everyone knows that in theory, yet stepping away from a currently profitable model to keep reinventing is extraordinarily hard in our own businesses too. Survival depended on building a culture of continuous reinvention. Equally impressive was Fujifilm&#x27;s foresight in M and A. Even if one did not follow each acquisition in real time back then, hindsight makes clear that buying unfamiliar healthcare and chip-material firms meant assembling essential pieces for future growth. In business, spotting a needed capability or person is one thing; actually reaching out and committing capital is where many hesitate. Taking that step raised Fujifilm&#x27;s offensive strength and laid the foundation for today&#x27;s record earnings.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="423.99" data-end="508.63" onclick="jumpToSec(423.99)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">7:03 – 8:28（85秒）</span>
+              </div>
+              <div class="ch-title">第4章前半：AI半導体を裏で支える「エレクトロニクス部門（営業利益率22.1%→中間期24.5%）」</div>
+              <div class="ch-ja">その買収したパーツが今どれほどの利益を生んでいるのか、2026年5月12日開示の2026年3月期決算短信（米国基準）と11月9日開示の中間決算短信で確かめよう。まず産業側の高収益エンジンが「エレクトロニクス」部門だ。2026年3月期は売上高4,561億5,700万円に対し、営業利益は前期比34.4%増の1,008億8,300万円、営業利益率22.1%を記録した。さらに2027年3月期中間期には、半期営業利益が前年同期比51.3%増の635億2,400万円へ急伸し、営業利益率は24.5%に達している。2004年11月の米Arch Chemicals半導体関連化学部門の買収から、2010年12月の米Planar社、2023年10月の米Entegris社の半導体用プロセスケミカル事業買収まで、約19年かけてパーツを揃えた。統合報告書2026によれば「銅配線用CMPスラリー」「NTI現像液」「イメージセンサー用カラーフィルター材料」の3分野で世界シェアNo.1（富士フイルム調べ）を握っている。FILE 01 の味の素に続き、写真フィルムの化学メーカーまでもがAI半導体の製造工程を支えているのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">To see what those assembled pieces earn today, open Fujifilm&#x27;s full-year earnings release dated May 12, 2026 and its interim release dated November 9, 2026, prepared under U.S. GAAP. On the industrial side sits Electronics. In the fiscal year ended March 31, 2026, Electronics generated 456,157 million yen in revenue. Operating income rose 34.4 percent year on year to 100,883 million yen, delivering a 22.1 percent margin. In the six months ended September 30, 2026, half-year operating income surged 51.3 percent to 63,524 million yen, lifting its margin to 24.5 percent. That engine took nineteen years of targeted deals. Fujifilm acquired U.S. Arch Chemicals&#x27; microelectronic materials unit in November 2004, CMP slurry maker Planar in December 2010, and Entegris&#x27;s semiconductor process chemicals business in October 2023. According to page 70 of Integrated Report 2026, Fujifilm holds the number-one global share, based on internal research, in copper-wiring CMP slurries, NTI developers, and image-sensor color filter materials. Just like Ajinomoto in File Zero One, a Japanese film chemist now sits inside global chipmaking.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="508.63" data-end="599.09" onclick="jumpToSec(508.63)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">8:28 – 9:59（90秒）</span>
+              </div>
+              <div class="ch-title">第4章中盤：通説を覆す最大の驚き — 営業利益1,600億円・利益率25.5%で蘇った「イメージング部門」</div>
+              <div class="ch-ja">だが、決算短信のセグメント表で最も衝撃的なのはここからだ。日本のビジネス界でも「富士フイルムは写真を捨てて別事業へピボットして生き残った」というのが長年の通説だった。事業をピボットして生き残る会社なら他にもある。ところが2026年3月期の部門別営業利益を並べると、全4部門のトップに立つのは医療でも半導体材料でもなく、売上高6,270億8,700万円で営業利益1,600億300万円、利益率25.5%（2027年3月期中間期は実に28.2%）を稼ぐ「イメージング」、すなわち写真とカメラの部門なのだ。一度消えかけた祖業が、全社で一番稼ぐ超高収益事業として最大復活している。「そんなことがあるのか」と日本人ですら驚く二重の逆転である。牽引役の一つは、統合報告書2026でグローバル累計販売台数1億台突破が報告されたインスタントフォトシステム「instax“チェキ”」だ。スマホに何千枚も写真が眠る時代だからこそ、その場で1枚のカードとして手渡せる体験価値が世界の若者を掴んだ。そこにプロ・愛好家向けのデジタルカメラが加わり、写真を「捨てる」のではなく「高収益の文化事業へ作り替える」ことに成功したのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Yet the biggest surprise inside the segment table comes next. Even in Japan&#x27;s business community, the standard story for years was that Fujifilm survived by leaving photography behind. Plenty of corporations pivot away from an old industry. When you line up fiscal 2026 operating profit across all four divisions, however, number one is neither healthcare nor chip materials. Leading the entire group is Imaging—photography and cameras—earning 160,003 million yen in operating profit on 627,087 million yen in revenue. That is a 25.5 percent operating margin for the full year ended March 2026, rising further to 28.2 percent in the six months ended September 2026. Watching an original business once written off for dead return as the company&#x27;s highest-profit pillar makes even people in Japan ask how such a comeback is possible. A primary driver appears on page 77 of Integrated Report 2026: global cumulative sales of the Instax instant photo system, known in Japan as Cheki, have surpassed 100 million units. Precisely because smartphones hold thousands of forgotten digital photos, handing someone a one-of-a-kind physical print became a fresh social experience worldwide. Paired with professional and enthusiast digital cameras, Fujifilm did not abandon photography—it reinvented photography as a high-margin cultural business.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="599.09" data-end="671.52" onclick="jumpToSec(599.09)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">9:59 – 11:11（72秒）</span>
+              </div>
+              <div class="ch-title">第4章後半：1兆円超の「ヘルスケア」と「ビジネスイノベーション」</div>
+              <div class="ch-ja">残る2つの1兆円部門も、グループ全体の屋台骨を支えている。「ヘルスケア」部門は売上高1兆989億2,500万円（構成比32.7%）、営業利益636億3,700万円。医用画像情報システム「SYNAPSE」で世界シェアNo.1（Signify Research調べ）を持ち、新興国を中心にがん検診センター「NURA」を5か国（2026年3月末時点）へ広げている。もう一つが「ビジネスイノベーション」部門だ。富士ゼロックスは2019年11月に完全子会社となり、2021年4月に富士フイルムビジネスイノベーションへと社名を改めた。統合報告書2026の誌面75ページでは、ペーパーレス化の流れやリモートワークの普及によるオフィスでのプリントボリュームの長期的な減少傾向に触れている。2026年3月期、この部門は売上高1兆1,748億円、営業利益637億1,200万円を計上した。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Meanwhile, two massive one-trillion-yen divisions anchor the group&#x27;s scale. Healthcare generated 1,098,925 million yen in fiscal 2026 revenue—32.7 percent of the group total—and 63,637 million yen in operating profit, a 5.8 percent margin. As Integrated Report 2026 notes on pages 17 and 66, its medical imaging IT platform SYNAPSE holds the number-one global share according to Signify Research. At the same time, its NURA health-screening centers have expanded across five countries as of March 2026. Alongside it stands Business Innovation. In November 2019, Fujifilm made Fuji Xerox a 100 percent subsidiary, renaming it Fujifilm Business Innovation in April 2021. Page 75 of Integrated Report 2026 candidly notes a long-term decline in office print volumes driven by paperless workflows and remote work. Even in that headwind, the division posted 1,174,800 million yen in revenue—35.0 percent of the group—and 63,712 million yen in operating profit.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="671.52" data-end="777.80" onclick="jumpToSec(671.52)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">11:11 – 12:57（106秒）</span>
+              </div>
+              <div class="ch-title">第5章：海外売上比率65.2%・株主資本比率63.4%・通期予想3.59兆円 — 世界で戦う日本メーカーの現在地</div>
+              <div class="ch-ja">4つの部門を重ね合わせると、完成度の高いポートフォリオが浮かび上がる。2026年3月期の連結売上高3兆3,569億6,900万円のうち、海外売上高は2兆1,882億8,700万円とすでに65.2%を日本国外で稼いでいる。株主資本比率63.4%の強固な財務を保ちながら、統合報告書2026に記された5,069億円の設備投資と、2026年3月期決算短信の1,577億9,000万円の研究開発費を次の成長へ注ぎ込み、2027年3月期には17期連続増配となる1株75円配当を予定、2026年11月の中間決算では通期売上高予想を3兆5,900億円へとさらに引き上げた。（なお同社は米国会計基準で開示しているため、他社のIFRSや日本基準とは会計基準を区別して読む必要がある。）東京・赤坂に本社を置く旧富士ゼロックスは、技術力の高さやシステム開発の仕事が魅力だった。大学の同期の就職先としても人気を集めた日本のメーカーが、日本国内に限らず世界市場で活躍してくれている姿は素直に嬉しく、「自分たちも挑戦を止めずに頑張らなければならない」と強い刺激を受ける。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Put all four divisions together, and you see a remarkably balanced global portfolio. Out of 3,356,969 million yen in fiscal 2026 consolidated revenue, 2,188,287 million yen—or 65.2 percent—came from overseas markets. Total assets stood at 6,053,776 million yen with a 63.4 percent shareholders&#x27; equity ratio. Backed by that balance sheet, Fujifilm deployed 506.9 billion yen in capital expenditures and 157,790 million yen in research and development. Looking ahead, management plans a 75 yen annual dividend per share for fiscal 2027, scheduled to mark seventeen consecutive years of dividend increases. And in its November 2026 interim release, Fujifilm raised its full-year fiscal 2027 revenue forecast from 3.47 trillion yen to 3.59 trillion yen, alongside 365.0 billion yen in projected operating income. Note that Fujifilm reports under U.S. GAAP, so its figures should be read separately from IFRS or Japanese GAAP filings. Inside Japan, the former Fuji Xerox—headquartered in Akasaka, Tokyo—was long admired for its engineering and systems work. It drew strong interest as a sought-after career choice among university classmates. Seeing a Japanese manufacturer like this not only survive technological disruption, but thrive across global markets, brings genuine pride and inspires us as business builders to keep pushing forward too.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="777.80" data-end="832.94" onclick="jumpToSec(777.80)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">12:57 – 13:52（55秒）</span>
+              </div>
+              <div class="ch-title">結び・次回予告：写真フィルム市場の縮小を乗り越えた化学の力と、次回 FILE #04（日本の100年企業×伊那食品工業）予告</div>
+              <div class="ch-ja">2000年以降、本業である写真フィルムの市場が急速に縮小した。富士フイルムは「完成品のフィルム」ではなく「裏側の化学と塗布の技術」に目を向け、必要なパーツを果断に買い揃え、ついには消えかけた写真部門まで営業利益率25.5%の最大利益柱へと蘇らせた。過去の成功に縛られず変化を選び続ける企業文化こそが、最大の資産だったのである。次回 FILE 04 では、なぜ日本国内に創業100年を超える企業が4万6,708社も存在するのか、そしてトヨタ自動車の社長だった豊田章男氏が経営者を「私の教科書」と呼んだ長野県の寒天メーカー・伊那食品工業の『年輪経営』を、私たちが実際に現地工場見学を訪ねた一次証言とともに解き明かす。チャンネル登録をして次のファイルを待っていてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">From 2000 onward, Fujifilm&#x27;s core photographic film market shrank rapidly. Instead of clinging to the finished film roll, management focused on underlying chemistry and precision coating, and stepped forward to acquire missing strategic pieces. Ultimately, it even revived its Imaging division to a 25.5 percent margin—proving that a corporate culture willing to reinvent itself is the most durable asset of all. Next in File Zero Four, we investigate why Japan is home to 46,708 companies over a century old. We also travel to Nagano Prefecture to examine tree-ring management at agar maker Ina Food Industry, where former Toyota president Akio Toyoda once called the company&#x27;s leader &quot;my textbook.&quot; Drawing on primary records and our own on-site factory visit, we unpack how endurance really works. Subscribe so you do not miss the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 3.69, "ja": "2000年以降、本業である写真フィルムの市場が急速に縮小した。", "en": "From 2000 onward, the photographic film market shrank rapidly."}, {"chapter_index": 1, "chapter_id": "B1", "start": 3.69, "end": 11.67, "ja": "1975年に世界初のデジタルカメラを自ら発明していたアメリカの巨人コダックは、2012年に事業再編とデジタルカメラ撤退へ追い込まれた。", "en": "Eastman Kodak, which invented the world's first digital camera in 1975, reorganized and began phasing out its digital capture business in 2012."}, {"chapter_index": 2, "chapter_id": "B2", "start": 11.82, "end": 16.43, "ja": "一方、日本の富士フイルムホールディングスは、2026年3月期に売上高、営業利益、当社株主帰属純利益のすべてで過去最高を更新した。", "en": "Meanwhile, Japan's Fujifilm Holdings set March 2026 records in revenue, operating income, and attributable net income, led by 3.36 trillion yen in revenue."}, {"chapter_index": 2, "chapter_id": "B2", "start": 16.43, "end": 21.18, "ja": "連結売上高は3兆3,569億6,900万円、営業利益は3,502億1,000万円、当社株主帰属純利益は2,767億3,500万円だ。", "en": "Meanwhile, Japan's Fujifilm Holdings set March 2026 records in revenue, operating income, and attributable net income, led by 3.36 trillion yen in revenue."}, {"chapter_index": 3, "chapter_id": "B3", "start": 21.33, "end": 29.92, "ja": "ビジネスの世界では「富士フイルムは写真を捨てて医療と化粧品の会社に変わって生き残った」というのが通説だ。", "en": "Conventional business wisdom says Fujifilm survived by abandoning photography for healthcare and cosmetics."}, {"chapter_index": 3, "chapter_id": "B3", "start": 29.92, "end": 37.69, "ja": "だが最新の決算短信を部門別に開くと、日本人ですら「そんなことがあるのか」と驚く数字が出てくる。", "en": "Yet its full-year earnings release for the year ended March 2026 reveals a number that surprises even people in Japan."}, {"chapter_index": 3, "chapter_id": "B3", "start": 37.69, "end": 48.93, "ja": "全4部門のなかで最大の営業利益1,600億円、利益率25.5%を叩き出しているのは、一度消えかけたはずの写真部門「イメージング」なのだ。", "en": "Across all four divisions, the largest profit earner—generating 160.0 billion yen at a 25.5 percent operating margin—is Imaging, its photography and camera division."}, {"chapter_index": 4, "chapter_id": "B4", "start": 49.08, "end": 68.02, "ja": "しかもそれだけではない。フィルムの化学技術を棚卸しし、半導体向けの研磨剤、現像液やカラーフィルター材料を扱うエレクトロニクス部門でも営業利益率22.1%、最新の中間期では24.5%を稼ぎ出している。", "en": "And that is not all. After taking inventory of its film chemistry, Fujifilm grew an Electronics division supplying semiconductor polishing slurries, developers, and color filter materials."}, {"chapter_index": 4, "chapter_id": "B4", "start": 68.02, "end": 76.44, "ja": "事業をピボットしただけでなく、元の写真事業まで超高収益で蘇らせる二重の逆転が起きていた。", "en": "That unit earned a 22.1 percent operating margin in the year ended March 2026, and 24.5 percent in the six months ended September 2026. Fujifilm pivoted into new fields while reviving photography at high margins."}, {"chapter_index": 5, "chapter_id": "B5", "start": 76.59, "end": 86.4, "ja": "なぜデジタルカメラの生みの親であるコダックが苦しみ、後発だった日本のフィルムメーカーが海外売上比率65%超の巨大企業へ進化できたのか。", "en": "Why did the inventor of the digital camera struggle, while Japan's latecomer evolved into a global enterprise earning over 65 percent of revenue overseas?"}, {"chapter_index": 5, "chapter_id": "B5", "start": 86.4, "end": 91.81, "ja": "統合報告書2026と最新決算短信から、経営と企業文化の分岐点を解き明かす。", "en": "Using Integrated Report 2026 and its latest earnings filings, let's examine how leadership and corporate culture diverged."}, {"chapter_index": 5, "chapter_id": "B5", "start": 91.81, "end": 95.76, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 95.76, "end": 97.52, "ja": "FILE 03 を開く。", "en": "This is File Zero Three."}, {"chapter_index": 6, "chapter_id": "S03", "start": 97.67, "end": 99.92, "ja": "時計の針を19世紀へ戻そう。", "en": "Turn the clock back to the nineteenth century."}, {"chapter_index": 6, "chapter_id": "S03", "start": 99.92, "end": 114.44, "ja": "米国イーストマン・コダックの公式年表によれば、「あなたはボタンを押すだけ、あとは私たちがやります」というスローガンとともに初代コダックカメラが発売されたのは1888年のことだった。", "en": "According to Eastman Kodak's official milestones, the original Kodak camera went on sale in 1888 under the famous slogan, You press the button, we do the rest."}, {"chapter_index": 6, "chapter_id": "S03", "start": 114.44, "end": 120.73, "ja": "以来1世紀以上にわたり、コダックは世界の写真フィルム市場に君臨する王者だった。", "en": "For more than a century after that launch, Kodak towered over the global photographic film market as the undisputed industry king."}, {"chapter_index": 6, "chapter_id": "S03", "start": 120.73, "end": 127.66, "ja": "一方、日本の富士写真フイルムが創立されたのは、それから46年後の1934年1月である。", "en": "Japan's Fuji Photo Film arrived forty-six years later, in January 1934."}, {"chapter_index": 6, "chapter_id": "S03", "start": 127.66, "end": 138.47, "ja": "公式沿革が記すとおり、写真フィルム製造の国産工業化計画に基づき、大日本セルロイドの写真フィルム部門を分離継承して出発した挑戦者だった。", "en": "As its official corporate history records, the company began as a domestic challenger, spun off from Dainippon Celluloid's photographic film division under a national plan to localize film manufacturing."}, {"chapter_index": 6, "chapter_id": "S03", "start": 138.47, "end": 148.31, "ja": "そして後の大転換を支える重要な布石が、1962年2月、英国ランク・ゼロックスとの合弁による「富士ゼロックス」の設立である。", "en": "Then in February 1962, it formed Fuji Xerox as a joint venture with Britain's Rank Xerox."}, {"chapter_index": 6, "chapter_id": "S03", "start": 148.31, "end": 158.47, "ja": "デジタル化の嵐が来る何十年も前から、写真以外のオフィス・システム領域にもう一つの柱を育てていたことが、のちに大きな意味を持つ。", "en": "Planting that second pillar in office documents and systems decades before digital cameras threatened film would later prove pivotal, culminating in a holding-company structure in October 2006."}, {"chapter_index": 7, "chapter_id": "S04", "start": 158.62, "end": 162.09, "ja": "歴史の皮肉は1975年に起きていた。", "en": "History's sharpest irony arrived in 1975. As Kodak's own official milestones state, Kodak itself invented the world's first digital camera."}, {"chapter_index": 7, "chapter_id": "S04", "start": 162.09, "end": 179.23, "ja": "コダック自身の公式年表に明記されているとおり、トースターほどの大きさで約1万画素の白黒画像を記録する「世界初のデジタルカメラ」を発明したのは、他ならぬコダック自身だったのである。", "en": "That 1975 prototype was the size of a toaster and captured black-and-white images at a resolution of 10,000 pixels, or 0.01 megapixels. Engineering talent was never what Kodak lacked."}, {"chapter_index": 7, "chapter_id": "S04", "start": 179.23, "end": 196.95, "ja": "しかし、フィルムと印画紙、現像薬品が繰り返し売れ続けるビジネスモデルで莫大な利益を上げていた王者にとって、フィルムを不要にするデジタルへの本格転換は、自らの稼ぎ頭を壊す痛みを意味した。", "en": "Yet for an incumbent earning massive recurring margins every time consumers bought film rolls, photo paper, and processing chemicals, embracing film-free digital photography meant cannibalizing its own profit engine."}, {"chapter_index": 7, "chapter_id": "S04", "start": 196.95, "end": 208.51, "ja": "富士フイルムの統合報告書2026の誌面18ページによれば、2000年以降、本業である写真フィルムの市場が急速に縮小した。", "en": "Then the cliff arrived. As page 18 of Fujifilm's Integrated Report 2026 documents, from 2000 onward, demand in its core photographic film market shrank rapidly."}, {"chapter_index": 8, "chapter_id": "S05", "start": 208.66, "end": 215.14, "ja": "本業の市場が急速に縮むなか、富士フイルムが選んだのは単なる縮小均衡ではなかった。", "en": "As its core market contracted rapidly, Fujifilm refused to settle for passive downsizing."}, {"chapter_index": 8, "chapter_id": "S05", "start": 215.14, "end": 220.32, "ja": "統合報告書2026の誌面18ページが記す「技術の棚卸し」である。", "en": "Instead, page 18 of Integrated Report 2026 describes how management conducted a rigorous inventory of technologies."}, {"chapter_index": 8, "chapter_id": "S05", "start": 220.32, "end": 228.74, "ja": "写真感光材料を中心に培ってきた技術を徹底的に洗い出し、新しい事業の種になり得るコア技術を明確にしたのだ。", "en": "Engineers audited every capability built around photosensitive film to identify core technologies that could seed new growth domains, from healthcare to semiconductor materials. Open page 19 of that report, and you see how much deep chemistry hid inside a thin roll of film."}, {"chapter_index": 8, "chapter_id": "S05", "start": 228.74, "end": 237.17, "ja": "統合報告書の誌面19ページを開くと、写真フィルムの裏側にどれほど高度な化学技術が詰まっていたかがわかる。", "en": "Starting from gelatin research and manufacturing, Fujifilm mastered functional molecule technology to design and synthesize organic compounds, alongside precision coating technology to lay uniform micron-scale multi-layers onto film."}, {"chapter_index": 8, "chapter_id": "S05", "start": 237.17, "end": 261.95, "ja": "ベースとなったゼラチンの研究と製造から、有機化合物を設計・合成する「機能性分子技術」、高機能材料をフィルム上にミクロン単位で多層均一にコーティングする「精密塗布技術」、ナノサイズの微粒子を安定的に液中に分散させる「ナノ分散技術」、そして有機・無機化合物の連続的な反応をコントロールする「酸化還元制御技術」。", "en": "It also built nano-dispersion technology to keep nano-sized particles stable in liquid, and redox control technology to govern continuous organic and inorganic reactions."}, {"chapter_index": 8, "chapter_id": "S05", "start": 261.95, "end": 270.53, "ja": "写真フィルムの市場が縮んでも、この化学と塗布の技術群は世界の別産業が喉から手が出るほど欲しがる武器だった。", "en": "Film rolls were fading, but global industries needed that chemistry."}, {"chapter_index": 9, "chapter_id": "S06", "start": 270.68, "end": 275.65, "ja": "同じ技術棚卸しの図を追うと、意外な越境のロジックが見えてくる。", "en": "Follow that technology tree on page 19, and seemingly unrelated pivots click into logical focus."}, {"chapter_index": 9, "chapter_id": "S06", "start": 275.65, "end": 289.28, "ja": "たとえばフィルムの塗膜液を安定させる「ナノ分散技術」は、染料やインクだけでなく、化粧品の高機能化・高品質化にも貢献する技術として活かされ、化粧品事業への参入につながった。", "en": "Nano-dispersion technology, originally honed to stabilize film coating liquids, contributes to higher performance across dyes, inks, and cosmetics—backing Fujifilm's entry into skincare."}, {"chapter_index": 9, "chapter_id": "S06", "start": 289.28, "end": 296.97, "ja": "同じ図には、有機化合物や無機化合物の連続的な反応をコントロールする酸化還元制御技術も載っている。", "en": "The same page also highlights redox control technology, controlling continuous reactions across organic and inorganic compounds."}, {"chapter_index": 9, "chapter_id": "S06", "start": 296.97, "end": 304.66, "ja": "さらに2008年3月には富山化学工業を株式公開買付で連結子会社化し、医薬品事業にも本格参入する。", "en": "And in March 2008, Fujifilm acquired Toyama Chemical via tender offer to enter pharmaceuticals in earnest."}, {"chapter_index": 9, "chapter_id": "S06", "start": 304.66, "end": 307.55, "ja": "さらに医療への投資は巨大化していく。", "en": "From there, healthcare capital deployment scaled dramatically."}, {"chapter_index": 9, "chapter_id": "S06", "start": 307.55, "end": 323.42, "ja": "2011年3月にはバイオ医薬品の受託製造会社であるMSD Biologics（UK）Limited社およびDiosynth RTP Inc.社を買収し、2017年4月には和光純薬工業を連結子会社化。", "en": "From there, healthcare capital deployment scaled dramatically."}, {"chapter_index": 9, "chapter_id": "S06", "start": 323.42, "end": 328.06, "ja": "2021年3月には日立製作所の画像診断関連事業も買収した。", "en": "In March 2011, Fujifilm acquired contract biologics manufacturers MSD Biologics UK Limited and Diosynth RTP Inc. In April 2017, it made reagent maker Wako Pure Chemical Industries a consolidated subsidiary, and in March 2021 it acquired Hitachi's diagnostic imaging business."}, {"chapter_index": 9, "chapter_id": "S06", "start": 328.06, "end": 341.53, "ja": "統合報告書2026によれば、米国ノースカロライナ州のバイオ医薬品製造工場には一連の総投資額32億ドルを計画するなど、世界の製薬開発を支える製造基盤へと領域を広げている。", "en": "According to page 68 of Integrated Report 2026, Fujifilm plans a total investment of 3.2 billion U.S. dollars across its North Carolina biopharmaceutical facility, expanding its manufacturing base for global drug development."}, {"chapter_index": 10, "chapter_id": "S07", "start": 341.68, "end": 345.1, "ja": "同じ時期、アメリカのコダックはどうなったのか。", "en": "During those same years, what happened to Eastman Kodak?"}, {"chapter_index": 10, "chapter_id": "S07", "start": 345.1, "end": 358.2, "ja": "公式年表によれば、コダックは2012年に商業市場へ集中するための事業再編に入り、デジタルカメラ事業から撤退、翌2013年には消費者向け画像特許の売却と事業分離を余儀なくされた。", "en": "According to Kodak's official milestones, in 2012 the company entered reorganization to focus on commercial markets, phasing out its digital capture business and selling Kodak Gallery assets."}, {"chapter_index": 10, "chapter_id": "S07", "start": 358.2, "end": 366.68, "ja": "経営やマーケティングに携わる私たちの目線でこの分岐点を見ると、技術力以上に「経営者と企業文化」の差が浮かび上がる。", "en": "In 2013, Kodak sold its consumer imaging patents and spun off its Personalized Imaging and Document Imaging businesses."}, {"chapter_index": 10, "chapter_id": "S07", "start": 366.68, "end": 372.93, "ja": "過去に大成功した商品をずっと擦り続けるだけでは、市場が変わったときに必ず厳しくなる。", "en": "Looking at this divergence from our perspective in business management and marketing, the decisive gap lay in leadership and corporate culture even more than engineering."}, {"chapter_index": 10, "chapter_id": "S07", "start": 372.93, "end": 383.5, "ja": "頭ではわかっていても、今まさに利益を生んでいるモデルから離れて常に新しくピボットし続けるのは、私たち自身のビジネスでも日々直面するほど難しい。", "en": "Keep relying on a past blockbuster product forever, and a shifting market will eventually corner you. Everyone knows that in theory, yet stepping away from a currently profitable model to keep reinventing is extraordinarily hard in our own businesses too."}, {"chapter_index": 10, "chapter_id": "S07", "start": 383.5, "end": 391.24, "ja": "イノベーションを一度の発明で終わらせず、事業を作り替え続ける企業文化を持てるかどうかが生死を分けたのだ。", "en": "Survival depended on building a culture of continuous reinvention."}, {"chapter_index": 10, "chapter_id": "S07", "start": 391.24, "end": 396.15, "ja": "そしてもう一つ唸らされるのが、連続買収に踏み切った先見の明である。", "en": "Equally impressive was Fujifilm's foresight in M and A."}, {"chapter_index": 10, "chapter_id": "S07", "start": 396.15, "end": 407.62, "ja": "当時の個別の買収劇をリアルタイムで詳しく知らなかったとしても、振り返れば医療や半導体材料といった別分野の会社は、すべて将来の成長戦略に必要なパーツだった。", "en": "Even if one did not follow each acquisition in real time back then, hindsight makes clear that buying unfamiliar healthcare and chip-material firms meant assembling essential pieces for future growth."}, {"chapter_index": 10, "chapter_id": "S07", "start": 407.62, "end": 415.95, "ja": "ビジネスでは「この人材やパーツが必要だ」と気づいても、実際に声をかけて資金を投じる最初の一歩が出ないことが多い。", "en": "In business, spotting a needed capability or person is one thing; actually reaching out and committing capital is where many hesitate."}, {"chapter_index": 10, "chapter_id": "S07", "start": 415.95, "end": 423.84, "ja": "しかし一歩を踏み出して必要なパーツを揃え、自社の攻撃力を引き上げた決断こそが、後の最高益への土台となった。", "en": "Taking that step raised Fujifilm's offensive strength and laid the foundation for today's record earnings."}, {"chapter_index": 11, "chapter_id": "S08", "start": 423.99, "end": 437.43, "ja": "その買収したパーツが今どれほどの利益を生んでいるのか、2026年5月12日開示の2026年3月期決算短信（米国基準）と11月9日開示の中間決算短信で確かめよう。", "en": "To see what those assembled pieces earn today, open Fujifilm's full-year earnings release dated May 12, 2026 and its interim release dated November 9, 2026, prepared under U.S. GAAP."}, {"chapter_index": 11, "chapter_id": "S08", "start": 437.43, "end": 442.13, "ja": "まず産業側の高収益エンジンが「エレクトロニクス」部門だ。", "en": "On the industrial side sits Electronics. In the fiscal year ended March 31, 2026, Electronics generated 456,157 million yen in revenue."}, {"chapter_index": 11, "chapter_id": "S08", "start": 442.13, "end": 454.56, "ja": "2026年3月期は売上高4,561億5,700万円に対し、営業利益は前期比34.4%増の1,008億8,300万円、営業利益率22.1%を記録した。", "en": "Operating income rose 34.4 percent year on year to 100,883 million yen, delivering a 22.1 percent margin."}, {"chapter_index": 11, "chapter_id": "S08", "start": 454.56, "end": 466.32, "ja": "さらに2027年3月期中間期には、半期営業利益が前年同期比51.3%増の635億2,400万円へ急伸し、営業利益率は24.5%に達している。", "en": "In the six months ended September 30, 2026, half-year operating income surged 51.3 percent to 63,524 million yen, lifting its margin to 24.5 percent."}, {"chapter_index": 11, "chapter_id": "S08", "start": 466.32, "end": 484.97, "ja": "2004年11月の米Arch Chemicals半導体関連化学部門の買収から、2010年12月の米Planar社、2023年10月の米Entegris社の半導体用プロセスケミカル事業買収まで、約19年かけてパーツを揃えた。", "en": "That engine took nineteen years of targeted deals."}, {"chapter_index": 11, "chapter_id": "S08", "start": 484.97, "end": 499.41, "ja": "統合報告書2026によれば「銅配線用CMPスラリー」「NTI現像液」「イメージセンサー用カラーフィルター材料」の3分野で世界シェアNo.1（富士フイルム調べ）を握っている。", "en": "Fujifilm acquired U.S. Arch Chemicals' microelectronic materials unit in November 2004, CMP slurry maker Planar in December 2010, and Entegris's semiconductor process chemicals business in October 2023. According to page 70 of Integrated Report 2026, Fujifilm holds the number-one global share, based on internal research, in copper-wiring CMP slurries, NTI developers, and image-sensor color filter materials."}, {"chapter_index": 11, "chapter_id": "S08", "start": 499.41, "end": 508.48, "ja": "FILE 01 の味の素に続き、写真フィルムの化学メーカーまでもがAI半導体の製造工程を支えているのである。", "en": "Just like Ajinomoto in File Zero One, a Japanese film chemist now sits inside global chipmaking."}, {"chapter_index": 12, "chapter_id": "S09", "start": 508.63, "end": 513.85, "ja": "だが、決算短信のセグメント表で最も衝撃的なのはここからだ。", "en": "Yet the biggest surprise inside the segment table comes next."}, {"chapter_index": 12, "chapter_id": "S09", "start": 513.85, "end": 523.56, "ja": "日本のビジネス界でも「富士フイルムは写真を捨てて別事業へピボットして生き残った」というのが長年の通説だった。", "en": "Even in Japan's business community, the standard story for years was that Fujifilm survived by leaving photography behind."}, {"chapter_index": 12, "chapter_id": "S09", "start": 523.56, "end": 527.7, "ja": "事業をピボットして生き残る会社なら他にもある。", "en": "Plenty of corporations pivot away from an old industry."}, {"chapter_index": 12, "chapter_id": "S09", "start": 527.7, "end": 553.61, "ja": "ところが2026年3月期の部門別営業利益を並べると、全4部門のトップに立つのは医療でも半導体材料でもなく、売上高6,270億8,700万円で営業利益1,600億300万円、利益率25.5%（2027年3月期中間期は実に28.2%）を稼ぐ「イメージング」、すなわち写真とカメラの部門なのだ。", "en": "When you line up fiscal 2026 operating profit across all four divisions, however, number one is neither healthcare nor chip materials."}, {"chapter_index": 12, "chapter_id": "S09", "start": 553.61, "end": 560.08, "ja": "一度消えかけた祖業が、全社で一番稼ぐ超高収益事業として最大復活している。", "en": "Leading the entire group is Imaging—photography and cameras—earning 160,003 million yen in operating profit on 627,087 million yen in revenue. That is a 25.5 percent operating margin for the full year ended March 2026, rising further to 28.2 percent in the six months ended September 2026."}, {"chapter_index": 12, "chapter_id": "S09", "start": 560.08, "end": 565.48, "ja": "「そんなことがあるのか」と日本人ですら驚く二重の逆転である。", "en": "Watching an original business once written off for dead return as the company's highest-profit pillar makes even people in Japan ask how such a comeback is possible."}, {"chapter_index": 12, "chapter_id": "S09", "start": 565.48, "end": 577.71, "ja": "牽引役の一つは、統合報告書2026でグローバル累計販売台数1億台突破が報告されたインスタントフォトシステム「instax“チェキ”」だ。", "en": "A primary driver appears on page 77 of Integrated Report 2026: global cumulative sales of the Instax instant photo system, known in Japan as Cheki, have surpassed 100 million units."}, {"chapter_index": 12, "chapter_id": "S09", "start": 577.71, "end": 587.25, "ja": "スマホに何千枚も写真が眠る時代だからこそ、その場で1枚のカードとして手渡せる体験価値が世界の若者を掴んだ。", "en": "Precisely because smartphones hold thousands of forgotten digital photos, handing someone a one-of-a-kind physical print became a fresh social experience worldwide."}, {"chapter_index": 12, "chapter_id": "S09", "start": 587.25, "end": 598.94, "ja": "そこにプロ・愛好家向けのデジタルカメラが加わり、写真を「捨てる」のではなく「高収益の文化事業へ作り替える」ことに成功したのである。", "en": "Paired with professional and enthusiast digital cameras, Fujifilm did not abandon photography—it reinvented photography as a high-margin cultural business."}, {"chapter_index": 13, "chapter_id": "S10", "start": 599.09, "end": 604.55, "ja": "残る2つの1兆円部門も、グループ全体の屋台骨を支えている。", "en": "Meanwhile, two massive one-trillion-yen divisions anchor the group's scale."}, {"chapter_index": 13, "chapter_id": "S10", "start": 604.55, "end": 614.53, "ja": "「ヘルスケア」部門は売上高1兆989億2,500万円（構成比32.7%）、営業利益636億3,700万円。", "en": "Healthcare generated 1,098,925 million yen in fiscal 2026 revenue—32.7 percent of the group total—and 63,637 million yen in operating profit, a 5.8 percent margin."}, {"chapter_index": 13, "chapter_id": "S10", "start": 614.53, "end": 632.78, "ja": "医用画像情報システム「SYNAPSE」で世界シェアNo.1（Signify Research調べ）を持ち、新興国を中心にがん検診センター「NURA」を5か国（2026年3月末時点）へ広げている。", "en": "As Integrated Report 2026 notes on pages 17 and 66, its medical imaging IT platform SYNAPSE holds the number-one global share according to Signify Research."}, {"chapter_index": 13, "chapter_id": "S10", "start": 632.78, "end": 636.92, "ja": "もう一つが「ビジネスイノベーション」部門だ。", "en": "At the same time, its NURA health-screening centers have expanded across five countries as of March 2026. Alongside it stands Business Innovation."}, {"chapter_index": 13, "chapter_id": "S10", "start": 636.92, "end": 648.22, "ja": "富士ゼロックスは2019年11月に完全子会社となり、2021年4月に富士フイルムビジネスイノベーションへと社名を改めた。", "en": "In November 2019, Fujifilm made Fuji Xerox a 100 percent subsidiary, renaming it Fujifilm Business Innovation in April 2021."}, {"chapter_index": 13, "chapter_id": "S10", "start": 648.22, "end": 662.33, "ja": "統合報告書2026の誌面75ページでは、ペーパーレス化の流れやリモートワークの普及によるオフィスでのプリントボリュームの長期的な減少傾向に触れている。", "en": "Page 75 of Integrated Report 2026 candidly notes a long-term decline in office print volumes driven by paperless workflows and remote work."}, {"chapter_index": 13, "chapter_id": "S10", "start": 662.33, "end": 671.37, "ja": "2026年3月期、この部門は売上高1兆1,748億円、営業利益637億1,200万円を計上した。", "en": "Even in that headwind, the division posted 1,174,800 million yen in revenue—35.0 percent of the group—and 63,712 million yen in operating profit."}, {"chapter_index": 14, "chapter_id": "S11", "start": 671.52, "end": 679.4, "ja": "4つの部門を重ね合わせると、完成度の高いポートフォリオが浮かび上がる。", "en": "Put all four divisions together, and you see a remarkably balanced global portfolio. Out of 3,356,969 million yen in fiscal 2026 consolidated revenue, 2,188,287 million yen—or 65.2 percent—came from overseas markets."}, {"chapter_index": 14, "chapter_id": "S11", "start": 679.4, "end": 696.3, "ja": "2026年3月期の連結売上高3兆3,569億6,900万円のうち、海外売上高は2兆1,882億8,700万円とすでに65.2%を日本国外で稼いでいる。", "en": "Total assets stood at 6,053,776 million yen with a 63.4 percent shareholders' equity ratio."}, {"chapter_index": 14, "chapter_id": "S11", "start": 696.3, "end": 734.38, "ja": "株主資本比率63.4%の強固な財務を保ちながら、統合報告書2026に記された5,069億円の設備投資と、2026年3月期決算短信の1,577億9,000万円の研究開発費を次の成長へ注ぎ込み、2027年3月期には17期連続増配となる1株75円配当を予定、2026年11月の中間決算では通期売上高予想を3兆5,900億円へとさらに引き上げた。", "en": "Backed by that balance sheet, Fujifilm deployed 506.9 billion yen in capital expenditures and 157,790 million yen in research and development. Looking ahead, management plans a 75 yen annual dividend per share for fiscal 2027, scheduled to mark seventeen consecutive years of dividend increases."}, {"chapter_index": 14, "chapter_id": "S11", "start": 734.38, "end": 746.33, "ja": "（なお同社は米国会計基準で開示しているため、他社のIFRSや日本基準とは会計基準を区別して読む必要がある。", "en": "And in its November 2026 interim release, Fujifilm raised its full-year fiscal 2027 revenue forecast from 3.47 trillion yen to 3.59 trillion yen, alongside 365.0 billion yen in projected operating income. Note that Fujifilm reports under U.S. GAAP, so its figures should be read separately from IFRS or Japanese GAAP filings."}, {"chapter_index": 14, "chapter_id": "S11", "start": 746.33, "end": 756.46, "ja": "）東京・赤坂に本社を置く旧富士ゼロックスは、技術力の高さやシステム開発の仕事が魅力だった。", "en": "Inside Japan, the former Fuji Xerox—headquartered in Akasaka, Tokyo—was long admired for its engineering and systems work."}, {"chapter_index": 14, "chapter_id": "S11", "start": 756.46, "end": 777.65, "ja": "大学の同期の就職先としても人気を集めた日本のメーカーが、日本国内に限らず世界市場で活躍してくれている姿は素直に嬉しく、「自分たちも挑戦を止めずに頑張らなければならない」と強い刺激を受ける。", "en": "It drew strong interest as a sought-after career choice among university classmates. Seeing a Japanese manufacturer like this not only survive technological disruption, but thrive across global markets, brings genuine pride and inspires us as business builders to keep pushing forward too."}, {"chapter_index": 15, "chapter_id": "S12", "start": 777.8, "end": 782.93, "ja": "2000年以降、本業である写真フィルムの市場が急速に縮小した。", "en": "From 2000 onward, Fujifilm's core photographic film market shrank rapidly."}, {"chapter_index": 15, "chapter_id": "S12", "start": 782.93, "end": 798.34, "ja": "富士フイルムは「完成品のフィルム」ではなく「裏側の化学と塗布の技術」に目を向け、必要なパーツを果断に買い揃え、ついには消えかけた写真部門まで営業利益率25.5%の最大利益柱へと蘇らせた。", "en": "Instead of clinging to the finished film roll, management focused on underlying chemistry and precision coating, and stepped forward to acquire missing strategic pieces."}, {"chapter_index": 15, "chapter_id": "S12", "start": 798.34, "end": 804.8, "ja": "過去の成功に縛られず変化を選び続ける企業文化こそが、最大の資産だったのである。", "en": "Ultimately, it even revived its Imaging division to a 25.5 percent margin—proving that a corporate culture willing to reinvent itself is the most durable asset of all. Next in File Zero Four, we investigate why Japan is home to 46,708 companies over a century old."}, {"chapter_index": 15, "chapter_id": "S12", "start": 804.8, "end": 828.48, "ja": "次回 FILE 04 では、なぜ日本国内に創業100年を超える企業が4万6,708社も存在するのか、そしてトヨタ自動車の社長だった豊田章男氏が経営者を「私の教科書」と呼んだ長野県の寒天メーカー・伊那食品工業の『年輪経営』を、私たちが実際に現地工場見学を訪ねた一次証言とともに解き明かす。", "en": "We also travel to Nagano Prefecture to examine tree-ring management at agar maker Ina Food Industry, where former Toyota president Akio Toyoda once called the company's leader \"my textbook.\" Drawing on primary records and our own on-site factory visit, we unpack how endurance really works."}, {"chapter_index": 15, "chapter_id": "S12", "start": 828.48, "end": 832.79, "ja": "チャンネル登録をして次のファイルを待っていてほしい。", "en": "Subscribe so you do not miss the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "導入フック①：写真フィルム市場の急速な縮小と、日米2大メーカーの分岐", "start": 0.0, "end": 11.82}, {"idx": 2, "id": "B2", "title": "導入フック②：2026年3月期、売上高3兆3,570億円・営業利益3,502億円で過去最高を更新した富士フイルム", "start": 11.82, "end": 21.33}, {"idx": 3, "id": "B3", "title": "導入フック③：「写真を捨てて生き残った」という通説を覆す、写真部門・営業利益率25.5%の最大復活", "start": 21.33, "end": 49.08}, {"idx": 4, "id": "B4", "title": "導入フック④：AI半導体材料（利益率22.1%→24.5%）から医療・チェキ1億台まで繋いだ「技術の棚卸し」", "start": 49.08, "end": 76.59}, {"idx": 5, "id": "B5", "title": "導入フック⑤：なぜコダックは過去の成功に縛られ、富士フイルムは必要なパーツを買い揃えられたのか", "start": 76.59, "end": 97.67}, {"idx": 6, "id": "S03", "title": "第1章前半：1888年創業の絶対王者コダックと、1934年に国産化から挑んだ富士フイルム", "start": 97.67, "end": 158.62}, {"idx": 7, "id": "S04", "title": "第1章後半：1975年に世界初のデジカメを発明したコダックのジレンマと、2000年以降の写真フィルム市場の縮小", "start": 158.62, "end": 208.66}, {"idx": 8, "id": "S05", "title": "第2章前半：統合報告書2026が記す「技術の棚卸し」— 完成品ではなく裏側のコア技術を洗い出す", "start": 208.66, "end": 270.68}, {"idx": 9, "id": "S06", "title": "第2章後半：ナノ分散技術から化粧品へ、さらに医薬品・米国32億ドル計画のバイオCDMOへ", "start": 270.68, "end": 341.68}, {"idx": 10, "id": "S07", "title": "第3章：2012年コダックの事業再編と、両社を分けた「経営者・企業文化」の教訓", "start": 341.68, "end": 423.99}, {"idx": 11, "id": "S08", "title": "第4章前半：AI半導体を裏で支える「エレクトロニクス部門（営業利益率22.1%→中間期24.5%）」", "start": 423.99, "end": 508.63}, {"idx": 12, "id": "S09", "title": "第4章中盤：通説を覆す最大の驚き — 営業利益1,600億円・利益率25.5%で蘇った「イメージング部門」", "start": 508.63, "end": 599.09}, {"idx": 13, "id": "S10", "title": "第4章後半：1兆円超の「ヘルスケア」と「ビジネスイノベーション」", "start": 599.09, "end": 671.52}, {"idx": 14, "id": "S11", "title": "第5章：海外売上比率65.2%・株主資本比率63.4%・通期予想3.59兆円 — 世界で戦う日本メーカーの現在地", "start": 671.52, "end": 777.8}, {"idx": 15, "id": "S12", "title": "結び・次回予告：写真フィルム市場の縮小を乗り越えた化学の力と、次回 FILE #04（日本の100年企業×伊那食品工業）予告", "start": 777.8, "end": 832.94}];
+const TOTAL_DUR = 832.94;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<script data-video-speed-controls="script">(function(){
+  if (window.__theleadVideoSpeedInit) { window.__theleadVideoSpeedInit(); return; }
+  var RATES = [1, 1.5, 2, 2.5, 3];
+  var KEY = "thelead_video_playback_rate";
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var num = Number(raw);
+      return RATES.indexOf(num) >= 0 ? num : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+  function saveRate(rate) {
+    try { window.localStorage.setItem(KEY, String(rate)); } catch (e) {}
+  }
+  function updateButtons(bar, rate) {
+    bar.querySelectorAll("button[data-video-speed]").forEach(function(btn){
+      var v = Number(btn.getAttribute("data-video-speed"));
+      btn.setAttribute("aria-pressed", Math.abs(v - rate) < 0.01 ? "true" : "false");
+    });
+  }
+  function applyRateToVideo(video, rate) {
+    video.defaultPlaybackRate = rate;
+    try { video.playbackRate = rate; } catch (e) {}
+    if (video.__theleadSpeedBar) updateButtons(video.__theleadSpeedBar, rate);
+  }
+  function syncAllVideos(rate, persist) {
+    if (persist) saveRate(rate);
+    document.querySelectorAll("video").forEach(function(v){
+      if (v.dataset && v.dataset.speedManaged === "react") return;
+      applyRateToVideo(v, rate);
+    });
+  }
+  function findAnchor(video) {
+    var parent = video.parentElement;
+    if (parent && parent.classList && (parent.classList.contains("video-frame") || parent.classList.contains("reels-phone"))) {
+      return parent;
+    }
+    return video;
+  }
+  function attachOne(video) {
+    if (!video || (video.dataset && (video.dataset.speedAttached === "1" || video.dataset.speedManaged === "react"))) return;
+    if (video.dataset) video.dataset.speedAttached = "1";
+    var bar = document.createElement("div");
+    bar.className = "thelead-speed-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "再生速度");
+    bar.setAttribute("data-video-speed-controls", "bar");
+    var label = document.createElement("span");
+    label.className = "thelead-speed-label";
+    label.textContent = "再生速度";
+    bar.appendChild(label);
+    var saved = readSaved();
+    RATES.forEach(function(rate){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thelead-speed-btn";
+      btn.setAttribute("data-video-speed", String(rate));
+      btn.setAttribute("aria-pressed", Math.abs(rate - saved) < 0.01 ? "true" : "false");
+      btn.textContent = rate + "x";
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        syncAllVideos(rate, true);
+      });
+      bar.appendChild(btn);
+    });
+    video.__theleadSpeedBar = bar;
+    var anchor = findAnchor(video);
+    if (anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
+    applyRateToVideo(video, saved);
+    video.addEventListener("loadedmetadata", function(){ applyRateToVideo(video, readSaved()); });
+    video.addEventListener("play", function(){
+      var want = readSaved();
+      if (Math.abs((video.playbackRate || 1) - want) > 0.01) applyRateToVideo(video, want);
+    });
+    video.addEventListener("ratechange", function(){
+      updateButtons(bar, video.playbackRate || 1);
+    });
+  }
+  function attachAll() {
+    document.querySelectorAll("video").forEach(attachOne);
+  }
+  window.__theleadVideoSpeedInit = attachAll;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll, { once: true });
+  } else {
+    attachAll();
+  }
+})();</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261222142336858523 -->
