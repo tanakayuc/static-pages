@@ -1,522 +1,1477 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>W3 中途解約・返金額計算ツール（0トークン・自動算出）</title>
-<style>
-:root {
-  --bg: #f6f8f7;
-  --surface: #ffffff;
-  --ink: #17231f;
-  --muted: #5a6a64;
-  --line: #d9e4df;
-  --accent: #0f766e;
-  --accent-soft: #ecfdf5;
-  --warn: #b45309;
-  --warn-soft: #fffbeb;
-  --danger: #b91c1c;
-  --danger-soft: #fef2f2;
-  --radius: 14px;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-  line-height: 1.65;
-}
-.wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
-header { margin-bottom: 18px; }
-.kicker {
-  display: inline-block; font-size: 12px; font-weight: 800;
-  color: var(--accent); background: var(--accent-soft);
-  padding: 4px 12px; border-radius: 999px; margin-bottom: 8px;
-}
-h1 { font-size: clamp(21px, 4vw, 27px); margin: 0 0 6px; line-height: 1.35; }
-.lead { margin: 0; color: var(--muted); font-size: 14px; }
-.grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: start; }
-@media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 18px 20px;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-}
-.card h2 { font-size: 16px; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-
-.mode-tabs {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
-}
-.mode-btn {
-  border: 1px solid var(--line); background: #f9fbfa; color: var(--muted);
-  border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 700;
-  cursor: pointer; text-align: left;
-}
-.mode-btn small { display: block; font-weight: 400; font-size: 11.5px; margin-top: 2px; }
-.mode-btn.active {
-  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-}
-
-.field { margin-bottom: 13px; }
-.field label { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-.field label span.hint { font-weight: 400; font-size: 11.5px; color: var(--muted); }
-.field input, .field select {
-  width: 100%; font: inherit; font-size: 15px; padding: 9px 12px;
-  border: 1px solid #c5d3cd; border-radius: 9px; background: #fff; color: var(--ink);
-}
-.field input:focus { outline: 2px solid rgba(15, 118, 110, 0.25); border-color: var(--accent); }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-@media (max-width: 520px) { .row2, .row3 { grid-template-columns: 1fr; } }
-
-.quick-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.qbtn {
-  border: 1px solid var(--line); background: #f4f7f6; color: #334155;
-  font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer;
-}
-.qbtn:hover { border-color: var(--accent); color: var(--accent); }
-
-.result-box {
-  background: var(--accent-soft); border: 1.5px solid var(--accent);
-  border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 14px;
-}
-.result-box.warn { background: var(--warn-soft); border-color: var(--warn); }
-.result-box.danger { background: var(--danger-soft); border-color: var(--danger); }
-.result-label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.result-amount { font-size: clamp(28px, 5vw, 36px); font-weight: 900; color: var(--accent); margin: 4px 0; letter-spacing: -0.02em; }
-.result-box.warn .result-amount { color: var(--warn); }
-.result-box.danger .result-amount { color: var(--danger); }
-.result-sub { font-size: 12.5px; color: var(--muted); }
-
-.breakdown { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
-.breakdown th, .breakdown td { padding: 7px 4px; border-bottom: 1px solid var(--line); }
-.breakdown th { text-align: left; font-weight: 600; color: var(--muted); }
-.breakdown td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
-.breakdown tr.total th, .breakdown tr.total td { border-top: 2px solid var(--ink); border-bottom: 0; color: var(--ink); font-size: 14px; padding-top: 10px; }
-
-.copy-area {
-  width: 100%; min-height: 155px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12px; line-height: 1.55; padding: 10px; border: 1px solid var(--line);
-  border-radius: 9px; background: #f8faf9; color: var(--ink); resize: vertical;
-}
-.btn-primary {
-  width: 100%; margin-top: 8px; padding: 11px 16px; border: 0; border-radius: 10px;
-  background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
-}
-.btn-primary:hover { background: #0d5f59; }
-.copy-msg { font-size: 12px; color: var(--accent); font-weight: 700; min-height: 1.4em; margin-top: 6px; text-align: center; }
-
-.guide { margin-top: 18px; }
-.guide ol { margin: 8px 0 0; padding-left: 1.35em; font-size: 13.5px; }
-.guide li { margin-bottom: 6px; }
-.notice {
-  margin-top: 12px; padding: 10px 12px; border-radius: 10px;
-  background: var(--warn-soft); border: 1px solid #fde68a; color: #78350f; font-size: 12.5px;
-}
-.hidden { display: none; }
-footer { margin-top: 22px; text-align: center; font-size: 12px; color: var(--muted); }
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>W3 中途解約・返金額計算ツール（解約返金くん 0トークン版）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #dfe4ec;
+      --border-strong: #c8d1df;
+      --text: #142033;
+      --muted: #526176;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --ok: #0f766e;
+      --ok-soft: #f0fdfa;
+      --ok-border: #99f6e4;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .badge.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .lead {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .tab-btn span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .tab-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tab-btn.active span { color: #1e40af; }
+    .notice {
+      padding: 11px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: #1e3a8a;
+    }
+    .notice.warn {
+      border-color: var(--warn-border);
+      background: var(--warn-soft);
+      color: #78350f;
+    }
+    .notice.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: 1 / -1; }
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .derived-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .derived-box strong {
+      color: var(--accent);
+      font-size: 15px;
+    }
+    .toggle-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-line input { width: 17px; height: 17px; }
+    details.advanced {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      background: var(--surface-soft);
+    }
+    details.advanced summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details.advanced .adv-body {
+      margin-top: 12px;
+    }
+    .hidden { display: none !important; }
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .metric {
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .metric.primary {
+      border-color: var(--ok-border);
+      background: var(--ok-soft);
+    }
+    .metric.primary .val { color: var(--ok); }
+    .metric.accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .metric.accent .val { color: var(--accent); }
+    .metric.danger {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+    .metric.danger .val { color: var(--danger); }
+    .metric .lbl {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric .val {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric .sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .breakdown {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 6px;
+    }
+    .breakdown th, .breakdown td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .breakdown th {
+      width: 42%;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .breakdown td {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+    .copy-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .btn {
+      appearance: none;
+      border: 1.5px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+    .btn.ghost {
+      border-color: var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    .copy-preview {
+      margin-top: 12px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .copy-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-left: 6px;
+      align-self: center;
+    }
+    .checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .checklist li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-soft);
+      font-size: 13.5px;
+    }
+    .checklist input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+    .rule-quote {
+      background: var(--surface-soft);
+      border-left: 3.5px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: #1e293b;
+      margin: 10px 0 0;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 14px 12px 44px; }
+      header, .card { padding: 16px 14px; }
+      h1 { font-size: 19px; }
+      .tabs, .grid, .result-grid { grid-template-columns: 1fr; }
+      .metric .val { font-size: 24px; }
+      .breakdown th { width: 45%; font-size: 12.5px; }
+      .breakdown td { font-size: 13px; }
+    }
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <span class="kicker">W3 プロジェクト運用ツール（AIトークン消費ゼロ・端末内計算）</span>
-    <h1>W3 中途解約・返金額計算ツール</h1>
-    <p class="lead">入力した金額・日付はブラウザ内だけで計算され、外部へ送信されません。計算後はそのまま Chatwork（経理担当・邑﨑さん宛）報告文をコピーできます。</p>
-  </header>
+  <div class="wrap">
+    <header>
+      <div class="badges">
+        <span class="badge ok">AIトークン消費 0</span>
+        <span class="badge">ブラウザ完結・外部送信なし</span>
+        <span class="badge">法定書面第11項・解約返金くん準拠</span>
+      </div>
+      <h1>W3 中途解約・返金額計算ツール</h1>
+      <p class="lead">
+        法定書面（第11項／BtoB契約書第13条）および旧GPTs「解約返金くん」の実務ロジックを完全再現。
+        解約申出月の<strong>末日</strong>を解約計算日として自動設定し、返金額・振込額・Chatwork共有文を即座に算出します。
+      </p>
+    </header>
 
-  <div class="grid">
-    <section class="card" aria-label="入力条件">
-      <h2>1. 契約・解約条件を入力</h2>
+    <section class="card">
+      <h2><span class="step-num">1</span>計算方式と契約内容を入力</h2>
 
-      <div class="mode-tabs" role="tablist" aria-label="計算方式">
-        <button type="button" class="mode-btn active" data-mode="monthly" aria-pressed="true">
-          月割計算（W3原則）
-          <small>解約申出月の月末まで受講扱い</small>
+      <div class="tabs" role="tablist" aria-label="計算方式の切替">
+        <button type="button" class="tab-btn active" id="tab-statutory" data-mode="statutory" role="tab" aria-selected="true">
+          標準：当月末締め・日数按分
+          <span>法定書面第11項・解約返金くん準拠（原則こちら）</span>
         </button>
-        <button type="button" class="mode-btn" data-mode="daily" aria-pressed="false">
-          日割計算（特約・日数按分）
-          <small>開始日〜解約日の経過日数で按分</small>
+        <button type="button" class="tab-btn" id="tab-monthly" data-mode="monthly" role="tab" aria-selected="false">
+          補助：単純月数割り（例外比較用）
+          <span>月数ベースで合意する例外案件・参考比較用</span>
         </button>
       </div>
 
-      <div class="row2">
+      <div id="mode-notice" class="notice">
+        <strong>法定書面・解約返金くんの標準ルール：</strong>
+        月の途中で解約申出があった場合、<strong>申出月の末日</strong>（役務提供終了日を超えない）までを料金発生期間とし、
+        <code>受講費（税込）÷ 役務提供予定日数 ×（役務提供予定日数 − A）</code>（小数点以下切り捨て）で算出します。
+      </div>
+
+      <div class="grid">
         <div class="field">
-          <label for="contractTotal">契約総額（税込・円）<span class="hint">例: 660000</span></label>
-          <input id="contractTotal" type="number" min="0" step="1" value="660000">
+          <label for="contract-total">契約総額（税込・入学金含む）</label>
+          <input type="number" id="contract-total" min="0" step="1" value="550000" inputmode="numeric" />
+          <div class="hint">例：銀行振込一括 550,000円（分割手数料は詳細設定へ）</div>
         </div>
+
         <div class="field">
-          <label for="receivedAmount">受領済み金額（円）<span class="hint">分割は累計入金額</span></label>
-          <input id="receivedAmount" type="number" min="0" step="1" value="660000">
-          <div class="quick-btns">
-            <button type="button" class="qbtn" id="btnSameAsTotal">一括（総額と同額）</button>
+          <label for="entrance-fee">入学金（返金対象外・税込）</label>
+          <input type="number" id="entrance-fee" min="0" step="1" value="151250" inputmode="numeric" />
+          <div class="hint">法定書面第6項の入学金（返金不可）。ない場合は 0</div>
+        </div>
+      </div>
+
+      <div class="derived-box">
+        <span>返金計算の対象となる<strong>受講費（税込）</strong>： <strong id="derived-tuition">398,750円</strong></span>
+        <span class="hint">（契約総額 − 入学金 − 既払分割手数料）</span>
+      </div>
+
+      <!-- 標準モード（日付） -->
+      <div id="panel-statutory" class="grid" style="margin-top: 14px;">
+        <div class="field">
+          <label for="start-date">役務提供期間の開始日</label>
+          <input type="date" id="start-date" value="2026-06-08" />
+          <div class="hint">法定書面第8項の開始日（決済日または講座初日）</div>
+        </div>
+
+        <div class="field">
+          <label for="end-date">役務提供期間の終了日</label>
+          <input type="date" id="end-date" value="2027-02-07" />
+          <div class="hint">法定書面第8項の終了日</div>
+        </div>
+
+        <div class="field">
+          <label for="notice-date">解約申し出日</label>
+          <input type="date" id="notice-date" value="2026-10-15" />
+          <div class="hint">申出月の<strong>末日</strong>を解約計算日として自動適用します</div>
+        </div>
+
+        <div class="field">
+          <label for="transfer-fee">振込手数料（お客様負担・控除額）</label>
+          <input type="number" id="transfer-fee" min="0" step="1" value="165" inputmode="numeric" />
+          <div class="preset-row" aria-label="振込手数料プリセット">
+            <button type="button" class="chip-btn active" data-fee="165">ゆうちょ以外 165円</button>
+            <button type="button" class="chip-btn" data-fee="100">ゆうちょ宛 100円</button>
+            <button type="button" class="chip-btn" data-fee="0">控除前 0円</button>
           </div>
         </div>
       </div>
 
-      <div class="row2">
+      <!-- 補助モード（単純月数割り） -->
+      <div id="panel-monthly" class="grid hidden" style="margin-top: 14px;">
         <div class="field">
-          <label for="entranceFee">入学金（返金対象外・円）<span class="hint">無ければ 0</span></label>
-          <input id="entranceFee" type="number" min="0" step="1" value="0">
+          <label for="total-months">契約期間（総月数）</label>
+          <input type="number" id="total-months" min="1" step="1" value="6" inputmode="numeric" />
+          <div class="hint">例：6ヶ月講座なら 6</div>
         </div>
-        <div class="field">
-          <label for="goodsFee">物販・教材実費控除（円）<span class="hint">無ければ 0</span></label>
-          <input id="goodsFee" type="number" min="0" step="1" value="0">
-        </div>
-      </div>
 
-      <div id="monthlyFields">
-        <div class="row2">
-          <div class="field">
-            <label for="totalMonths">役務提供の総月数<span class="hint">例: 6ヶ月</span></label>
-            <input id="totalMonths" type="number" min="1" max="60" step="1" value="6">
-          </div>
-          <div class="field">
-            <label for="usedMonths">受講済み月数（申出月含む）<span class="hint">例: 2ヶ月</span></label>
-            <input id="usedMonths" type="number" min="0" max="60" step="1" value="2">
-          </div>
+        <div class="field">
+          <label for="used-months">受講済月数（申出月を含む）</label>
+          <input type="number" id="used-months" min="0" step="1" value="2" inputmode="numeric" />
+          <div class="hint">例：11月開始・12月申出なら 2ヶ月</div>
         </div>
-        <div class="row2">
-          <div class="field">
-            <label for="startMonth">開始月（任意・自動算出用）</label>
-            <input id="startMonth" type="month">
-          </div>
-          <div class="field">
-            <label for="cancelMonth">解約申出月（任意・自動算出用）</label>
-            <input id="cancelMonth" type="month">
+
+        <div class="field full">
+          <label for="transfer-fee-monthly">振込手数料（お客様負担・控除額）</label>
+          <input type="number" id="transfer-fee-monthly" min="0" step="1" value="165" inputmode="numeric" />
+          <div class="preset-row" aria-label="振込手数料プリセット（月数モード）">
+            <button type="button" class="chip-btn active" data-fee-monthly="165">ゆうちょ以外 165円</button>
+            <button type="button" class="chip-btn" data-fee-monthly="100">ゆうちょ宛 100円</button>
+            <button type="button" class="chip-btn" data-fee-monthly="0">控除前 0円</button>
           </div>
         </div>
       </div>
 
-      <div id="dailyFields" class="hidden">
-        <div class="row3">
-          <div class="field">
-            <label for="startDate">提供開始日</label>
-            <input id="startDate" type="date">
+      <details class="advanced" id="advanced-settings">
+        <summary>詳細設定（分割払い・物販/実費控除・日数カウント・端数処理）</summary>
+        <div class="adv-body">
+          <div class="field full" style="margin-bottom: 12px;">
+            <label class="toggle-line">
+              <input type="checkbox" id="is-paid-full" checked />
+              一括完済（受領済代金 ＝ 契約総額）として計算する
+            </label>
+            <div class="hint">分割払いで未完済の場合はチェックを外し、受領済代金と既払分の分割手数料を入力してください。</div>
           </div>
-          <div class="field">
-            <label for="endDate">提供終了予定日</label>
-            <input id="endDate" type="date">
-          </div>
-          <div class="field">
-            <label for="cancelDate">解約申出日</label>
-            <input id="cancelDate" type="date">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="totalDays">役務提供予定日数</label>
-            <input id="totalDays" type="number" min="1" step="1" value="180">
-          </div>
-          <div class="field">
-            <label for="usedDays">経過日数 A（開始日〜解約日）</label>
-            <input id="usedDays" type="number" min="0" step="1" value="60">
-          </div>
-        </div>
-      </div>
 
-      <div class="row2">
-        <div class="field">
-          <label for="transferFee">振込手数料（控除・円）</label>
-          <input id="transferFee" type="number" min="0" step="1" value="0">
-          <div class="quick-btns">
-            <button type="button" class="qbtn" data-fee="0">0円</button>
-            <button type="button" class="qbtn" data-fee="440">440円</button>
-            <button type="button" class="qbtn" data-fee="660">660円</button>
+          <div class="grid">
+            <div class="field" id="received-wrap">
+              <label for="received-amount">受領済代金（税込）</label>
+              <input type="number" id="received-amount" min="0" step="1" value="550000" inputmode="numeric" />
+              <div class="hint">分割払いで途中まで受領している合計金額</div>
+            </div>
+
+            <div class="field" id="installment-wrap">
+              <label for="installment-fee">分割支払管理手数料（既払分・返金対象外）</label>
+              <input type="number" id="installment-fee" min="0" step="1" value="0" inputmode="numeric" />
+              <div class="hint">契約書第13条の「分割手数料（既払分）」。一括時は 0</div>
+            </div>
+
+            <div class="field">
+              <label for="goods-fee">物販・WEB制作費・個別伝授費等の実費控除</label>
+              <input type="number" id="goods-fee" min="0" step="1" value="0" inputmode="numeric" />
+              <div class="hint">法定書面・合意で控除対象とした実費がある場合のみ入力</div>
+            </div>
+
+            <div class="field">
+              <label for="rounding-mode">端数処理</label>
+              <select id="rounding-mode">
+                <option value="floor" selected>小数点以下切り捨て（解約返金くん標準）</option>
+                <option value="round">四捨五入</option>
+                <option value="ceil">切り上げ</option>
+              </select>
+            </div>
+
+            <div class="field full" id="day-count-wrap">
+              <label for="day-count-mode">日数の数え方（標準モードのみ）</label>
+              <select id="day-count-mode">
+                <option value="exclusive" selected>解約返金くん・スプレッドシート標準（終了日 − 開始日／初日不算入）</option>
+                <option value="inclusive">両端入れ（開始日と終了日の両方を含む ＋1日／手動計算比較用）</option>
+              </select>
+              <div class="hint">
+                旧GPTs「解約返金くん」および社内計算シートは「終了日 − 開始日」で統一されています（例：7/1〜7/31＝30日）。
+                ※手動計算で「両端入れ（+1日）」を採用した案件との比較時のみ切替えてください。
+              </div>
+            </div>
           </div>
         </div>
-        <div class="field">
-          <label for="roundingMode">1円未満の端数処理</label>
-          <select id="roundingMode">
-            <option value="round" selected>四捨五入（標準）</option>
-            <option value="ceil_refund">返金額を切り上げ（顧客有利）</option>
-            <option value="floor_refund">返金額を切り捨て</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="memoName">案件名・お客様メモ（報告文用・任意）<span class="hint">入力しても外部送信されません</span></label>
-        <input id="memoName" type="text" placeholder="例：〇〇講座／△△様（銀振一括）">
-      </div>
+      </details>
     </section>
 
-    <section class="card" aria-label="計算結果">
-      <h2>2. 算出結果＆Chatwork報告文</h2>
+    <section class="card" aria-live="polite">
+      <h2><span class="step-num">2</span>算出結果（リアルタイム計算）</h2>
 
-      <div id="resultBox" class="result-box">
-        <div id="resultLabel" class="result-label">お客様への返金額（振込額）</div>
-        <div id="resultAmount" class="result-amount">0 円</div>
-        <div id="resultSub" class="result-sub"></div>
+      <div id="alert-box" class="notice hidden"></div>
+
+      <div class="result-grid">
+        <div class="metric accent" id="metric-gross">
+          <div class="lbl" id="lbl-gross">算出返金額（振込手数料控除前）</div>
+          <div class="val" id="val-gross">¥0</div>
+          <div class="sub" id="sub-gross">法定書面第11項による算出額</div>
+        </div>
+
+        <div class="metric primary" id="metric-net">
+          <div class="lbl" id="lbl-net">実際のお振込額（振込手数料控除後）</div>
+          <div class="val" id="val-net">¥0</div>
+          <div class="sub" id="sub-net">振込手数料 165円 を控除</div>
+        </div>
       </div>
 
-      <table class="breakdown" aria-label="計算内訳">
-        <tbody id="breakdownBody"></tbody>
+      <table class="breakdown">
+        <tbody id="breakdown-body"></tbody>
       </table>
 
-      <div class="field">
-        <label for="reportText">経理担当（邑﨑さん）宛 報告テンプレート</label>
-        <textarea id="reportText" class="copy-area" readonly></textarea>
-        <button type="button" class="btn-primary" id="btnCopy">報告文をコピーする</button>
-        <div id="copyMsg" class="copy-msg" role="status"></div>
+      <div class="copy-actions">
+        <button type="button" class="btn" id="btn-copy-cw">邑﨑さん確認用（Chatwork貼付）をコピー</button>
+        <button type="button" class="btn secondary" id="btn-copy-client">受講生ご案内テンプレをコピー</button>
+        <button type="button" class="btn ghost" id="btn-reset">入力をサンプルに戻す</button>
+        <span class="copy-status" id="copy-status"></span>
+      </div>
+
+      <div class="copy-preview" id="copy-preview"></div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step-num">3</span>W3 中途解約チェックリスト（実務手順）</h2>
+      <ul class="checklist">
+        <li>
+          <input type="checkbox" id="chk-1" />
+          <label for="chk-1"><strong>クーリング・オフ期間の確認：</strong>法定書面の<strong>到着日</strong>から起算して8日以内なら中途解約ではなく全額返金（振込手数料も当社負担）。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-2" />
+          <label for="chk-2"><strong>解約計算日の確認：</strong>中途解約は「解約申入れ月の<strong>末日</strong>（役務提供終了日を超えない）」を基準に精算する（2026-11-12 統一ルール）。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-3" />
+          <label for="chk-3"><strong>ダブルチェック依頼：</strong>プロデューサーが本ツールで算出後、Chatworkで<strong>邑﨑さんへ共有しダブルチェック</strong>を受ける（振込手数料：ゆうちょ宛100円／他行165円）。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-4" />
+          <label for="chk-4"><strong>お客様了承・口座確認・合意書：</strong>クレカ一括の一部返金は不可のため銀行振込で精算。返金額了承・返金合意書・振込先口座（銀行・支店・種別・番号・カナ名義）を取得。</label>
+        </li>
+        <li>
+          <input type="checkbox" id="chk-5" />
+          <label for="chk-5"><strong>サポート終了・台帳更新：</strong>各種サポートは申入れ日以降順次終了（チャット・会員サイト権限停止）、売上集計シート・解約シートへ記録。</label>
+        </li>
+      </ul>
+
+      <div class="rule-quote">
+        <strong>根拠条文（法定書面第11項・2026-11-12 明確化追記版）：</strong><br />
+        役務提供開始後の中途解約の場合は、受領済の代金から、入学金及び受講済の受講費及び振込手数料を控除した残額をお返しします。月の途中に中途解約の申し入れがあった場合には、当月末日までの料金が発生するものとします。<br />
+        <code>返金額 ＝ 受講費（税込）÷ 役務提供予定日数 ×（役務提供予定日数 − A）</code><br />
+        <code>A ＝ 本サービス提供期間の開始日から解約日までの日数</code><br />
+        本項の返金計算に用いる解約日は、解約申入れ月の末日とする。ただし、役務提供期間の終了日を超えないものとする。
       </div>
     </section>
+
+    <footer>
+      W3 中途解約・返金額計算ツール v2（完全クライアントサイド・AIトークン消費 0）
+    </footer>
   </div>
 
-  <section class="card guide">
-    <h2>3. W3 中途解約・返金手続きチェックリスト</h2>
-    <ol>
-      <li><strong>法定書面の確認</strong>：入学金の有無・役務提供期間・計算方式（原則は月割：解約申出月の月末まで発生）を、交付済みの法定書面と照合してください。役務提供期間を過ぎた契約は中途解約できません。</li>
-      <li><strong>返金額の計算と報告</strong>：プロデューサー＆コンテンツホルダーで算出し、各案件のメインチャットで経理担当（邑﨑さん）宛にチェック依頼を送ってください。</li>
-      <li><strong>返金合意書の締結</strong>：運営主催者（販売業者／役務提供事業者）側で返金合意書を締結します（<strong>「甲」は法定書面の販売会社</strong>。ザ・リードは決済会社のため甲にしません。電子契約も主催者側のシステムを利用）。</li>
-      <li><strong>原則「銀行振込」で返金</strong>：カード決済のチャージバック防止のため、返金は原則銀行振込とします。お客様の振込先口座情報を取得し、ザ・リードへ共有してください（振込処理はザ・リード担当）。</li>
-      <li><strong>セールス報酬・プール金の精算</strong>：返金発生時はセールス報酬の相殺調整を行います（クーリングオフ後・本講座開始前キャンセルの場合は方針A［全額支払］／方針B［残額再計算］をチームで決定し共有）。</li>
-    </ol>
-    <div class="notice">
-      <strong>ご注意：</strong>本ツールは W3 企画概要・詳細情報の計算ルールに基づく補助ツールです。法定書面に個別の特約（違約金上限や個別カスタマイズ条件など）がある場合は、必ず交付済みの法定書面を優先し、最終金額は経理担当へ確認してください。
-    </div>
-  </section>
+  <script>
+    (function () {
+      "use strict";
 
-  <footer>W3プロジェクト 返金計算補助ツール｜AIトークン消費なし・ブラウザ完結版</footer>
-</main>
+      function safeNum(val) {
+        if (val === "" || val === null || val === undefined) return 0;
+        var n = Number(val);
+        if (!Number.isFinite(n) || n < 0) return 0;
+        return n;
+      }
 
-<script>
-(function () {
-  let mode = "monthly";
+      function isRawInvalidNumber(val) {
+        if (val === "" || val === null || val === undefined) return false;
+        var n = Number(val);
+        return !Number.isFinite(n) || n < 0;
+      }
 
-  const $ = (id) => document.getElementById(id);
-  const fmt = (n) => Math.round(n).toLocaleString("ja-JP");
+      function parseYMD(str) {
+        if (typeof str !== "string") return null;
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
+        if (!m) return null;
+        var y = Number(m[1]);
+        var mo = Number(m[2]);
+        var d = Number(m[3]);
+        var ms = Date.UTC(y, mo - 1, d);
+        var dt = new Date(ms);
+        if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+          return null;
+        }
+        return { y: y, m: mo, d: d, ms: ms };
+      }
 
-  function roundRefund(raw, rounding) {
-    if (rounding === "ceil_refund") return Math.ceil(raw);
-    if (rounding === "floor_refund") return Math.floor(raw);
-    return Math.round(raw);
-  }
+      function formatYMD(obj) {
+        if (!obj) return "-";
+        var mm = String(obj.m).padStart(2, "0");
+        var dd = String(obj.d).padStart(2, "0");
+        return obj.y + "/" + mm + "/" + dd;
+      }
 
-  function calculateRefund(input) {
-    const contractTotal = Math.max(0, Number(input.contractTotal) || 0);
-    const receivedAmount = Math.max(0, Number(input.receivedAmount) || 0);
-    const entranceFee = Math.max(0, Number(input.entranceFee) || 0);
-    const goodsFee = Math.max(0, Number(input.goodsFee) || 0);
-    const transferFee = Math.max(0, Number(input.transferFee) || 0);
-    const rounding = input.rounding || "round";
+      function endOfMonthUTC(obj) {
+        var ms = Date.UTC(obj.y, obj.m, 0);
+        var dt = new Date(ms);
+        return {
+          y: dt.getUTCFullYear(),
+          m: dt.getUTCMonth() + 1,
+          d: dt.getUTCDate(),
+          ms: ms,
+        };
+      }
 
-    const nonRefundableBase = entranceFee + goodsFee;
-    const tuitionTotal = Math.max(0, contractTotal - nonRefundableBase);
+      function diffDaysUTC(a, b) {
+        return Math.round((b.ms - a.ms) / 86400000);
+      }
 
-    let totalUnits = 1;
-    let usedUnits = 0;
-    let unitLabel = "ヶ月";
-    if (input.mode === "daily") {
-      totalUnits = Math.max(1, Math.floor(Number(input.totalDays) || 1));
-      usedUnits = Math.max(0, Math.floor(Number(input.usedDays) || 0));
-      unitLabel = "日";
-    } else {
-      totalUnits = Math.max(1, Math.floor(Number(input.totalMonths) || 1));
-      usedUnits = Math.max(0, Math.floor(Number(input.usedMonths) || 0));
-      unitLabel = "ヶ月";
-    }
+      function roundBy(value, mode) {
+        if (!Number.isFinite(value)) return 0;
+        // Guard tiny floating-point noise like 199999.99999999997
+        var eps = 1e-9;
+        if (mode === "round") return Math.round(value);
+        if (mode === "ceil") return Math.ceil(value - eps);
+        return Math.floor(value + eps);
+      }
 
-    const expired = usedUnits >= totalUnits;
-    const cappedUsed = Math.min(usedUnits, totalUnits);
-    const remainUnits = Math.max(0, totalUnits - cappedUsed);
+      function yen(n) {
+        return "¥" + Math.round(safeNum(n)).toLocaleString("ja-JP");
+      }
 
-    // 残存受講費（受講費総額 ÷ 総期間 × 残期間）
-    const rawRemainTuition = (tuitionTotal * remainUnits) / totalUnits;
-    const remainTuition = roundRefund(rawRemainTuition, rounding);
-    const usedTuition = tuitionTotal - remainTuition;
+      function yenPlain(n) {
+        return Math.round(safeNum(n)).toLocaleString("ja-JP") + "円";
+      }
 
-    // 発生済み合計（入学金 + 物販 + 受講済み受講費）
-    const totalIncurred = nonRefundableBase + usedTuition;
-    // 受領済金額 − 発生済み合計 − 振込手数料
-    const netBeforeTransfer = receivedAmount - totalIncurred;
-    const rawRefund = netBeforeTransfer - transferFee;
-    const refundAmount = expired ? 0 : Math.max(0, rawRefund);
-    const unpaidBalance = expired ? Math.max(0, contractTotal - receivedAmount) : Math.max(0, -netBeforeTransfer);
+      function calculateRefund(input) {
+        var mode = input && input.mode === "monthly" ? "monthly" : "statutory";
+        var rounding = input && (input.rounding === "round" || input.rounding === "ceil") ? input.rounding : "floor";
+        var dayCountMode = input && input.dayCountMode === "inclusive" ? "inclusive" : "exclusive";
 
-    return {
-      mode: input.mode,
-      contractTotal,
-      receivedAmount,
-      entranceFee,
-      goodsFee,
-      transferFee,
-      tuitionTotal,
-      totalUnits,
-      usedUnits,
-      cappedUsed,
-      remainUnits,
-      unitLabel,
-      expired,
-      usedTuition,
-      remainTuition,
-      totalIncurred,
-      refundAmount,
-      unpaidBalance,
-    };
-  }
+        var invalidInput =
+          isRawInvalidNumber(input.contractTotal) ||
+          isRawInvalidNumber(input.entranceFee) ||
+          isRawInvalidNumber(input.installmentFee) ||
+          isRawInvalidNumber(input.goodsFee) ||
+          isRawInvalidNumber(input.transferFee) ||
+          (input.receivedAmount !== undefined && isRawInvalidNumber(input.receivedAmount));
 
-  // Expose pure function for automated tests
-  window.__w3CalculateRefund = calculateRefund;
+        var contractTotal = safeNum(input.contractTotal);
+        var entranceFee = safeNum(input.entranceFee);
+        var installmentFee = safeNum(input.installmentFee);
+        var goodsFee = safeNum(input.goodsFee);
+        var transferFee = safeNum(input.transferFee);
+        var isPaidFull = input.isPaidFull !== false;
+        var receivedAmount = isPaidFull ? contractTotal : safeNum(input.receivedAmount);
 
-  function syncMonthDiff() {
-    const s = $("startMonth").value;
-    const c = $("cancelMonth").value;
-    if (!s || !c) return;
-    const [sy, sm] = s.split("-").map(Number);
-    const [cy, cm] = c.split("-").map(Number);
-    const diff = (cy - sy) * 12 + (cm - sm) + 1; // 申出月の月末まで課金（当月含む）
-    $("usedMonths").value = String(Math.max(0, diff));
-  }
+        var tuition = Math.max(0, contractTotal - entranceFee - installmentFee);
+        var overpaidWarning = !isPaidFull && receivedAmount > contractTotal;
+        var deductionExceedsContract = entranceFee + installmentFee > contractTotal;
 
-  function syncDateDiff() {
-    const s = $("startDate").value;
-    const e = $("endDate").value;
-    const c = $("cancelDate").value;
-    if (s && e) {
-      const sd = new Date(s + "T00:00:00");
-      const ed = new Date(e + "T00:00:00");
-      const td = Math.floor((ed - sd) / 86400000) + 1;
-      if (td > 0) $("totalDays").value = String(td);
-    }
-    if (s && c) {
-      const sd = new Date(s + "T00:00:00");
-      const cd = new Date(c + "T00:00:00");
-      const ud = Math.floor((cd - sd) / 86400000) + 1;
-      $("usedDays").value = String(Math.max(0, ud));
-    }
-  }
+        var res = {
+          mode: mode,
+          rounding: rounding,
+          dayCountMode: dayCountMode,
+          invalidInput: invalidInput,
+          contractTotal: contractTotal,
+          entranceFee: entranceFee,
+          installmentFee: installmentFee,
+          goodsFee: goodsFee,
+          transferFee: transferFee,
+          receivedAmount: receivedAmount,
+          isPaidFull: isPaidFull,
+          tuition: tuition,
+          overpaidWarning: overpaidWarning,
+          deductionExceedsContract: deductionExceedsContract,
+          status: "ok", // ok | final_month_zero | expired | before_start | invalid_period
+          expired: false,
+          finalMonthZero: false,
+          totalDays: 0,
+          usedDays: 0,
+          remainingDays: 0,
+          totalMonths: 0,
+          usedMonths: 0,
+          remainingMonths: 0,
+          startDateStr: "",
+          endDateStr: "",
+          noticeDateStr: "",
+          effectiveEndDateStr: "",
+          usedTuition: 0,
+          providedTotal: 0,
+          grossRefund: 0,
+          netTransferAmount: 0,
+          unpaidBalance: 0,
+          rawFormulaValue: 0,
+          formulaText: "",
+        };
 
-  function update() {
-    const r = calculateRefund({
-      mode,
-      contractTotal: $("contractTotal").value,
-      receivedAmount: $("receivedAmount").value,
-      entranceFee: $("entranceFee").value,
-      goodsFee: $("goodsFee").value,
-      transferFee: $("transferFee").value,
-      totalMonths: $("totalMonths").value,
-      usedMonths: $("usedMonths").value,
-      totalDays: $("totalDays").value,
-      usedDays: $("usedDays").value,
-      rounding: $("roundingMode").value,
-    });
+        if (invalidInput) {
+          res.status = "invalid_period";
+          return res;
+        }
 
-    const box = $("resultBox");
-    box.classList.remove("warn", "danger");
-    if (r.expired) {
-      box.classList.add("danger");
-      $("resultLabel").textContent = "役務提供期間を満了しているため解約・返金対象外";
-      $("resultAmount").textContent = "0 円";
-      $("resultSub").textContent = r.unpaidBalance > 0
-        ? `未払残高あり：${fmt(r.unpaidBalance)} 円`
-        : "受領済金額に対する返金は発生しません。";
-    } else if (r.unpaidBalance > 0) {
-      box.classList.add("warn");
-      $("resultLabel").textContent = "返金なし（発生済み受講費が受領済金額を上回っています）";
-      $("resultAmount").textContent = "0 円";
-      $("resultSub").textContent = `お客様からの追加精算・未払残高：${fmt(r.unpaidBalance)} 円`;
-    } else {
-      $("resultLabel").textContent = "お客様への返金額（銀行振込額）";
-      $("resultAmount").textContent = `${fmt(r.refundAmount)} 円`;
-      $("resultSub").textContent =
-        `${r.mode === "monthly" ? "月割計算" : "日割計算"}｜全 ${r.totalUnits}${r.unitLabel} のうち ${r.cappedUsed}${r.unitLabel} 受講済・残 ${r.remainUnits}${r.unitLabel}`;
-    }
+        if (mode === "statutory") {
+          var totalDays = 0;
+          var usedDays = 0;
+          if (input.startDate && input.endDate && input.noticeDate) {
+            var s = parseYMD(input.startDate);
+            var e = parseYMD(input.endDate);
+            var n = parseYMD(input.noticeDate);
+            if (!s || !e || !n || e.ms < s.ms) {
+              res.status = "invalid_period";
+              return res;
+            }
+            res.startDateStr = formatYMD(s);
+            res.endDateStr = formatYMD(e);
+            res.noticeDateStr = formatYMD(n);
 
-    const rows = [
-      ["契約総額（税込）", `${fmt(r.contractTotal)} 円`],
-      ["入学金（返金対象外）", `- ${fmt(r.entranceFee)} 円`],
-      ["物販・教材実費控除", `- ${fmt(r.goodsFee)} 円`],
-      ["按分対象の受講費総額", `${fmt(r.tuitionTotal)} 円`],
-      [`受講済み受講費（${r.cappedUsed} / ${r.totalUnits}${r.unitLabel}）`, `${fmt(r.usedTuition)} 円`],
-      [`残期間相当の受講費（残 ${r.remainUnits}${r.unitLabel}）`, `${fmt(r.remainTuition)} 円`],
-      ["発生済み請求合計（入学金＋物販＋受講済）", `${fmt(r.totalIncurred)} 円`],
-      ["受領済み金額", `${fmt(r.receivedAmount)} 円`],
-      ["振込手数料（控除）", `- ${fmt(r.transferFee)} 円`],
-    ];
-    if (r.unpaidBalance > 0) {
-      rows.push(["未払残高（お客様負担分）", `${fmt(r.unpaidBalance)} 円`]);
-    }
-    rows.push(["最終返金額（振込額）", `${fmt(r.refundAmount)} 円`]);
+            var offset = dayCountMode === "inclusive" ? 1 : 0;
+            totalDays = diffDaysUTC(s, e) + offset;
+            if (totalDays <= 0) {
+              res.status = "invalid_period";
+              return res;
+            }
 
-    $("breakdownBody").innerHTML = rows
-      .map((row, idx) => `<tr class="${idx === rows.length - 1 ? "total" : ""}"><th>${row[0]}</th><td>${row[1]}</td></tr>`)
-      .join("");
+            if (n.ms > e.ms) {
+              res.status = "expired";
+              res.expired = true;
+              res.effectiveEndDateStr = formatYMD(e);
+              res.totalDays = totalDays;
+              res.usedDays = totalDays;
+              res.remainingDays = 0;
+              res.usedTuition = tuition;
+              res.providedTotal = entranceFee + installmentFee + tuition + goodsFee;
+              res.unpaidBalance = Math.max(0, res.providedTotal - receivedAmount);
+              return res;
+            }
 
-    const memo = $("memoName").value.trim() || "（案件名・お客様名を記入）";
-    const modeName = r.mode === "monthly" ? "月割計算（解約申出月の月末まで受講扱い）" : "日割計算（日数按分）";
-    const lines = [
-      "経理担当（邑﨑さん）",
-      "お世話になります。中途解約の返金額を算出しましたので、ご確認をお願いいたします。",
-      "",
-      `■ 対象：${memo}`,
-      `■ 計算方式：${modeName}`,
-      `■ 契約総額（税込）：${fmt(r.contractTotal)}円`,
-      `■ 受領済み金額：${fmt(r.receivedAmount)}円`,
-      `■ 控除対象：入学金 ${fmt(r.entranceFee)}円 ／ 物販等 ${fmt(r.goodsFee)}円 ／ 振込手数料 ${fmt(r.transferFee)}円`,
-      `■ 受講期間：全${r.totalUnits}${r.unitLabel}中、${r.cappedUsed}${r.unitLabel}受講済み（残${r.remainUnits}${r.unitLabel}）`,
-      `■ 発生済み受講費：${fmt(r.usedTuition)}円（請求合計 ${fmt(r.totalIncurred)}円）`,
-      r.expired
-        ? "■ 判定：役務提供期間満了のため返金対象外（返金額 0円）"
-        : r.unpaidBalance > 0
-          ? `■ 判定：返金なし（未払残高 ${fmt(r.unpaidBalance)}円）`
-          : `■ 返金額（銀行振込）：${fmt(r.refundAmount)}円`,
-      "",
-      "※ 返金合意書の締結およびお客様の振込先口座情報を確認次第、共有いたします。",
-    ];
-    $("reportText").value = lines.join("\n");
-  }
+            var eom = endOfMonthUTC(n);
+            var eff = eom.ms > e.ms ? e : eom;
+            res.effectiveEndDateStr = formatYMD(eff);
 
-  document.querySelectorAll("[data-mode]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      mode = btn.getAttribute("data-mode");
-      document.querySelectorAll("[data-mode]").forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle("active", active);
-        b.setAttribute("aria-pressed", active ? "true" : "false");
+            if (eff.ms < s.ms) {
+              usedDays = 0;
+              res.status = "before_start";
+            } else {
+              usedDays = diffDaysUTC(s, eff) + offset;
+              if (usedDays < 0) usedDays = 0;
+              if (usedDays > totalDays) usedDays = totalDays;
+            }
+          } else {
+            totalDays = Math.floor(safeNum(input.totalDays));
+            usedDays = Math.floor(safeNum(input.usedDays));
+            if (totalDays <= 0) {
+              res.status = "invalid_period";
+              return res;
+            }
+            if (usedDays > totalDays) {
+              res.status = "expired";
+              res.expired = true;
+              res.totalDays = totalDays;
+              res.usedDays = totalDays;
+              res.remainingDays = 0;
+              res.usedTuition = tuition;
+              res.providedTotal = entranceFee + installmentFee + tuition + goodsFee;
+              res.unpaidBalance = Math.max(0, res.providedTotal - receivedAmount);
+              return res;
+            }
+          }
+
+          var remainingDays = Math.max(0, totalDays - usedDays);
+          res.totalDays = totalDays;
+          res.usedDays = usedDays;
+          res.remainingDays = remainingDays;
+
+          if (remainingDays === 0) {
+            res.status = "final_month_zero";
+            res.finalMonthZero = true;
+          }
+
+          var isPureFullPaid =
+            isPaidFull &&
+            receivedAmount === contractTotal &&
+            goodsFee === 0 &&
+            installmentFee === 0;
+
+          if (isPureFullPaid) {
+            var rawVal = (tuition / totalDays) * remainingDays;
+            res.rawFormulaValue = rawVal;
+            res.grossRefund = roundBy(rawVal, rounding);
+            res.usedTuition = Math.max(0, tuition - res.grossRefund);
+            res.providedTotal = entranceFee + res.usedTuition;
+            res.unpaidBalance = 0;
+            res.formulaText =
+              tuition.toLocaleString("ja-JP") +
+              " / " +
+              totalDays +
+              " × (" +
+              totalDays +
+              " - " +
+              usedDays +
+              ") = " +
+              (Number.isInteger(rawVal) ? String(rawVal) : rawVal.toFixed(4));
+          } else {
+            var rawUsed = (tuition / totalDays) * usedDays;
+            res.usedTuition = roundBy(rawUsed, rounding);
+            res.providedTotal = entranceFee + installmentFee + res.usedTuition + goodsFee;
+            var diff = receivedAmount - res.providedTotal;
+            res.rawFormulaValue = diff;
+            if (diff >= 0) {
+              res.grossRefund = diff;
+              res.unpaidBalance = 0;
+            } else {
+              res.grossRefund = 0;
+              res.unpaidBalance = -diff;
+            }
+            res.formulaText =
+              "受領済 " +
+              yenPlain(receivedAmount) +
+              " − 提供済合計 " +
+              yenPlain(res.providedTotal) +
+              "（入学金" +
+              yenPlain(entranceFee) +
+              (installmentFee > 0 ? "＋既払分割手数料" + yenPlain(installmentFee) : "") +
+              "＋受講費消化分" +
+              yenPlain(res.usedTuition) +
+              (goodsFee > 0 ? "＋実費" + yenPlain(goodsFee) : "") +
+              "）";
+          }
+
+          res.netTransferAmount = res.grossRefund > 0 ? Math.max(0, res.grossRefund - transferFee) : 0;
+          return res;
+        }
+
+        // 補助モード：単純月数割り
+        var totalMonths = Math.floor(safeNum(input.totalMonths));
+        var usedMonths = Math.floor(safeNum(input.usedMonths));
+        if (totalMonths <= 0) {
+          res.status = "invalid_period";
+          return res;
+        }
+        res.totalMonths = totalMonths;
+        if (usedMonths > totalMonths) {
+          res.status = "expired";
+          res.expired = true;
+          res.usedMonths = totalMonths;
+          res.remainingMonths = 0;
+          res.usedTuition = tuition;
+          res.providedTotal = entranceFee + installmentFee + tuition + goodsFee;
+          res.unpaidBalance = Math.max(0, res.providedTotal - receivedAmount);
+          return res;
+        }
+        var remainingMonths = Math.max(0, totalMonths - usedMonths);
+        res.usedMonths = usedMonths;
+        res.remainingMonths = remainingMonths;
+        if (remainingMonths === 0) {
+          res.status = "final_month_zero";
+          res.finalMonthZero = true;
+        }
+
+        var isPureFullMonthly =
+          isPaidFull &&
+          receivedAmount === contractTotal &&
+          goodsFee === 0 &&
+          installmentFee === 0;
+
+        if (isPureFullMonthly) {
+          var rawM = (tuition / totalMonths) * remainingMonths;
+          res.rawFormulaValue = rawM;
+          res.grossRefund = roundBy(rawM, rounding);
+          res.usedTuition = Math.max(0, tuition - res.grossRefund);
+          res.providedTotal = entranceFee + res.usedTuition;
+          res.unpaidBalance = 0;
+          res.formulaText =
+            tuition.toLocaleString("ja-JP") +
+            " ÷ " +
+            totalMonths +
+            "ヶ月 × (" +
+            totalMonths +
+            " − " +
+            usedMonths +
+            ")ヶ月 = " +
+            (Number.isInteger(rawM) ? String(rawM) : rawM.toFixed(4));
+        } else {
+          var rawUsedM = (tuition / totalMonths) * usedMonths;
+          res.usedTuition = roundBy(rawUsedM, rounding);
+          res.providedTotal = entranceFee + installmentFee + res.usedTuition + goodsFee;
+          var diffM = receivedAmount - res.providedTotal;
+          res.rawFormulaValue = diffM;
+          if (diffM >= 0) {
+            res.grossRefund = diffM;
+            res.unpaidBalance = 0;
+          } else {
+            res.grossRefund = 0;
+            res.unpaidBalance = -diffM;
+          }
+          res.formulaText =
+            "受領済 " +
+            yenPlain(receivedAmount) +
+            " − 提供済合計 " +
+            yenPlain(res.providedTotal);
+        }
+
+        res.netTransferAmount = res.grossRefund > 0 ? Math.max(0, res.grossRefund - transferFee) : 0;
+        return res;
+      }
+
+      // Expose pure calculation engine for automated tests
+      window.__w3CalculateRefund = calculateRefund;
+
+      var state = {
+        mode: "statutory",
+        copyTarget: "cw",
+      };
+
+      var el = {
+        tabs: document.querySelectorAll(".tab-btn"),
+        modeNotice: document.getElementById("mode-notice"),
+        panelStatutory: document.getElementById("panel-statutory"),
+        panelMonthly: document.getElementById("panel-monthly"),
+        contractTotal: document.getElementById("contract-total"),
+        entranceFee: document.getElementById("entrance-fee"),
+        derivedTuition: document.getElementById("derived-tuition"),
+        startDate: document.getElementById("start-date"),
+        endDate: document.getElementById("end-date"),
+        noticeDate: document.getElementById("notice-date"),
+        transferFee: document.getElementById("transfer-fee"),
+        totalMonths: document.getElementById("total-months"),
+        usedMonths: document.getElementById("used-months"),
+        transferFeeMonthly: document.getElementById("transfer-fee-monthly"),
+        isPaidFull: document.getElementById("is-paid-full"),
+        receivedAmount: document.getElementById("received-amount"),
+        receivedWrap: document.getElementById("received-wrap"),
+        installmentFee: document.getElementById("installment-fee"),
+        goodsFee: document.getElementById("goods-fee"),
+        roundingMode: document.getElementById("rounding-mode"),
+        dayCountMode: document.getElementById("day-count-mode"),
+        dayCountWrap: document.getElementById("day-count-wrap"),
+        alertBox: document.getElementById("alert-box"),
+        metricGross: document.getElementById("metric-gross"),
+        metricNet: document.getElementById("metric-net"),
+        lblGross: document.getElementById("lbl-gross"),
+        valGross: document.getElementById("val-gross"),
+        subGross: document.getElementById("sub-gross"),
+        lblNet: document.getElementById("lbl-net"),
+        valNet: document.getElementById("val-net"),
+        subNet: document.getElementById("sub-net"),
+        breakdownBody: document.getElementById("breakdown-body"),
+        copyPreview: document.getElementById("copy-preview"),
+        copyStatus: document.getElementById("copy-status"),
+        btnCopyCw: document.getElementById("btn-copy-cw"),
+        btnCopyClient: document.getElementById("btn-copy-client"),
+        btnReset: document.getElementById("btn-reset"),
+      };
+
+      function roundingLabel(r) {
+        if (r === "round") return "四捨五入";
+        if (r === "ceil") return "切り上げ";
+        return "小数点以下切り捨て";
+      }
+
+      function buildCwText(r) {
+        var lines = [];
+        lines.push("中途解約の返金額を算出しました。ダブルチェックをお願いいたします。");
+        lines.push("");
+        lines.push("■ 計算に使用した値");
+        lines.push("・契約総額（税込）：" + yenPlain(r.contractTotal));
+        lines.push("・入学金（返金対象外）：" + yenPlain(r.entranceFee));
+        if (r.installmentFee > 0) {
+          lines.push("・分割支払管理手数料（既払分・返金対象外）：" + yenPlain(r.installmentFee));
+        }
+        lines.push("・受講料（入学金等を除く）：" + yenPlain(r.tuition));
+        if (!r.isPaidFull) {
+          lines.push("・受領済代金：" + yenPlain(r.receivedAmount));
+        }
+        if (r.goodsFee > 0) {
+          lines.push("・物販／実費控除額：" + yenPlain(r.goodsFee));
+        }
+        if (r.mode === "statutory") {
+          lines.push(
+            "・役務提供予定日数（" + r.startDateStr + "〜" + r.endDateStr + "）：" + r.totalDays + "日"
+          );
+          lines.push(
+            "・A＝開始日から解約計算日までの日数（" +
+              r.startDateStr +
+              "〜" +
+              r.effectiveEndDateStr +
+              "）：" +
+              r.usedDays +
+              "日"
+          );
+          lines.push(
+            "※解約計算上の終了日は、解約申し出日 " +
+              r.noticeDateStr +
+              " が属する月の末日（終了日上限）" +
+              r.effectiveEndDateStr +
+              " です。"
+          );
+          lines.push(
+            "※日数カウント：" +
+              (r.dayCountMode === "inclusive" ? "両端入れ（+1日）" : "終了日−開始日（解約返金くん標準）")
+          );
+        } else {
+          lines.push("・契約期間：" + r.totalMonths + "ヶ月（受講済：" + r.usedMonths + "ヶ月／残：" + r.remainingMonths + "ヶ月）");
+          lines.push("※例外（単純月数割り）で算出");
+        }
+        lines.push("");
+        lines.push("■ 計算式");
+        lines.push(r.formulaText);
+        lines.push("");
+        if (r.expired) {
+          lines.push("■ 【判定】役務提供期間満了のため、解約・返金対象外");
+        } else if (r.unpaidBalance > 0) {
+          lines.push("■ 【精算結果】返金額 0円（追加お支払いいただく差額：" + yenPlain(r.unpaidBalance) + "）");
+        } else if (r.finalMonthZero) {
+          lines.push("■ 【最終返金額】¥0（当月末日までの課金により残期間なし）");
+        } else {
+          lines.push("■ 【最終返金額（振込手数料控除前）】");
+          lines.push(yen(r.grossRefund) + "（" + roundingLabel(r.rounding) + "）");
+          if (r.transferFee > 0) {
+            lines.push(
+              "・振込手数料 " +
+                yenPlain(r.transferFee) +
+                " 控除後の実振込額：" +
+                yen(r.netTransferAmount)
+            );
+          } else {
+            lines.push("※上記金額から振込手数料（ゆうちょ宛100円／ゆうちょ以外165円）を差し引いて返金");
+          }
+        }
+        return lines.join("\n");
+      }
+
+      function buildClientText(r) {
+        var lines = [];
+        lines.push("中途解約に伴う精算金額をご案内いたします。");
+        lines.push("法定書面（第11項）に基づき、下記のとおり算出いたしました。");
+        lines.push("");
+        lines.push("【ご契約・精算内容】");
+        lines.push("・ご契約総額（税込）：" + yenPlain(r.contractTotal));
+        lines.push("・入学金（返金対象外）：" + yenPlain(r.entranceFee));
+        if (r.installmentFee > 0) {
+          lines.push("・分割支払管理手数料（既払分・返金対象外）：" + yenPlain(r.installmentFee));
+        }
+        lines.push("・受講費（返金計算対象）：" + yenPlain(r.tuition));
+        if (r.goodsFee > 0) {
+          lines.push("・物販／実費控除額：" + yenPlain(r.goodsFee));
+        }
+        if (r.mode === "statutory") {
+          lines.push("・役務提供期間：" + r.startDateStr + "〜" + r.endDateStr + "（" + r.totalDays + "日）");
+          lines.push("・解約申入れ日：" + r.noticeDateStr);
+          lines.push("・料金発生期間：" + r.startDateStr + "〜" + r.effectiveEndDateStr + "（" + r.usedDays + "日）");
+          lines.push("　※月途中の申入れのため、当月末日までの料金が発生いたします。");
+          lines.push("・返金対象日数：" + r.remainingDays + "日");
+        } else {
+          lines.push("・契約期間：" + r.totalMonths + "ヶ月（受講済" + r.usedMonths + "ヶ月／返金対象" + r.remainingMonths + "ヶ月）");
+        }
+        lines.push("");
+        lines.push("【計算式】");
+        lines.push(r.formulaText);
+        lines.push("");
+        if (r.expired) {
+          lines.push("【精算結果】");
+          lines.push("役務提供期間が満了しているため、規約に基づき中途解約・ご返金の対象外となります。");
+        } else if (r.unpaidBalance > 0) {
+          lines.push("【精算結果】");
+          lines.push("受領済代金（" + yenPlain(r.receivedAmount) + "）が提供済合計（" + yenPlain(r.providedTotal) + "）を下回るため、");
+          lines.push("差額 " + yenPlain(r.unpaidBalance) + " のお支払いが必要となります。");
+        } else if (r.finalMonthZero) {
+          lines.push("【精算結果】");
+          lines.push("当月末日までの料金発生により未受講期間が残らないため、ご返金額は 0円 となります。");
+        } else {
+          lines.push("【ご返金額】");
+          lines.push("・算出返金額：" + yenPlain(r.grossRefund) + "（" + roundingLabel(r.rounding) + "）");
+          if (r.transferFee > 0) {
+            lines.push("・振込手数料（お客様ご負担）：" + yenPlain(r.transferFee));
+            lines.push("・実際のお振込額：" + yenPlain(r.netTransferAmount));
+          } else {
+            lines.push("※実際のお振込額は、上記金額から振込手数料を差し引いた金額となります。");
+          }
+          lines.push("");
+          lines.push("内容にご了承いただけましたら、ご返金先の口座情報をお知らせください。");
+          lines.push("・銀行名：");
+          lines.push("・支店名（支店番号）：");
+          lines.push("・口座種別（普通／当座）：");
+          lines.push("・口座番号：");
+          lines.push("・口座名義（カタカナ）：");
+        }
+        return lines.join("\n");
+      }
+
+      function readInput() {
+        var feeVal = state.mode === "statutory" ? el.transferFee.value : el.transferFeeMonthly.value;
+        return {
+          mode: state.mode,
+          contractTotal: el.contractTotal.value,
+          entranceFee: el.entranceFee.value,
+          installmentFee: el.installmentFee.value,
+          goodsFee: el.goodsFee.value,
+          transferFee: feeVal,
+          isPaidFull: el.isPaidFull.checked,
+          receivedAmount: el.receivedAmount.value,
+          startDate: el.startDate.value,
+          endDate: el.endDate.value,
+          noticeDate: el.noticeDate.value,
+          totalMonths: el.totalMonths.value,
+          usedMonths: el.usedMonths.value,
+          rounding: el.roundingMode.value,
+          dayCountMode: el.dayCountMode.value,
+        };
+      }
+
+      function setRow(tbody, label, value) {
+        var tr = document.createElement("tr");
+        var th = document.createElement("th");
+        var td = document.createElement("td");
+        th.textContent = label;
+        td.textContent = value;
+        tr.appendChild(th);
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+      }
+
+      function render() {
+        var isFull = el.isPaidFull.checked;
+        el.receivedWrap.classList.toggle("hidden", isFull);
+        if (isFull) {
+          el.receivedAmount.value = el.contractTotal.value;
+        }
+        el.dayCountWrap.classList.toggle("hidden", state.mode !== "statutory");
+
+        var r = calculateRefund(readInput());
+        el.derivedTuition.textContent = yenPlain(r.tuition);
+
+        // Alert banners
+        var alerts = [];
+        var alertType = "warn";
+        if (r.invalidInput || r.status === "invalid_period") {
+          alerts.push("入力値または契約期間（開始日≦終了日）を確認してください。");
+          alertType = "danger";
+        }
+        if (r.deductionExceedsContract) {
+          alerts.push("入学金と既払分割手数料の合計が契約総額を超えています。金額を確認してください。");
+          alertType = "danger";
+        }
+        if (r.overpaidWarning) {
+          alerts.push("受領済代金が契約総額を上回っています。過払いがないか入金履歴を確認してください。");
+          alertType = "warn";
+        }
+        if (r.status === "expired") {
+          alerts.push("役務提供期間の終了日を過ぎているため、法定書面第11項3により中途解約・返金の対象外です。");
+          alertType = "danger";
+        } else if (r.status === "final_month_zero") {
+          alerts.push("契約最終月内の解約申出のため、当月末日までの料金発生により残期間0日（返金額0円）となります。");
+          alertType = "warn";
+        } else if (r.status === "before_start") {
+          alerts.push("解約計算日が役務提供開始日より前になっています（受講前キャンセル）。法定書面・クーリングオフ該当可否を確認してください。");
+          alertType = "warn";
+        }
+
+        if (alerts.length > 0) {
+          el.alertBox.textContent = alerts.join(" / ");
+          el.alertBox.className = "notice " + alertType;
+        } else {
+          el.alertBox.className = "notice hidden";
+          el.alertBox.textContent = "";
+        }
+
+        // Primary metrics
+        if (r.unpaidBalance > 0) {
+          el.metricGross.className = "metric";
+          el.lblGross.textContent = "算出返金額";
+          el.valGross.textContent = "¥0";
+          el.subGross.textContent = "受領済代金が提供済合計を下回っています";
+
+          el.metricNet.className = "metric danger";
+          el.lblNet.textContent = "追加お支払いいただく差額（未払残高）";
+          el.valNet.textContent = yen(r.unpaidBalance);
+          el.subNet.textContent = "提供済合計 " + yenPlain(r.providedTotal) + " − 受領済 " + yenPlain(r.receivedAmount);
+        } else {
+          el.metricGross.className = "metric accent";
+          el.lblGross.textContent = "算出返金額（振込手数料控除前）";
+          el.valGross.textContent = yen(r.grossRefund);
+          el.subGross.textContent =
+            r.expired
+              ? "期間満了のため解約不可"
+              : r.finalMonthZero
+              ? "最終月のため当月末課金で0円"
+              : roundingLabel(r.rounding);
+
+          el.metricNet.className = "metric primary";
+          el.lblNet.textContent = "実際のお振込額（振込手数料控除後）";
+          el.valNet.textContent = yen(r.netTransferAmount);
+          el.subNet.textContent =
+            r.grossRefund > 0
+              ? "振込手数料 " + yenPlain(r.transferFee) + " を控除"
+              : "振込発生なし";
+        }
+
+        // Breakdown table
+        el.breakdownBody.innerHTML = "";
+        setRow(el.breakdownBody, "契約総額 / 入学金（返金対象外）", yenPlain(r.contractTotal) + " / " + yenPlain(r.entranceFee));
+        if (r.installmentFee > 0) {
+          setRow(el.breakdownBody, "既払分割支払管理手数料（返金対象外）", yenPlain(r.installmentFee));
+        }
+        setRow(el.breakdownBody, "返金計算対象の受講費（税込）", yenPlain(r.tuition));
+        if (r.mode === "statutory") {
+          setRow(el.breakdownBody, "役務提供予定日数", r.totalDays + "日（" + r.startDateStr + "〜" + r.endDateStr + "）");
+          setRow(
+            el.breakdownBody,
+            "料金発生日数 A（申出月末まで）",
+            r.usedDays + "日（" + r.startDateStr + "〜" + r.effectiveEndDateStr + "）"
+          );
+          setRow(el.breakdownBody, "返金対象日数（予定日数 − A）", r.remainingDays + "日");
+          setRow(
+            el.breakdownBody,
+            "日数カウント方式",
+            r.dayCountMode === "inclusive" ? "両端入れ（＋1日）" : "終了日 − 開始日（解約返金くん標準）"
+          );
+        } else {
+          setRow(
+            el.breakdownBody,
+            "月数内訳（例外モード）",
+            "全" + r.totalMonths + "ヶ月 ／ 受講済" + r.usedMonths + "ヶ月 ／ 残" + r.remainingMonths + "ヶ月"
+          );
+        }
+        if (!r.isPaidFull || r.goodsFee > 0 || r.installmentFee > 0) {
+          setRow(el.breakdownBody, "受領済代金 / 提供済合計", yenPlain(r.receivedAmount) + " / " + yenPlain(r.providedTotal));
+        }
+        if (r.goodsFee > 0) {
+          setRow(el.breakdownBody, "物販・実費控除額", yenPlain(r.goodsFee));
+        }
+        setRow(el.breakdownBody, "計算式", r.formulaText || "-");
+
+        // Copy preview
+        var text = state.copyTarget === "client" ? buildClientText(r) : buildCwText(r);
+        el.copyPreview.textContent = text;
+      }
+
+      function setMode(nextMode) {
+        state.mode = nextMode;
+        el.tabs.forEach(function (btn) {
+          var active = btn.getAttribute("data-mode") === nextMode;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        el.panelStatutory.classList.toggle("hidden", nextMode !== "statutory");
+        el.panelMonthly.classList.toggle("hidden", nextMode !== "monthly");
+        if (nextMode === "statutory") {
+          el.modeNotice.className = "notice";
+          el.modeNotice.innerHTML =
+            "<strong>法定書面・解約返金くんの標準ルール：</strong>月の途中で解約申出があった場合、<strong>申出月の末日</strong>（役務提供終了日を超えない）までを料金発生期間とし、<code>受講費（税込）÷ 役務提供予定日数 ×（役務提供予定日数 − A）</code>（小数点以下切り捨て）で算出します。";
+        } else {
+          el.modeNotice.className = "notice warn";
+          el.modeNotice.innerHTML =
+            "<strong>例外比較用（単純月数割り）：</strong>法定書面・解約返金くんの標準は「標準：当月末締め・日数按分」です。本タブは単純月数割りで合意する例外案件・参考比較用としてお使いください。";
+        }
+        render();
+      }
+
+      function syncFeeChips(selector, attr, currentVal) {
+        document.querySelectorAll(selector).forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute(attr) === String(currentVal));
+        });
+      }
+
+      function copyCurrent(target) {
+        state.copyTarget = target;
+        render();
+        var text = el.copyPreview.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            el.copyStatus.textContent = target === "client" ? "受講生案内文をコピーしました" : "Chatwork共有文をコピーしました";
+          }).catch(function () {
+            el.copyStatus.textContent = "下の枠から選択してコピーしてください";
+          });
+        } else {
+          el.copyStatus.textContent = "下の枠から選択してコピーしてください";
+        }
+      }
+
+      // Wire events
+      el.tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setMode(btn.getAttribute("data-mode"));
+        });
       });
-      $("monthlyFields").classList.toggle("hidden", mode !== "monthly");
-      $("dailyFields").classList.toggle("hidden", mode !== "daily");
-      update();
-    });
-  });
 
-  $("btnSameAsTotal").addEventListener("click", () => {
-    $("receivedAmount").value = $("contractTotal").value;
-    update();
-  });
+      document.querySelectorAll("[data-fee]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-fee");
+          el.transferFee.value = v;
+          el.transferFeeMonthly.value = v;
+          syncFeeChips("[data-fee]", "data-fee", v);
+          syncFeeChips("[data-fee-monthly]", "data-fee-monthly", v);
+          render();
+        });
+      });
 
-  document.querySelectorAll("[data-fee]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      $("transferFee").value = btn.getAttribute("data-fee");
-      update();
-    });
-  });
+      document.querySelectorAll("[data-fee-monthly]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var v = btn.getAttribute("data-fee-monthly");
+          el.transferFeeMonthly.value = v;
+          el.transferFee.value = v;
+          syncFeeChips("[data-fee]", "data-fee", v);
+          syncFeeChips("[data-fee-monthly]", "data-fee-monthly", v);
+          render();
+        });
+      });
 
-  ["startMonth", "cancelMonth"].forEach((id) => $(id).addEventListener("change", () => { syncMonthDiff(); update(); }));
-  ["startDate", "endDate", "cancelDate"].forEach((id) => $(id).addEventListener("change", () => { syncDateDiff(); update(); }));
+      [
+        el.contractTotal,
+        el.entranceFee,
+        el.startDate,
+        el.endDate,
+        el.noticeDate,
+        el.transferFee,
+        el.totalMonths,
+        el.usedMonths,
+        el.transferFeeMonthly,
+        el.isPaidFull,
+        el.receivedAmount,
+        el.installmentFee,
+        el.goodsFee,
+        el.roundingMode,
+        el.dayCountMode,
+      ].forEach(function (node) {
+        if (!node) return;
+        node.addEventListener("input", function () {
+          el.copyStatus.textContent = "";
+          if (node === el.transferFee) {
+            el.transferFeeMonthly.value = el.transferFee.value;
+            syncFeeChips("[data-fee]", "data-fee", el.transferFee.value);
+            syncFeeChips("[data-fee-monthly]", "data-fee-monthly", el.transferFee.value);
+          } else if (node === el.transferFeeMonthly) {
+            el.transferFee.value = el.transferFeeMonthly.value;
+            syncFeeChips("[data-fee]", "data-fee", el.transferFeeMonthly.value);
+            syncFeeChips("[data-fee-monthly]", "data-fee-monthly", el.transferFeeMonthly.value);
+          }
+          render();
+        });
+        node.addEventListener("change", render);
+      });
 
-  ["contractTotal", "receivedAmount", "entranceFee", "goodsFee", "transferFee", "totalMonths", "usedMonths", "totalDays", "usedDays", "roundingMode", "memoName"]
-    .forEach((id) => $(id).addEventListener("input", update));
+      if (el.btnCopyCw) {
+        el.btnCopyCw.addEventListener("click", function () { copyCurrent("cw"); });
+      }
+      if (el.btnCopyClient) {
+        el.btnCopyClient.addEventListener("click", function () { copyCurrent("client"); });
+      }
+      if (el.btnReset) {
+        el.btnReset.addEventListener("click", function () {
+          el.contractTotal.value = "550000";
+          el.entranceFee.value = "151250";
+          el.startDate.value = "2026-06-08";
+          el.endDate.value = "2027-02-07";
+          el.noticeDate.value = "2026-10-15";
+          el.transferFee.value = "165";
+          el.transferFeeMonthly.value = "165";
+          el.totalMonths.value = "6";
+          el.usedMonths.value = "2";
+          el.isPaidFull.checked = true;
+          el.receivedAmount.value = "550000";
+          el.installmentFee.value = "0";
+          el.goodsFee.value = "0";
+          el.roundingMode.value = "floor";
+          el.dayCountMode.value = "exclusive";
+          el.copyStatus.textContent = "";
+          syncFeeChips("[data-fee]", "data-fee", "165");
+          syncFeeChips("[data-fee-monthly]", "data-fee-monthly", "165");
+          setMode("statutory");
+        });
+      }
 
-  $("btnCopy").addEventListener("click", async () => {
-    const text = $("reportText").value;
-    try {
-      await navigator.clipboard.writeText(text);
-      $("copyMsg").textContent = "報告文をコピーしました。案件のメインチャットへ貼り付けてください。";
-    } catch {
-      $("reportText").select();
-      document.execCommand("copy");
-      $("copyMsg").textContent = "報告文を選択・コピーしました。";
-    }
-  });
-
-  update();
-})();
-</script>
+      render();
+    })();
+  </script>
 </body>
 </html>
-<!-- 確認ページを公開 20261223022022806961 -->
+<!-- 確認ページを公開 20261223023107385603 -->
