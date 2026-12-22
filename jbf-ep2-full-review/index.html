@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files ｜ FILE #02 セブン-イレブン 日米逆転買収｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+<style data-video-speed-controls="style">.thelead-speed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:6px 10px;background:#f4f7f6;border:1px solid #d5e0dc;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+.thelead-speed-label{font-size:12px;font-weight:700;color:#475569;margin-right:4px;white-space:nowrap}
+.thelead-speed-bar button.thelead-speed-btn{width:auto;min-width:46px;min-height:32px;margin:0;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#1f2937;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.thelead-speed-bar button.thelead-speed-btn:hover{border-color:#0f766e;color:#0f766e}
+.thelead-speed-bar button.thelead-speed-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#ffffff}</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files ｜ FILE #02 セブン-イレブン 日米逆転買収</h1>
+      <div class="en-ttl">How Japan Bought America’s 7-Eleven（本編尺 13:43）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">13:43</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">10:58</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">9:08</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">7:50</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">6:51</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">5:29</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">4:34</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 9:08</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep2-full-poster.jpg">
+            <source src="ep2-full.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 13:43</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">American-born 7-Eleven spans 86,000 stores across 19 countries and regions.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="10.02" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:10（10秒）</span>
+              </div>
+              <div class="ch-title">導入フック①：世界86,000店のアメリカ発祥ブランドを100%子会社に持つ東京の親会社</div>
+              <div class="ch-ja">世界19の国と地域に86,000店を展開するアメリカ生まれの巨大チェーン、セブン-イレブン。しかし最新の有価証券報告書を開くと、米国の7-Eleven本社を間接議決権100%の子会社として所有している親会社は、テキサスではなく東京にある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">American-born 7-Eleven spans 86,000 stores across 19 countries and regions. Yet Japanese filings show its U.S. headquarters is 100 percent indirectly owned from Tokyo.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="10.02" data-end="21.02" onclick="jumpToSec(10.02)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:10 – 0:21（11秒）</span>
+              </div>
+              <div class="ch-title">導入フック②：売上の58.9%がガソリンの米国店 vs おにぎりと挽きたてコーヒーの日本店</div>
+              <div class="ch-ja">しかも同じ看板でありながら中身は別物だ。米国の店舗売上の約59%はガソリンだが、日本の店舗は売上の68%を食品が占め、おにぎりや挽きたてのセブンカフェから急な出張の日用品まで、スーパーと薬局が混ざったような生活拠点になっている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Same sign, different business. Fuel is nearly 59 percent of U.S. chain-wide store sales. In Japan, food is 68 percent of chain-wide sales, turning stores into a cross between supermarket and pharmacy.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="21.02" data-end="46.03" onclick="jumpToSec(21.02)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:21 – 0:46（25秒）</span>
+              </div>
+              <div class="ch-title">導入フック③：1973年に教えを請うた日本の加盟側が、約17年後に米国本家の発行株式の69.98%を取得した</div>
+              <div class="ch-ja">なぜ「借りた看板」が本家を飲み込んだのか。1973年11月にアメリカの本家サウスランド社とライセンス契約を結んで教えを請う立場から出発した日本チームは、約17年後の1991年3月、米国サウスランド社発行株式の69.98%を取得して経営に参画し、2005年11月には完全子会社化を果たした。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How did a borrowed brand end up owning its licensor? In November 1973, a Japanese team signed a licensing agreement to learn from America&#x27;s Southland Corporation. Roughly seventeen years later, in March 1991, the Japanese side acquired 69.98 percent of Southland&#x27;s issued shares, before making U.S. 7-Eleven a wholly owned subsidiary in November 2005.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="46.03" data-end="74.01" onclick="jumpToSec(46.03)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:46 – 1:14（28秒）</span>
+              </div>
+              <div class="ch-title">導入フック④：北米約8.47兆円の巨大収益と、日本国内で問われるフランチャイズ王者の光と影</div>
+              <div class="ch-ja">2026年2月期の開示資料では、グループの連結営業収益は約10兆4,303億円だった。米国子会社グループ側が内部消去前ベースで約8兆4,676億円を生み出すまでに巨大化した。その一方で日本国内では、市場飽和と人件費上昇のなかで本部と加盟店の利益の分け方を巡る議論も起き、いま北米子会社のIPO準備を含む大再編に揺れている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In disclosures for the fiscal year ended February 2026, consolidated operating revenues reached about 10.43 trillion yen. The U.S. subsidiary group generated about 8.47 trillion yen in operating revenues before intercompany eliminations. Yet inside Japan, market saturation and rising wages have sparked debate over how profits split between headquarters and franchisees, as the group works toward a planned North American IPO.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="74.01" data-end="97.08" onclick="jumpToSec(74.01)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:14 – 1:37（23秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤：1982年から「仮説とPOSデータ」を回した小売マシンの解剖・FILE #02 開幕</div>
+              <div class="ch-ja">かつての教え子は、どうやって師匠を超える小売システムを作り上げ、そして今どんな壁に直面しているのか。1974年の東京・豊洲1号店から1982年のPOS仮説検証、そして最新の有価証券報告書まで、その光と影を一次資料で解き明かす。Japan Business Files へようこそ。FILE 02 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How did a former licensee build a retail system that surpassed its teacher, and what walls does it face today? From Tokyo&#x27;s first Toyosu store in 1974 and 1982 POS hypothesis testing to its latest securities report, let&#x27;s examine the light and shadow through primary filings. Welcome to Japan Business Files. This is File Zero Two.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="97.08" data-end="164.86" onclick="jumpToSec(97.08)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">1:37 – 2:44（68秒）</span>
+              </div>
+              <div class="ch-title">第1章前半：米国テキサス発祥「世界初のコンビニ」と給油所併設モデルの前提</div>
+              <div class="ch-ja">まず、本家アメリカのセブン-イレブンがどんな業態だったのかを確認しよう。テキサス州アービングに拠点を置く米国7-Eleven, Inc.の公式企業概要によれば、同社は「世界初のコンビニエンスストア」であり、「ガソリンを販売した最初のコンビニ」でもある。車社会と郊外化が進んだアメリカでは、広い駐車場と給油ポンプの横に売店を構え、給油のついでに炭酸飲料やチョコレート、クッキーなどの日持ちする既製品を買ってもらうモデルが合理的だった。実際、2026年2月期の有価証券報告書を見ても、米国7-Elevenのチェーン全店売上約9兆7,255億円のうち58.9%はガソリンが占めている。ところが1970年代初頭、このアメリカ流の仕組みを日本へ持ち込もうとしたとき、前提条件がまったく違っていた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">First, look at what the original American 7-Eleven was built to do. According to the official corporate overview of Irving, Texas-based 7-Eleven, Inc., the company was the world&#x27;s first convenience store, and the first convenience store to sell gasoline. Across suburban, car-centric America, pairing a small shop with wide parking lots and fuel pumps made complete economic sense. Drivers pulled in for gas and picked up sodas, chocolate, cookies, or packaged snacks with a long shelf life. That DNA still shows up in primary Japanese disclosures today. In Seven &amp; i&#x27;s twenty-first annual securities report for the fiscal year ended February 2026, U.S. 7-Eleven recorded 9,725,461 million yen in chain-wide store sales. Gasoline accounted for 58.9 percent of that total, while fast food made up 5.4 percent and daily fresh foods just 1.6 percent. Yet when a Japanese team tried importing this American formula in the early 1970s, every local condition was different.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="164.86" data-end="221.49" onclick="jumpToSec(164.86)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">2:44 – 3:41（57秒）</span>
+              </div>
+              <div class="ch-title">第1章後半：1973年11月のヨークセブン設立と1974年5月「東京・豊洲1号店」の壁</div>
+              <div class="ch-ja">1973年11月、日本チームは株式会社ヨークセブン、現在のセブン‐イレブン・ジャパンを設立し、米国サウスランド社とエリアサービスおよびライセンス契約を結んだ。公式沿革の記録どおり、1974年5月には東京都江東区に第1号店の豊洲店を出店し、翌1975年6月には福島県郡山市の虎丸店で24時間営業を開始する。しかし日本の住宅街や都心は土地が狭く、週末に車でまとめ買いをする客よりも、徒歩で毎日少しずつ買い物をする客が中心だった。アメリカのマニュアルどおりに日持ちする既製品を大量に仕入れて並べるだけでは、狭い店舗に在庫が積み上がるばかりで、毎日通う理由を作れなかったのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In November 1973, the Japanese team established York-Seven, known today as Seven-Eleven Japan, and signed an area service and licensing agreement with America&#x27;s Southland Corporation. As recorded in the company&#x27;s official history, it opened its very first store in Toyosu, Koto Ward, Tokyo in May 1974. Thirteen months later, in June 1975, it began twenty-four-hour operations at the Toramaru store in Koriyama, Fukushima Prefecture. Right away, however, the imported U.S. operating manual ran into a structural wall. Urban and residential neighborhoods in Japan had tight land constraints and very little parking. Instead of driving in on weekends to buy in bulk, local customers walked in almost every day to buy small amounts. Ordering large batches of long-shelf-life packaged goods simply filled cramped backrooms with slow-moving stock, without giving neighborhood shoppers a reason to return tomorrow.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="221.49" data-end="286.30" onclick="jumpToSec(221.49)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">3:41 – 4:46（65秒）</span>
+              </div>
+              <div class="ch-title">第2章前半：1976年「共同配送」と1987〜1988年「米飯3便制・20℃温度管理」の発明</div>
+              <div class="ch-ja">狭い日本の店舗に毎日客を呼ぶには、おにぎりや弁当、惣菜といった新鮮な食事を主力にするしかなかった。だが当時は、小さな店に問屋やメーカーの別々のトラックが次々と納品に訪れ、そのたびに店員が商品を検品しなければならなかった。そこで日本チームは、1号店からわずか2年後の1976年9月、取引先を集約して同じトラックでまとめて運ぶ「共同配送」を開始した。さらに1987年3月には朝・昼・晩の食事時に合わせて1日3回届ける「米飯共同配送3便制」を導入し、翌1988年11月には工場から配送車、店舗の棚まで一貫してご飯をおいしく保つための「米飯20℃温度管理体制」を築き上げた。アメリカの看板を借りながら、裏側の物流網を日本の食文化に合わせてゼロから作り直したのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">To bring customers back every single day into a compact Japanese storefront, fresh daily meals—rice balls, bento lunchboxes, and prepared side dishes—had to become the core. Back then, though, separate wholesalers and manufacturers sent their own delivery trucks to each tiny shop throughout the day, forcing clerks to stop and inspect fragmented drop-offs. So in September 1976, just two years after opening Toyosu, Seven-Eleven Japan launched combined delivery, consolidating vendors onto shared regional trucks. Then it engineered food logistics around Japanese meal times. According to its official timeline, in March 1987 the chain introduced three-times-daily combined rice deliveries timed ahead of breakfast, lunch, and dinner rushes. In November 1988, it rolled out an end-to-end twenty-degrees-Celsius rice temperature control system from factory to truck to store display case, keeping cooked rice at its best. Beneath an American sign, the supply chain was rebuilt from scratch.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="286.30" data-end="384.99" onclick="jumpToSec(286.30)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">4:46 – 6:24（99秒）</span>
+              </div>
+              <div class="ch-title">第2章中盤：ドバイ・シンガポールと比べた日本のセブンの日常インフラ感（おにぎりとセブンカフェ）</div>
+              <div class="ch-ja">この物流の上に、毎日の暮らしを支える機能が一気に積み上がっていく。公式沿革を辿ると、1987年10月の東京電力料金収納を皮切りに公共料金支払いが広がり、2001年5月には店内ATMの設置を開始、そして2013年1月には店内で豆から挽く「セブンカフェ」の販売が始まった。ここからは、日本とドバイやシンガポールなどの海外都市を行き来する私たちの生活実感だ。日本人にとってセブン-イレブンは、空気のように当たり前にある場所になっている。外出のついでにふらっと立ち寄り、足りない日用品があれば買い足し、急な出張で泊まることになっても必要なものが揃う。いわば「スーパーと薬局が混ざったような拠点」であり、特に挽きたてのセブンカフェはコンビニコーヒーの先駆者的象徴として、私たちにとってもセブンの代名詞になっている。ドバイなどの海外都市にもガソリンスタンド併設の売店はあり、通路の広さやトイレの清掃といった面ではドバイの店舗の方が広くて快適なことも多い。逆に東京の都心店舗は通路が狭いと感じることもある。それでも決定的に違うのは「食の密度」だ。海外の売店はチョコやクッキーなどの菓子類は充実していても、小腹が空いたときにおにぎりのような日本人の感覚に合った食べ物を気軽に買える場所は、シンガポールなどを訪れた際も含めセブンなどの日系コンビニ以外にほとんど見当たらない。有価証券報告書で日本のチェーン全店売上の68.0%を食品、32.0%を非食品が占めている数字は、まさにこの日常の使い勝手を映し出している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">On top of that logistics backbone, Seven-Eleven Japan stacked everyday urban utilities. Utility bill payments began with Tokyo Electric Power in October 1987, followed by Tokyo Gas in March 1988. In-store ATMs arrived in May 2001 through what is now Seven Bank, and freshly ground Seven Cafe drip coffee launched in January 2013. Living and traveling between Japan, Dubai, and cities like Singapore makes that density unmistakable. For people in Japan, 7-Eleven is as natural as air. You drop in casually on the way out, pick up missing household items, or grab everything needed for a sudden overnight business trip. It functions like a neighborhood cross between a supermarket and a pharmacy—and freshly brewed Seven Cafe stands out as the pioneer of Japanese convenience-store coffee. By contrast, gas-station shops in Dubai often have wider aisles and cleaner restrooms than cramped downtown Tokyo stores. What differs decisively is food density. Overseas convenience shops stock plenty of chocolate and cookies. Yet when you want a quick, satisfying bite like an onigiri rice ball, you rarely find anything comparable outside Japanese-run chains, even in Singapore. That lived reality matches the securities report to the decimal. Across Seven-Eleven Japan&#x27;s 5,490,335 million yen in chain-wide store sales, food accounts for 68.0 percent—led by 28.5 percent fast food—while non-food represents 32.0 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="384.99" data-end="452.31" onclick="jumpToSec(384.99)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">6:24 – 7:32（67秒）</span>
+              </div>
+              <div class="ch-title">第2章後半：1982年「世界最大規模のPOS導入」と仮説検証の発注管理 — マーケターが驚く理由</div>
+              <div class="ch-ja">では、なぜライバルがおにぎりやコーヒーの外形を真似しても、セブンの店舗運営に追いつけなかったのか。核心は1982年10月、公式沿革に刻まれた「世界最大規模のPOSシステム導入開始」と電子発注台帳の稼働、さらに1996年3月の気象情報システム導入にある。「変化対応」を経営理念に掲げた鈴木敏文氏のもとで徹底されたこの仕組みは、単なるデータ自動化ではなかった。過去の売上データから「絶対解」を導き出そうとすると、結局は過去の使い回しになり、誰もが同じ結論になって売場が縮んでしまう。だからこそセブンは、明日の気温や地域の行事、市場の変化を見て人間側が「明日はこれが求められるはずだ」と先に仮説を立てて発注し、翌日のPOSデータで「答え合わせ」をする仕組みを回した。マーケティングでファネルやコンセプトを設計する私たちの目線から見ても、過去の延長ではなく市場の変化から仮説を立ててデータで検証するこのやり方は実に理にかなっている。現代のデジタルマーケティングに通じる仮説検証サイクルを、インターネット普及よりはるか前の1982年から全国の店舗で回していたことこそ、最大の競争優位だった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why couldn&#x27;t rivals easily catch up just by copying rice balls or counter coffee? The answer sits in October 1982, when official timelines record the world&#x27;s largest-scale point-of-sale rollout alongside Electronic Order Book terminals, followed in March 1996 by a dedicated weather information system. Under Toshifumi Suzuki&#x27;s creed of adapting to change, POS was never treated as passive automation. Relying purely on past sales averages just recycles yesterday&#x27;s shelves and shrinks store vitality. Instead, store staff looked at tomorrow&#x27;s temperature shift, neighborhood events, and changing customer moods, formed a human hypothesis first, placed their order, and used next-day POS data to check their answer. From our perspective designing marketing funnels and product concepts, building a hypothesis from market shifts rather than extrapolating the past makes complete sense. Running that rapid hypothesis-and-data loop across its stores nationwide starting in 1982—long before the commercial internet—was Seven-Eleven Japan&#x27;s deepest moat.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="452.31" data-end="518.09" onclick="jumpToSec(452.31)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">7:32 – 8:38（66秒）</span>
+              </div>
+              <div class="ch-title">第3章：1991年3月「米国サウスランド社株69.98%取得」— 教え子が師匠の経営に参画した逆転劇</div>
+              <div class="ch-ja">日本のセブン‐イレブンの店舗数は、1980年11月に1,000店、1987年4月に3,000店、1990年6月に4,000店に達した。そして1991年3月、セブン＆アイの公式沿革が記すとおり、日本側は米国サウスランド社発行株式の69.98%を取得して経営に参画する。さらに2005年9月の持株会社セブン＆アイ・ホールディングス設立を経て、同年11月にはセブン‐イレブン・ジャパンが米国7-Eleven, Inc.を完全子会社化した。事業を営み人に教える経営者の視点で見ても、この逆転劇には重みがある。かつて自分がビジネスを教えた「教え子」が大きく育ち、師匠側の経営に参画するような出来事が現実の世界で起きたからだ。もちろん教える側も負けないよう努力するとしても、17年余りの歳月をかけて現場の技術と向き合い方を磨き上げ、マニュアルと仕組みを極限まで洗練させた日本側の努力は、米国のライセンス元としても認めざるを得ない水準に達していたのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Powered by that operating system, Seven-Eleven Japan crossed 1,000 stores in November 1980, 3,000 stores in April 1987, and 4,000 stores in June 1990. Then came the historic reversal. As Seven &amp; i&#x27;s official history records, in March 1991 the Japanese side acquired 69.98 percent of U.S. Southland Corporation&#x27;s issued shares and stepped into its management. After establishing holding company Seven &amp; i Holdings in September 2005, Seven-Eleven Japan made U.S. 7-Eleven, Inc. a wholly owned subsidiary in November 2005. Viewed as business owners who also teach and mentor others, this reversal carries real weight. In the real world, the former student that signed up to learn in 1973 grew strong enough to step in and back its original teacher. Naturally, any mentor works hard not to fall behind. Even so, spending over seventeen years refining store-floor execution, logistics, and ordering discipline pushed the Japanese team to a standard the American licensor had to respect.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="518.09" data-end="606.53" onclick="jumpToSec(518.09)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">8:38 – 10:06（88秒）</span>
+              </div>
+              <div class="ch-title">第4章：第21期有価証券報告書が示す「連結10.4兆円・北米開示8.47兆円」の巨大帝国</div>
+              <div class="ch-ja">1991年の経営参画から35年が経った今、東京の親会社が束ねるグループはどれほどの規模になったのか。2026年4月9日開示の決算短信と、5月20日提出の第21期有価証券報告書（日本基準）を直接確認しよう。2026年2月期のグループ連結営業収益は10兆4,302億6,900万円、連結営業利益は4,229億9,300万円、親会社株主に帰属する当期純利益は前期比69.2%増の2,927億6,000万円を計上している。そして有価証券報告書の注7に開示された米国子会社「7-Eleven, Inc.」（関連持株会社SEJ Asset Management等を含む内部取引消去前の開示値）を見ると、2021年5月の米国Speedway事業取得も経て、営業収益は8兆4,675億7,600万円、当期純利益は2,467億2,900万円に達している。連結営業収益10兆4,302億6,900万円と単純比較すると約81.2%に相当する規模を北米グループが生み出し、海外コンビニ事業133社・国内コンビニ事業11社を抱える国際企業となった。なお会計上の境界として、注7はグループ内部消去前の子会社開示値である点と、営業収益は直営店売上と加盟店からのロイヤリティ収入等の合計でありチェーン全店売上とは定義が異なる点は正確に区別しておく必要がある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Thirty-five years after 1991, how large has the Tokyo-led group become? Open the April 9, 2026 earnings release and the twenty-first annual securities report filed on May 20, 2026 under Japanese GAAP. For the fiscal year ended February 28, 2026, consolidated operating revenues reached 10,430,269 million yen. Consolidated operating profit came in at 422,993 million yen, while net income attributable to parent shareholders climbed 69.2 percent to 292,760 million yen. Meanwhile, Note 7 of the securities report discloses major subsidiary figures for U.S. 7-Eleven, Inc., including SEJ Asset Management and its subsidiaries before intercompany eliminations. Following its May 2021 Speedway acquisition, that North American group posted 8,467,576 million yen in operating revenues and 246,729 million yen in net income. In a simple scale comparison against consolidated operating revenues, that equals roughly 81.2 percent, spanning 133 overseas and 11 domestic convenience companies. Note that operating revenues combine direct-store sales and franchise royalties, distinct from chain-wide store sales.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="606.53" data-end="705.27" onclick="jumpToSec(606.53)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">10:06 – 11:45（99秒）</span>
+              </div>
+              <div class="ch-title">第5章前半：王者の影 — 実質減量への消費者視線と「本部利益2,225億円 vs 飽和市場の加盟店負荷」</div>
+              <div class="ch-ja">しかし、この徹底した合理性と高収益マシンには、いま日本国内で厳しい視線も向けられている。企業広報だけでは見えない「影」の側面も見ておこう。1つ目は消費者の目線だ。原材料高や物価上昇が続くなかで、商品の品質水準は高い一方、近年は「価格だけでなく内容量が自然と減っているのではないか」といった実質的な変化に対し、日本の消費者から厳しい声が上がる場面が増えた。有価証券報告書の事業リスク欄でも、お客様の声を真摯に受け止め、相互コミュニケーションを再構築する必要性が明記されている。2つ目は、フランチャイズ本部と加盟店オーナーの切実なギャップだ。有価証券報告書によれば、国内コンビニ事業セグメントは営業収益9,145億8,300万円（約9,146億円）に対し、2,225億2,100万円もの営業利益を上げている。さらに2026年中には店内調理の「セブンカフェ ベーカリー」を約18,000店、「セブンカフェ ティー」を約10,000店へ広げる計画だ。だが現場の加盟店側に目を向けると、国内約2万店で市場が飽和し、扱う商材と業務の難易度が年々上がるうえ、人手不足でアルバイトの時給も上げなければならない。それなのに加盟店オーナーの手元に十分な収益が残りにくく、長時間労働や深夜営業の自主短縮を巡る本部との摩擦、近隣出店を巡る対立などがたびたび社会問題として報じられてきた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Yet inside Japan today, this hyper-efficient retail machine also faces sharp scrutiny. Looking past corporate PR reveals two structural tensions. The first comes from everyday consumers. While product quality remains high amid inflation and raw-material cost hikes, Japanese shoppers have grown vocal when portion sizes appear to shrink alongside price increases. Even the securities report&#x27;s business-risk section notes the need to listen sincerely to customer feedback through social listening and rebuild two-way communication. The second tension sits between franchise headquarters and local store owners. According to page 46 of the securities report PDF, the domestic convenience-store segment generated 222,521 million yen in operating profit on 914,583 million yen in operating revenues. During 2026, management plans to expand fresh in-store Seven Cafe Bakery counters to roughly 18,000 stores and Seven Cafe Tea to roughly 10,000 stores. It has also begun expanding labor-saving equipment and testing AI-equipped shelf-stocking robots. On the store floor, however, Japan&#x27;s market is saturated at roughly 20,000 Seven-Eleven locations. Store operations grow more complex each year just as severe labor shortages push part-time wages higher. Many franchise owners struggle to retain enough take-home profit after rising labor costs. As a result, friction over long working hours, late-night operating schedules, and nearby store openings has repeatedly surfaced in national public debate.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="705.27" data-end="767.76" onclick="jumpToSec(705.27)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">11:45 – 12:47（62秒）</span>
+              </div>
+              <div class="ch-title">第5章後半：北米IPO準備・コンビニ専業化と「王者に求められる長期共栄の度量」</div>
+              <div class="ch-ja">私たちの経営視点で率直に見ても、加盟店が疲弊する一方で本部だけが利益を積み上げるように見えるやり方は、長期的な繁栄や美しいビジネスモデルという観点ではビジネスライクに過ぎ、時に傲慢さや危うさを感じさせる側面がある。時代が変わるなかで、業界の王者だからこそ目先の締め付けではなく、加盟店オーナーと共にどっしり構えて繁栄する度量を見せられるかが問われているのだ。こうしたなか、セブン＆アイは2025年8月6日公表の公式資料『7-Elevenの変革』で大きな舵を切った。祖業を含むスーパーストア事業グループの非連結化を進めるとともに、北米子会社7-Eleven, Inc.の新規株式公開（IPO）に向けた登録届出書を米証券取引委員会へ提出する予定（2025年8月の公表時点では未提出・未発効）であることを明記したのである。同資料の4ページには、変わることのない経営理念として創業者・伊藤雅俊氏の「信頼と誠実」と、鈴木敏文氏の「変化対応」が並んで掲げられている。データと物流で本家を逆買収した「変化対応」の会社が、加盟店や消費者との「信頼と誠実」をもう一度取り戻せるのか。真の試練はこれから始まる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">From our management perspective, a structure where headquarters stacks up high margins while local franchisees look worn down feels overly transactional—and carries real long-term risk. When an industry enters a new era, a true market leader cannot rely on short-term pressure alone. Its real stature depends on whether it can stand steady and build a business model where store owners prosper alongside headquarters. Against that backdrop, Seven &amp; i announced a major structural pivot in its August 6, 2025 briefing, Transformation of 7-Eleven. Alongside de-consolidating its superstore business group, page 2 states that a registration statement for a planned North American IPO of 7-Eleven, Inc. is scheduled to be filed with the U.S. SEC. As of that August 2025 briefing, that registration statement had not yet been filed or declared effective. Page 4 pairs Masatoshi Ito&#x27;s Trust and Sincerity with Toshifumi Suzuki&#x27;s Adapting to Change—testing whether the machine built on change can renew trust.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="767.76" data-end="823.15" onclick="jumpToSec(767.76)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">12:47 – 13:43（55秒）</span>
+              </div>
+              <div class="ch-title">結び・次回予告：借りた看板を世界標準へ作り替えた実行力と次回 FILE #03（富士フイルム）予告</div>
+              <div class="ch-ja">1973年にアメリカから借りた1枚の看板は、共同配送、20℃の米飯物流、1982年からのPOS仮説検証によってライセンス元を買い取る8兆円超の国際チェーンへと姿を変えた。そして今、効率を極めた王者は「誰と共に繁栄するのか」という次の問いの前に立っている。次回 FILE 03 では、世界初のデジタルカメラを自ら発明しながら事業再編と特許売却へ追い込まれた米コダックと、医療や半導体材料に事業を広げ、チェキでもヒットを飛ばし、売上高3兆3,570億円の過去最高決算を叩き出した「富士フイルム」の分岐点を一次資料から解剖する。チャンネル登録をして次のファイルを待っていてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">A single American sign borrowed in 1973 was transformed through combined delivery, twenty-degree rice logistics, and 1982 POS hypothesis testing into a global retail giant that bought its own licensor. Today, that efficiency champion stands before a harder question: who gets to share in its prosperity? Next in File Zero Three, we open the filings on Eastman Kodak, which invented the first digital camera in 1975 yet reorganized and sold its consumer imaging patents. Alongside it, we examine Japan&#x27;s Fujifilm, which expanded into healthcare and chip materials, pushed cumulative Instax sales past 100 million units, and posted all-time-high revenue of 3.36 trillion yen. Subscribe so you do not miss the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 3.82, "ja": "世界19の国と地域に86,000店を展開するアメリカ生まれの巨大チェーン、セブン-イレブン。", "en": "American-born 7-Eleven spans 86,000 stores across 19 countries and regions."}, {"chapter_index": 1, "chapter_id": "B1", "start": 3.82, "end": 9.87, "ja": "しかし最新の有価証券報告書を開くと、米国の7-Eleven本社を間接議決権100%の子会社として所有している親会社は、テキサスではなく東京にある。", "en": "Yet Japanese filings show its U.S. headquarters is 100 percent indirectly owned from Tokyo."}, {"chapter_index": 2, "chapter_id": "B2", "start": 10.02, "end": 11.92, "ja": "しかも同じ看板でありながら中身は別物だ。", "en": "Same sign, different business. Fuel is nearly 59 percent of U.S. chain-wide store sales."}, {"chapter_index": 2, "chapter_id": "B2", "start": 11.92, "end": 20.87, "ja": "米国の店舗売上の約59%はガソリンだが、日本の店舗は売上の68%を食品が占め、おにぎりや挽きたてのセブンカフェから急な出張の日用品まで、スーパーと薬局が混ざったような生活拠点になっている。", "en": "In Japan, food is 68 percent of chain-wide sales, turning stores into a cross between supermarket and pharmacy."}, {"chapter_index": 3, "chapter_id": "B3", "start": 21.02, "end": 24.65, "ja": "なぜ「借りた看板」が本家を飲み込んだのか。", "en": "How did a borrowed brand end up owning its licensor? In November 1973, a Japanese team signed a licensing agreement to learn from America's Southland Corporation."}, {"chapter_index": 3, "chapter_id": "B3", "start": 24.65, "end": 45.88, "ja": "1973年11月にアメリカの本家サウスランド社とライセンス契約を結んで教えを請う立場から出発した日本チームは、約17年後の1991年3月、米国サウスランド社発行株式の69.98%を取得して経営に参画し、2005年11月には完全子会社化を果たした。", "en": "Roughly seventeen years later, in March 1991, the Japanese side acquired 69.98 percent of Southland's issued shares, before making U.S. 7-Eleven a wholly owned subsidiary in November 2005."}, {"chapter_index": 4, "chapter_id": "B4", "start": 46.03, "end": 53.46, "ja": "2026年2月期の開示資料では、グループの連結営業収益は約10兆4,303億円だった。", "en": "In disclosures for the fiscal year ended February 2026, consolidated operating revenues reached about 10.43 trillion yen."}, {"chapter_index": 4, "chapter_id": "B4", "start": 53.46, "end": 61.07, "ja": "米国子会社グループ側が内部消去前ベースで約8兆4,676億円を生み出すまでに巨大化した。", "en": "The U.S. subsidiary group generated about 8.47 trillion yen in operating revenues before intercompany eliminations."}, {"chapter_index": 4, "chapter_id": "B4", "start": 61.07, "end": 73.86, "ja": "その一方で日本国内では、市場飽和と人件費上昇のなかで本部と加盟店の利益の分け方を巡る議論も起き、いま北米子会社のIPO準備を含む大再編に揺れている。", "en": "Yet inside Japan, market saturation and rising wages have sparked debate over how profits split between headquarters and franchisees, as the group works toward a planned North American IPO."}, {"chapter_index": 5, "chapter_id": "B5", "start": 74.01, "end": 81.55, "ja": "かつての教え子は、どうやって師匠を超える小売システムを作り上げ、そして今どんな壁に直面しているのか。", "en": "How did a former licensee build a retail system that surpassed its teacher, and what walls does it face today?"}, {"chapter_index": 5, "chapter_id": "B5", "start": 81.55, "end": 91.05, "ja": "1974年の東京・豊洲1号店から1982年のPOS仮説検証、そして最新の有価証券報告書まで、その光と影を一次資料で解き明かす。", "en": "From Tokyo's first Toyosu store in 1974 and 1982 POS hypothesis testing to its latest securities report, let's examine the light and shadow through primary filings."}, {"chapter_index": 5, "chapter_id": "B5", "start": 91.05, "end": 95.12, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 95.12, "end": 96.93, "ja": "FILE 02 を開く。", "en": "This is File Zero Two."}, {"chapter_index": 6, "chapter_id": "S03", "start": 97.08, "end": 104.18, "ja": "まず、本家アメリカのセブン-イレブンがどんな業態だったのかを確認しよう。", "en": "First, look at what the original American 7-Eleven was built to do. According to the official corporate overview of Irving, Texas-based 7-Eleven, Inc., the company was the world's first convenience store, and the first convenience store to sell gasoline."}, {"chapter_index": 6, "chapter_id": "S03", "start": 104.18, "end": 121.92, "ja": "テキサス州アービングに拠点を置く米国7-Eleven, Inc.の公式企業概要によれば、同社は「世界初のコンビニエンスストア」であり、「ガソリンを販売した最初のコンビニ」でもある。", "en": "Across suburban, car-centric America, pairing a small shop with wide parking lots and fuel pumps made complete economic sense."}, {"chapter_index": 6, "chapter_id": "S03", "start": 121.92, "end": 139.67, "ja": "車社会と郊外化が進んだアメリカでは、広い駐車場と給油ポンプの横に売店を構え、給油のついでに炭酸飲料やチョコレート、クッキーなどの日持ちする既製品を買ってもらうモデルが合理的だった。", "en": "Drivers pulled in for gas and picked up sodas, chocolate, cookies, or packaged snacks with a long shelf life. That DNA still shows up in primary Japanese disclosures today."}, {"chapter_index": 6, "chapter_id": "S03", "start": 139.67, "end": 154.06, "ja": "実際、2026年2月期の有価証券報告書を見ても、米国7-Elevenのチェーン全店売上約9兆7,255億円のうち58.9%はガソリンが占めている。", "en": "In Seven & i's twenty-first annual securities report for the fiscal year ended February 2026, U.S. 7-Eleven recorded 9,725,461 million yen in chain-wide store sales."}, {"chapter_index": 6, "chapter_id": "S03", "start": 154.06, "end": 164.71, "ja": "ところが1970年代初頭、このアメリカ流の仕組みを日本へ持ち込もうとしたとき、前提条件がまったく違っていた。", "en": "Gasoline accounted for 58.9 percent of that total, while fast food made up 5.4 percent and daily fresh foods just 1.6 percent. Yet when a Japanese team tried importing this American formula in the early 1970s, every local condition was different."}, {"chapter_index": 7, "chapter_id": "S04", "start": 164.86, "end": 180.46, "ja": "1973年11月、日本チームは株式会社ヨークセブン、現在のセブン‐イレブン・ジャパンを設立し、米国サウスランド社とエリアサービスおよびライセンス契約を結んだ。", "en": "In November 1973, the Japanese team established York-Seven, known today as Seven-Eleven Japan, and signed an area service and licensing agreement with America's Southland Corporation. As recorded in the company's official history, it opened its very first store in Toyosu, Koto Ward, Tokyo in May 1974."}, {"chapter_index": 7, "chapter_id": "S04", "start": 180.46, "end": 194.88, "ja": "公式沿革の記録どおり、1974年5月には東京都江東区に第1号店の豊洲店を出店し、翌1975年6月には福島県郡山市の虎丸店で24時間営業を開始する。", "en": "Thirteen months later, in June 1975, it began twenty-four-hour operations at the Toramaru store in Koriyama, Fukushima Prefecture. Right away, however, the imported U.S. operating manual ran into a structural wall."}, {"chapter_index": 7, "chapter_id": "S04", "start": 194.88, "end": 206.73, "ja": "しかし日本の住宅街や都心は土地が狭く、週末に車でまとめ買いをする客よりも、徒歩で毎日少しずつ買い物をする客が中心だった。", "en": "Urban and residential neighborhoods in Japan had tight land constraints and very little parking."}, {"chapter_index": 7, "chapter_id": "S04", "start": 206.73, "end": 221.34, "ja": "アメリカのマニュアルどおりに日持ちする既製品を大量に仕入れて並べるだけでは、狭い店舗に在庫が積み上がるばかりで、毎日通う理由を作れなかったのである。", "en": "Instead of driving in on weekends to buy in bulk, local customers walked in almost every day to buy small amounts. Ordering large batches of long-shelf-life packaged goods simply filled cramped backrooms with slow-moving stock, without giving neighborhood shoppers a reason to return tomorrow."}, {"chapter_index": 8, "chapter_id": "S05", "start": 221.49, "end": 231.18, "ja": "狭い日本の店舗に毎日客を呼ぶには、おにぎりや弁当、惣菜といった新鮮な食事を主力にするしかなかった。", "en": "To bring customers back every single day into a compact Japanese storefront, fresh daily meals—rice balls, bento lunchboxes, and prepared side dishes—had to become the core."}, {"chapter_index": 8, "chapter_id": "S05", "start": 231.18, "end": 243.24, "ja": "だが当時は、小さな店に問屋やメーカーの別々のトラックが次々と納品に訪れ、そのたびに店員が商品を検品しなければならなかった。", "en": "Back then, though, separate wholesalers and manufacturers sent their own delivery trucks to each tiny shop throughout the day, forcing clerks to stop and inspect fragmented drop-offs. So in September 1976, just two years after opening Toyosu, Seven-Eleven Japan launched combined delivery, consolidating vendors onto shared regional trucks."}, {"chapter_index": 8, "chapter_id": "S05", "start": 243.24, "end": 255.7, "ja": "そこで日本チームは、1号店からわずか2年後の1976年9月、取引先を集約して同じトラックでまとめて運ぶ「共同配送」を開始した。", "en": "Then it engineered food logistics around Japanese meal times."}, {"chapter_index": 8, "chapter_id": "S05", "start": 255.7, "end": 277.45, "ja": "さらに1987年3月には朝・昼・晩の食事時に合わせて1日3回届ける「米飯共同配送3便制」を導入し、翌1988年11月には工場から配送車、店舗の棚まで一貫してご飯をおいしく保つための「米飯20℃温度管理体制」を築き上げた。", "en": "According to its official timeline, in March 1987 the chain introduced three-times-daily combined rice deliveries timed ahead of breakfast, lunch, and dinner rushes. In November 1988, it rolled out an end-to-end twenty-degrees-Celsius rice temperature control system from factory to truck to store display case, keeping cooked rice at its best."}, {"chapter_index": 8, "chapter_id": "S05", "start": 277.45, "end": 286.15, "ja": "アメリカの看板を借りながら、裏側の物流網を日本の食文化に合わせてゼロから作り直したのだ。", "en": "Beneath an American sign, the supply chain was rebuilt from scratch."}, {"chapter_index": 9, "chapter_id": "S06", "start": 286.3, "end": 291.32, "ja": "この物流の上に、毎日の暮らしを支える機能が一気に積み上がっていく。", "en": "On top of that logistics backbone, Seven-Eleven Japan stacked everyday urban utilities."}, {"chapter_index": 9, "chapter_id": "S06", "start": 291.32, "end": 306.71, "ja": "公式沿革を辿ると、1987年10月の東京電力料金収納を皮切りに公共料金支払いが広がり、2001年5月には店内ATMの設置を開始、そして2013年1月には店内で豆から挽く「セブンカフェ」の販売が始まった。", "en": "Utility bill payments began with Tokyo Electric Power in October 1987, followed by Tokyo Gas in March 1988."}, {"chapter_index": 9, "chapter_id": "S06", "start": 306.71, "end": 313.1, "ja": "ここからは、日本とドバイやシンガポールなどの海外都市を行き来する私たちの生活実感だ。", "en": "In-store ATMs arrived in May 2001 through what is now Seven Bank, and freshly ground Seven Cafe drip coffee launched in January 2013. Living and traveling between Japan, Dubai, and cities like Singapore makes that density unmistakable."}, {"chapter_index": 9, "chapter_id": "S06", "start": 313.1, "end": 319.04, "ja": "日本人にとってセブン-イレブンは、空気のように当たり前にある場所になっている。", "en": "For people in Japan, 7-Eleven is as natural as air."}, {"chapter_index": 9, "chapter_id": "S06", "start": 319.04, "end": 327.57, "ja": "外出のついでにふらっと立ち寄り、足りない日用品があれば買い足し、急な出張で泊まることになっても必要なものが揃う。", "en": "You drop in casually on the way out, pick up missing household items, or grab everything needed for a sudden overnight business trip."}, {"chapter_index": 9, "chapter_id": "S06", "start": 327.57, "end": 339.91, "ja": "いわば「スーパーと薬局が混ざったような拠点」であり、特に挽きたてのセブンカフェはコンビニコーヒーの先駆者的象徴として、私たちにとってもセブンの代名詞になっている。", "en": "It functions like a neighborhood cross between a supermarket and a pharmacy—and freshly brewed Seven Cafe stands out as the pioneer of Japanese convenience-store coffee."}, {"chapter_index": 9, "chapter_id": "S06", "start": 339.91, "end": 350.42, "ja": "ドバイなどの海外都市にもガソリンスタンド併設の売店はあり、通路の広さやトイレの清掃といった面ではドバイの店舗の方が広くて快適なことも多い。", "en": "By contrast, gas-station shops in Dubai often have wider aisles and cleaner restrooms than cramped downtown Tokyo stores."}, {"chapter_index": 9, "chapter_id": "S06", "start": 350.42, "end": 354.23, "ja": "逆に東京の都心店舗は通路が狭いと感じることもある。", "en": "What differs decisively is food density."}, {"chapter_index": 9, "chapter_id": "S06", "start": 354.23, "end": 357.27, "ja": "それでも決定的に違うのは「食の密度」だ。", "en": "Overseas convenience shops stock plenty of chocolate and cookies. Yet when you want a quick, satisfying bite like an onigiri rice ball, you rarely find anything comparable outside Japanese-run chains, even in Singapore."}, {"chapter_index": 9, "chapter_id": "S06", "start": 357.27, "end": 374.33, "ja": "海外の売店はチョコやクッキーなどの菓子類は充実していても、小腹が空いたときにおにぎりのような日本人の感覚に合った食べ物を気軽に買える場所は、シンガポールなどを訪れた際も含めセブンなどの日系コンビニ以外にほとんど見当たらない。", "en": "That lived reality matches the securities report to the decimal."}, {"chapter_index": 9, "chapter_id": "S06", "start": 374.33, "end": 384.84, "ja": "有価証券報告書で日本のチェーン全店売上の68.0%を食品、32.0%を非食品が占めている数字は、まさにこの日常の使い勝手を映し出している。", "en": "Across Seven-Eleven Japan's 5,490,335 million yen in chain-wide store sales, food accounts for 68.0 percent—led by 28.5 percent fast food—while non-food represents 32.0 percent."}, {"chapter_index": 10, "chapter_id": "S07", "start": 384.99, "end": 391.71, "ja": "では、なぜライバルがおにぎりやコーヒーの外形を真似しても、セブンの店舗運営に追いつけなかったのか。", "en": "Why couldn't rivals easily catch up just by copying rice balls or counter coffee?"}, {"chapter_index": 10, "chapter_id": "S07", "start": 391.71, "end": 402.26, "ja": "核心は1982年10月、公式沿革に刻まれた「世界最大規模のPOSシステム導入開始」と電子発注台帳の稼働、さらに1996年3月の気象情報システム導入にある。", "en": "The answer sits in October 1982, when official timelines record the world's largest-scale point-of-sale rollout alongside Electronic Order Book terminals, followed in March 1996 by a dedicated weather information system."}, {"chapter_index": 10, "chapter_id": "S07", "start": 402.26, "end": 409.39, "ja": "「変化対応」を経営理念に掲げた鈴木敏文氏のもとで徹底されたこの仕組みは、単なるデータ自動化ではなかった。", "en": "Under Toshifumi Suzuki's creed of adapting to change, POS was never treated as passive automation."}, {"chapter_index": 10, "chapter_id": "S07", "start": 409.39, "end": 417.75, "ja": "過去の売上データから「絶対解」を導き出そうとすると、結局は過去の使い回しになり、誰もが同じ結論になって売場が縮んでしまう。", "en": "Relying purely on past sales averages just recycles yesterday's shelves and shrinks store vitality."}, {"chapter_index": 10, "chapter_id": "S07", "start": 417.75, "end": 430.22, "ja": "だからこそセブンは、明日の気温や地域の行事、市場の変化を見て人間側が「明日はこれが求められるはずだ」と先に仮説を立てて発注し、翌日のPOSデータで「答え合わせ」をする仕組みを回した。", "en": "Instead, store staff looked at tomorrow's temperature shift, neighborhood events, and changing customer moods, formed a human hypothesis first, placed their order, and used next-day POS data to check their answer."}, {"chapter_index": 10, "chapter_id": "S07", "start": 430.22, "end": 441.46, "ja": "マーケティングでファネルやコンセプトを設計する私たちの目線から見ても、過去の延長ではなく市場の変化から仮説を立ててデータで検証するこのやり方は実に理にかなっている。", "en": "From our perspective designing marketing funnels and product concepts, building a hypothesis from market shifts rather than extrapolating the past makes complete sense."}, {"chapter_index": 10, "chapter_id": "S07", "start": 441.46, "end": 452.16, "ja": "現代のデジタルマーケティングに通じる仮説検証サイクルを、インターネット普及よりはるか前の1982年から全国の店舗で回していたことこそ、最大の競争優位だった。", "en": "Running that rapid hypothesis-and-data loop across its stores nationwide starting in 1982—long before the commercial internet—was Seven-Eleven Japan's deepest moat."}, {"chapter_index": 11, "chapter_id": "S08", "start": 452.31, "end": 462.75, "ja": "日本のセブン‐イレブンの店舗数は、1980年11月に1,000店、1987年4月に3,000店、1990年6月に4,000店に達した。", "en": "Powered by that operating system, Seven-Eleven Japan crossed 1,000 stores in November 1980, 3,000 stores in April 1987, and 4,000 stores in June 1990."}, {"chapter_index": 11, "chapter_id": "S08", "start": 462.75, "end": 473.04, "ja": "そして1991年3月、セブン＆アイの公式沿革が記すとおり、日本側は米国サウスランド社発行株式の69.98%を取得して経営に参画する。", "en": "Then came the historic reversal. As Seven & i's official history records, in March 1991 the Japanese side acquired 69.98 percent of U.S. Southland Corporation's issued shares and stepped into its management."}, {"chapter_index": 11, "chapter_id": "S08", "start": 473.04, "end": 485.98, "ja": "さらに2005年9月の持株会社セブン＆アイ・ホールディングス設立を経て、同年11月にはセブン‐イレブン・ジャパンが米国7-Eleven, Inc.を完全子会社化した。", "en": "After establishing holding company Seven & i Holdings in September 2005, Seven-Eleven Japan made U.S. 7-Eleven, Inc. a wholly owned subsidiary in November 2005."}, {"chapter_index": 11, "chapter_id": "S08", "start": 485.98, "end": 491.28, "ja": "事業を営み人に教える経営者の視点で見ても、この逆転劇には重みがある。", "en": "Viewed as business owners who also teach and mentor others, this reversal carries real weight."}, {"chapter_index": 11, "chapter_id": "S08", "start": 491.28, "end": 500.16, "ja": "かつて自分がビジネスを教えた「教え子」が大きく育ち、師匠側の経営に参画するような出来事が現実の世界で起きたからだ。", "en": "In the real world, the former student that signed up to learn in 1973 grew strong enough to step in and back its original teacher. Naturally, any mentor works hard not to fall behind."}, {"chapter_index": 11, "chapter_id": "S08", "start": 500.16, "end": 517.94, "ja": "もちろん教える側も負けないよう努力するとしても、17年余りの歳月をかけて現場の技術と向き合い方を磨き上げ、マニュアルと仕組みを極限まで洗練させた日本側の努力は、米国のライセンス元としても認めざるを得ない水準に達していたのである。", "en": "Even so, spending over seventeen years refining store-floor execution, logistics, and ordering discipline pushed the Japanese team to a standard the American licensor had to respect."}, {"chapter_index": 12, "chapter_id": "S09", "start": 518.09, "end": 525.93, "ja": "1991年の経営参画から35年が経った今、東京の親会社が束ねるグループはどれほどの規模になったのか。", "en": "Thirty-five years after 1991, how large has the Tokyo-led group become?"}, {"chapter_index": 12, "chapter_id": "S09", "start": 525.93, "end": 534.08, "ja": "2026年4月9日開示の決算短信と、5月20日提出の第21期有価証券報告書（日本基準）を直接確認しよう。", "en": "Open the April 9, 2026 earnings release and the twenty-first annual securities report filed on May 20, 2026 under Japanese GAAP. For the fiscal year ended February 28, 2026, consolidated operating revenues reached 10,430,269 million yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 534.08, "end": 550.55, "ja": "2026年2月期のグループ連結営業収益は10兆4,302億6,900万円、連結営業利益は4,229億9,300万円、親会社株主に帰属する当期純利益は前期比69.2%増の2,927億6,000万円を計上している。", "en": "Consolidated operating profit came in at 422,993 million yen, while net income attributable to parent shareholders climbed 69.2 percent to 292,760 million yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 550.55, "end": 575.8, "ja": "そして有価証券報告書の注7に開示された米国子会社「7-Eleven, Inc.」（関連持株会社SEJ Asset Management等を含む内部取引消去前の開示値）を見ると、2021年5月の米国Speedway事業取得も経て、営業収益は8兆4,675億7,600万円、当期純利益は2,467億2,900万円に達している。", "en": "Meanwhile, Note 7 of the securities report discloses major subsidiary figures for U.S. 7-Eleven, Inc., including SEJ Asset Management and its subsidiaries before intercompany eliminations."}, {"chapter_index": 12, "chapter_id": "S09", "start": 575.8, "end": 590.39, "ja": "連結営業収益10兆4,302億6,900万円と単純比較すると約81.2%に相当する規模を北米グループが生み出し、海外コンビニ事業133社・国内コンビニ事業11社を抱える国際企業となった。", "en": "Following its May 2021 Speedway acquisition, that North American group posted 8,467,576 million yen in operating revenues and 246,729 million yen in net income. In a simple scale comparison against consolidated operating revenues, that equals roughly 81.2 percent, spanning 133 overseas and 11 domestic convenience companies."}, {"chapter_index": 12, "chapter_id": "S09", "start": 590.39, "end": 606.38, "ja": "なお会計上の境界として、注7はグループ内部消去前の子会社開示値である点と、営業収益は直営店売上と加盟店からのロイヤリティ収入等の合計でありチェーン全店売上とは定義が異なる点は正確に区別しておく必要がある。", "en": "Note that operating revenues combine direct-store sales and franchise royalties, distinct from chain-wide store sales."}, {"chapter_index": 13, "chapter_id": "S10", "start": 606.53, "end": 614.0, "ja": "しかし、この徹底した合理性と高収益マシンには、いま日本国内で厳しい視線も向けられている。", "en": "Yet inside Japan today, this hyper-efficient retail machine also faces sharp scrutiny."}, {"chapter_index": 13, "chapter_id": "S10", "start": 614.0, "end": 618.24, "ja": "企業広報だけでは見えない「影」の側面も見ておこう。", "en": "Looking past corporate PR reveals two structural tensions. The first comes from everyday consumers."}, {"chapter_index": 13, "chapter_id": "S10", "start": 618.24, "end": 636.57, "ja": "1つ目は消費者の目線だ。原材料高や物価上昇が続くなかで、商品の品質水準は高い一方、近年は「価格だけでなく内容量が自然と減っているのではないか」といった実質的な変化に対し、日本の消費者から厳しい声が上がる場面が増えた。", "en": "While product quality remains high amid inflation and raw-material cost hikes, Japanese shoppers have grown vocal when portion sizes appear to shrink alongside price increases."}, {"chapter_index": 13, "chapter_id": "S10", "start": 636.57, "end": 646.75, "ja": "有価証券報告書の事業リスク欄でも、お客様の声を真摯に受け止め、相互コミュニケーションを再構築する必要性が明記されている。", "en": "Even the securities report's business-risk section notes the need to listen sincerely to customer feedback through social listening and rebuild two-way communication. The second tension sits between franchise headquarters and local store owners."}, {"chapter_index": 13, "chapter_id": "S10", "start": 646.75, "end": 652.18, "ja": "2つ目は、フランチャイズ本部と加盟店オーナーの切実なギャップだ。", "en": "According to page 46 of the securities report PDF, the domestic convenience-store segment generated 222,521 million yen in operating profit on 914,583 million yen in operating revenues."}, {"chapter_index": 13, "chapter_id": "S10", "start": 652.18, "end": 666.26, "ja": "有価証券報告書によれば、国内コンビニ事業セグメントは営業収益9,145億8,300万円（約9,146億円）に対し、2,225億2,100万円もの営業利益を上げている。", "en": "During 2026, management plans to expand fresh in-store Seven Cafe Bakery counters to roughly 18,000 stores and Seven Cafe Tea to roughly 10,000 stores. It has also begun expanding labor-saving equipment and testing AI-equipped shelf-stocking robots."}, {"chapter_index": 13, "chapter_id": "S10", "start": 666.26, "end": 677.97, "ja": "さらに2026年中には店内調理の「セブンカフェ ベーカリー」を約18,000店、「セブンカフェ ティー」を約10,000店へ広げる計画だ。", "en": "On the store floor, however, Japan's market is saturated at roughly 20,000 Seven-Eleven locations."}, {"chapter_index": 13, "chapter_id": "S10", "start": 677.97, "end": 690.87, "ja": "だが現場の加盟店側に目を向けると、国内約2万店で市場が飽和し、扱う商材と業務の難易度が年々上がるうえ、人手不足でアルバイトの時給も上げなければならない。", "en": "Store operations grow more complex each year just as severe labor shortages push part-time wages higher. Many franchise owners struggle to retain enough take-home profit after rising labor costs."}, {"chapter_index": 13, "chapter_id": "S10", "start": 690.87, "end": 705.12, "ja": "それなのに加盟店オーナーの手元に十分な収益が残りにくく、長時間労働や深夜営業の自主短縮を巡る本部との摩擦、近隣出店を巡る対立などがたびたび社会問題として報じられてきた。", "en": "As a result, friction over long working hours, late-night operating schedules, and nearby store openings has repeatedly surfaced in national public debate."}, {"chapter_index": 14, "chapter_id": "S11", "start": 705.27, "end": 718.75, "ja": "私たちの経営視点で率直に見ても、加盟店が疲弊する一方で本部だけが利益を積み上げるように見えるやり方は、長期的な繁栄や美しいビジネスモデルという観点ではビジネスライクに過ぎ、時に傲慢さや危うさを感じさせる側面がある。", "en": "From our management perspective, a structure where headquarters stacks up high margins while local franchisees look worn down feels overly transactional—and carries real long-term risk."}, {"chapter_index": 14, "chapter_id": "S11", "start": 718.75, "end": 727.81, "ja": "時代が変わるなかで、業界の王者だからこそ目先の締め付けではなく、加盟店オーナーと共にどっしり構えて繁栄する度量を見せられるかが問われているのだ。", "en": "When an industry enters a new era, a true market leader cannot rely on short-term pressure alone."}, {"chapter_index": 14, "chapter_id": "S11", "start": 727.81, "end": 734.49, "ja": "こうしたなか、セブン＆アイは2025年8月6日公表の公式資料『7-Elevenの変革』で大きな舵を切った。", "en": "Its real stature depends on whether it can stand steady and build a business model where store owners prosper alongside headquarters."}, {"chapter_index": 14, "chapter_id": "S11", "start": 734.49, "end": 750.35, "ja": "祖業を含むスーパーストア事業グループの非連結化を進めるとともに、北米子会社7-Eleven, Inc.の新規株式公開（IPO）に向けた登録届出書を米証券取引委員会へ提出する予定（2025年8月の公表時点では未提出・未発効）であることを明記したのである。", "en": "Against that backdrop, Seven & i announced a major structural pivot in its August 6, 2025 briefing, Transformation of 7-Eleven."}, {"chapter_index": 14, "chapter_id": "S11", "start": 750.35, "end": 759.04, "ja": "同資料の4ページには、変わることのない経営理念として創業者・伊藤雅俊氏の「信頼と誠実」と、鈴木敏文氏の「変化対応」が並んで掲げられている。", "en": "Alongside de-consolidating its superstore business group, page 2 states that a registration statement for a planned North American IPO of 7-Eleven, Inc. is scheduled to be filed with the U.S. SEC."}, {"chapter_index": 14, "chapter_id": "S11", "start": 759.04, "end": 765.97, "ja": "データと物流で本家を逆買収した「変化対応」の会社が、加盟店や消費者との「信頼と誠実」をもう一度取り戻せるのか。", "en": "As of that August 2025 briefing, that registration statement had not yet been filed or declared effective."}, {"chapter_index": 14, "chapter_id": "S11", "start": 765.97, "end": 767.61, "ja": "真の試練はこれから始まる。", "en": "Page 4 pairs Masatoshi Ito's Trust and Sincerity with Toshifumi Suzuki's Adapting to Change—testing whether the machine built on change can renew trust."}, {"chapter_index": 15, "chapter_id": "S12", "start": 767.76, "end": 784.12, "ja": "1973年にアメリカから借りた1枚の看板は、共同配送、20℃の米飯物流、1982年からのPOS仮説検証によってライセンス元を買い取る8兆円超の国際チェーンへと姿を変えた。", "en": "A single American sign borrowed in 1973 was transformed through combined delivery, twenty-degree rice logistics, and 1982 POS hypothesis testing into a global retail giant that bought its own licensor."}, {"chapter_index": 15, "chapter_id": "S12", "start": 784.12, "end": 792.2, "ja": "そして今、効率を極めた王者は「誰と共に繁栄するのか」という次の問いの前に立っている。", "en": "Today, that efficiency champion stands before a harder question: who gets to share in its prosperity?"}, {"chapter_index": 15, "chapter_id": "S12", "start": 792.2, "end": 817.99, "ja": "次回 FILE 03 では、世界初のデジタルカメラを自ら発明しながら事業再編と特許売却へ追い込まれた米コダックと、医療や半導体材料に事業を広げ、チェキでもヒットを飛ばし、売上高3兆3,570億円の過去最高決算を叩き出した「富士フイルム」の分岐点を一次資料から解剖する。", "en": "Next in File Zero Three, we open the filings on Eastman Kodak, which invented the first digital camera in 1975 yet reorganized and sold its consumer imaging patents. Alongside it, we examine Japan's Fujifilm, which expanded into healthcare and chip materials, pushed cumulative Instax sales past 100 million units, and posted all-time-high revenue of 3.36 trillion yen."}, {"chapter_index": 15, "chapter_id": "S12", "start": 817.99, "end": 823.0, "ja": "チャンネル登録をして次のファイルを待っていてほしい。", "en": "Subscribe so you do not miss the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "導入フック①：世界86,000店のアメリカ発祥ブランドを100%子会社に持つ東京の親会社", "start": 0.0, "end": 10.02}, {"idx": 2, "id": "B2", "title": "導入フック②：売上の58.9%がガソリンの米国店 vs おにぎりと挽きたてコーヒーの日本店", "start": 10.02, "end": 21.02}, {"idx": 3, "id": "B3", "title": "導入フック③：1973年に教えを請うた日本の加盟側が、約17年後に米国本家の発行株式の69.98%を取得した", "start": 21.02, "end": 46.03}, {"idx": 4, "id": "B4", "title": "導入フック④：北米約8.47兆円の巨大収益と、日本国内で問われるフランチャイズ王者の光と影", "start": 46.03, "end": 74.01}, {"idx": 5, "id": "B5", "title": "導入フック⑤：1982年から「仮説とPOSデータ」を回した小売マシンの解剖・FILE #02 開幕", "start": 74.01, "end": 97.08}, {"idx": 6, "id": "S03", "title": "第1章前半：米国テキサス発祥「世界初のコンビニ」と給油所併設モデルの前提", "start": 97.08, "end": 164.86}, {"idx": 7, "id": "S04", "title": "第1章後半：1973年11月のヨークセブン設立と1974年5月「東京・豊洲1号店」の壁", "start": 164.86, "end": 221.49}, {"idx": 8, "id": "S05", "title": "第2章前半：1976年「共同配送」と1987〜1988年「米飯3便制・20℃温度管理」の発明", "start": 221.49, "end": 286.3}, {"idx": 9, "id": "S06", "title": "第2章中盤：ドバイ・シンガポールと比べた日本のセブンの日常インフラ感（おにぎりとセブンカフェ）", "start": 286.3, "end": 384.99}, {"idx": 10, "id": "S07", "title": "第2章後半：1982年「世界最大規模のPOS導入」と仮説検証の発注管理 — マーケターが驚く理由", "start": 384.99, "end": 452.31}, {"idx": 11, "id": "S08", "title": "第3章：1991年3月「米国サウスランド社株69.98%取得」— 教え子が師匠の経営に参画した逆転劇", "start": 452.31, "end": 518.09}, {"idx": 12, "id": "S09", "title": "第4章：第21期有価証券報告書が示す「連結10.4兆円・北米開示8.47兆円」の巨大帝国", "start": 518.09, "end": 606.53}, {"idx": 13, "id": "S10", "title": "第5章前半：王者の影 — 実質減量への消費者視線と「本部利益2,225億円 vs 飽和市場の加盟店負荷」", "start": 606.53, "end": 705.27}, {"idx": 14, "id": "S11", "title": "第5章後半：北米IPO準備・コンビニ専業化と「王者に求められる長期共栄の度量」", "start": 705.27, "end": 767.76}, {"idx": 15, "id": "S12", "title": "結び・次回予告：借りた看板を世界標準へ作り替えた実行力と次回 FILE #03（富士フイルム）予告", "start": 767.76, "end": 823.15}];
+const TOTAL_DUR = 823.15;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<script data-video-speed-controls="script">(function(){
+  if (window.__theleadVideoSpeedInit) { window.__theleadVideoSpeedInit(); return; }
+  var RATES = [1, 1.5, 2, 2.5, 3];
+  var KEY = "thelead_video_playback_rate";
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var num = Number(raw);
+      return RATES.indexOf(num) >= 0 ? num : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+  function saveRate(rate) {
+    try { window.localStorage.setItem(KEY, String(rate)); } catch (e) {}
+  }
+  function updateButtons(bar, rate) {
+    bar.querySelectorAll("button[data-video-speed]").forEach(function(btn){
+      var v = Number(btn.getAttribute("data-video-speed"));
+      btn.setAttribute("aria-pressed", Math.abs(v - rate) < 0.01 ? "true" : "false");
+    });
+  }
+  function applyRateToVideo(video, rate) {
+    video.defaultPlaybackRate = rate;
+    try { video.playbackRate = rate; } catch (e) {}
+    if (video.__theleadSpeedBar) updateButtons(video.__theleadSpeedBar, rate);
+  }
+  function syncAllVideos(rate, persist) {
+    if (persist) saveRate(rate);
+    document.querySelectorAll("video").forEach(function(v){
+      if (v.dataset && v.dataset.speedManaged === "react") return;
+      applyRateToVideo(v, rate);
+    });
+  }
+  function findAnchor(video) {
+    var parent = video.parentElement;
+    if (parent && parent.classList && (parent.classList.contains("video-frame") || parent.classList.contains("reels-phone"))) {
+      return parent;
+    }
+    return video;
+  }
+  function attachOne(video) {
+    if (!video || (video.dataset && (video.dataset.speedAttached === "1" || video.dataset.speedManaged === "react"))) return;
+    if (video.dataset) video.dataset.speedAttached = "1";
+    var bar = document.createElement("div");
+    bar.className = "thelead-speed-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "再生速度");
+    bar.setAttribute("data-video-speed-controls", "bar");
+    var label = document.createElement("span");
+    label.className = "thelead-speed-label";
+    label.textContent = "再生速度";
+    bar.appendChild(label);
+    var saved = readSaved();
+    RATES.forEach(function(rate){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thelead-speed-btn";
+      btn.setAttribute("data-video-speed", String(rate));
+      btn.setAttribute("aria-pressed", Math.abs(rate - saved) < 0.01 ? "true" : "false");
+      btn.textContent = rate + "x";
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        syncAllVideos(rate, true);
+      });
+      bar.appendChild(btn);
+    });
+    video.__theleadSpeedBar = bar;
+    var anchor = findAnchor(video);
+    if (anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
+    applyRateToVideo(video, saved);
+    video.addEventListener("loadedmetadata", function(){ applyRateToVideo(video, readSaved()); });
+    video.addEventListener("play", function(){
+      var want = readSaved();
+      if (Math.abs((video.playbackRate || 1) - want) > 0.01) applyRateToVideo(video, want);
+    });
+    video.addEventListener("ratechange", function(){
+      updateButtons(bar, video.playbackRate || 1);
+    });
+  }
+  function attachAll() {
+    document.querySelectorAll("video").forEach(attachOne);
+  }
+  window.__theleadVideoSpeedInit = attachAll;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll, { once: true });
+  } else {
+    attachAll();
+  }
+})();</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261222142019215181 -->
