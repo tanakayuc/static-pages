@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files — FILE #05 信越化学工業 × SUMCO｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+<style data-video-speed-controls="style">.thelead-speed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:6px 10px;background:#f4f7f6;border:1px solid #d5e0dc;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+.thelead-speed-label{font-size:12px;font-weight:700;color:#475569;margin-right:4px;white-space:nowrap}
+.thelead-speed-bar button.thelead-speed-btn{width:auto;min-width:46px;min-height:32px;margin:0;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#1f2937;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.thelead-speed-bar button.thelead-speed-btn:hover{border-color:#0f766e;color:#0f766e}
+.thelead-speed-bar button.thelead-speed-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#ffffff}</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files — FILE #05 信越化学工業 × SUMCO</h1>
+      <div class="en-ttl">Why Global AI Chipmakers Rely on Japan&#x27;s Silicon Wafers（本編尺 14:09）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">14:09</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">11:19</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">9:26</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">8:05</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">7:04</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">5:39</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">4:43</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 9:26</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep5-cover.jpg">
+            <source src="ep5-full.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 14:09</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">Advanced AI chips sit on mirror-polished 300-millimeter silicon discs.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="10.13" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:10（10秒）</span>
+              </div>
+              <div class="ch-title">導入フック①：AIサーバーの先端チップを足元で支える直径300ミリの鏡面シリコン円盤と日本の2大巨頭</div>
+              <div class="ch-ja">世界中のデータセンターで動くAIチップは、単結晶から厚さ1ミリ程度に切り出して鏡面に磨いた直径300ミリのシリコン円盤の上に焼かれている。最先端ロジック用で世界シェア50%以上のSUMCOと、半導体シリコン世界トップシェアの信越化学という日本の2社がその土台を支えている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Advanced AI chips sit on mirror-polished 300-millimeter silicon discs. Two Japanese firms anchor supply: global semiconductor-silicon leader Shin-Etsu, and SUMCO, over 50 percent in leading-edge logic.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="10.13" data-end="20.77" onclick="jumpToSec(10.13)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:10 – 0:20（11秒）</span>
+              </div>
+              <div class="ch-title">導入フック②：営業利益率27.2%・現金1.75兆円の信越化学 vs 巨額償却に耐え営業損失を計上する専業SUMCO</div>
+              <div class="ch-ja">ところが2社の決算は劇的に分かれる。信越化学が2027年3月期上半期に営業利益率27.2%と現預金1兆7,510億円を誇る一方、専業のSUMCOは2025年12月期に117億円の最終赤字、2026年1〜9月期も43億円の営業赤字なのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Yet their earnings split sharply. Shin-Etsu hit a 27.2 percent half-year operating margin and 1.75 trillion yen in cash, while pure-play SUMCO posted a 2025 net loss and nine-month 2026 operating loss.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="20.77" data-end="43.13" onclick="jumpToSec(20.77)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:20 – 0:43（22秒）</span>
+              </div>
+              <div class="ch-title">導入フック③：なぜ世界のチップ産業は日本の2社に依存し、なぜ2社の収益構造はこれほど違うのか</div>
+              <div class="ch-ja">なぜ世界の先端チップメーカーは、日本の2社が作る超高純度シリコンウェハーにこれほど大きく依存しているのか。そして同じAI半導体の土台を供給しながら、「多角化の信越化学」と「専業のSUMCO」でなぜこれほど対照的な決算が生まれるのか。しかも今、AI向け300ミリウェハーは要求量に応えきれない局面に入りつつある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why do leading chipmakers rely so heavily on ultra-pure silicon wafers from these two Japanese rivals? Why do diversified Shin-Etsu and pure-play SUMCO produce such contrasting balance sheets from the same AI boom? Right now, demand for 300-millimeter AI wafers is starting to outpace what factories can supply.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="43.13" data-end="72.23" onclick="jumpToSec(43.13)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:43 – 1:12（29秒）</span>
+              </div>
+              <div class="ch-title">導入フック④：そもそも「シリコンウェハー」とは何か？</div>
+              <div class="ch-ja">本題に入る前に、そもそも「シリコンウェハー」とは何なのか、実物を見ておこう。出発点は、地球の岩石に含まれるありふれたケイ素だ。しかし半導体に使うには、金属不純物の濃度数をppb以下、つまり10億分の1以下という極限の純度まで精製しなければならない。その超高純度の多結晶シリコンを高温で溶かし、すべての原子が同じ向きに整列した1本の巨大な単結晶の柱に育て上げ、薄く輪切りにして鏡のように磨き上げた円盤。それがシリコンウェハーだ。表面のわずかな歪みや目に見えない重金属の混入すら許されない、ナノメートル回路の基礎地盤である。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Before going further, what actually is a silicon wafer? Have you ever seen how one is made? It begins with ordinary silicon found in quartz rock, refined until metal impurities drop to parts per billion or less. That ultra-pure polysilicon is melted at extreme heat, pulled into a single cylindrical crystal with every atom aligned, sliced thin, and polished like a mirror. Even microscopic distortion or trace heavy metals can ruin nanometer-scale circuits.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="72.23" data-end="108.17" onclick="jumpToSec(72.23)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:12 – 1:48（36秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤：AIサーバーのチップレット化が300mmウェハー需要を押し上げる仕組み・FILE #05 開幕</div>
+              <div class="ch-ja">今、生成AIと自律的に動くエージェンティックAIの普及が、この円盤の需要をさらに押し上げている。SUMCOの決算説明資料が示すとおり、最新のAIサーバーは演算を担う先端GPUと制御を担うCPU、何層も重ねたHBMメモリー、そしてそれらをつなぐインターポーザーを機能ごとに最適な世代のウェハーで作って組み合わせる「チップレット構造」へ進化したからだ。日本の公開決算書と製造工程資料から、半導体最上流の光と影を解き明かす。Japan Business Files へようこそ。FILE 05 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Today, generative AI and autonomous agentic AI are driving 300-millimeter wafer demand even higher. As SUMCO&#x27;s third-quarter 2026 briefing shows, modern AI servers combine chiplets: two-to-seven-nanometer GPUs and CPUs, stacked HBM memory, and silicon interposers, each built on dedicated wafers. Using Japanese financial filings and factory process disclosures, let us examine the bright and harsh sides of semiconductors&#x27; top upstream layer. Welcome to Japan Business Files. Opening File Zero Five.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="108.17" data-end="174.00" onclick="jumpToSec(108.17)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">1:48 – 2:54（66秒）</span>
+              </div>
+              <div class="ch-title">第1章前半：工大生が憧れる黒子企業・信越化学 — 1926年「信濃の水と越後の石灰石」から創立100周年へ</div>
+              <div class="ch-ja">まず、片方の巨人である信越化学工業がどんな存在なのかを見てみよう。信越化学の個人投資家向け製品事典ページには、「信越化学の製品？見たことなーい！という方も多いのでは？ほとんどの場合、Shin-Etsuとは書いてないので、気づかないんですね」と書かれている。実際、日本の工業大学で学んだ私たちの肌感覚でも、一般の暮らしで信越化学やSUMCOの名を聞く機会は多くない。一方で理系学生のあいだでは、信越化学は「塩ビなどの素材で社会を支え、技術力が高く、給与も安定した憧れの入社目標」として知られていながら、いざ外から見ると具体的に何を作っているのか掴みにくい、徹底した黒子企業だった。その原点は100年前の1926年9月にさかのぼる。長野県の豊かな水力電力である「信濃の水」と、新潟県・親不知の「越後の石灰石」から化学肥料の石灰窒素を作る「信越窒素肥料株式会社」として新潟県直江津で発足し、翌1927年に直江津工場を完成させた。1940年に信越化学工業へ改称すると、1953年にシリコーン工業生産とデミング賞受賞、1956年に塩化ビニル樹脂、1960年に高純度シリコン、1972年に石英るつぼを手がける信越石英設立へと技術を連鎖させ、2026年9月に創立100周年を迎えている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">First, let us look at Shin-Etsu Chemical. On its retail investor product page, Shin-Etsu notes that many people think they have never seen its products, because the Shin-Etsu name rarely appears on finished goods. From our own experience studying at a Japanese technical university, ordinary consumers rarely hear the names Shin-Etsu or SUMCO in daily life. Yet among the engineering students we knew, Shin-Etsu was an aspirational employer praised for high pay, stability, and foundational materials like PVC, while outsiders still struggled to say what it made. Its roots go back one hundred years to September 1926. Combining Nagano&#x27;s hydroelectricity with limestone from Oyashirazu in Niigata, it started in Naoetsu as Shin-Etsu Nitrogen Fertilizer, completing its Naoetsu plant in 1927. Renamed Shin-Etsu Chemical in 1940, it chained one material into the next. It launched silicones and won the Deming Prize in 1953, then added PVC in 1956 and high-purity silicon in 1960. In 1972 it established quartz-crucible maker Shin-Etsu Quartz, reaching its centennial in September 2026.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="174.00" data-end="240.97" onclick="jumpToSec(174.00)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">2:54 – 4:00（67秒）</span>
+              </div>
+              <div class="ch-title">第1章後半：1999年〜2006年「住友金属×三菱マテリアル×コマツ電子金属」の大結集で誕生した専業王者SUMCO</div>
+              <div class="ch-ja">一方、もう一つの巨人である株式会社SUMCOの成り立ちはまったく異なる。こちらは日本の名門金属・重工業メーカーが持っていたシリコン部門を一つに束ねて生まれた「日の丸ウェハー専業連合」だ。転機は1990年代末、半導体ウェハーの主力が直径200ミリから300ミリへと大型化する世代交代だった。大口径化には莫大な研究開発費と新工場投資が必要になる。そこで1999年7月、住友金属工業（現在の日本製鉄）、三菱マテリアル、三菱マテリアルシリコンの3社が共同出資し、300ミリシリコンウェーハの開発・製造会社「シリコンユナイテッドマニュファクチャリング」を設立した。さらに2002年2月には住友金属のシリコン事業を譲り受けて三菱マテリアルシリコンと合併し「三菱住友シリコン」となり、2005年8月に現在の「SUMCO」へ商号変更して同年11月に東証一部へ上場する。翌2006年10月にはコマツ電子金属（現在のSUMCO TECHXIV）を公開買付けで子会社化し、2023年3月には高純度シリコン株式会社も傘下に収めた。こうして最先端ロジック半導体用300ミリウェハーで世界シェア50%以上を公式に掲げる専業メーカーが築かれたのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">SUMCO followed a completely different path. It was forged by uniting the silicon wafer divisions of Japan&#x27;s historic metal and heavy-industry groups into a single pure-play specialist. The turning point came in the late 1990s, when the chip industry shifted from 200-millimeter to larger 300-millimeter wafers, demanding massive R&amp;D and new factories. In July 1999, Sumitomo Metal Industries, now Nippon Steel, joined Mitsubishi Materials and Mitsubishi Materials Silicon to establish Silicon United Manufacturing for 300-millimeter development. In February 2002, the venture absorbed Sumitomo Metal&#x27;s silicon business and merged with Mitsubishi Materials Silicon to form Mitsubishi Sumitomo Silicon. It adopted the name SUMCO in August 2005 and listed on the Tokyo Stock Exchange that November. SUMCO acquired Komatsu Electronic Metals, now SUMCO TECHXIV, via tender offer in October 2006, and added High Purity Silicon as a subsidiary in March 2023. Today it officially reports over 50 percent global share in leading-edge logic 300-millimeter wafers.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="240.97" data-end="301.57" onclick="jumpToSec(240.97)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">4:00 – 5:01（61秒）</span>
+              </div>
+              <div class="ch-title">第2章前半：約1,420℃の石英るつぼから単結晶を引き上げる「チョクラルスキー法（CZ法）」の物理</div>
+              <div class="ch-ja">SUMCOは公式の成長戦略ページで、単結晶引上・ウェーハ加工・特殊加工のそれぞれで最先端技術を持ち、保有特許件数も業界トップにあると説明している。その製造現場では一体何が行われているのか、公式の製造工程に沿って炉の内部を覗いてみよう。第1の関門が「単結晶引上工程」、通称CZ法（チョクラルスキー法）だ。まず、金属不純物の濃度数がppb以下に高純度化された多結晶シリコンの塊を、石英るつぼに入れる。このとき一緒に加えるのが、微量のホウ酸やリンだ。このごくわずかな添加物が、完成する半導体の電気抵抗を調整し、チップの電気的特性を決定づける。るつぼを約1,420℃まで加熱してシリコンを液体に溶かすと、その液面に「種結晶」と呼ばれる細いシリコン棒をそっと浸し、回転させながらゆっくりと引き上げていく。すると液体のシリコンが固まる際に、種結晶と同じ原子配列を受け継いだ円柱状の「単結晶インゴット」へと育っていく。さらに顧客の求める特性に応じて、CZ法に強力な磁場をかけるMCZ法や、石英るつぼを用いないことで低酸素濃度の単結晶インゴットを成長させるFZ法も使い分けられている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">On its official growth-strategy page, SUMCO states that it holds leading-edge technologies across crystal pulling, wafer shaping, and specialized processing, backed by an industry-top patent portfolio. Let us look inside the furnace along SUMCO&#x27;s disclosed manufacturing steps. Step one is single-crystal pulling, known as the Czochralski or CZ method. Ultra-pure polysilicon chunks, refined until metal impurities sit at parts per billion or below, are loaded into a quartz crucible with trace boric acid or phosphorus to tune electrical resistance. Heated to roughly 1,420 degrees Celsius, the silicon melts into glowing liquid. Engineers dip a thin silicon seed crystal onto the surface and slowly pull it upward while rotating. As the melt solidifies, it inherits the seed&#x27;s exact atomic lattice, growing into a single cylindrical ingot. Depending on chip specifications, makers also apply strong magnetic fields in the MCZ method, or grow low-oxygen ingots without a quartz crucible using the Float Zone method.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="301.57" data-end="365.83" onclick="jumpToSec(301.57)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">5:01 – 6:05（64秒）</span>
+              </div>
+              <div class="ch-title">第2章後半：厚さ約1ミリへのスライスとコロイダルシリカ鏡面研磨・約1,200℃エピタキシャル成膜</div>
+              <div class="ch-ja">しかし、単結晶の柱を引き上げただけではまだウェハーにはならない。ここから最高水準のクリーンルーム内で第2の関門「ウェーハ加工の5工程」と第3の関門「特殊加工」が始まる。まずインゴットの外周を均一な直径に研削し、ワイヤーソーなどで厚さ1ミリ程度にスライスする。次にアルミナ研磨材で両面を平行に整えるラッピングを行い、機械加工で表面についた微細なダメージを化学エッチングで溶かして取り除く。そして仕上げのポリッシングでは、コロイダルシリカ液を用いたメカノケミカル研磨によって表面の凹凸を消し去り、鏡面仕上げの「ポリッシュト・ウェーハ」を完成させる。さらに製品ラインナップとして、ウェーハ中の電気特性を劣化させる重金属不純物を捕獲する「ゲッタリング能力」を付加したウェーハも製造されている。さらに最先端チップ向けには、この鏡面ウェーハを約1,200℃の炉に入れ、気化した四塩化珪素やトリクロルシランを流して表面に完全性の高い単結晶シリコン膜を気相成長させる「エピタキシャル・ウェーハ」や、水素・アルゴン高温熱処理で表層を改質するアニール・ウェーハ、2枚の間に酸化膜をはさんで貼り合わせるSOIウェーハへと仕上げていく。一つひとつの工程の条件合わせの積み重ねが、そのまま品質の壁になっているのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Pulling a single-crystal ingot is only the beginning. Inside top-grade cleanrooms, wafers pass through five shaping stages and specialized surface engineering. First, the ingot&#x27;s outer diameter is ground uniform and wire saws slice it into discs roughly one millimeter thick. Alumina abrasives lap both faces flat and parallel, and chemical etching dissolves microscopic machining damage. Final mechanochemical polishing with colloidal silica erases surface irregularities to create a mirror-finished polished wafer, including grades engineered with gettering capability to trap heavy-metal impurities. For leading-edge logic chips, processing goes further. Polished wafers enter a furnace at roughly 1,200 degrees Celsius, where vaporized silicon tetrachloride or trichlorosilane deposits a pristine single-crystal silicon layer, forming an epitaxial wafer. Other lines produce annealed wafers heat-treated in hydrogen or argon gas, and silicon-on-insulator wafers bonded across an oxide layer. Decades of fine-tuning every step form a barrier competitors cannot copy overnight.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="365.83" data-end="436.33" onclick="jumpToSec(365.83)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">6:05 – 7:16（70秒）</span>
+              </div>
+              <div class="ch-title">第3章：「金属シリコン海外依存×国内生産80.7%集中」と、円安下の日本が抱える光と影</div>
+              <div class="ch-ja">ここで経済産業省の『半導体・デジタル産業戦略』資料と決算短信の生産拠点データから、日本のサプライチェーンの「強みと弱点」を突き合わせてみよう。まず上流の弱点として、経済産業省の資料141ページは、ウェハー原料である「金属シリコン」などを過度に海外へ依存し、供給途絶リスクが顕在化していると指摘している。ところが原料を国内へ引き入れた後の先端加工になると構造が逆転する。信越化学は全社売上の78〜79%を海外市場で稼ぎながら、2027年3月期上半期の電子材料セグメント売上5,777億円のうち4,662億円、約80.7%を日本国内で生産している。直江津や群馬磯部、そしてSUMCOの佐賀県伊万里、長崎県大村、山形県米沢、北海道千歳といった日本の地方拠点が世界のAIサーバーを支えているのだ。海外と日本を行き来する私たちの目線で見ると、日本の地方工場が注目される背景には、豊かな水源だけでなく、土地や人件費の安さ、そして近年の円安も大きく影響しているように映る。円安が広がるなかで国内から高いクオリティの完成コンテンツがなかなか生まれない焦りがある一方、外資が日本へどんどん投資してくれる流れ自体はうまく活かさなければならない。ただ、そうして外資が入ってくる構図は、見方を変えれば先進国ではなく後進国のような立ち位置になっている危うさでもある。だからこそ日本の経済性をどう立て直すかが課題であり、日本のメーカー自身が日本の地方へさらに投資していくべきだと強く感じる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Now let us compare Japan&#x27;s strengths and vulnerabilities using Ministry of Economy, Trade and Industry strategy documents and segment disclosures. Upstream, page 141 of METI&#x27;s semiconductor strategy report warns that Japan relies heavily on overseas imports for raw metallic silicon, creating supply-disruption risk. Once raw material enters Japan, the geography flips. While Shin-Etsu earns 78 to 79 percent of total sales overseas, it produced 466.2 billion yen out of 577.7 billion yen, about 80.7 percent of half-year electronic materials, inside Japan. Regional plants in Naoetsu and Gunma Isobe, alongside SUMCO hubs in Imari, Omura, Yonezawa, and Chitose, quietly anchor global AI servers. From our perspective working between Japan and abroad, regional factory competitiveness reflects not just clean water, but lower land and labor costs and a weak yen. Foreign capital flowing into Japan should be leveraged, yet relying on cheap currency risks positioning Japan like a low-cost production base rather than an advanced leader. That is why we strongly feel Japanese manufacturers themselves must reinvest deeper into Japan&#x27;s regions.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="436.33" data-end="513.90" onclick="jumpToSec(436.33)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">7:16 – 8:33（78秒）</span>
+              </div>
+              <div class="ch-title">第4章前半：信越化学「電子材料営業利益率37.9%」の秘密① — 半導体工程を多層で支えるグループ横断製品群</div>
+              <div class="ch-ja">では、本題の後半に入ろう。同じ日本のウェハー2大巨頭でありながら、なぜ信越化学とSUMCOでは決算の数字がこれほど対照的なのか。ここでまず会計上の前提を整理しておくと、2社はともに日本基準の連結決算だが、信越化学は3月期決算、SUMCOは12月期決算であり、事業の範囲も大きく異なる。信越化学の電子材料セグメントは、2026年3月期通期に売上高1兆157億円、営業利益3,445億円（営業利益率約33.9%）を計上し、2027年3月期上半期には売上高5,777億円に対して営業利益2,189億円、営業利益率にして約37.9%という驚異的な水準に達している。なぜこれほど収益性が高いのか。第1の理由は、信越化学が「ウェハー単体の会社」ではないことだ。電子材料セグメントの中にはシリコンウエハーに加えて、回路を焼き付ける露光工程に不可欠なフォトレジストとマスクブランクス、合成石英製品、後工程の半導体封止材料、自動車や家電の各種モーターやデータセンターに使われるレア・アースマグネット、さらには単結晶引き上げ用の石英るつぼ（信越石英）まで揃っている。さらに別区分の機能材料セグメントではペリクルやシリコーン製品、加工・商事・技術サービスセグメントではウエハーケースや真空重ね合わせ装置まで展開し、半導体工場の急所を何重にも支えているのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">That brings us to the central financial puzzle. Why do Shin-Etsu and SUMCO post such different earnings? First, note the accounting boundaries: both report under Japanese GAAP, yet Shin-Etsu closes its fiscal year in March while SUMCO closes in December, and their business scopes differ widely. In fiscal 2026, Shin-Etsu&#x27;s Electronic Materials segment earned 344.5 billion yen in operating profit on 1,015.7 billion yen in revenue, about a 33.9 percent margin. In the first half of fiscal 2027, covering April to September 2026, segment profit reached 218.9 billion yen on 577.7 billion yen, lifting its margin to roughly 37.9 percent. Why is profitability so high? Shin-Etsu is far more than a single-product wafer maker. Within Electronic Materials, silicon wafers sit alongside photoresists, photomask blanks, synthetic quartz, encapsulation materials, rare-earth magnets for motors and data centers, and Shin-Etsu Quartz crucibles. Across sister segments, Functional Materials supplies pellicles and silicones, while Processing and Technical Services provides wafer shipping cases and vacuum lamination systems, capturing value across multiple semiconductor steps.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="513.90" data-end="608.83" onclick="jumpToSec(513.90)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">8:33 – 10:08（95秒）</span>
+              </div>
+              <div class="ch-title">第4章後半：米国シンテック「塩ビ世界首位」と世界盤面の最適配置</div>
+              <div class="ch-ja">信越化学を不況知らずにする第2の秘密が、上下水道管や窓枠に使われる「塩化ビニル樹脂（塩ビ）」の米国子会社シンテックだ。1974年10月にテキサス州フリーポートで米国内21社中13位の後発として操業したシンテックは、1976年の100%子会社化後、金川千尋社長の「フル生産、全量販売」で1990年に米国首位、2001年に年産200万トン超の世界首位へ登り詰めた。2008年のルイジアナ州プラケマイン一貫生産、2020年の日本企業初となる米国内エチレン工場完成を経て、生活環境基盤材料売上の約89.6%（5,221億円中4,679億円）を海外現地で生産している。国際的に事業を営む私たちの視点から見ても、内情の細部までは外から分からない留保を置いたうえで、「作る場所と研究する場所を分ける」といった役割分担と拠点の最適化は非常に大事な戦略だと感じる。たとえ一人起業であっても、お金を運用する場所、法人を作る場所、住む場所を分けて最適化するのと同じように、世界全体を1つの全体戦略として見てどこで何をするかを設計する発想が、今の経営では大きな意味を持つからだ。10年サマリーでも、2023年3月期は生活環境基盤材料が5,413億円（電子材料3,014億円）を稼ぎ、電子材料が2,721億円へ一時減益となった2024年3月期も生活環境基盤材料が3,219億円で支えた。逆に同部門が1,648億円（2026年3月期）、上半期862億円へ落ち着いた局面では、電子材料が通期3,445億円と10年サマリー掲載通期で最大を記録し、2027年3月期上半期も前年同期1,706億円から28%増の2,189億円へ伸びて全社利益率24.7%〜27.2%を守り抜いている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Shin-Etsu&#x27;s second profit engine is Shintech, its U.S. subsidiary in polyvinyl chloride for water pipes and window frames. Entering Freeport, Texas in October 1974 as thirteenth among twenty-one U.S. producers, Shintech became wholly owned in 1976 and grew under Chihiro Kanagawa&#x27;s full-production, full-sales policy. It took the U.S. lead in 1990 and passed two million tons of annual capacity in 2001, becoming the world&#x27;s largest PVC maker. Adding integrated Louisiana plants in 2008 and Japan&#x27;s first U.S. ethylene plant in 2020, Shin-Etsu now produces 89.6 percent of Infrastructure Materials overseas. From our perspective running international businesses, while external observers cannot know every internal detail, separating where you research from where you manufacture looks crucial. Even solo entrepreneurs optimize across residence, incorporation, and capital management; viewing the world as one strategic board matters at every scale. In Shin-Etsu&#x27;s ten-year summary, Infrastructure Materials earned 541.3 billion yen in fiscal 2023 and cushioned fiscal 2024 with 321.9 billion yen. As Infrastructure Materials profit eased to 164.8 billion yen in fiscal 2026 and 86.2 billion yen in the latest half, Electronic Materials reached 344.5 billion yen in fiscal 2026. In first-half fiscal 2027, Electronic Materials profit rose 28 percent year on year to 218.9 billion yen, keeping company-wide operating margins at 24.7 to 27.2 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="608.83" data-end="703.67" onclick="jumpToSec(608.83)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">10:08 – 11:43（95秒）</span>
+              </div>
+              <div class="ch-title">第5章前半：専業王者SUMCOが浴びる「減価償却1,156億円のキャッシュゲーム」と構造再編</div>
+              <div class="ch-ja">これに対して、ウェハー専業で勝負するSUMCOの決算書は、先端素材産業がいかに過酷な設備投資ゲームであるかを映し出す。まずSUMCOの本業は強い現金創出力を持っている。2025年12月期（通期）は売上高4,096億7,000万円に対し、営業キャッシュ・フローは1,000億4,000万円の黒字、公式IRのEBITDAマージン（営業利益＋営業内減価償却費の比率）も27.4%だ。それでも同年は非先端品の在庫調整や200ミリ以下の通年低調に加え、先端300ミリ増産投資に伴う年間の減価償却費が1,156億9,200万円にのぼり、営業利益13億4,200万円、当期純損失117億5,100万円となった。続く2026年12月期第3四半期累計（1〜9月）では、300ミリの出荷大幅増に加え200ミリ以下もAI関連パワーデバイス向け等の需要増加が顕著となり、売上高は前年同期比9.2%増の3,325億2,400万円へ伸びた。一方、200ミリ以下の生産体制見直しを進めるなか注記の減価償却費が前年同期の800億円から992億7,100万円へ、売上原価も2,576億8,600万円から2,963億円へ増え、営業損失43億9,700万円を計上している。さらに営業損益とは別の特別損益でも、2026年12月末予定のSTC宮崎工場生産終了に伴う特別損失37億7,800万円と、台湾FST株一部売却による特別利益136億7,100万円（および9月30日付の持分法移行）を計上し再編を進めている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Pure-play SUMCO&#x27;s filings show just how punishing semiconductor capital cycles can be. Its core operations generate substantial cash: in full-year 2025, on revenue of 409.67 billion yen, SUMCO delivered 100.04 billion yen in operating cash flow and a 27.4 percent EBITDA margin. Yet non-leading-edge inventory adjustments lingered, and shipments of 200-millimeter and smaller wafers stayed sluggish all year. Combined with 115.69 billion yen in annual depreciation from 300-millimeter expansion, operating profit narrowed to 1.34 billion yen, resulting in an 11.75 billion yen net loss. In the first nine months of 2026, strong 300-millimeter shipments and rising AI power-device demand for 200-millimeter wafers lifted revenue 9.2 percent to 332.52 billion yen. Even as SUMCO reviews its 200-millimeter footprint, noted depreciation rose from 80.0 to 99.27 billion yen and cost of sales reached 296.3 billion yen, producing an operating loss of 4,397 million yen. Separately, below operating income, SUMCO booked a 3,778 million yen extraordinary loss tied to ending wafer production at subsidiary STC&#x27;s Miyazaki plant, scheduled for late December 2026. It also recorded a 13,671 million yen extraordinary gain from selling part of its stake in Taiwan-based FST, which shifted to an equity-method affiliate on September 30.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="703.67" data-end="767.70" onclick="jumpToSec(703.67)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">11:43 – 12:47（64秒）</span>
+              </div>
+              <div class="ch-title">第5章後半：公式説明資料が鳴らした警鐘「現在のウェハー価格では増産投資に経済合理性がない」</div>
+              <div class="ch-ja">そして2026年11月11日、SUMCOの第3四半期決算説明会資料の10ページに、世界中の半導体メーカーが見過ごせない見通しが刻まれた。まず2026年第4四半期の数量予想として、300ミリはAIに牽引された強い需要が続き、要求量に応えられない状況となりつつあると明記した。追加需要に対しては顧客との従来からの関係および価格に基づき対応する予定だとしている。その上で「今後の見通し」として、300ミリはAI・データセンター向け先端品が需要を牽引するが、現在の価格および物価上昇を考慮すると増産投資には経済合理性がなく、仮に増産投資を決定したとしても数年必要なため、需給は一段と引き締まる見通しだと踏み込んだのだ。経済産業省の資料11ページにあるSUMCOの佐賀県伊万里市・吉野ヶ里町を投資場所とする投資計画でも、事業総額は2,250億円（最大助成額750億円）、供給開始予定は2029年10月と長い年月を要する。経営者の目線で言えば、巨額の減価償却を背負う先行投資は数年先を読む過酷なキャッシュゲームだ。目の前に需要が山積みでも、回収できる価格が伴わなければ簡単には次の投資に踏み切れない経済的ジレンマが、今まさにAI半導体の新たな供給制約になろうとしている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">On November 11, 2026, page ten of SUMCO&#x27;s third-quarter briefing delivered a warning chipmakers worldwide cannot ignore. In its fourth-quarter volume forecast, SUMCO stated that AI-driven 300-millimeter demand remains strong and supply is starting to fall short of requested volumes. Additional requests are planned to be addressed based on long-standing customer ties and pricing. Looking further ahead, SUMCO added that while leading-edge AI wafers drive demand, capacity-expansion investment lacks economic rationality at current wafer prices and inflation, and new capacity takes several years. As a result, SUMCO expects supply and demand to tighten further. METI&#x27;s strategy paper lists SUMCO&#x27;s planned 225 billion yen investment in Imari and Yoshinogari, Saga Prefecture, with up to 75 billion yen in subsidies and supply scheduled for October 2029. From a business owner&#x27;s perspective, heavy upfront investment and depreciation make upstream materials a demanding multi-year cash game. Even when orders pile up, executives cannot responsibly commit to the next plant until prices support multi-year payback.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="767.70" data-end="849.30" onclick="jumpToSec(767.70)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">12:47 – 14:09（82秒）</span>
+              </div>
+              <div class="ch-title">結び・「黒子ポジションの誇りと、さらに上流の王座へ登る課題」・次回 FILE #06 予告</div>
+              <div class="ch-ja">日本のシリコンウェハー2大巨頭の決算書は、BtoB素材で戦う2つの対照的なモデルを示している。1つは、塩ビ、シリコーン、電子材料という波の違う世界トップ事業を地球規模で最適配置し、自己資本比率75.6%、現預金1兆7,510億円（有利子負債4,016億円）の財務余力で高収益を守る信越化学の「複眼ポートフォリオ経営」。もう1つは、名門企業の結晶技術を束ねて最先端ロジック用300ミリで世界シェア50%以上を握り、年間1,000億円規模の減価償却の谷を越えて次の需給逼迫局面へ挑むSUMCOの「専業一点突破経営」である。第1話の味の素のABFフィルム、第3話の富士フイルムの半導体材料、そして今回のシリコンウェハー。これら「黒子ポジション」の日本企業があるからこそ、世界の最先端AI企業はチップを世に出すことができる。同時に、自ら事業を営む私たちの視点であえて課題を挙げるなら、完成品を持たない黒子のままでは、どれほど技術が高くても市場全体の大きな流れやムーブメントを作っていく「王様」にはなりきれない壁もある。黒子として高い利益と社会貢献を極めながらも、日本特有の控えめな気質を乗り越え、自ら流れを作る「もう一段上流のハイポジション」を目指していけるか。金属シリコン原料の海外依存と並び、それが日本産業の次の勝負になる。次回 FILE 06 では、自社工場を持たず直販即納システムで営業利益率50%超を叩き出す日本の製造業の黒子「キーエンス」を一次資料から解剖する。チャンネル登録をして、次の調査ファイルを待っていてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Japan&#x27;s two wafer titans illustrate two distinct ways to compete in upstream materials. Shin-Etsu spreads world-leading businesses with different cycles, PVC, silicones, and electronic materials, across the globe. That portfolio rests on a 75.6 percent equity ratio and 1.75 trillion yen in cash against 401.6 billion yen in interest-bearing debt. SUMCO concentrates its merged crystal engineering on holding over 50 percent of leading-edge logic 300-millimeter wafers, weathering 100-billion-yen depreciation cycles to meet the next supply squeeze. Across File Zero One&#x27;s Ajinomoto ABF film, File Zero Three&#x27;s Fujifilm chip materials, and today&#x27;s silicon wafers, unseen Japanese suppliers enable global AI leaders to ship hardware. Yet from our perspective as entrepreneurs, staying purely behind the scenes carries a structural ceiling. Without owning the top platform, even indispensable material makers rarely set the overarching market movement. Excelling in high-margin, socially vital components while stepping past Japanese modesty toward higher upstream leverage, alongside reducing foreign metallic-silicon dependence, will define Japan&#x27;s next industrial test. In File Zero Six, we open the filings of Keyence, Japan&#x27;s factory-less sensor giant known for high operating margins and direct-sales engineering. Subscribe to Japan Business Files so you do not miss the next investigation.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 3.3, "ja": "世界中のデータセンターで動くAIチップは、単結晶から厚さ1ミリ程度に切り出して鏡面に磨いた直径300ミリのシリコン円盤の上に焼かれている。", "en": "Advanced AI chips sit on mirror-polished 300-millimeter silicon discs."}, {"chapter_index": 1, "chapter_id": "B1", "start": 3.3, "end": 10.133, "ja": "最先端ロジック用で世界シェア50%以上のSUMCOと、半導体シリコン世界トップシェアの信越化学という日本の2社がその土台を支えている。", "en": "Two Japanese firms anchor supply: global semiconductor-silicon leader Shin-Etsu, and SUMCO, over 50 percent in leading-edge logic."}, {"chapter_index": 2, "chapter_id": "B2", "start": 10.133, "end": 11.373, "ja": "ところが2社の決算は劇的に分かれる。", "en": "Yet their earnings split sharply."}, {"chapter_index": 2, "chapter_id": "B2", "start": 11.373, "end": 16.033, "ja": "信越化学が2027年3月期上半期に営業利益率27.2%と現預金1兆7,510億円を誇る一方、", "en": "Shin-Etsu hit a 27.2 percent half-year operating margin and 1.75 trillion yen in cash,"}, {"chapter_index": 2, "chapter_id": "B2", "start": 16.033, "end": 20.767, "ja": "専業のSUMCOは2025年12月期に117億円の最終赤字、2026年1〜9月期も43億円の営業赤字なのだ。", "en": "while pure-play SUMCO posted a 2025 net loss and nine-month 2026 operating loss."}, {"chapter_index": 3, "chapter_id": "B3", "start": 20.767, "end": 27.687, "ja": "なぜ世界の先端チップメーカーは、日本の2社が作る超高純度シリコンウェハーにこれほど大きく依存しているのか。", "en": "Why do leading chipmakers rely so heavily on ultra-pure silicon wafers from these two Japanese rivals?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 27.687, "end": 36.307, "ja": "そして同じAI半導体の土台を供給しながら、「多角化の信越化学」と「専業のSUMCO」でなぜこれほど対照的な決算が生まれるのか。", "en": "Why do diversified Shin-Etsu and pure-play SUMCO produce such contrasting balance sheets from the same AI boom?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 36.307, "end": 43.133, "ja": "しかも今、AI向け300ミリウェハーは要求量に応えきれない局面に入りつつある。", "en": "Right now, demand for 300-millimeter AI wafers is starting to outpace what factories can supply."}, {"chapter_index": 4, "chapter_id": "B4", "start": 43.133, "end": 48.473, "ja": "本題に入る前に、そもそも「シリコンウェハー」とは何なのか、実物を見ておこう。", "en": "Before going further, what actually is a silicon wafer? Have you ever seen how one is made?"}, {"chapter_index": 4, "chapter_id": "B4", "start": 48.473, "end": 51.613, "ja": "出発点は、地球の岩石に含まれるありふれたケイ素だ。", "en": "It begins with ordinary silicon found in quartz rock,"}, {"chapter_index": 4, "chapter_id": "B4", "start": 51.613, "end": 55.673, "ja": "しかし半導体に使うには、金属不純物の濃度数をppb以下、つまり10億分の1以下という極限の純度まで精製しなければならない。", "en": "refined until metal impurities drop to parts per billion or less."}, {"chapter_index": 4, "chapter_id": "B4", "start": 55.673, "end": 59.653, "ja": "その超高純度の多結晶シリコンを高温で溶かし、", "en": "That ultra-pure polysilicon is melted at extreme heat,"}, {"chapter_index": 4, "chapter_id": "B4", "start": 59.653, "end": 63.313, "ja": "すべての原子が同じ向きに整列した1本の巨大な単結晶の柱に育て上げ、", "en": "pulled into a single cylindrical crystal with every atom aligned,"}, {"chapter_index": 4, "chapter_id": "B4", "start": 63.313, "end": 66.313, "ja": "薄く輪切りにして鏡のように磨き上げた円盤。それがシリコンウェハーだ。", "en": "sliced thin, and polished like a mirror."}, {"chapter_index": 4, "chapter_id": "B4", "start": 66.313, "end": 72.233, "ja": "表面のわずかな歪みや目に見えない重金属の混入すら許されない、ナノメートル回路の基礎地盤である。", "en": "Even microscopic distortion or trace heavy metals can ruin nanometer-scale circuits."}, {"chapter_index": 5, "chapter_id": "B5", "start": 72.233, "end": 78.873, "ja": "今、生成AIと自律的に動くエージェンティックAIの普及が、この円盤の需要をさらに押し上げている。", "en": "Today, generative AI and autonomous agentic AI are driving 300-millimeter wafer demand even higher."}, {"chapter_index": 5, "chapter_id": "B5", "start": 78.873, "end": 82.453, "ja": "SUMCOの決算説明資料が示すとおり、", "en": "As SUMCO's third-quarter 2026 briefing shows,"}, {"chapter_index": 5, "chapter_id": "B5", "start": 82.453, "end": 84.753, "ja": "最新のAIサーバーは", "en": "modern AI servers combine chiplets:"}, {"chapter_index": 5, "chapter_id": "B5", "start": 84.753, "end": 88.573, "ja": "演算を担う先端GPUと制御を担うCPU、", "en": "two-to-seven-nanometer GPUs and CPUs,"}, {"chapter_index": 5, "chapter_id": "B5", "start": 88.573, "end": 90.413, "ja": "何層も重ねたHBMメモリー、", "en": "stacked HBM memory,"}, {"chapter_index": 5, "chapter_id": "B5", "start": 90.413, "end": 92.233, "ja": "そしてそれらをつなぐインターポーザーを", "en": "and silicon interposers,"}, {"chapter_index": 5, "chapter_id": "B5", "start": 92.233, "end": 94.393, "ja": "機能ごとに最適な世代のウェハーで作って組み合わせる「チップレット構造」へ進化したからだ。", "en": "each built on dedicated wafers."}, {"chapter_index": 5, "chapter_id": "B5", "start": 94.393, "end": 98.513, "ja": "日本の公開決算書と製造工程資料から、", "en": "Using Japanese financial filings and factory process disclosures,"}, {"chapter_index": 5, "chapter_id": "B5", "start": 98.513, "end": 103.393, "ja": "半導体最上流の光と影を解き明かす。", "en": "let us examine the bright and harsh sides of semiconductors' top upstream layer."}, {"chapter_index": 5, "chapter_id": "B5", "start": 103.393, "end": 105.513, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 105.513, "end": 108.167, "ja": "FILE 05 を開く。", "en": "Opening File Zero Five."}, {"chapter_index": 6, "chapter_id": "S03", "start": 108.167, "end": 110.107, "ja": "まず、片方の巨人である信越化学工業がどんな存在なのかを見てみよう。", "en": "First, let us look at Shin-Etsu Chemical."}, {"chapter_index": 6, "chapter_id": "S03", "start": 110.107, "end": 115.547, "ja": "信越化学の個人投資家向け製品事典ページには、「信越化学の製品？見たことなーい！という方も多いのでは？", "en": "On its retail investor product page, Shin-Etsu notes that many people think they have never seen its products,"}, {"chapter_index": 6, "chapter_id": "S03", "start": 115.547, "end": 119.187, "ja": "ほとんどの場合、Shin-Etsuとは書いてないので、気づかないんですね」と書かれている。", "en": "because the Shin-Etsu name rarely appears on finished goods."}, {"chapter_index": 6, "chapter_id": "S03", "start": 119.187, "end": 127.187, "ja": "実際、日本の工業大学で学んだ私たちの肌感覚でも、一般の暮らしで信越化学やSUMCOの名を聞く機会は多くない。", "en": "From our own experience studying at a Japanese technical university, ordinary consumers rarely hear the names Shin-Etsu or SUMCO in daily life."}, {"chapter_index": 6, "chapter_id": "S03", "start": 127.187, "end": 135.527, "ja": "一方で理系学生のあいだでは、信越化学は「塩ビなどの素材で社会を支え、技術力が高く、給与も安定した憧れの入社目標」として知られていながら、", "en": "Yet among the engineering students we knew, Shin-Etsu was an aspirational employer praised for high pay, stability, and foundational materials like PVC,"}, {"chapter_index": 6, "chapter_id": "S03", "start": 135.527, "end": 138.56, "ja": "いざ外から見ると具体的に何を作っているのか掴みにくい、徹底した黒子企業だった。", "en": "while outsiders still struggled to say what it made."}, {"chapter_index": 6, "chapter_id": "S03", "start": 138.56, "end": 142.16, "ja": "その原点は100年前の1926年9月にさかのぼる。", "en": "Its roots go back one hundred years to September 1926."}, {"chapter_index": 6, "chapter_id": "S03", "start": 142.16, "end": 150.1, "ja": "長野県の豊かな水力電力である「信濃の水」と、新潟県・親不知の「越後の石灰石」から化学肥料の石灰窒素を作る「信越窒素肥料株式会社」として新潟県直江津で発足し、", "en": "Combining Nagano's hydroelectricity with limestone from Oyashirazu in Niigata, it started in Naoetsu as Shin-Etsu Nitrogen Fertilizer,"}, {"chapter_index": 6, "chapter_id": "S03", "start": 150.1, "end": 153.22, "ja": "翌1927年に直江津工場を完成させた。", "en": "completing its Naoetsu plant in 1927."}, {"chapter_index": 6, "chapter_id": "S03", "start": 153.22, "end": 157.64, "ja": "1940年に信越化学工業へ改称すると、", "en": "Renamed Shin-Etsu Chemical in 1940, it chained one material into the next."}, {"chapter_index": 6, "chapter_id": "S03", "start": 157.64, "end": 161.14, "ja": "1953年にシリコーン工業生産とデミング賞受賞、", "en": "It launched silicones and won the Deming Prize in 1953,"}, {"chapter_index": 6, "chapter_id": "S03", "start": 161.14, "end": 165.44, "ja": "1956年に塩化ビニル樹脂、1960年に高純度シリコン、", "en": "then added PVC in 1956 and high-purity silicon in 1960."}, {"chapter_index": 6, "chapter_id": "S03", "start": 165.44, "end": 170.44, "ja": "1972年に石英るつぼを手がける信越石英設立へと技術を連鎖させ、", "en": "In 1972 it established quartz-crucible maker Shin-Etsu Quartz,"}, {"chapter_index": 6, "chapter_id": "S03", "start": 170.44, "end": 174.0, "ja": "2026年9月に創立100周年を迎えている。", "en": "reaching its centennial in September 2026."}, {"chapter_index": 7, "chapter_id": "S04", "start": 174.0, "end": 175.88, "ja": "一方、もう一つの巨人である株式会社SUMCOの成り立ちはまったく異なる。", "en": "SUMCO followed a completely different path."}, {"chapter_index": 7, "chapter_id": "S04", "start": 175.88, "end": 184.08, "ja": "こちらは日本の名門金属・重工業メーカーが持っていたシリコン部門を一つに束ねて生まれた「日の丸ウェハー専業連合」だ。", "en": "It was forged by uniting the silicon wafer divisions of Japan's historic metal and heavy-industry groups into a single pure-play specialist."}, {"chapter_index": 7, "chapter_id": "S04", "start": 184.08, "end": 191.7, "ja": "転機は1990年代末、半導体ウェハーの主力が直径200ミリから300ミリへと大型化する世代交代だった。", "en": "The turning point came in the late 1990s, when the chip industry shifted from 200-millimeter to larger 300-millimeter wafers,"}, {"chapter_index": 7, "chapter_id": "S04", "start": 191.7, "end": 194.24, "ja": "大口径化には莫大な研究開発費と新工場投資が必要になる。", "en": "demanding massive R&D and new factories."}, {"chapter_index": 7, "chapter_id": "S04", "start": 194.24, "end": 202.7, "ja": "そこで1999年7月、住友金属工業（現在の日本製鉄）、三菱マテリアル、三菱マテリアルシリコンの3社が共同出資し、", "en": "In July 1999, Sumitomo Metal Industries, now Nippon Steel, joined Mitsubishi Materials and Mitsubishi Materials Silicon"}, {"chapter_index": 7, "chapter_id": "S04", "start": 202.7, "end": 207.225, "ja": "300ミリシリコンウェーハの開発・製造会社「シリコンユナイテッドマニュファクチャリング」を設立した。", "en": "to establish Silicon United Manufacturing for 300-millimeter development."}, {"chapter_index": 7, "chapter_id": "S04", "start": 207.225, "end": 216.625, "ja": "さらに2002年2月には住友金属のシリコン事業を譲り受けて三菱マテリアルシリコンと合併し「三菱住友シリコン」となり、", "en": "In February 2002, the venture absorbed Sumitomo Metal's silicon business and merged with Mitsubishi Materials Silicon to form Mitsubishi Sumitomo Silicon."}, {"chapter_index": 7, "chapter_id": "S04", "start": 216.625, "end": 223.685, "ja": "2005年8月に現在の「SUMCO」へ商号変更して同年11月に東証一部へ上場する。", "en": "It adopted the name SUMCO in August 2005 and listed on the Tokyo Stock Exchange that November."}, {"chapter_index": 7, "chapter_id": "S04", "start": 223.685, "end": 229.965, "ja": "翌2006年10月にはコマツ電子金属（現在のSUMCO TECHXIV）を公開買付けで子会社化し、", "en": "SUMCO acquired Komatsu Electronic Metals, now SUMCO TECHXIV, via tender offer in October 2006,"}, {"chapter_index": 7, "chapter_id": "S04", "start": 229.965, "end": 234.065, "ja": "2023年3月には高純度シリコン株式会社も傘下に収めた。", "en": "and added High Purity Silicon as a subsidiary in March 2023."}, {"chapter_index": 7, "chapter_id": "S04", "start": 234.065, "end": 240.967, "ja": "こうして最先端ロジック半導体用300ミリウェハーで世界シェア50%以上を公式に掲げる専業メーカーが築かれたのである。", "en": "Today it officially reports over 50 percent global share in leading-edge logic 300-millimeter wafers."}, {"chapter_index": 8, "chapter_id": "S05", "start": 240.967, "end": 249.847, "ja": "SUMCOは公式の成長戦略ページで、単結晶引上・ウェーハ加工・特殊加工のそれぞれで最先端技術を持ち、", "en": "On its official growth-strategy page, SUMCO states that it holds leading-edge technologies across crystal pulling, wafer shaping, and specialized processing,"}, {"chapter_index": 8, "chapter_id": "S05", "start": 249.847, "end": 252.767, "ja": "保有特許件数も業界トップにあると説明している。", "en": "backed by an industry-top patent portfolio."}, {"chapter_index": 8, "chapter_id": "S05", "start": 252.767, "end": 257.207, "ja": "その製造現場では一体何が行われているのか、公式の製造工程に沿って炉の内部を覗いてみよう。", "en": "Let us look inside the furnace along SUMCO's disclosed manufacturing steps."}, {"chapter_index": 8, "chapter_id": "S05", "start": 257.207, "end": 262.607, "ja": "第1の関門が「単結晶引上工程」、通称CZ法（チョクラルスキー法）だ。", "en": "Step one is single-crystal pulling, known as the Czochralski or CZ method."}, {"chapter_index": 8, "chapter_id": "S05", "start": 262.607, "end": 270.087, "ja": "まず、金属不純物の濃度数がppb以下に高純度化された多結晶シリコンの塊を、石英るつぼに入れる。", "en": "Ultra-pure polysilicon chunks, refined until metal impurities sit at parts per billion or below, are loaded into a quartz crucible"}, {"chapter_index": 8, "chapter_id": "S05", "start": 270.087, "end": 271.907, "ja": "このとき一緒に加えるのが、微量のホウ酸やリンだ。", "en": "with trace boric acid or phosphorus"}, {"chapter_index": 8, "chapter_id": "S05", "start": 271.907, "end": 273.76, "ja": "このごくわずかな添加物が、完成する半導体の電気抵抗を調整し、チップの電気的特性を決定づける。", "en": "to tune electrical resistance."}, {"chapter_index": 8, "chapter_id": "S05", "start": 273.76, "end": 278.98, "ja": "るつぼを約1,420℃まで加熱してシリコンを液体に溶かすと、", "en": "Heated to roughly 1,420 degrees Celsius, the silicon melts into glowing liquid."}, {"chapter_index": 8, "chapter_id": "S05", "start": 278.98, "end": 284.94, "ja": "その液面に「種結晶」と呼ばれる細いシリコン棒をそっと浸し、回転させながらゆっくりと引き上げていく。", "en": "Engineers dip a thin silicon seed crystal onto the surface and slowly pull it upward while rotating."}, {"chapter_index": 8, "chapter_id": "S05", "start": 284.94, "end": 291.08, "ja": "すると液体のシリコンが固まる際に、種結晶と同じ原子配列を受け継いだ円柱状の「単結晶インゴット」へと育っていく。", "en": "As the melt solidifies, it inherits the seed's exact atomic lattice, growing into a single cylindrical ingot."}, {"chapter_index": 8, "chapter_id": "S05", "start": 291.08, "end": 296.4, "ja": "さらに顧客の求める特性に応じて、CZ法に強力な磁場をかけるMCZ法や、", "en": "Depending on chip specifications, makers also apply strong magnetic fields in the MCZ method,"}, {"chapter_index": 8, "chapter_id": "S05", "start": 296.4, "end": 301.567, "ja": "石英るつぼを用いないことで低酸素濃度の単結晶インゴットを成長させるFZ法も使い分けられている。", "en": "or grow low-oxygen ingots without a quartz crucible using the Float Zone method."}, {"chapter_index": 9, "chapter_id": "S06", "start": 301.567, "end": 304.347, "ja": "しかし、単結晶の柱を引き上げただけではまだウェハーにはならない。", "en": "Pulling a single-crystal ingot is only the beginning."}, {"chapter_index": 9, "chapter_id": "S06", "start": 304.347, "end": 310.527, "ja": "ここから最高水準のクリーンルーム内で第2の関門「ウェーハ加工の5工程」と第3の関門「特殊加工」が始まる。", "en": "Inside top-grade cleanrooms, wafers pass through five shaping stages and specialized surface engineering."}, {"chapter_index": 9, "chapter_id": "S06", "start": 310.527, "end": 317.807, "ja": "まずインゴットの外周を均一な直径に研削し、ワイヤーソーなどで厚さ1ミリ程度にスライスする。", "en": "First, the ingot's outer diameter is ground uniform and wire saws slice it into discs roughly one millimeter thick."}, {"chapter_index": 9, "chapter_id": "S06", "start": 317.807, "end": 320.707, "ja": "次にアルミナ研磨材で両面を平行に整えるラッピングを行い、", "en": "Alumina abrasives lap both faces flat and parallel,"}, {"chapter_index": 9, "chapter_id": "S06", "start": 320.707, "end": 324.087, "ja": "機械加工で表面についた微細なダメージを化学エッチングで溶かして取り除く。", "en": "and chemical etching dissolves microscopic machining damage."}, {"chapter_index": 9, "chapter_id": "S06", "start": 324.087, "end": 332.027, "ja": "そして仕上げのポリッシングでは、コロイダルシリカ液を用いたメカノケミカル研磨によって表面の凹凸を消し去り、鏡面仕上げの「ポリッシュト・ウェーハ」を完成させる。", "en": "Final mechanochemical polishing with colloidal silica erases surface irregularities to create a mirror-finished polished wafer,"}, {"chapter_index": 9, "chapter_id": "S06", "start": 332.027, "end": 336.878, "ja": "さらに製品ラインナップとして、ウェーハ中の電気特性を劣化させる重金属不純物を捕獲する「ゲッタリング能力」を付加したウェーハも製造されている。", "en": "including grades engineered with gettering capability to trap heavy-metal impurities."}, {"chapter_index": 9, "chapter_id": "S06", "start": 336.878, "end": 343.358, "ja": "さらに最先端チップ向けには、この鏡面ウェーハを約1,200℃の炉に入れ、", "en": "For leading-edge logic chips, processing goes further. Polished wafers enter a furnace at roughly 1,200 degrees Celsius,"}, {"chapter_index": 9, "chapter_id": "S06", "start": 343.358, "end": 352.078, "ja": "気化した四塩化珪素やトリクロルシランを流して表面に完全性の高い単結晶シリコン膜を気相成長させる「エピタキシャル・ウェーハ」や、", "en": "where vaporized silicon tetrachloride or trichlorosilane deposits a pristine single-crystal silicon layer, forming an epitaxial wafer."}, {"chapter_index": 9, "chapter_id": "S06", "start": 352.078, "end": 356.618, "ja": "水素・アルゴン高温熱処理で表層を改質するアニール・ウェーハ、", "en": "Other lines produce annealed wafers heat-treated in hydrogen or argon gas,"}, {"chapter_index": 9, "chapter_id": "S06", "start": 356.618, "end": 360.758, "ja": "2枚の間に酸化膜をはさんで貼り合わせるSOIウェーハへと仕上げていく。", "en": "and silicon-on-insulator wafers bonded across an oxide layer."}, {"chapter_index": 9, "chapter_id": "S06", "start": 360.758, "end": 365.833, "ja": "一つひとつの工程の条件合わせの積み重ねが、そのまま品質の壁になっているのだ。", "en": "Decades of fine-tuning every step form a barrier competitors cannot copy overnight."}, {"chapter_index": 10, "chapter_id": "S07", "start": 365.833, "end": 372.953, "ja": "ここで経済産業省の『半導体・デジタル産業戦略』資料と決算短信の生産拠点データから、日本のサプライチェーンの「強みと弱点」を突き合わせてみよう。", "en": "Now let us compare Japan's strengths and vulnerabilities using Ministry of Economy, Trade and Industry strategy documents and segment disclosures."}, {"chapter_index": 10, "chapter_id": "S07", "start": 372.953, "end": 382.953, "ja": "まず上流の弱点として、経済産業省の資料141ページは、ウェハー原料である「金属シリコン」などを過度に海外へ依存し、供給途絶リスクが顕在化していると指摘している。", "en": "Upstream, page 141 of METI's semiconductor strategy report warns that Japan relies heavily on overseas imports for raw metallic silicon, creating supply-disruption risk."}, {"chapter_index": 10, "chapter_id": "S07", "start": 382.953, "end": 385.873, "ja": "ところが原料を国内へ引き入れた後の先端加工になると構造が逆転する。", "en": "Once raw material enters Japan, the geography flips."}, {"chapter_index": 10, "chapter_id": "S07", "start": 385.873, "end": 390.393, "ja": "信越化学は全社売上の78〜79%を海外市場で稼ぎながら、", "en": "While Shin-Etsu earns 78 to 79 percent of total sales overseas,"}, {"chapter_index": 10, "chapter_id": "S07", "start": 390.393, "end": 400.926, "ja": "2027年3月期上半期の電子材料セグメント売上5,777億円のうち4,662億円、約80.7%を日本国内で生産している。", "en": "it produced 466.2 billion yen out of 577.7 billion yen, about 80.7 percent of half-year electronic materials, inside Japan."}, {"chapter_index": 10, "chapter_id": "S07", "start": 400.926, "end": 410.766, "ja": "直江津や群馬磯部、そしてSUMCOの佐賀県伊万里、長崎県大村、山形県米沢、北海道千歳といった日本の地方拠点が世界のAIサーバーを支えているのだ。", "en": "Regional plants in Naoetsu and Gunma Isobe, alongside SUMCO hubs in Imari, Omura, Yonezawa, and Chitose, quietly anchor global AI servers."}, {"chapter_index": 10, "chapter_id": "S07", "start": 410.766, "end": 416.006, "ja": "海外と日本を行き来する私たちの目線で見ると、日本の地方工場が注目される背景には、", "en": "From our perspective working between Japan and abroad, regional factory competitiveness reflects"}, {"chapter_index": 10, "chapter_id": "S07", "start": 416.006, "end": 419.006, "ja": "豊かな水源だけでなく、土地や人件費の安さ、そして近年の円安も大きく影響しているように映る。", "en": "not just clean water, but lower land and labor costs and a weak yen."}, {"chapter_index": 10, "chapter_id": "S07", "start": 419.006, "end": 425.106, "ja": "円安が広がるなかで国内から高いクオリティの完成コンテンツがなかなか生まれない焦りがある一方、外資が日本へどんどん投資してくれる流れ自体はうまく活かさなければならない。", "en": "Foreign capital flowing into Japan should be leveraged,"}, {"chapter_index": 10, "chapter_id": "S07", "start": 425.106, "end": 429.686, "ja": "ただ、そうして外資が入ってくる構図は、見方を変えれば先進国ではなく後進国のような立ち位置になっている危うさでもある。", "en": "yet relying on cheap currency risks positioning Japan like a low-cost production base rather than an advanced leader."}, {"chapter_index": 10, "chapter_id": "S07", "start": 429.686, "end": 436.333, "ja": "だからこそ日本の経済性をどう立て直すかが課題であり、日本のメーカー自身が日本の地方へさらに投資していくべきだと強く感じる。", "en": "That is why we strongly feel Japanese manufacturers themselves must reinvest deeper into Japan's regions."}, {"chapter_index": 11, "chapter_id": "S08", "start": 436.333, "end": 442.773, "ja": "では、本題の後半に入ろう。同じ日本のウェハー2大巨頭でありながら、なぜ信越化学とSUMCOでは決算の数字がこれほど対照的なのか。", "en": "That brings us to the central financial puzzle. Why do Shin-Etsu and SUMCO post such different earnings?"}, {"chapter_index": 11, "chapter_id": "S08", "start": 442.773, "end": 447.533, "ja": "ここでまず会計上の前提を整理しておくと、2社はともに日本基準の連結決算だが、", "en": "First, note the accounting boundaries: both report under Japanese GAAP,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 447.533, "end": 454.393, "ja": "信越化学は3月期決算、SUMCOは12月期決算であり、事業の範囲も大きく異なる。", "en": "yet Shin-Etsu closes its fiscal year in March while SUMCO closes in December, and their business scopes differ widely."}, {"chapter_index": 11, "chapter_id": "S08", "start": 454.393, "end": 466.333, "ja": "信越化学の電子材料セグメントは、2026年3月期通期に売上高1兆157億円、営業利益3,445億円", "en": "In fiscal 2026, Shin-Etsu's Electronic Materials segment earned 344.5 billion yen in operating profit on 1,015.7 billion yen in revenue,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 466.333, "end": 467.973, "ja": "（営業利益率約33.9%）を計上し、", "en": "about a 33.9 percent margin."}, {"chapter_index": 11, "chapter_id": "S08", "start": 467.973, "end": 472.933, "ja": "2027年3月期上半期には", "en": "In the first half of fiscal 2027, covering April to September 2026,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 472.933, "end": 479.233, "ja": "売上高5,777億円に対して営業利益2,189億円、", "en": "segment profit reached 218.9 billion yen on 577.7 billion yen,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 479.233, "end": 482.743, "ja": "営業利益率にして約37.9%という驚異的な水準に達している。", "en": "lifting its margin to roughly 37.9 percent."}, {"chapter_index": 11, "chapter_id": "S08", "start": 482.743, "end": 487.723, "ja": "なぜこれほど収益性が高いのか。第1の理由は、信越化学が「ウェハー単体の会社」ではないことだ。", "en": "Why is profitability so high? Shin-Etsu is far more than a single-product wafer maker."}, {"chapter_index": 11, "chapter_id": "S08", "start": 487.723, "end": 494.483, "ja": "電子材料セグメントの中にはシリコンウエハーに加えて、回路を焼き付ける露光工程に不可欠なフォトレジストとマスクブランクス、合成石英製品、", "en": "Within Electronic Materials, silicon wafers sit alongside photoresists, photomask blanks, synthetic quartz,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 494.483, "end": 501.103, "ja": "後工程の半導体封止材料、自動車や家電の各種モーターやデータセンターに使われるレア・アースマグネット、さらには単結晶引き上げ用の石英るつぼ（信越石英）まで揃っている。", "en": "encapsulation materials, rare-earth magnets for motors and data centers, and Shin-Etsu Quartz crucibles."}, {"chapter_index": 11, "chapter_id": "S08", "start": 501.103, "end": 504.943, "ja": "さらに別区分の機能材料セグメントではペリクルやシリコーン製品、", "en": "Across sister segments, Functional Materials supplies pellicles and silicones,"}, {"chapter_index": 11, "chapter_id": "S08", "start": 504.943, "end": 513.9, "ja": "加工・商事・技術サービスセグメントではウエハーケースや真空重ね合わせ装置まで展開し、半導体工場の急所を何重にも支えているのだ。", "en": "while Processing and Technical Services provides wafer shipping cases and vacuum lamination systems, capturing value across multiple semiconductor steps."}, {"chapter_index": 12, "chapter_id": "S09", "start": 513.9, "end": 521.02, "ja": "信越化学を不況知らずにする第2の秘密が、上下水道管や窓枠に使われる「塩化ビニル樹脂（塩ビ）」の米国子会社シンテックだ。", "en": "Shin-Etsu's second profit engine is Shintech, its U.S. subsidiary in polyvinyl chloride for water pipes and window frames."}, {"chapter_index": 12, "chapter_id": "S09", "start": 521.02, "end": 526.66, "ja": "1974年10月にテキサス州フリーポートで米国内21社中13位の後発として操業したシンテックは、", "en": "Entering Freeport, Texas in October 1974 as thirteenth among twenty-one U.S. producers,"}, {"chapter_index": 12, "chapter_id": "S09", "start": 526.66, "end": 533.54, "ja": "1976年の100%子会社化後、金川千尋社長の「フル生産、全量販売」で", "en": "Shintech became wholly owned in 1976 and grew under Chihiro Kanagawa's full-production, full-sales policy."}, {"chapter_index": 12, "chapter_id": "S09", "start": 533.54, "end": 540.82, "ja": "1990年に米国首位、2001年に年産200万トン超の世界首位へ登り詰めた。", "en": "It took the U.S. lead in 1990 and passed two million tons of annual capacity in 2001, becoming the world's largest PVC maker."}, {"chapter_index": 12, "chapter_id": "S09", "start": 540.82, "end": 547.52, "ja": "2008年のルイジアナ州プラケマイン一貫生産、2020年の日本企業初となる米国内エチレン工場完成を経て、", "en": "Adding integrated Louisiana plants in 2008 and Japan's first U.S. ethylene plant in 2020,"}, {"chapter_index": 12, "chapter_id": "S09", "start": 547.52, "end": 552.037, "ja": "生活環境基盤材料売上の約89.6%（5,221億円中4,679億円）を海外現地で生産している。", "en": "Shin-Etsu now produces 89.6 percent of Infrastructure Materials overseas."}, {"chapter_index": 12, "chapter_id": "S09", "start": 552.037, "end": 557.417, "ja": "国際的に事業を営む私たちの視点から見ても、内情の細部までは外から分からない留保を置いたうえで、", "en": "From our perspective running international businesses, while external observers cannot know every internal detail,"}, {"chapter_index": 12, "chapter_id": "S09", "start": 557.417, "end": 561.607, "ja": "「作る場所と研究する場所を分ける」といった役割分担と拠点の最適化は非常に大事な戦略だと感じる。", "en": "separating where you research from where you manufacture looks crucial."}, {"chapter_index": 12, "chapter_id": "S09", "start": 561.607, "end": 566.977, "ja": "たとえ一人起業であっても、お金を運用する場所、法人を作る場所、住む場所を分けて最適化するのと同じように、", "en": "Even solo entrepreneurs optimize across residence, incorporation, and capital management;"}, {"chapter_index": 12, "chapter_id": "S09", "start": 566.977, "end": 570.941, "ja": "世界全体を1つの全体戦略として見てどこで何をするかを設計する発想が、今の経営では大きな意味を持つからだ。", "en": "viewing the world as one strategic board matters at every scale."}, {"chapter_index": 12, "chapter_id": "S09", "start": 570.941, "end": 576.581, "ja": "10年サマリーでも、2023年3月期は生活環境基盤材料が5,413億円（電子材料3,014億円）を稼ぎ、", "en": "In Shin-Etsu's ten-year summary, Infrastructure Materials earned 541.3 billion yen in fiscal 2023"}, {"chapter_index": 12, "chapter_id": "S09", "start": 576.581, "end": 581.681, "ja": "電子材料が2,721億円へ一時減益となった2024年3月期も生活環境基盤材料が3,219億円で支えた。", "en": "and cushioned fiscal 2024 with 321.9 billion yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 581.681, "end": 590.761, "ja": "逆に同部門が1,648億円（2026年3月期）、上半期862億円へ落ち着いた局面では、", "en": "As Infrastructure Materials profit eased to 164.8 billion yen in fiscal 2026 and 86.2 billion yen in the latest half,"}, {"chapter_index": 12, "chapter_id": "S09", "start": 590.761, "end": 595.501, "ja": "電子材料が通期3,445億円と10年サマリー掲載通期で最大を記録し、", "en": "Electronic Materials reached 344.5 billion yen in fiscal 2026."}, {"chapter_index": 12, "chapter_id": "S09", "start": 595.501, "end": 603.881, "ja": "2027年3月期上半期も前年同期1,706億円から28%増の2,189億円へ伸びて", "en": "In first-half fiscal 2027, Electronic Materials profit rose 28 percent year on year to 218.9 billion yen,"}, {"chapter_index": 12, "chapter_id": "S09", "start": 603.881, "end": 608.833, "ja": "全社利益率24.7%〜27.2%を守り抜いている。", "en": "keeping company-wide operating margins at 24.7 to 27.2 percent."}, {"chapter_index": 13, "chapter_id": "S10", "start": 608.833, "end": 613.393, "ja": "これに対して、ウェハー専業で勝負するSUMCOの決算書は、先端素材産業がいかに過酷な設備投資ゲームであるかを映し出す。", "en": "Pure-play SUMCO's filings show just how punishing semiconductor capital cycles can be."}, {"chapter_index": 13, "chapter_id": "S10", "start": 613.393, "end": 616.073, "ja": "まずSUMCOの本業は強い現金創出力を持っている。", "en": "Its core operations generate substantial cash:"}, {"chapter_index": 13, "chapter_id": "S10", "start": 616.073, "end": 620.733, "ja": "2025年12月期（通期）は売上高4,096億7,000万円に対し、", "en": "in full-year 2025, on revenue of 409.67 billion yen,"}, {"chapter_index": 13, "chapter_id": "S10", "start": 620.733, "end": 627.913, "ja": "営業キャッシュ・フローは1,000億4,000万円の黒字、公式IRのEBITDAマージン（営業利益＋営業内減価償却費の比率）も27.4%だ。", "en": "SUMCO delivered 100.04 billion yen in operating cash flow and a 27.4 percent EBITDA margin."}, {"chapter_index": 13, "chapter_id": "S10", "start": 627.913, "end": 634.753, "ja": "それでも同年は非先端品の在庫調整や200ミリ以下の通年低調に加え、", "en": "Yet non-leading-edge inventory adjustments lingered, and shipments of 200-millimeter and smaller wafers stayed sluggish all year."}, {"chapter_index": 13, "chapter_id": "S10", "start": 634.753, "end": 641.193, "ja": "先端300ミリ増産投資に伴う年間の減価償却費が1,156億9,200万円にのぼり、", "en": "Combined with 115.69 billion yen in annual depreciation from 300-millimeter expansion,"}, {"chapter_index": 13, "chapter_id": "S10", "start": 641.193, "end": 648.229, "ja": "営業利益13億4,200万円、当期純損失117億5,100万円となった。", "en": "operating profit narrowed to 1.34 billion yen, resulting in an 11.75 billion yen net loss."}, {"chapter_index": 13, "chapter_id": "S10", "start": 648.229, "end": 655.729, "ja": "続く2026年12月期第3四半期累計（1〜9月）では、300ミリの出荷大幅増に加え200ミリ以下もAI関連パワーデバイス向け等の需要増加が顕著となり、", "en": "In the first nine months of 2026, strong 300-millimeter shipments and rising AI power-device demand for 200-millimeter wafers"}, {"chapter_index": 13, "chapter_id": "S10", "start": 655.729, "end": 660.649, "ja": "売上高は前年同期比9.2%増の3,325億2,400万円へ伸びた。", "en": "lifted revenue 9.2 percent to 332.52 billion yen."}, {"chapter_index": 13, "chapter_id": "S10", "start": 660.649, "end": 668.949, "ja": "一方、200ミリ以下の生産体制見直しを進めるなか注記の減価償却費が前年同期の800億円から992億7,100万円へ、", "en": "Even as SUMCO reviews its 200-millimeter footprint, noted depreciation rose from 80.0 to 99.27 billion yen"}, {"chapter_index": 13, "chapter_id": "S10", "start": 668.949, "end": 676.889, "ja": "売上原価も2,576億8,600万円から2,963億円へ増え、営業損失43億9,700万円を計上している。", "en": "and cost of sales reached 296.3 billion yen, producing an operating loss of 4,397 million yen."}, {"chapter_index": 13, "chapter_id": "S10", "start": 676.889, "end": 691.169, "ja": "さらに営業損益とは別の特別損益でも、2026年12月末予定のSTC宮崎工場生産終了に伴う特別損失37億7,800万円と、", "en": "Separately, below operating income, SUMCO booked a 3,778 million yen extraordinary loss tied to ending wafer production at subsidiary STC's Miyazaki plant, scheduled for late December 2026."}, {"chapter_index": 13, "chapter_id": "S10", "start": 691.169, "end": 699.429, "ja": "台湾FST株一部売却による特別利益136億7,100万円", "en": "It also recorded a 13,671 million yen extraordinary gain from selling part of its stake in Taiwan-based FST,"}, {"chapter_index": 13, "chapter_id": "S10", "start": 699.429, "end": 703.667, "ja": "（および9月30日付の持分法移行）を計上し再編を進めている。", "en": "which shifted to an equity-method affiliate on September 30."}, {"chapter_index": 14, "chapter_id": "S11", "start": 703.667, "end": 710.687, "ja": "そして2026年11月11日、SUMCOの第3四半期決算説明会資料の10ページに、世界中の半導体メーカーが見過ごせない見通しが刻まれた。", "en": "On November 11, 2026, page ten of SUMCO's third-quarter briefing delivered a warning chipmakers worldwide cannot ignore."}, {"chapter_index": 14, "chapter_id": "S11", "start": 710.687, "end": 719.647, "ja": "まず2026年第4四半期の数量予想として、300ミリはAIに牽引された強い需要が続き、要求量に応えられない状況となりつつあると明記した。", "en": "In its fourth-quarter volume forecast, SUMCO stated that AI-driven 300-millimeter demand remains strong and supply is starting to fall short of requested volumes."}, {"chapter_index": 14, "chapter_id": "S11", "start": 719.647, "end": 724.247, "ja": "追加需要に対しては顧客との従来からの関係および価格に基づき対応する予定だとしている。", "en": "Additional requests are planned to be addressed based on long-standing customer ties and pricing."}, {"chapter_index": 14, "chapter_id": "S11", "start": 724.247, "end": 728.827, "ja": "その上で「今後の見通し」として、300ミリはAI・データセンター向け先端品が需要を牽引するが、", "en": "Looking further ahead, SUMCO added that while leading-edge AI wafers drive demand,"}, {"chapter_index": 14, "chapter_id": "S11", "start": 728.827, "end": 736.196, "ja": "現在の価格および物価上昇を考慮すると増産投資には経済合理性がなく、仮に増産投資を決定したとしても数年必要なため、", "en": "capacity-expansion investment lacks economic rationality at current wafer prices and inflation, and new capacity takes several years."}, {"chapter_index": 14, "chapter_id": "S11", "start": 736.196, "end": 739.856, "ja": "需給は一段と引き締まる見通しだと踏み込んだのだ。", "en": "As a result, SUMCO expects supply and demand to tighten further."}, {"chapter_index": 14, "chapter_id": "S11", "start": 739.856, "end": 750.316, "ja": "経済産業省の資料11ページにあるSUMCOの佐賀県伊万里市・吉野ヶ里町を投資場所とする投資計画でも、事業総額は2,250億円（最大助成額750億円）、", "en": "METI's strategy paper lists SUMCO's planned 225 billion yen investment in Imari and Yoshinogari, Saga Prefecture, with up to 75 billion yen in subsidies"}, {"chapter_index": 14, "chapter_id": "S11", "start": 750.316, "end": 752.876, "ja": "供給開始予定は2029年10月と長い年月を要する。", "en": "and supply scheduled for October 2029."}, {"chapter_index": 14, "chapter_id": "S11", "start": 752.876, "end": 759.856, "ja": "経営者の目線で言えば、巨額の減価償却を背負う先行投資は数年先を読む過酷なキャッシュゲームだ。", "en": "From a business owner's perspective, heavy upfront investment and depreciation make upstream materials a demanding multi-year cash game."}, {"chapter_index": 14, "chapter_id": "S11", "start": 759.856, "end": 761.816, "ja": "目の前に需要が山積みでも、", "en": "Even when orders pile up,"}, {"chapter_index": 14, "chapter_id": "S11", "start": 761.816, "end": 767.7, "ja": "回収できる価格が伴わなければ簡単には次の投資に踏み切れない経済的ジレンマが、今まさにAI半導体の新たな供給制約になろうとしている。", "en": "executives cannot responsibly commit to the next plant until prices support multi-year payback."}, {"chapter_index": 15, "chapter_id": "S12", "start": 767.7, "end": 771.92, "ja": "日本のシリコンウェハー2大巨頭の決算書は、BtoB素材で戦う2つの対照的なモデルを示している。", "en": "Japan's two wafer titans illustrate two distinct ways to compete in upstream materials."}, {"chapter_index": 15, "chapter_id": "S12", "start": 771.92, "end": 778.62, "ja": "1つは、塩ビ、シリコーン、電子材料という波の違う世界トップ事業を地球規模で最適配置し、", "en": "Shin-Etsu spreads world-leading businesses with different cycles, PVC, silicones, and electronic materials, across the globe."}, {"chapter_index": 15, "chapter_id": "S12", "start": 778.62, "end": 782.52, "ja": "自己資本比率75.6%、", "en": "That portfolio rests on a 75.6 percent equity ratio"}, {"chapter_index": 15, "chapter_id": "S12", "start": 782.52, "end": 789.8, "ja": "現預金1兆7,510億円（有利子負債4,016億円）の財務余力で高収益を守る信越化学の「複眼ポートフォリオ経営」。", "en": "and 1.75 trillion yen in cash against 401.6 billion yen in interest-bearing debt."}, {"chapter_index": 15, "chapter_id": "S12", "start": 789.8, "end": 797.2, "ja": "もう1つは、名門企業の結晶技術を束ねて最先端ロジック用300ミリで世界シェア50%以上を握り、", "en": "SUMCO concentrates its merged crystal engineering on holding over 50 percent of leading-edge logic 300-millimeter wafers,"}, {"chapter_index": 15, "chapter_id": "S12", "start": 797.2, "end": 801.828, "ja": "年間1,000億円規模の減価償却の谷を越えて次の需給逼迫局面へ挑むSUMCOの「専業一点突破経営」である。", "en": "weathering 100-billion-yen depreciation cycles to meet the next supply squeeze."}, {"chapter_index": 15, "chapter_id": "S12", "start": 801.828, "end": 808.588, "ja": "第1話の味の素のABFフィルム、第3話の富士フイルムの半導体材料、そして今回のシリコンウェハー。", "en": "Across File Zero One's Ajinomoto ABF film, File Zero Three's Fujifilm chip materials, and today's silicon wafers,"}, {"chapter_index": 15, "chapter_id": "S12", "start": 808.588, "end": 812.468, "ja": "これら「黒子ポジション」の日本企業があるからこそ、世界の最先端AI企業はチップを世に出すことができる。", "en": "unseen Japanese suppliers enable global AI leaders to ship hardware."}, {"chapter_index": 15, "chapter_id": "S12", "start": 812.468, "end": 818.068, "ja": "同時に、自ら事業を営む私たちの視点であえて課題を挙げるなら、", "en": "Yet from our perspective as entrepreneurs, staying purely behind the scenes carries a structural ceiling."}, {"chapter_index": 15, "chapter_id": "S12", "start": 818.068, "end": 823.968, "ja": "完成品を持たない黒子のままでは、どれほど技術が高くても市場全体の大きな流れやムーブメントを作っていく「王様」にはなりきれない壁もある。", "en": "Without owning the top platform, even indispensable material makers rarely set the overarching market movement."}, {"chapter_index": 15, "chapter_id": "S12", "start": 823.968, "end": 830.508, "ja": "黒子として高い利益と社会貢献を極めながらも、日本特有の控えめな気質を乗り越え、自ら流れを作る「もう一段上流のハイポジション」を目指していけるか。", "en": "Excelling in high-margin, socially vital components while stepping past Japanese modesty toward higher upstream leverage,"}, {"chapter_index": 15, "chapter_id": "S12", "start": 830.508, "end": 836.311, "ja": "金属シリコン原料の海外依存と並び、それが日本産業の次の勝負になる。", "en": "alongside reducing foreign metallic-silicon dependence, will define Japan's next industrial test."}, {"chapter_index": 15, "chapter_id": "S12", "start": 836.311, "end": 844.551, "ja": "次回 FILE 06 では、自社工場を持たず直販即納システムで営業利益率50%超を叩き出す日本の製造業の黒子「キーエンス」を一次資料から解剖する。", "en": "In File Zero Six, we open the filings of Keyence, Japan's factory-less sensor giant known for high operating margins and direct-sales engineering."}, {"chapter_index": 15, "chapter_id": "S12", "start": 844.551, "end": 849.3, "ja": "チャンネル登録をして、次の調査ファイルを待っていてほしい。", "en": "Subscribe to Japan Business Files so you do not miss the next investigation."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "導入フック①：AIサーバーの先端チップを足元で支える直径300ミリの鏡面シリコン円盤と日本の2大巨頭", "start": 0.0, "end": 10.13}, {"idx": 2, "id": "B2", "title": "導入フック②：営業利益率27.2%・現金1.75兆円の信越化学 vs 巨額償却に耐え営業損失を計上する専業SUMCO", "start": 10.13, "end": 20.77}, {"idx": 3, "id": "B3", "title": "導入フック③：なぜ世界のチップ産業は日本の2社に依存し、なぜ2社の収益構造はこれほど違うのか", "start": 20.77, "end": 43.13}, {"idx": 4, "id": "B4", "title": "導入フック④：そもそも「シリコンウェハー」とは何か？", "start": 43.13, "end": 72.23}, {"idx": 5, "id": "B5", "title": "導入フック⑤：AIサーバーのチップレット化が300mmウェハー需要を押し上げる仕組み・FILE #05 開幕", "start": 72.23, "end": 108.17}, {"idx": 6, "id": "S03", "title": "第1章前半：工大生が憧れる黒子企業・信越化学 — 1926年「信濃の水と越後の石灰石」から創立100周年へ", "start": 108.17, "end": 174.0}, {"idx": 7, "id": "S04", "title": "第1章後半：1999年〜2006年「住友金属×三菱マテリアル×コマツ電子金属」の大結集で誕生した専業王者SUMCO", "start": 174.0, "end": 240.97}, {"idx": 8, "id": "S05", "title": "第2章前半：約1,420℃の石英るつぼから単結晶を引き上げる「チョクラルスキー法（CZ法）」の物理", "start": 240.97, "end": 301.57}, {"idx": 9, "id": "S06", "title": "第2章後半：厚さ約1ミリへのスライスとコロイダルシリカ鏡面研磨・約1,200℃エピタキシャル成膜", "start": 301.57, "end": 365.83}, {"idx": 10, "id": "S07", "title": "第3章：「金属シリコン海外依存×国内生産80.7%集中」と、円安下の日本が抱える光と影", "start": 365.83, "end": 436.33}, {"idx": 11, "id": "S08", "title": "第4章前半：信越化学「電子材料営業利益率37.9%」の秘密① — 半導体工程を多層で支えるグループ横断製品群", "start": 436.33, "end": 513.9}, {"idx": 12, "id": "S09", "title": "第4章後半：米国シンテック「塩ビ世界首位」と世界盤面の最適配置", "start": 513.9, "end": 608.83}, {"idx": 13, "id": "S10", "title": "第5章前半：専業王者SUMCOが浴びる「減価償却1,156億円のキャッシュゲーム」と構造再編", "start": 608.83, "end": 703.67}, {"idx": 14, "id": "S11", "title": "第5章後半：公式説明資料が鳴らした警鐘「現在のウェハー価格では増産投資に経済合理性がない」", "start": 703.67, "end": 767.7}, {"idx": 15, "id": "S12", "title": "結び・「黒子ポジションの誇りと、さらに上流の王座へ登る課題」・次回 FILE #06 予告", "start": 767.7, "end": 849.3}];
+const TOTAL_DUR = 849.30;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+<details style="background:#101f30;color:#eff7ff;padding:20px;line-height:1.9"><summary>写真出典・ライセンス（Wikimedia Commons）</summary>各写真はサイズを調整し、画面内で拡大表示しています。<ul><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg">File:12-inch silicon wafer.jpg</a> — Peellden / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:OxidizedSiliconWafer.jpg">File:OxidizedSiliconWafer.jpg</a> — 90lbNose / <a style="color:#9ed6ff" href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Quartz_Br%C3%A9sil.jpg">File:Quartz Brésil.jpg</a> — Didier Descouens / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:A_piece_of_zone_refined_silicon.JPG">File:A piece of zone refined silicon.JPG</a> — Rasiel Suarez on behalf of Luciteria LLC / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Silicon_single_crystal.jpg">File:Silicon single crystal.jpg</a> — Massimiliano Lincetto / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Czochralski_method_crucibles.jpg">File:Czochralski method crucibles.jpg</a> — No machine-readable author provided. Twisp assumed (based on copyright claims). / Public domain</li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Siliziumwafer.JPG">File:Siliziumwafer.JPG</a> — Hebbe at German Wikipedia / Public domain</li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Hida_Mountains,_Oyashirazu_Port_and_tetrapods_from_Oyashirazu_Beach_20150122.JPG">File:Hida Mountains, Oyashirazu Port and tetrapods from Oyashirazu Beach 20150122.JPG</a> — そらみみ / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a style="color:#9ed6ff" href="https://commons.wikimedia.org/wiki/File:Pure_Polyvinyl_Chloride_powder.jpg">File:Pure Polyvinyl Chloride powder.jpg</a> — LHcheM / <a style="color:#9ed6ff" href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li></ul></details>
+<script data-video-speed-controls="script">(function(){
+  if (window.__theleadVideoSpeedInit) { window.__theleadVideoSpeedInit(); return; }
+  var RATES = [1, 1.5, 2, 2.5, 3];
+  var KEY = "thelead_video_playback_rate";
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var num = Number(raw);
+      return RATES.indexOf(num) >= 0 ? num : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+  function saveRate(rate) {
+    try { window.localStorage.setItem(KEY, String(rate)); } catch (e) {}
+  }
+  function updateButtons(bar, rate) {
+    bar.querySelectorAll("button[data-video-speed]").forEach(function(btn){
+      var v = Number(btn.getAttribute("data-video-speed"));
+      btn.setAttribute("aria-pressed", Math.abs(v - rate) < 0.01 ? "true" : "false");
+    });
+  }
+  function applyRateToVideo(video, rate) {
+    video.defaultPlaybackRate = rate;
+    try { video.playbackRate = rate; } catch (e) {}
+    if (video.__theleadSpeedBar) updateButtons(video.__theleadSpeedBar, rate);
+  }
+  function syncAllVideos(rate, persist) {
+    if (persist) saveRate(rate);
+    document.querySelectorAll("video").forEach(function(v){
+      if (v.dataset && v.dataset.speedManaged === "react") return;
+      applyRateToVideo(v, rate);
+    });
+  }
+  function findAnchor(video) {
+    var parent = video.parentElement;
+    if (parent && parent.classList && (parent.classList.contains("video-frame") || parent.classList.contains("reels-phone"))) {
+      return parent;
+    }
+    return video;
+  }
+  function attachOne(video) {
+    if (!video || (video.dataset && (video.dataset.speedAttached === "1" || video.dataset.speedManaged === "react"))) return;
+    if (video.dataset) video.dataset.speedAttached = "1";
+    var bar = document.createElement("div");
+    bar.className = "thelead-speed-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "再生速度");
+    bar.setAttribute("data-video-speed-controls", "bar");
+    var label = document.createElement("span");
+    label.className = "thelead-speed-label";
+    label.textContent = "再生速度";
+    bar.appendChild(label);
+    var saved = readSaved();
+    RATES.forEach(function(rate){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thelead-speed-btn";
+      btn.setAttribute("data-video-speed", String(rate));
+      btn.setAttribute("aria-pressed", Math.abs(rate - saved) < 0.01 ? "true" : "false");
+      btn.textContent = rate + "x";
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        syncAllVideos(rate, true);
+      });
+      bar.appendChild(btn);
+    });
+    video.__theleadSpeedBar = bar;
+    var anchor = findAnchor(video);
+    if (anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
+    applyRateToVideo(video, saved);
+    video.addEventListener("loadedmetadata", function(){ applyRateToVideo(video, readSaved()); });
+    video.addEventListener("play", function(){
+      var want = readSaved();
+      if (Math.abs((video.playbackRate || 1) - want) > 0.01) applyRateToVideo(video, want);
+    });
+    video.addEventListener("ratechange", function(){
+      updateButtons(bar, video.playbackRate || 1);
+    });
+  }
+  function attachAll() {
+    document.querySelectorAll("video").forEach(attachOne);
+  }
+  window.__theleadVideoSpeedInit = attachAll;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll, { once: true });
+  } else {
+    attachAll();
+  }
+})();</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261223155628539412 -->
