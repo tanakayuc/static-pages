@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>FILE #06（キーエンス）フル本編1080p完成版（全15章・17分52秒）｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FILE #06（キーエンス）フル本編1080p完成版（全15章・17分52秒）</h1>
+      <div class="en-ttl">Why Keyence Earns 50%+ Margins With a Fabless Model（本編尺 17:52）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar" data-video-speed-controls="1">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">17:52</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">14:18</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">11:55</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">10:12</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">8:56</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">7:09</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">5:57</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 11:55</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep6_full_overview.jpg">
+            <source src="ep6-full.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 17:52</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">From checking cookies for cracks to detecting up to 20,000 IC chips a second, Osaka-based Keyence, founded in Hyogo, operates across 46 countries and supports over 400,000 companies.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="10.27" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:10（10秒）</span>
+              </div>
+              <div class="ch-title">導入フック①：クッキーからICチップまで、世界40万社の工場ラインを裏側で支える日本企業・キーエンス</div>
+              <div class="ch-ja">クッキーの欠け検査から、1秒間に最大2万個のICチップ検出まで。世界46ヵ国・40万社超の工場を裏側で支える日本企業、兵庫県で創業し大阪に本社を置くキーエンスだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">From checking cookies for cracks to detecting up to 20,000 IC chips a second, Osaka-based Keyence, founded in Hyogo, operates across 46 countries and supports over 400,000 companies.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="10.27" data-end="21.90" onclick="jumpToSec(10.27)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:10 – 0:21（12秒）</span>
+              </div>
+              <div class="ch-title">導入フック②：売上約1.17兆円（1兆1,692億円）のハードウェア企業で、営業利益率51.0%〜55.5%・有形固定資産2.6%の衝撃</div>
+              <div class="ch-ja">物理的な工場機器で年間約1.17兆円（1兆1,692億円）を売り上げながら、2026年3月期の営業利益率は51.0%、続く半期では55.5%に達した。2026年3月期末の有形固定資産は総資産のわずか2.6%だ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Keyence generated nearly 1.17 trillion yen in annual revenue, yet hit a 51.0 percent operating margin in the year ended March 2026 and 55.5 percent the next half-year, with tangible fixed assets at just 2.6 percent of total assets.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="21.90" data-end="60.80" onclick="jumpToSec(21.90)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:21 – 1:00（39秒）</span>
+              </div>
+              <div class="ch-title">導入フック③（核心到達）：なぜ協力工場に生産を委託する日本の機器メーカーが、直近決算で営業利益率50%超と日本屈指の給与を実現できるのか</div>
+              <div class="ch-ja">なぜ協力工場に生産を委託する日本のBtoB機器メーカーが、直近の決算で粗利率83〜86%、営業利益率50%超という異次元の高収益を稼げるのか。しかも日本本体の社員は平均年齢35歳で平均年間給与2,178万円に達する。これは日本の平均給与（487万円）の約4.5倍にあたり、東京商工リサーチの2025年度調査では上場事業会社3,123社（持株会社などを除く）中3位、製造業トップという日本屈指の水準だ。その正体は単なる「外注化」ではない。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How does a Japanese industrial supplier that outsources manufacturing to partner factories achieve gross margins of 83 to 86 percent and operating margins above 50 percent? At the Japanese parent company, the average age is 35, yet average annual pay reached 21.78 million yen in the year ended March 2026. That is nearly 4.5 times Japan&#x27;s national average, ranking third among over 3,100 Japanese listed operating companies and first among manufacturers in Tokyo Shoko Research&#x27;s 2025 survey. This is more than a simple outsourcing story.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="60.80" data-end="99.37" onclick="jumpToSec(60.80)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">1:00 – 1:39（39秒）</span>
+              </div>
+              <div class="ch-title">導入フック④（実物翻訳ブリッジ VQ-06）：そもそも「FAセンサ・測定器」とは何をする機械なのか？</div>
+              <div class="ch-ja">本題に入る前に、そもそもキーエンスが売る「ファクトリー・オートメーション機器」とは何なのか、身近な製品で見ておこう。たとえば工場のコンベアを流れるクッキーの割れや欠けを瞬時に見抜く画像測定器。カップラーメンの麺生地の厚みを0.1ミリ単位で測るセンサ。ペットボトルのキャップの浮きや、医療用注射針の先端角度を全数検査するカメラ。さらには電気自動車のリチウムイオン電池の寸法測定や、全長100メートルを超える風力発電ブレードを1人で測れる3D測定機まで。つまりキーエンスは、世界中のあらゆる工場に「超人的な目と頭脳」を届ける会社なのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Before going into the numbers, what does factory automation hardware actually do? Picture everyday products moving along a factory line. Keyence optical profilers spot cracked cookies at line speed, while digital sensors monitor instant-noodle dough thickness in 0.1-millimeter steps. Vision systems check every plastic bottle cap and medical needle tip, while laser gauges measure EV battery cells. Portable wide-area 3D measuring systems let one person measure wind turbine blades more than 100 meters long. In short, Keyence supplies factories with superhuman eyes and brains.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="99.37" data-end="140.47" onclick="jumpToSec(99.37)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:39 – 2:20（41秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤（動く仕組み図解①）：「商品」を中核に4つの歯車で整理するキーエンス循環エンジン・FILE #06 開幕</div>
+              <div class="ch-ja">公式IRは、競争優位の中核はあくまで「商品」であり、直販営業・ファブレス・全商品当日出荷はすべて商品の付加価値を顧客へ最大限に届ける手段だと説明している。この番組では、その連動を4つの歯車として整理して見ていく。潜在ニーズから逆算する「新商品開発」、代理店を置かない「直販営業」、生産技術を自社で開発し、協力工場に生産を委託する「ファブレス」、そしてラインを止めない「全商品当日出荷」だ。日本の有価証券報告書と最新決算短信、そして現場を知る視点から、この高収益マシンの全貌を解き明かす。Japan Business Files へようこそ。FILE 06 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Keyence&#x27;s investor relations website says its core competitive edge is the product itself, while direct sales, fabless production, and same-day shipping deliver that value. In this episode, we organize that engine into four linked gears. They are R&amp;D built on unspoken factory problems, direct sales with zero distributors, a fabless system that develops core production tech in-house while using partner factories, and global same-day shipping. Drawing on Japanese securities filings, earnings reports, and a business owner&#x27;s perspective, let&#x27;s break down how this margin machine works. Welcome to Japan Business Files. Opening File Zero Six.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="140.47" data-end="215.03" onclick="jumpToSec(140.47)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">2:20 – 3:35（75秒）</span>
+              </div>
+              <div class="ch-title">第1章：日本国内での評判と「営業・改善の教科書」 — 1972年兵庫県伊丹市の町工場から世界46ヵ国へ</div>
+              <div class="ch-ja">まず、この会社が日本国内でどう見られているのか、リアルな温度感から見ておこう。海外の一般視聴者にはまだ馴染みが薄いが、私の印象では、日本でキーエンスがこの10年ほどで広く知られるようになった大きな理由は、利益率以上に「日本で特に社員の給与が高い会社」という評判だ。さらに、その営業の進め方や業務改善の仕組みは数々のビジネス書で分析され、多くの日本企業やビジネスパーソンの手本になっていると感じている。私自身のビジネスパートナーにもキーエンス出身者がおり、実際に広告運用を任せていた時期がある。一緒に仕事をして驚かされたのは、「なぜその結果になったのか」を徹底的に因数分解して改善へ落とすレベルの高さだった。人間の心理をよく観察した上で、個人の根性論ではなく「仕組みの問題」として改善していく鋭さに、キーエンス出身者ならではの思考の強さを感じた。その原点は半世紀前にさかのぼる。1972年3月、創業者・滝崎武光氏が兵庫県伊丹市で「リード電機」を創立し、翌1973年に工場自動化用のセンサへ参入、1974年5月に兵庫県尼崎市で法人化した。1985年に米国現地法人を設立し、翌1986年10月に「株式会社キーエンス」へ社名を変更。1990年に東証一部へ上場して以降、ドイツ、中国、インド、東南アジアへと広げ、現在は世界46ヵ国250拠点で事業を展開している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">First, consider how Keyence is seen inside Japan. General audiences overseas rarely hear its name. My impression is that over the past decade Keyence became famous in Japan less for its margins than for its reputation as one of the country&#x27;s highest-paying employers. I also feel that many business books have made its sales and improvement methods a model for other firms. I once worked closely with a business partner who previously worked at Keyence and ran our ad operations. What stood out was how rigorously this partner broke down why a result happened and turned those findings into repeatable fixes. They watched human psychology closely and treated issues as system flaws rather than willpower problems. The company&#x27;s roots go back half a century. In March 1972, founder Takemitsu Takizaki started Lead Electric in Itami, Hyogo, entered factory-automation sensors in 1973, and incorporated in Amagasaki in May 1974. Keyence launched its U.S. subsidiary in 1985 and adopted its current name in October 1986. After listing on Tokyo&#x27;s First Section in 1990, it expanded across Germany, China, India, and Southeast Asia, reaching 250 offices in 46 countries.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="215.03" data-end="303.70" onclick="jumpToSec(215.03)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">3:35 – 5:03（89秒）</span>
+              </div>
+              <div class="ch-title">第2章前半（動く仕組み図解②）：「顧客の欲しいモノは創らない」 — 言いなり特注を捨て、世界初・業界初が約7割の汎用商品へ昇華するR&amp;D</div>
+              <div class="ch-ja">キーエンスの強さを支える最初の歯車は、一見すると逆説的な商品開発の鉄則にある。公式採用資料にも掲げられた「顧客の欲しいというモノは創らない」という言葉だ。多くのメーカーは、顧客から「こういう特注品を作ってほしい」と頼まれた仕様にそのまま応えようとする。しかしビジネスの現場を知る私たちの見方では、顧客の要望どおりに個別商品を作り続ける会社は利益率が低くなりやすい。商品数がどんどん増えて効率が落ち、単発のニーズに稼働が分散してしまうからだ。本当に高い利益率を生むのは、ライバルがすでに戦っている軸ではなく、「まだ誰も訴求していない新しい軸」で強い商品を作り、そこへ顧客が集まるよう導線を組み立てる戦い方である。中小企業では社長個人のセンスや属人的な力に頼りがちなこの発想を、私の目には、キーエンスが巨大な組織の仕組みとして回しているように映る。公式IRによると、キーエンスは基礎研究を目的とせず、顧客の現場で起きている「まだ言葉になっていない潜在課題」から逆算して企画を立て、1社専用の特注ではなくあらゆる業界で使える汎用商品へ仕上げる。2026年3月期の研究開発費は328億3,900万円、売上高のわずか2.8%という高い効率でありながら、毎年10シリーズ前後の新商品を投入し、その約7割が「世界初」または「業界初」だ。たとえば、工場の司令塔であるPLCに世界で初めてドライブレコーダー機能を搭載し、装置トラブルの瞬間をさかのぼって記録できる製品や、配管を切らずに外から挟むだけで液体の流量を測れるセンサ、本体そのものに暗室を備えて暗い部屋を不要にした蛍光顕微鏡などがある。また公式IRの成長戦略によると、発売後2年以内の商品が継続的に売上の10〜20%を占めている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The first gear starts with a counterintuitive rule printed in Keyence&#x27;s own recruiting materials: never build what customers say they want. Most manufacturers accept custom requests spec by spec. Yet from our experience running businesses, building whatever each buyer asks for tends to erode margins. Product lines balloon, efficiency falls, and effort scatters across one-off orders. In our view, real profitability comes from creating one strong product along a new angle rivals ignore and guiding buyers toward it. In small companies that relies on a founder&#x27;s instincts; to my eyes, Keyence runs that discipline as a large-scale organizational system. According to its investor relations website, Keyence skips pure basic research and works backward from unspoken factory bottlenecks, turning them into general-purpose products usable across industries rather than single-client customs. In the year ended March 2026, R&amp;D spending was 32.84 billion yen, just 2.8 percent of sales. Yet Keyence launches around ten new product series each year, roughly 70 percent of them world-firsts or industry-firsts. Examples include a PLC with a built-in event recorder to replay faults, clamp-on flow sensors that measure liquids from outside a pipe, and fluorescence microscopes with built-in darkrooms. Its growth strategy also notes that products launched within the past two years consistently generate 10 to 20 percent of sales.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="303.70" data-end="373.53" onclick="jumpToSec(303.70)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">5:03 – 6:13（70秒）</span>
+              </div>
+              <div class="ch-title">第2章後半（動く仕組み図解③）：代理店ゼロの「グローバル直販×テリトリー制」と40万社の一次情報ループ</div>
+              <div class="ch-ja">では、顧客自身も気づいていない潜在課題を、どうやって毎回見つけ出すのか。それを可能にする第2の歯車が、世界の製造業の常識を覆す「完全直販営業」だ。世界中の工場機器メーカーの多くは、販売網を広げるために商社や代理店を使う。だが代理店を挟むと、販売マージンが抜かれるだけでなく、もっと致命的な損失が起きる。「工場の現場で顧客が何に困っているか」という一次情報がメーカーの開発陣に届かなくなるのだ。キーエンスは日本国内だけでなく、北米・欧州・中国・アジアの46ヵ国250拠点すべてで代理店を介さず、商品知識を叩き込まれた自社のセールスエンジニアが直接顧客の工場へ出向く。しかも、特定の巨大企業だけに張り付く担当制ではなく、エリアごとに幅広い業種を回る「テリトリー制」を敷いている。実際、第57期有価証券報告書には「外部顧客への売上高のうち、連結損益計算書の売上高の10％以上を占める相手先がない」と明記されている。顧客の業種は世界の163業種分類のうち約90%に及び、顧客数は全世界で40万社を超える。先ほど触れたキーエンス出身パートナーの仕事ぶりから私たちが感じたように、人をよく観察し、現場のつまずきを仕組みの課題として吸い上げる直販部隊が、そのまま強力な市場調査の役割を果たしているように見える。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How does Keyence keep uncovering problems buyers themselves cannot articulate? That brings us to the second gear: direct sales with zero distributors. Most industrial equipment makers rely on trading firms and local dealers to expand reach. Middlemen do not just take a margin cut; they break the feedback loop, blocking firsthand factory observations from reaching product planners. Keyence sells directly through its own trained sales engineers from all 250 offices across 46 countries, spanning Japan, the Americas, Europe, China, and Asia. Rather than assigning reps to a few giant accounts, Keyence uses geographic territories covering diverse industries. Its securities report for the year ended March 2026 states explicitly that no single external customer accounts for 10 percent or more of consolidated revenue. Its more than 400,000 customers span roughly 90 percent of the 163 global industry classifications. Based on what we saw in our partner who used to work at Keyence, this direct sales force appears to double as a powerful market-research engine.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="373.53" data-end="452.20" onclick="jumpToSec(373.53)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">6:13 – 7:32（79秒）</span>
+              </div>
+              <div class="ch-title">第3章前半（動く仕組み図解④）：「完全丸投げではない」ハイブリッド・ファブレス経営 — 減価償却1.5%の軽資産要塞</div>
+              <div class="ch-ja">そして第3の歯車が、商品ごとに協力工場を選び、生産を委託するファブレス経営だ。2026年6月提出の第57期有価証券報告書を見ると、提出会社であるキーエンス本体の主要設備には、大規模な量産工場が載っていない。一方、同じ報告書の「事業の内容」と「関係会社の状況」を読むと、大阪府高槻市の製造子会社キーエンスエンジニアリング株式会社も、キーエンスの商品を製造していることがわかる。連結総資産3兆6,706億円に対して、建物や機械などの有形固定資産はわずか947億1,800万円、全体の2.6%にすぎない。2026年3月期の年間減価償却費も172億2,700万円、売上高のたった1.5%だ。前回の第5話（SUMCO 2025年12月期決算短信）で取り上げたシリコンウェハー専業のSUMCOが、年間1,156億円もの減価償却費（売上高の約28%）を背負って設備投資の波と戦っていたのとは、まったく正反対の軽資産モデルである。では、協力工場に生産を委託するとき、キーエンスはどこまで関わるのか。公式IRによると、核となる生産技術は自社で開発する。協力工場には、部品を固定するなどの作業に使う治具を貸し出し、技術面でも支援する。有価証券報告書には、自社の品質管理部門も協力工場と連携し、生産に深く関わるとある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The third gear is Keyence&#x27;s fabless production model, matching each product to specialized partner factories. Open the securities report filed in June 2026, and the parent company&#x27;s major facilities list shows no large-scale mass-production plants. At the same time, the filing&#x27;s business and subsidiary sections note that Keyence Engineering, a manufacturing subsidiary in Takatsuki, Osaka, also makes Keyence products. Across consolidated total assets of 3.67 trillion yen, tangible fixed assets total just 94.72 billion yen, or 2.6 percent. Annual depreciation in the year ended March 2026 was only 17.23 billion yen, equal to 1.5 percent of sales. Compare that with pure-play wafer maker SUMCO in Episode Five, whose 2025 filing reported 115.69 billion yen in depreciation, roughly 28 percent of revenue. Yet Keyence never hands production off blindly. According to its investor relations website, it develops core manufacturing technologies in-house, lends production jigs to partner factories, and provides technical support. Its securities report adds that its own quality-control division works closely with partner plants throughout production.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="452.20" data-end="550.80" onclick="jumpToSec(452.20)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">7:32 – 9:10（99秒）</span>
+              </div>
+              <div class="ch-title">第3章後半（動く仕組み図解⑤）：全世界での当日出荷を支える1,172億円の在庫と物流拠点</div>
+              <div class="ch-ja">では、注文を受けたその日に出荷するために、どこにお金をかけているのか。決算書から見えてくるのが、在庫と物流拠点だ。第58期半期報告書によると、2026年9月20日時点の棚卸資産は1,172億8,700万円（うち商品及び製品497億円、原材料520億円）にのぼる。また提出会社で最大の資産規模を持つ設備は工場ではなく、大阪府高槻市のロジスティクスセンター（帳簿価額469億7,000万円・土地面積5万8,800平方メートル）であり、2026年4月24日の決算説明会資料では、現行の約4倍の延床面積を持つ次期ロジスティクスセンターを2026年11月竣工予定・2027年11月稼働開始予定で建設中だと公表している。なぜか。製造現場では、センサ1個の故障で生産ラインが1時間止まるだけで莫大な損失が出る。だからこそキーエンスは顧客に代わって商品を在庫し、注文当日に発送する「全商品当日出荷」を日本だけでなく米国・欧州・アジアでも整えている。有価証券報告書にも「当社は即納体制を敷いているため、受注はほぼ売上高と均衡しており、受注残高に重要性はありません」と書かれているほどだ。ここで経営とマーケティングの視点から見落としてはならないのは、因果関係が双方向になっている点だと私は感じる。圧倒的な商品力と直販マーケティングが生む高い収益性があるからこそ、1,000億円超の戦略在庫を安心して抱えられる。そして買い手としての私の日常実感でも、「届くまで何週間もかかるならもういいや」と購入をやめる経験は誰にでもある。「欲しいと思った瞬間にすぐ届く」という安心感そのものが、注文を生み出す強い決め手になっているのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Where does Keyence put its capital to ship orders on the very day they arrive? The balance sheet points straight to inventory and logistics. As of September 20, 2026, Keyence&#x27;s half-year statutory report showed 117.29 billion yen in inventory—including 49.75 billion yen in finished goods and 52.01 billion yen in raw materials. The parent company&#x27;s largest physical asset is not a plant, but its Takatsuki Logistics Center in Osaka at 46.97 billion yen in book value as of March 2026, on 58,800 square meters of land. In its April 24, 2026 briefing, Keyence disclosed a next-generation Takatsuki center under construction with roughly four times the floor area. At that time, completion was scheduled for November 2026 and operations for November 2027. When one failed sensor halts an assembly line, every lost hour costs a fortune. So Keyence holds inventory on customers&#x27; behalf to support same-day shipping across Japan, the Americas, Europe, and Asia. Its securities report notes that order backlog is immaterial because immediate delivery keeps orders nearly equal to sales. From a business and marketing perspective, I see a two-way loop here. Strong products and direct marketing generate the profits that let Keyence carry over 100 billion yen in stock. In return, immediate availability itself helps drive orders. As a buyer myself, knowing an item arrives right away instead of taking weeks is often what makes me buy.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="550.80" data-end="651.93" onclick="jumpToSec(550.80)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">9:10 – 10:51（101秒）</span>
+              </div>
+              <div class="ch-title">第4章前半：要塞バランスシート解剖 — 粗利率85.7%・営業利益率55.5%と手元3兆円の無借金財務（特大1行スタンプ1回目）</div>
+              <div class="ch-ja">この4つの歯車が噛み合った結果を、最新の公式決算短信（日本基準・連結）で確かめてみよう。キーエンスの事業年度末は3月20日という独特な区切りだが、2026年3月期（説明会資料では2025年度）の連結売上高は1兆1,692億8,900万円、前年比10.4%増。売上原価はわずか1,985億5,200万円で、売上総利益率は83.0%。販管費を差し引いた営業利益は5,957億5,900万円、営業利益率は51.0%に達した。勢いはさらに加速している。2026年10月29日開示の2027年3月期第2四半期中間決算（2026年3月21日〜9月20日）では、売上高が前年同期比34.9%増の7,353億9,900万円、売上総利益率は85.7%（第2四半期単体では86.2%）、営業利益は前年同期比50.0%増の4,082億6,200万円となり、営業利益率は55.5%（第2四半期単体では56.9%）を記録した。バランスシートも規格外だ。2026年3月期末の総資産3兆6,706億円のうち、現金及び預金が5,969億円、流動有価証券が8,969億円、投資有価証券が1兆5,143億円。金融資産だけで約3兆81億円（2026年9月中間期末では約3兆1,939億円）を積み上げている。決算短信にも「有利子負債残高、利払い額に重要性がないため、キャッシュ・フロー対有利子負債比率及びインタレスト・カバレッジ・レシオは記載しておりません」とある。2026年3月期末の自己資本比率は94.6%だ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Let us check the financial results of those four gears in Keyence&#x27;s latest Japanese-GAAP consolidated filings. Keyence closes its fiscal year on an unusual date, March 20. For the year ended March 20, 2026, revenue rose 10.4 percent to 1.169 trillion yen. Cost of sales was just 198.55 billion yen, leaving an 83.0 percent gross margin, while operating profit reached 595.76 billion yen—a 51.0 percent operating margin. Momentum accelerated further in the six months ended September 20, 2026. Revenue surged 34.9 percent year-on-year to 735.40 billion yen, with a gross margin of 85.7 percent—86.2 percent in the second quarter alone. Operating profit jumped 50.0 percent to 408.26 billion yen, an operating margin of 55.5 percent and 56.9 percent in the second quarter. The balance sheet is equally striking. Out of 3.67 trillion yen in total assets in March 2026, cash, deposits, marketable securities, and investment securities totaled roughly 3.01 trillion yen. By September 2026, those financial assets reached about 3.19 trillion yen. The earnings release omits debt-coverage ratios altogether because interest-bearing debt and interest payments are immaterial, and the equity ratio stood at 94.6 percent in March 2026.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="651.93" data-end="771.87" onclick="jumpToSec(651.93)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">10:51 – 12:51（120秒）</span>
+              </div>
+              <div class="ch-title">第4章後半：「一人当たり営業利益」KPIが生む採用規律と年4回賞与・平均年収2,178万円の仕組み（特大1行スタンプ2回目）</div>
+              <div class="ch-ja">これほどの利益を叩き出す組織を、キーエンスはどんな指標で動かしているのか。公式IR「大切にしている考え方」には、最重要の判断軸がはっきりと書かれている。それは売上規模の拡大ではなく、「一人当たり営業利益」の最大化だ。公式採用資料によると、過去10年平均の社員一人当たり営業利益額は、「上場企業の10倍超」だ。経営者の立場から見ると、この指標には極めて合理的な作用があると私は思う。普通の会社は現場が忙しくなると「とりあえず人を追加して回そう」と考えがちだが、「一人当たり営業利益」を最優先に掲げれば、利益を増やせない安易な採用は即座に指標を押し下げてしまう。私の見立てでは、だからこそ採用基準そのものが慎重かつ厳格になり、「どうすれば1人あたりの付加価値を増やせるか」を仕組みとして考える組織へ研ぎ澄まされていくのだ。生み出した利益の還元も明快だ。営業利益の一定割合を四半期ごとに社員へ配る「年4回賞与」を採用しており、第57期有価証券報告書によると、日本本体単体3,306人（平均年齢35.0歳、平均勤続年数11.3年）の平均年間給与は2,178万3,259円（基準外賃金・賞与含む）にのぼる（※なお、これは日本本体単体の開示値であり、海外現地法人を含む連結12,784人全体の平均ではない）。国税庁の令和7年分民間給与実態統計調査による日本の平均給与487万円と比べると約4.5倍、東京商工リサーチの2025年度上場事業会社3,123社（持株会社などを除く）調査（平均779万円）では3位、製造業では国内1位という突出した水準だ。さらに2026年度の年間休日は有給休暇とは別に129日、GW・お盆・年末年始に各約9日間の長期連休を設け、「最小の資本と人で最大の付加価値をあげる」合理主義を貫いている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">What metric steers an organization this profitable? Keyence&#x27;s corporate philosophy page names it directly: not raw revenue growth, but maximizing operating profit per employee over the medium to long term. According to its recruiting disclosures, its ten-year average operating profit per employee exceeds ten times that of listed companies. As a business owner, I find this metric remarkably rational. When workloads spike, ordinary companies simply add headcount to keep operations moving. Put operating profit per employee first, however, and any hire who fails to lift profit drags the core metric down immediately. In my view, that disciplines hiring and sharpens the entire company around raising value per person through systems. Profit sharing is just as direct. Keyence pays bonuses four times a year, tying quarterly payouts to a fixed share of operating profit. Its securities report for the year ended March 2026 shows that across the 3,306 employees of its Japanese parent company—averaging 35.0 years old with 11.3 years of tenure—average annual pay reached 21,783,259 yen including overtime, other non-scheduled pay, and bonuses. Note that this statutory figure covers only the Japanese parent, not all 12,784 consolidated group staff worldwide. Even so, it is nearly 4.5 times Japan&#x27;s national average wage of 4.87 million yen reported by the National Tax Agency, and ranked third among 3,123 Japanese listed operating companies—excluding holding companies—and first among manufacturers in Tokyo Shoko Research&#x27;s 2025 fiscal-year survey. Alongside high pay, calendars for the fiscal year that began in March 2026 provide 129 annual holidays outside paid leave, including three breaks of about nine days.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="771.87" data-end="877.23" onclick="jumpToSec(771.87)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">12:51 – 14:37（105秒）</span>
+              </div>
+              <div class="ch-title">第5章前半（動く仕組み図解⑥）：海外売上比率69.2%と海外の一人当たり生産性</div>
+              <div class="ch-ja">では、すでに売上1兆円・利益率50%超に達したキーエンスに、まだ伸びしろはあるのか。公式IRの成長戦略と最新決算データは、意外なほど大きな余白を示している。同社の海外売上比率は2024年度の約65%から、2026年3月期に66.6%（国内3,900億円に対し、米国2,257億円、中国1,865億円、その他海外3,669億円）へ拡大し、2027年3月期中間期には69.2%（5,088億円）に到達した。2027年3月期中間期は、半導体・液晶向けの売上が現地通貨ベースで海外65%増（北中南米80%増、アジア65%増）と急伸している。キーエンスは公式IRで、2024年度の数字をもとにこう説明している。「海外売上比率65％は、世界の製造業の規模から見れば依然として低水準です」。世界銀行の推計によれば、キーエンスの進出国だけに限定しても世界の製造業付加価値の90%以上は海外にあるからだ。加えて会社は公式IRの成長戦略で、海外では一人当たり生産性の観点でも日本の約50%程度にとどまっており、まだ大きな成長の余地が残されていると説明している。さらに工場向けFA以外の領域（研究開発・品質保証・物流・小売など）の売上はこの10年間で約3.5倍と、FA領域の約2.6倍を上回る速さで伸びており、2026年10月には部品CADデータを配信するフランスのTraceParts社のM&amp;Aも公表してデジタル領域へ踏み出している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">With revenue past one trillion yen and margins above 50 percent, does Keyence still have room to grow? Its growth-strategy disclosures and latest filings point to substantial runway. The overseas share of revenue rose from about 65 percent in the year ended March 2025 to 66.6 percent in the year ended March 2026. That year brought 225.8 billion yen in the United States, 186.6 billion in China, and 366.9 billion in other foreign markets, versus 390.1 billion in Japan. By the half-year ended September 2026, the overseas share climbed to 69.2 percent, or 508.9 billion yen. In that half-year, local-currency semiconductor and display sales surged 65 percent year-on-year overseas, including 80 percent growth in the Americas and 65 percent in Asia. Referring to its roughly 65 percent share in the year ended March 2025, Keyence said overseas sales remained low relative to global manufacturing scale. Citing World Bank estimates, it notes that over 90 percent of manufacturing value added across its operating countries lies outside Japan. Separately, the company notes that overseas per-person productivity still stands at roughly 50 percent of Japan&#x27;s level. Meanwhile, non-FA domains—R&amp;D, quality assurance, logistics, and retail—grew roughly 3.5-fold over ten years versus 2.6-fold for core FA. In October 2026, Keyence also announced an acquisition of TraceParts, a French CAD-data platform.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="877.23" data-end="988.33" onclick="jumpToSec(877.23)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">14:37 – 16:28（111秒）</span>
+              </div>
+              <div class="ch-title">第5章後半：光と影 — 3兆円キャッシュとROE13.5%の議論、男女賃金差異、創業者退任後の試練</div>
+              <div class="ch-ja">ここまで見ると完璧に見えるキーエンスだが、公開一次資料を公平に読み解くと、投資家や社会が注視する「光と影」の論点もはっきりと浮かび上がる。第1は資本効率の議論だ。3兆円超の金融資産と自己資本比率94.6%は不況や危機に対して鉄壁だが、資本が厚すぎる裏返しとして2026年3月期の連結ROEは13.53%にとどまる。同社は投資判断の考え方として「資本を保持し機会を待つことも含め、あらゆる選択肢を俯瞰したうえで、その時点で最も生産性が高いと判断される意思決定を行います」と説明する。2026年3月期には年間配当を350円から550円（配当性向30.0%）へ引き上げ、2026年10月29日の決算短信では2026年11月21日を効力発生日とする1対5の株式分割予定と分割前換算で年間650円への増配予想も公表している。第2は組織バランスの課題だ。第57期有価証券報告書では、日本本体単体の男性育児休業取得率が84.7%に達する一方、労働者の男女の賃金の差異（男性の賃金に対する女性の賃金の割合）は正規雇用労働者で43.7%、全労働者で43.2%と開示されており、多様な人材が長く活躍できる体制づくりは引き続き注視される。さらに、2026年10月29日の決算説明会資料によると、米ドル1円の変動で通期営業利益が約13億円動く為替影響がある。加えて、第57期有価証券報告書の「事業等のリスク」では、サプライチェーンでの災害・事故による部品の供給不足や中断、ならびに想定外の品質問題や大規模リコールに伴うコスト増のリスクも挙げられている。その上で、2026年6月12日付で創業者・滝崎武光氏が取締役名誉会長を退任した今（同有価証券報告書の役員一覧からも退任済み）、創業者不在の次の50年で「枠にとらわれない意思決定」を保ち続けられるかが真価の問われる局面に入っている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Read the primary filings fairly, however, and clear trade-offs emerge alongside the profits. First is capital efficiency. Over three trillion yen in financial assets and a 94.6 percent equity ratio make the balance sheet rock-solid, yet consolidated return on equity stood at 13.53 percent in the year ended March 2026. Keyence explains that its investment philosophy considers all options—including holding capital to wait for opportunity—to make the highest-productivity choice at the time. It also raised annual dividends from 350 to 550 yen in the year ended March 2026 for a 30.0 percent payout ratio. On October 29, 2026, it announced a five-for-one stock split scheduled for November 21, 2026, alongside a pre-split dividend forecast of 650 yen for the year ending March 2027. Second is workforce balance. At the Japanese parent company, male paternity-leave uptake reached 84.7 percent. Yet women&#x27;s average pay stood at 43.7 percent of men&#x27;s for regular employees and 43.2 percent overall, keeping long-term talent diversity a point to watch. Keyence&#x27;s October 29, 2026 briefing also shows currency sensitivity of roughly 1.3 billion yen in annual operating profit per one-yen move against the U.S. dollar. Separately, the securities report for the year ended March 2026 highlights risks from disasters that disrupt the supply chain, and from unexpected large-scale recalls. With founder Takemitsu Takizaki having stepped down as director and honorary chairman in June 2026, the next test is preserving flexible, high-productivity decision-making without its founder on the board.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="988.33" data-end="1072.50" onclick="jumpToSec(988.33)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">16:28 – 17:52（84秒）</span>
+              </div>
+              <div class="ch-title">結び：「目に見えない付加価値」を社長だけでなく現場全員の文化へ — 次回 FILE #07 予告</div>
+              <div class="ch-ja">第5話で見たシリコンウェハーメーカーは、巨額の工場投資と減価償却に向き合っていた。キーエンスは生産技術を自社で開発し、製造子会社や協力工場とともに商品を作る。直販で聞いた現場の悩みを多くの企業が使える商品に変え、注文が来る前に在庫を用意する。こうして2026年3月期の営業利益率は51.0%に達した。最後に、自ら事業を営む私たちの視点から、キーエンスの本当の凄みを一言に凝縮するなら何だろうか。私はこう考える。ビジネスで高い単価と利益を生み、一人当たり営業利益を引き上げる源泉は、スペック表だけでは完全には言語化しきれない「目に見えない付加価値」をどれだけ商品と体験に乗せられるかにかかっている。そして私の見立てでは、キーエンスが多くの企業と大きく違うのは、その価値の付け方を社長一人や経営層だけで抱えるのではなく、現場の一人ひとりまで文化・思考・哲学として落とし込めている点にある。毎日小さな付加価値を足し続ける会社と、ただ言われた作業だけをこなす会社。私はキーエンスの歩みを見て、その1日1日の思考の差こそが、やがて圧倒的な収益の溝になって表れるのだと強く感じた。規模よりも「1人ひとりの思考の密度」が企業を変えるという教訓である。次回 FILE 07 はユニクロ：定番服の日本ブランドがファストファッションに勝った理由（How a Japanese Basics Brand Beat Fast Fashion）。チャンネル登録をして、次のファイルを開いてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Where SUMCO, the wafer maker in Episode Five, faced massive plant capital expenditure and depreciation, Keyence develops manufacturing know-how in-house and builds products alongside its manufacturing subsidiary and partner factories. It turns firsthand factory pain points into broad products and stocks them before orders arrive, reaching a 51.0 percent operating margin in the year ended March 2026. Speaking as a business owner, how would I distill Keyence&#x27;s real edge? I believe high pricing power and operating profit per employee depend on how much invisible added value—value that never fits neatly on a spec sheet—you build into both product and customer experience. In my view, what sets Keyence apart is that this mindset does not stay with the president or senior management; it is embedded as daily culture and philosophy down to every frontline employee. Compare a company that adds small pieces of value every single day with one that only executes assigned tasks. Looking at Keyence&#x27;s history, I feel that daily gap in thinking eventually widens into an unbridgeable gulf in profit. The lesson: the depth of each person&#x27;s thinking can matter more than size. Next on File Zero Seven: UNIQLO—How a Japanese Basics Brand Beat Fast Fashion. Subscribe to open the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 10.15, "ja": "クッキーの欠け検査から毎秒最大2万個のICチップ検出まで、兵庫創業・大阪本社のキーエンスは46ヵ国で40万社超を支える。", "en": "From checking cookies for cracks to detecting up to 20,000 IC chips a second, Osaka-based Keyence, founded in Hyogo, operates across 46 countries and supports over 400,000 companies."}, {"chapter_index": 2, "chapter_id": "B2", "start": 10.27, "end": 21.78, "ja": "年間約1.17兆円を売り上げながら2026年3月期は営業利益率51.0%、続く半期は55.5%、有形固定資産は総資産の2.6%だ。", "en": "Keyence generated nearly 1.17 trillion yen in annual revenue, yet hit a 51.0 percent operating margin in the year ended March 2026 and 55.5 percent the next half-year, with tangible fixed assets at just 2.6 percent of total assets."}, {"chapter_index": 3, "chapter_id": "B3", "start": 21.9, "end": 32.38, "ja": "なぜ協力工場に生産を委託する日本の機器メーカーが、粗利率83〜86%・営業利益率50%超を稼げるのか。", "en": "How does a Japanese industrial supplier that outsources manufacturing to partner factories achieve gross margins of 83 to 86 percent and operating margins above 50 percent?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 32.38, "end": 43.12, "ja": "日本本体の社員は平均年齢35歳ながら、2026年3月期の平均年間給与は2,178万円に達した。", "en": "At the Japanese parent company, the average age is 35, yet average annual pay reached 21.78 million yen in the year ended March 2026."}, {"chapter_index": 3, "chapter_id": "B3", "start": 43.12, "end": 57.44, "ja": "日本の平均給与の約4.5倍で、東京商工リサーチの2025年度調査では上場事業会社3,100社超中3位、製造業トップだ。", "en": "That is nearly 4.5 times Japan's national average, ranking third among over 3,100 Japanese listed operating companies and first among manufacturers in Tokyo Shoko Research's 2025 survey."}, {"chapter_index": 3, "chapter_id": "B3", "start": 57.44, "end": 60.68, "ja": "その正体は単なる「外注化」ではない。", "en": "This is more than a simple outsourcing story."}, {"chapter_index": 4, "chapter_id": "B4", "start": 60.8, "end": 65.92, "ja": "数字に入る前に、そもそもファクトリー・オートメーション機器は何をする機械なのか。", "en": "Before going into the numbers, what does factory automation hardware actually do?"}, {"chapter_index": 4, "chapter_id": "B4", "start": 65.92, "end": 69.44, "ja": "工場のコンベアを流れる身近な製品を思い浮かべてほしい。", "en": "Picture everyday products moving along a factory line."}, {"chapter_index": 4, "chapter_id": "B4", "start": 69.44, "end": 80.2, "ja": "画像測定器はクッキーの割れを瞬時に見抜き、デジタルセンサはカップラーメン麺生地の厚みを0.1ミリ単位で測る。", "en": "Keyence optical profilers spot cracked cookies at line speed, while digital sensors monitor instant-noodle dough thickness in 0.1-millimeter steps."}, {"chapter_index": 4, "chapter_id": "B4", "start": 80.2, "end": 87.42, "ja": "画像システムはペットボトルのキャップや医療用注射針の先端を全数検査し、レーザ測定器はEV電池セルを測る。", "en": "Vision systems check every plastic bottle cap and medical needle tip, while laser gauges measure EV battery cells."}, {"chapter_index": 4, "chapter_id": "B4", "start": 87.42, "end": 94.22, "ja": "携帯型3D測定機は、全長100メートル超の風力発電ブレードを1人で測れる。", "en": "Portable wide-area 3D measuring systems let one person measure wind turbine blades more than 100 meters long."}, {"chapter_index": 4, "chapter_id": "B4", "start": 94.22, "end": 99.25, "ja": "つまりキーエンスは、世界中の工場に「超人的な目と頭脳」を届ける会社なのだ。", "en": "In short, Keyence supplies factories with superhuman eyes and brains."}, {"chapter_index": 5, "chapter_id": "B5", "start": 99.37, "end": 109.61, "ja": "公式IRサイトは、競争優位の中核は商品そのものであり、直販・ファブレス・当日出荷はその価値を届ける手段だと説明する。", "en": "Keyence's investor relations website says its core competitive edge is the product itself, while direct sales, fabless production, and same-day shipping deliver that value."}, {"chapter_index": 5, "chapter_id": "B5", "start": 109.61, "end": 113.37, "ja": "この番組では、そのエンジンを4つの連動する歯車として整理して見ていく。", "en": "In this episode, we organize that engine into four linked gears."}, {"chapter_index": 5, "chapter_id": "B5", "start": 113.37, "end": 126.27, "ja": "潜在課題から生む新商品開発、代理店ゼロの直販営業、コア技術を自社開発しつつ協力工場を使うファブレス、そして全世界当日出荷だ。", "en": "They are R&D built on unspoken factory problems, direct sales with zero distributors, a fabless system that develops core production tech in-house while using partner factories, and global same-day shipping."}, {"chapter_index": 5, "chapter_id": "B5", "start": 126.27, "end": 135.95, "ja": "日本の有価証券報告書や決算短信、そして経営者の視点から、この高収益マシンの仕組みを解き明かす。", "en": "Drawing on Japanese securities filings, earnings reports, and a business owner's perspective, let's break down how this margin machine works."}, {"chapter_index": 5, "chapter_id": "B5", "start": 135.95, "end": 138.15, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 138.15, "end": 140.35, "ja": "FILE 06 を開く。", "en": "Opening File Zero Six."}, {"chapter_index": 6, "chapter_id": "S03", "start": 140.47, "end": 143.23, "ja": "まず、キーエンスが日本国内でどう見られているのか見ておこう。", "en": "First, consider how Keyence is seen inside Japan."}, {"chapter_index": 6, "chapter_id": "S03", "start": 143.23, "end": 146.47, "ja": "海外の一般視聴者がその名前を聞く機会はまだ少ない。", "en": "General audiences overseas rarely hear its name."}, {"chapter_index": 6, "chapter_id": "S03", "start": 146.47, "end": 156.37, "ja": "私の印象では、この10年で日本で広く知られたのは、利益率以上に「日本屈指の高給与企業」という評判だ。", "en": "My impression is that over the past decade Keyence became famous in Japan less for its margins than for its reputation as one of the country's highest-paying employers."}, {"chapter_index": 6, "chapter_id": "S03", "start": 156.37, "end": 161.45, "ja": "さらに、その営業や業務改善の手法は多くのビジネス書で他社の手本とされていると感じる。", "en": "I also feel that many business books have made its sales and improvement methods a model for other firms."}, {"chapter_index": 6, "chapter_id": "S03", "start": 161.45, "end": 166.27, "ja": "私自身、キーエンス出身のビジネスパートナーと密に仕事をし、広告運用を任せていた時期がある。", "en": "I once worked closely with a business partner who previously worked at Keyence and ran our ad operations."}, {"chapter_index": 6, "chapter_id": "S03", "start": 166.27, "end": 174.13, "ja": "驚かされたのは、結果の原因を徹底的に因数分解し、再現できる改善策へ落とす鋭さだった。", "en": "What stood out was how rigorously this partner broke down why a result happened and turned those findings into repeatable fixes."}, {"chapter_index": 6, "chapter_id": "S03", "start": 174.13, "end": 179.77, "ja": "人間の心理をよく観察し、個人の根性論ではなく「仕組みの欠陥」として課題を扱っていた。", "en": "They watched human psychology closely and treated issues as system flaws rather than willpower problems."}, {"chapter_index": 6, "chapter_id": "S03", "start": 179.77, "end": 182.01, "ja": "会社の原点は半世紀前にさかのぼる。", "en": "The company's roots go back half a century."}, {"chapter_index": 6, "chapter_id": "S03", "start": 182.01, "end": 196.27, "ja": "1972年3月に創業者・滝崎武光氏が兵庫県伊丹市でリード電機を創業、73年にFAセンサへ参入し、74年5月に尼崎市で法人化した。", "en": "In March 1972, founder Takemitsu Takizaki started Lead Electric in Itami, Hyogo, entered factory-automation sensors in 1973, and incorporated in Amagasaki in May 1974."}, {"chapter_index": 6, "chapter_id": "S03", "start": 196.27, "end": 203.01, "ja": "1985年に米国現地法人を設立し、1986年10月に現在の社名「キーエンス」へ変更した。", "en": "Keyence launched its U.S. subsidiary in 1985 and adopted its current name in October 1986."}, {"chapter_index": 6, "chapter_id": "S03", "start": 203.01, "end": 214.91, "ja": "1990年の東証一部上場後、ドイツ・中国・インド・東南アジアへ広がり、46ヵ国250拠点へ達した。", "en": "After listing on Tokyo's First Section in 1990, it expanded across Germany, China, India, and Southeast Asia, reaching 250 offices in 46 countries."}, {"chapter_index": 7, "chapter_id": "S04", "start": 215.03, "end": 222.69, "ja": "第1の歯車は、公式採用資料に掲げられた逆説的な鉄則「顧客の欲しいというモノは創らない」から始まる。", "en": "The first gear starts with a counterintuitive rule printed in Keyence's own recruiting materials: never build what customers say they want."}, {"chapter_index": 7, "chapter_id": "S04", "start": 222.69, "end": 226.89, "ja": "多くのメーカーは、買い手からの個別仕様の特注依頼をそのまま引き受ける。", "en": "Most manufacturers accept custom requests spec by spec."}, {"chapter_index": 7, "chapter_id": "S04", "start": 226.89, "end": 233.07, "ja": "しかし自ら事業を営む私たちの経験では、言いなりで個別対応を続けるほど利益率は削られやすい。", "en": "Yet from our experience running businesses, building whatever each buyer asks for tends to erode margins."}, {"chapter_index": 7, "chapter_id": "S04", "start": 233.07, "end": 238.13, "ja": "商品数が増えすぎて効率が落ち、単発案件へ稼働が分散してしまうからだ。", "en": "Product lines balloon, efficiency falls, and effort scatters across one-off orders."}, {"chapter_index": 7, "chapter_id": "S04", "start": 238.13, "end": 245.47, "ja": "私たちの見方では、真の高収益はライバルが無視する新軸で強い商品を作り、買い手を導くことで生まれる。", "en": "In our view, real profitability comes from creating one strong product along a new angle rivals ignore and guiding buyers toward it."}, {"chapter_index": 7, "chapter_id": "S04", "start": 245.47, "end": 254.13, "ja": "中小企業では創業者の勘に頼るこの規律を、私の目にはキーエンスが大規模な組織の仕組みとして回しているように映る。", "en": "In small companies that relies on a founder's instincts; to my eyes, Keyence runs that discipline as a large-scale organizational system."}, {"chapter_index": 7, "chapter_id": "S04", "start": 254.13, "end": 269.03, "ja": "公式IRサイトによると、基礎研究は目的とせず現場の潜在課題から逆算し、1社特注ではなく全業界向けの汎用商品へ仕上げる。", "en": "According to its investor relations website, Keyence skips pure basic research and works backward from unspoken factory bottlenecks, turning them into general-purpose products usable across industries rather than single-client customs."}, {"chapter_index": 7, "chapter_id": "S04", "start": 269.03, "end": 277.42, "ja": "2026年3月期の研究開発費は328億4,000万円、売上高のわずか2.8%にすぎない。", "en": "In the year ended March 2026, R&D spending was 32.84 billion yen, just 2.8 percent of sales."}, {"chapter_index": 7, "chapter_id": "S04", "start": 277.42, "end": 284.33, "ja": "それでも毎年約10シリーズの新商品を投入し、その約7割が世界初または業界初だ。", "en": "Yet Keyence launches around ten new product series each year, roughly 70 percent of them world-firsts or industry-firsts."}, {"chapter_index": 7, "chapter_id": "S04", "start": 284.33, "end": 296.11, "ja": "トラブルを再現する記録機能付きPLC、配管の外から挟む流量センサ、暗室内蔵の蛍光顕微鏡などが代表例だ。", "en": "Examples include a PLC with a built-in event recorder to replay faults, clamp-on flow sensors that measure liquids from outside a pipe, and fluorescence microscopes with built-in darkrooms."}, {"chapter_index": 7, "chapter_id": "S04", "start": 296.11, "end": 303.58, "ja": "成長戦略では、発売後2年以内の商品が継続的に売上の10〜20%を占めると説明している。", "en": "Its growth strategy also notes that products launched within the past two years consistently generate 10 to 20 percent of sales."}, {"chapter_index": 8, "chapter_id": "S05", "start": 303.7, "end": 307.94, "ja": "では、買い手自身も言葉にできない課題を、どうやって見つけ続けるのか。", "en": "How does Keyence keep uncovering problems buyers themselves cannot articulate?"}, {"chapter_index": 8, "chapter_id": "S05", "start": 307.94, "end": 312.84, "ja": "そこで第2の歯車となるのが、代理店を一切置かない「直販営業」だ。", "en": "That brings us to the second gear: direct sales with zero distributors."}, {"chapter_index": 8, "chapter_id": "S05", "start": 312.84, "end": 318.78, "ja": "多くの産業機器メーカーは販路拡大のために商社や現地代理店に頼っている。", "en": "Most industrial equipment makers rely on trading firms and local dealers to expand reach."}, {"chapter_index": 8, "chapter_id": "S05", "start": 318.78, "end": 326.68, "ja": "仲介業者はマージンを抜くだけでなく、現場の生の観察が企画陣へ届くフィードバックの輪を断ち切ってしまう。", "en": "Middlemen do not just take a margin cut; they break the feedback loop, blocking firsthand factory observations from reaching product planners."}, {"chapter_index": 8, "chapter_id": "S05", "start": 326.68, "end": 338.48, "ja": "キーエンスは日本・米州・欧州・中国・アジアの46ヵ国250拠点すべてで、自社のセールスエンジニアが直接販売する。", "en": "Keyence sells directly through its own trained sales engineers from all 250 offices across 46 countries, spanning Japan, the Americas, Europe, China, and Asia."}, {"chapter_index": 8, "chapter_id": "S05", "start": 338.48, "end": 345.46, "ja": "少数の巨大顧客に張り付くのではなく、地域ごとに多様な業種を回るテリトリー制を採用している。", "en": "Rather than assigning reps to a few giant accounts, Keyence uses geographic territories covering diverse industries."}, {"chapter_index": 8, "chapter_id": "S05", "start": 345.46, "end": 356.68, "ja": "2026年3月期の有価証券報告書には、連結売上の10%以上を占める単一顧客は存在しないと明記されている。", "en": "Its securities report for the year ended March 2026 states explicitly that no single external customer accounts for 10 percent or more of consolidated revenue."}, {"chapter_index": 8, "chapter_id": "S05", "start": 356.68, "end": 365.08, "ja": "40万社超の顧客は、世界の163業種分類のうち約90%にまたがる。", "en": "Its more than 400,000 customers span roughly 90 percent of the 163 global industry classifications."}, {"chapter_index": 8, "chapter_id": "S05", "start": 365.08, "end": 373.41, "ja": "元キーエンスのパートナーの仕事ぶりから見ても、この直販部隊は強力な市場調査エンジンの役割を兼ねているように見える。", "en": "Based on what we saw in our partner who used to work at Keyence, this direct sales force appears to double as a powerful market-research engine."}, {"chapter_index": 9, "chapter_id": "S06", "start": 373.53, "end": 379.61, "ja": "第3の歯車は、商品ごとに専門の協力工場を組み合わせるキーエンスのファブレス生産モデルだ。", "en": "The third gear is Keyence's fabless production model, matching each product to specialized partner factories."}, {"chapter_index": 9, "chapter_id": "S06", "start": 379.61, "end": 389.03, "ja": "2026年6月提出の有価証券報告書を見ると、提出会社本体の主要設備一覧に大規模な量産工場は載っていない。", "en": "Open the securities report filed in June 2026, and the parent company's major facilities list shows no large-scale mass-production plants."}, {"chapter_index": 9, "chapter_id": "S06", "start": 389.03, "end": 399.57, "ja": "一方で同報告書の事業・関係会社欄には、大阪府高槻市の製造子会社キーエンスエンジニアリングも自社商品を製造すると明記されている。", "en": "At the same time, the filing's business and subsidiary sections note that Keyence Engineering, a manufacturing subsidiary in Takatsuki, Osaka, also makes Keyence products."}, {"chapter_index": 9, "chapter_id": "S06", "start": 399.57, "end": 409.57, "ja": "連結総資産3兆6,706億円のうち、有形固定資産はわずか947億2,000万円、全体の2.6%にすぎない。", "en": "Across consolidated total assets of 3.67 trillion yen, tangible fixed assets total just 94.72 billion yen, or 2.6 percent."}, {"chapter_index": 9, "chapter_id": "S06", "start": 409.57, "end": 419.17, "ja": "2026年3月期の年間減価償却費も172億3,000万円、売上高の1.5%だ。", "en": "Annual depreciation in the year ended March 2026 was only 17.23 billion yen, equal to 1.5 percent of sales."}, {"chapter_index": 9, "chapter_id": "S06", "start": 419.17, "end": 430.85, "ja": "第5話のウェハー専業SUMCOが2025年決算で減価償却費1,156億9,000万円（売上比約28%）を背負ったのとは対照的だ。", "en": "Compare that with pure-play wafer maker SUMCO in Episode Five, whose 2025 filing reported 115.69 billion yen in depreciation, roughly 28 percent of revenue."}, {"chapter_index": 9, "chapter_id": "S06", "start": 430.85, "end": 434.33, "ja": "ただしキーエンスは、生産を盲目的に丸投げするわけではない。", "en": "Yet Keyence never hands production off blindly."}, {"chapter_index": 9, "chapter_id": "S06", "start": 434.33, "end": 445.11, "ja": "公式IRサイトによると、中核の生産技術は自社開発し、協力工場へ生産治具を貸与して技術支援も行う。", "en": "According to its investor relations website, it develops core manufacturing technologies in-house, lends production jigs to partner factories, and provides technical support."}, {"chapter_index": 9, "chapter_id": "S06", "start": 445.11, "end": 452.08, "ja": "さらに有価証券報告書には、自社の品質管理部門が生産全体を通じて協力工場と密接に連携するとある。", "en": "Its securities report adds that its own quality-control division works closely with partner plants throughout production."}, {"chapter_index": 10, "chapter_id": "S07", "start": 452.2, "end": 456.14, "ja": "では、注文当日に出荷するために、キーエンスはどこへ資本を投じているのか。", "en": "Where does Keyence put its capital to ship orders on the very day they arrive?"}, {"chapter_index": 10, "chapter_id": "S07", "start": 456.14, "end": 459.7, "ja": "バランスシートが指し示す答えは、在庫と物流拠点だ。", "en": "The balance sheet points straight to inventory and logistics."}, {"chapter_index": 10, "chapter_id": "S07", "start": 459.7, "end": 477.04, "ja": "2026年9月20日時点の半期報告書では、棚卸資産は1,172億9,000万円（製品497億5,000万円・原材料520億1,000万円）にのぼる。", "en": "As of September 20, 2026, Keyence's half-year statutory report showed 117.29 billion yen in inventory—including 49.75 billion yen in finished goods and 52.01 billion yen in raw materials."}, {"chapter_index": 10, "chapter_id": "S07", "start": 477.04, "end": 493.12, "ja": "提出会社で最大の物理資産は工場ではなく、大阪・高槻ロジスティクスセンター（2026年3月帳簿価額469億7,000万円・土地5万8,800㎡）だ。", "en": "The parent company's largest physical asset is not a plant, but its Takatsuki Logistics Center in Osaka at 46.97 billion yen in book value as of March 2026, on 58,800 square meters of land."}, {"chapter_index": 10, "chapter_id": "S07", "start": 493.12, "end": 502.94, "ja": "2026年4月24日の説明会資料では、現行の約4倍の延床面積を持つ次期高槻センターを建設中と公表した。", "en": "In its April 24, 2026 briefing, Keyence disclosed a next-generation Takatsuki center under construction with roughly four times the floor area."}, {"chapter_index": 10, "chapter_id": "S07", "start": 502.94, "end": 509.76, "ja": "開示時点の予定では、2026年11月に竣工し、2027年11月に稼働を開始する計画だ。", "en": "At that time, completion was scheduled for November 2026 and operations for November 2027."}, {"chapter_index": 10, "chapter_id": "S07", "start": 509.76, "end": 514.56, "ja": "センサ1個の故障で組立ラインが止まれば、1時間ごとに莫大な損失が発生する。", "en": "When one failed sensor halts an assembly line, every lost hour costs a fortune."}, {"chapter_index": 10, "chapter_id": "S07", "start": 514.56, "end": 523.08, "ja": "だからこそ顧客に代わって在庫を持ち、日本・米州・欧州・アジアで当日出荷を支えている。", "en": "So Keyence holds inventory on customers' behalf to support same-day shipping across Japan, the Americas, Europe, and Asia."}, {"chapter_index": 10, "chapter_id": "S07", "start": 523.08, "end": 529.66, "ja": "有価証券報告書も、即納体制により受注と売上がほぼ均衡するため受注残高に重要性はないと記す。", "en": "Its securities report notes that order backlog is immaterial because immediate delivery keeps orders nearly equal to sales."}, {"chapter_index": 10, "chapter_id": "S07", "start": 529.66, "end": 533.24, "ja": "経営とマーケティングの視点では、ここに双方向の好循環があると私は見ている。", "en": "From a business and marketing perspective, I see a two-way loop here."}, {"chapter_index": 10, "chapter_id": "S07", "start": 533.24, "end": 540.24, "ja": "強い商品と直販が生む利益があるからこそ、1,000億円超の在庫を保有できる。", "en": "Strong products and direct marketing generate the profits that let Keyence carry over 100 billion yen in stock."}, {"chapter_index": 10, "chapter_id": "S07", "start": 540.24, "end": 544.54, "ja": "その見返りとして、即座に手に入る安心感そのものが新たな注文を引き寄せる。", "en": "In return, immediate availability itself helps drive orders."}, {"chapter_index": 10, "chapter_id": "S07", "start": 544.54, "end": 550.68, "ja": "買い手としての私自身、何週間も待たずにすぐ届くことが購入の決め手になることが多い。", "en": "As a buyer myself, knowing an item arrives right away instead of taking weeks is often what makes me buy."}, {"chapter_index": 11, "chapter_id": "S08", "start": 550.8, "end": 557.14, "ja": "この4つの歯車が噛み合った結果を、最新の日本基準連結決算で確かめてみよう。", "en": "Let us check the financial results of those four gears in Keyence's latest Japanese-GAAP consolidated filings."}, {"chapter_index": 11, "chapter_id": "S08", "start": 557.14, "end": 562.08, "ja": "キーエンスは3月20日という独特の日付を決算期末としている。", "en": "Keyence closes its fiscal year on an unusual date, March 20."}, {"chapter_index": 11, "chapter_id": "S08", "start": 562.08, "end": 570.8, "ja": "2026年3月期の連結売上高は前年比10.4%増の約1兆1,690億円へ伸びた。", "en": "For the year ended March 20, 2026, revenue rose 10.4 percent to 1.169 trillion yen."}, {"chapter_index": 11, "chapter_id": "S08", "start": 570.8, "end": 586.04, "ja": "売上原価は1,985億5,000万円にとどまり粗利率は83.0%、営業利益は5,957億6,000万円で営業利益率は51.0%だった。", "en": "Cost of sales was just 198.55 billion yen, leaving an 83.0 percent gross margin, while operating profit reached 595.76 billion yen—a 51.0 percent operating margin."}, {"chapter_index": 11, "chapter_id": "S08", "start": 586.04, "end": 590.42, "ja": "2026年9月20日までの6ヵ月間では、勢いがさらに加速した。", "en": "Momentum accelerated further in the six months ended September 20, 2026."}, {"chapter_index": 11, "chapter_id": "S08", "start": 590.42, "end": 604.86, "ja": "売上高は前年同期比34.9%増の7,354億円、粗利率は85.7%（第2四半期単体は86.2%）に達した。", "en": "Revenue surged 34.9 percent year-on-year to 735.40 billion yen, with a gross margin of 85.7 percent—86.2 percent in the second quarter alone."}, {"chapter_index": 11, "chapter_id": "S08", "start": 604.86, "end": 615.92, "ja": "営業利益は50.0%増の4,082億6,000万円、営業利益率は55.5%（第2四半期単体は56.9%）を記録した。", "en": "Operating profit jumped 50.0 percent to 408.26 billion yen, an operating margin of 55.5 percent and 56.9 percent in the second quarter."}, {"chapter_index": 11, "chapter_id": "S08", "start": 615.92, "end": 617.94, "ja": "バランスシートも同様に規格外だ。", "en": "The balance sheet is equally striking."}, {"chapter_index": 11, "chapter_id": "S08", "start": 617.94, "end": 632.32, "ja": "2026年3月の総資産3兆6,706億円のうち、現金預金・有価証券・投資有価証券の合計は約3兆100億円にのぼる。", "en": "Out of 3.67 trillion yen in total assets in March 2026, cash, deposits, marketable securities, and investment securities totaled roughly 3.01 trillion yen."}, {"chapter_index": 11, "chapter_id": "S08", "start": 632.32, "end": 638.14, "ja": "2026年9月時点では、これらの金融資産は約3兆1,900億円まで積み上がった。", "en": "By September 2026, those financial assets reached about 3.19 trillion yen."}, {"chapter_index": 11, "chapter_id": "S08", "start": 638.14, "end": 651.81, "ja": "有利子負債と利払い額に重要性がないため負債関連比率の記載は省略され、2026年3月の自己資本比率は94.6%だった。", "en": "The earnings release omits debt-coverage ratios altogether because interest-bearing debt and interest payments are immaterial, and the equity ratio stood at 94.6 percent in March 2026."}, {"chapter_index": 12, "chapter_id": "S09", "start": 651.93, "end": 654.99, "ja": "これほど高収益な組織を動かしている指標とは何か。", "en": "What metric steers an organization this profitable?"}, {"chapter_index": 12, "chapter_id": "S09", "start": 654.99, "end": 665.03, "ja": "公式IRの経営理念ページは売上規模ではなく「一人当たり営業利益」の中長期最大化だと明言している。", "en": "Keyence's corporate philosophy page names it directly: not raw revenue growth, but maximizing operating profit per employee over the medium to long term."}, {"chapter_index": 12, "chapter_id": "S09", "start": 665.03, "end": 672.89, "ja": "公式採用資料によると、過去10年平均の一人当たり営業利益は上場企業の10倍を超える。", "en": "According to its recruiting disclosures, its ten-year average operating profit per employee exceeds ten times that of listed companies."}, {"chapter_index": 12, "chapter_id": "S09", "start": 672.89, "end": 676.13, "ja": "経営者の立場から見て、この指標は極めて合理的だと私は感じる。", "en": "As a business owner, I find this metric remarkably rational."}, {"chapter_index": 12, "chapter_id": "S09", "start": 676.13, "end": 681.93, "ja": "業務が忙しくなると、普通の会社は現場を回すために単純に人員を増やしがちだ。", "en": "When workloads spike, ordinary companies simply add headcount to keep operations moving."}, {"chapter_index": 12, "chapter_id": "S09", "start": 681.93, "end": 689.13, "ja": "しかし一人当たり営業利益を最優先にすれば、利益を押し上げない採用は即座に中核指標を悪化させる。", "en": "Put operating profit per employee first, however, and any hire who fails to lift profit drags the core metric down immediately."}, {"chapter_index": 12, "chapter_id": "S09", "start": 689.13, "end": 695.59, "ja": "私の見立てでは、それが採用規律を研ぎ澄まし、仕組みで一人当たり価値を高める文化を生む。", "en": "In my view, that disciplines hiring and sharpens the entire company around raising value per person through systems."}, {"chapter_index": 12, "chapter_id": "S09", "start": 695.59, "end": 697.97, "ja": "利益の還元方法も同様に明快だ。", "en": "Profit sharing is just as direct."}, {"chapter_index": 12, "chapter_id": "S09", "start": 697.97, "end": 703.49, "ja": "キーエンスは営業利益の一定割合を四半期ごとに配る「年4回賞与」を採用している。", "en": "Keyence pays bonuses four times a year, tying quarterly payouts to a fixed share of operating profit."}, {"chapter_index": 12, "chapter_id": "S09", "start": 703.49, "end": 727.65, "ja": "2026年3月期の有価証券報告書では、日本本体3,306人（平均年齢35.0歳・勤続11.3年）の平均年間給与は賞与・基準外賃金込みで2,178万3,259円だった。", "en": "Its securities report for the year ended March 2026 shows that across the 3,306 employees of its Japanese parent company—averaging 35.0 years old with 11.3 years of tenure—average annual pay reached 21,783,259 yen including overtime, other non-scheduled pay, and bonuses."}, {"chapter_index": 12, "chapter_id": "S09", "start": 727.65, "end": 736.85, "ja": "なおこの法定開示値は日本本体単体のもので、世界の連結従業員12,784人全体の平均ではない。", "en": "Note that this statutory figure covers only the Japanese parent, not all 12,784 consolidated group staff worldwide."}, {"chapter_index": 12, "chapter_id": "S09", "start": 736.85, "end": 760.57, "ja": "それでも国税庁統計の日本平均487万円の約4.5倍で、東京商工リサーチ2025年度調査の上場事業会社3,123社（持株会社除く）中3位、製造業1位だ。", "en": "Even so, it is nearly 4.5 times Japan's national average wage of 4.87 million yen reported by the National Tax Agency, and ranked third among 3,123 Japanese listed operating companies—excluding holding companies—and first among manufacturers in Tokyo Shoko Research's 2025 fiscal-year survey."}, {"chapter_index": 12, "chapter_id": "S09", "start": 760.57, "end": 771.75, "ja": "高給与に加え、2026年3月開始年度のカレンダーでは有給休暇とは別に年間休日129日（約9日の連休3回含む）が設けられている。", "en": "Alongside high pay, calendars for the fiscal year that began in March 2026 provide 129 annual holidays outside paid leave, including three breaks of about nine days."}, {"chapter_index": 13, "chapter_id": "S10", "start": 771.87, "end": 778.89, "ja": "売上1兆円超・営業利益率50%超に達したキーエンスに、まだ成長余地はあるのか。", "en": "With revenue past one trillion yen and margins above 50 percent, does Keyence still have room to grow?"}, {"chapter_index": 13, "chapter_id": "S10", "start": 778.89, "end": 784.61, "ja": "同社の成長戦略資料と最新決算は、なお大きな伸びしろを示している。", "en": "Its growth-strategy disclosures and latest filings point to substantial runway."}, {"chapter_index": 13, "chapter_id": "S10", "start": 784.61, "end": 794.49, "ja": "海外売上比率は2025年3月期の約65%から、2026年3月期には66.6%へ上昇した。", "en": "The overseas share of revenue rose from about 65 percent in the year ended March 2025 to 66.6 percent in the year ended March 2026."}, {"chapter_index": 13, "chapter_id": "S10", "start": 794.49, "end": 810.25, "ja": "同年の地域別売上は米国2,258億円・中国1,866億円・その他海外3,669億円に対し、日本国内は3,901億円だった。", "en": "That year brought 225.8 billion yen in the United States, 186.6 billion in China, and 366.9 billion in other foreign markets, versus 390.1 billion in Japan."}, {"chapter_index": 13, "chapter_id": "S10", "start": 810.25, "end": 818.51, "ja": "2026年9月の中間期には、海外比率は69.2%（5,089億円）へ到達した。", "en": "By the half-year ended September 2026, the overseas share climbed to 69.2 percent, or 508.9 billion yen."}, {"chapter_index": 13, "chapter_id": "S10", "start": 818.51, "end": 831.35, "ja": "同中間期では現地通貨ベースで半導体・液晶向けが海外65%増（米州80%増・アジア65%増）と急伸した。", "en": "In that half-year, local-currency semiconductor and display sales surged 65 percent year-on-year overseas, including 80 percent growth in the Americas and 65 percent in Asia."}, {"chapter_index": 13, "chapter_id": "S10", "start": 831.35, "end": 841.93, "ja": "キーエンスは2025年3月期の約65%という水準について、世界の製造業規模から見れば依然として低水準だと述べている。", "en": "Referring to its roughly 65 percent share in the year ended March 2025, Keyence said overseas sales remained low relative to global manufacturing scale."}, {"chapter_index": 13, "chapter_id": "S10", "start": 841.93, "end": 849.87, "ja": "世界銀行の推計を引用し、進出国に限っても製造業付加価値の90%以上は海外にあると指摘する。", "en": "Citing World Bank estimates, it notes that over 90 percent of manufacturing value added across its operating countries lies outside Japan."}, {"chapter_index": 13, "chapter_id": "S10", "start": 849.87, "end": 856.67, "ja": "これとは別に会社は、海外の一人当たり生産性はまだ日本の約50%程度にとどまると説明している。", "en": "Separately, the company notes that overseas per-person productivity still stands at roughly 50 percent of Japan's level."}, {"chapter_index": 13, "chapter_id": "S10", "start": 856.67, "end": 869.69, "ja": "一方、FA以外の領域（研究開発・品質保証・物流・小売）は10年間で約3.5倍へ伸び、FA領域の約2.6倍を上回った。", "en": "Meanwhile, non-FA domains—R&D, quality assurance, logistics, and retail—grew roughly 3.5-fold over ten years versus 2.6-fold for core FA."}, {"chapter_index": 13, "chapter_id": "S10", "start": 869.69, "end": 877.11, "ja": "さらに2026年10月には、フランスのCADデータ配信企業TraceParts社の買収も公表している。", "en": "In October 2026, Keyence also announced an acquisition of TraceParts, a French CAD-data platform."}, {"chapter_index": 14, "chapter_id": "S11", "start": 877.23, "end": 882.13, "ja": "ただし一次資料を公平に読むと、高収益の裏側にある明確な論点も浮かび上がる。", "en": "Read the primary filings fairly, however, and clear trade-offs emerge alongside the profits."}, {"chapter_index": 14, "chapter_id": "S11", "start": 882.13, "end": 884.19, "ja": "第1は資本効率の議論だ。", "en": "First is capital efficiency."}, {"chapter_index": 14, "chapter_id": "S11", "start": 884.19, "end": 898.73, "ja": "3兆円超の金融資産と自己資本比率94.6%は鉄壁だが、2026年3月期の連結ROEは13.53%にとどまった。", "en": "Over three trillion yen in financial assets and a 94.6 percent equity ratio make the balance sheet rock-solid, yet consolidated return on equity stood at 13.53 percent in the year ended March 2026."}, {"chapter_index": 14, "chapter_id": "S11", "start": 898.73, "end": 908.37, "ja": "キーエンスは投資方針として、資本を保持し機会を待つことも含め全選択肢を俯瞰し最も生産性の高い判断を行うと説明する。", "en": "Keyence explains that its investment philosophy considers all options—including holding capital to wait for opportunity—to make the highest-productivity choice at the time."}, {"chapter_index": 14, "chapter_id": "S11", "start": 908.37, "end": 917.83, "ja": "2026年3月期には年間配当を350円から550円（配当性向30.0%）へ引き上げた。", "en": "It also raised annual dividends from 350 to 550 yen in the year ended March 2026 for a 30.0 percent payout ratio."}, {"chapter_index": 14, "chapter_id": "S11", "start": 917.83, "end": 932.71, "ja": "2026年10月29日には同年11月21日効力発生予定の1対5株式分割と、2027年3月期の分割前換算650円配当予想を公表した。", "en": "On October 29, 2026, it announced a five-for-one stock split scheduled for November 21, 2026, alongside a pre-split dividend forecast of 650 yen for the year ending March 2027."}, {"chapter_index": 14, "chapter_id": "S11", "start": 932.71, "end": 934.79, "ja": "第2は組織バランスの課題だ。", "en": "Second is workforce balance."}, {"chapter_index": 14, "chapter_id": "S11", "start": 934.79, "end": 940.53, "ja": "日本本体では男性の育児休業取得率が84.7%に達している。", "en": "At the Japanese parent company, male paternity-leave uptake reached 84.7 percent."}, {"chapter_index": 14, "chapter_id": "S11", "start": 940.53, "end": 951.59, "ja": "一方で女性の平均賃金は男性に対し正規雇用で43.7%、全労働者で43.2%にとどまり、長期的な人材多様性が注視される。", "en": "Yet women's average pay stood at 43.7 percent of men's for regular employees and 43.2 percent overall, keeping long-term talent diversity a point to watch."}, {"chapter_index": 14, "chapter_id": "S11", "start": 951.59, "end": 964.41, "ja": "2026年10月29日の説明会資料は、米ドル1円の変動で通期営業利益が約13億円動く為替感応度も示している。", "en": "Keyence's October 29, 2026 briefing also shows currency sensitivity of roughly 1.3 billion yen in annual operating profit per one-yen move against the U.S. dollar."}, {"chapter_index": 14, "chapter_id": "S11", "start": 964.41, "end": 974.37, "ja": "また2026年3月期の有価証券報告書は、サプライチェーンを寸断する災害リスクや想定外の大規模リコールリスクも挙げている。", "en": "Separately, the securities report for the year ended March 2026 highlights risks from disasters that disrupt the supply chain, and from unexpected large-scale recalls."}, {"chapter_index": 14, "chapter_id": "S11", "start": 974.37, "end": 988.21, "ja": "創業者・滝崎武光氏が2026年6月に取締役名誉会長を退任した今、創業者不在で柔軟かつ高生産な意思決定を保てるかが次の試練だ。", "en": "With founder Takemitsu Takizaki having stepped down as director and honorary chairman in June 2026, the next test is preserving flexible, high-productivity decision-making without its founder on the board."}, {"chapter_index": 15, "chapter_id": "S12", "start": 988.33, "end": 1003.61, "ja": "第5話のウェハー企業SUMCOが巨額の設備投資と減価償却に直面したのに対し、キーエンスは生産技術を自社開発し製造子会社や協力工場と商品を作る。", "en": "Where SUMCO, the wafer maker in Episode Five, faced massive plant capital expenditure and depreciation, Keyence develops manufacturing know-how in-house and builds products alongside its manufacturing subsidiary and partner factories."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1003.61, "end": 1015.37, "ja": "現場の悩みを汎用商品へ変え注文前に在庫を構える仕組みで、2026年3月期に営業利益率51.0%を達成した。", "en": "It turns firsthand factory pain points into broad products and stocks them before orders arrive, reaching a 51.0 percent operating margin in the year ended March 2026."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1015.37, "end": 1019.13, "ja": "経営者として、キーエンスの本当の強みを一言で表すなら何だろうか。", "en": "Speaking as a business owner, how would I distill Keyence's real edge?"}, {"chapter_index": 15, "chapter_id": "S12", "start": 1019.13, "end": 1031.71, "ja": "高い価格決定力と一人当たり営業利益の源泉は、スペック表に収まらない「目に見えない付加価値」を商品と体験へどれだけ乗せられるかにあると私は思う。", "en": "I believe high pricing power and operating profit per employee depend on how much invisible added value—value that never fits neatly on a spec sheet—you build into both product and customer experience."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1031.71, "end": 1042.89, "ja": "私の見立てでは、キーエンスを際立たせているのは、この発想を経営層だけに留めず現場の一人ひとりまで日々の文化・哲学として根付かせている点だ。", "en": "In my view, what sets Keyence apart is that this mindset does not stay with the president or senior management; it is embedded as daily culture and philosophy down to every frontline employee."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1042.89, "end": 1050.03, "ja": "毎日小さな付加価値を足し続ける会社と、言われた作業だけをこなす会社を比べてみてほしい。", "en": "Compare a company that adds small pieces of value every single day with one that only executes assigned tasks."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1050.03, "end": 1057.59, "ja": "キーエンスの歩みを見ると、その日々の思考の差がやがて埋めがたい収益の溝へ広がるのだと感じる。", "en": "Looking at Keyence's history, I feel that daily gap in thinking eventually widens into an unbridgeable gulf in profit."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1057.59, "end": 1063.07, "ja": "教訓は明確だ。規模よりも、一人ひとりの思考の密度が企業を変える。", "en": "The lesson: the depth of each person's thinking can matter more than size."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1063.07, "end": 1069.81, "ja": "次回 FILE 07 はユニクロ：定番服の日本ブランドがファストファッションに勝った理由。", "en": "Next on File Zero Seven: UNIQLO—How a Japanese Basics Brand Beat Fast Fashion."}, {"chapter_index": 15, "chapter_id": "S12", "start": 1069.81, "end": 1072.38, "ja": "チャンネル登録をして、次のファイルを開いてほしい。", "en": "Subscribe to open the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "導入フック①：クッキーからICチップまで、世界40万社の工場ラインを裏側で支える日本企業・キーエンス", "start": 0.0, "end": 10.27}, {"idx": 2, "id": "B2", "title": "導入フック②：売上約1.17兆円（1兆1,692億円）のハードウェア企業で、営業利益率51.0%〜55.5%・有形固定資産2.6%の衝撃", "start": 10.27, "end": 21.9}, {"idx": 3, "id": "B3", "title": "導入フック③（核心到達）：なぜ協力工場に生産を委託する日本の機器メーカーが、直近決算で営業利益率50%超と日本屈指の給与を実現できるのか", "start": 21.9, "end": 60.8}, {"idx": 4, "id": "B4", "title": "導入フック④（実物翻訳ブリッジ VQ-06）：そもそも「FAセンサ・測定器」とは何をする機械なのか？", "start": 60.8, "end": 99.37}, {"idx": 5, "id": "B5", "title": "導入フック⑤（動く仕組み図解①）：「商品」を中核に4つの歯車で整理するキーエンス循環エンジン・FILE #06 開幕", "start": 99.37, "end": 140.47}, {"idx": 6, "id": "S03", "title": "第1章：日本国内での評判と「営業・改善の教科書」 — 1972年兵庫県伊丹市の町工場から世界46ヵ国へ", "start": 140.47, "end": 215.03}, {"idx": 7, "id": "S04", "title": "第2章前半（動く仕組み図解②）：「顧客の欲しいモノは創らない」 — 言いなり特注を捨て、世界初・業界初が約7割の汎用商品へ昇華するR&D", "start": 215.03, "end": 303.7}, {"idx": 8, "id": "S05", "title": "第2章後半（動く仕組み図解③）：代理店ゼロの「グローバル直販×テリトリー制」と40万社の一次情報ループ", "start": 303.7, "end": 373.53}, {"idx": 9, "id": "S06", "title": "第3章前半（動く仕組み図解④）：「完全丸投げではない」ハイブリッド・ファブレス経営 — 減価償却1.5%の軽資産要塞", "start": 373.53, "end": 452.2}, {"idx": 10, "id": "S07", "title": "第3章後半（動く仕組み図解⑤）：全世界での当日出荷を支える1,172億円の在庫と物流拠点", "start": 452.2, "end": 550.8}, {"idx": 11, "id": "S08", "title": "第4章前半：要塞バランスシート解剖 — 粗利率85.7%・営業利益率55.5%と手元3兆円の無借金財務（特大1行スタンプ1回目）", "start": 550.8, "end": 651.93}, {"idx": 12, "id": "S09", "title": "第4章後半：「一人当たり営業利益」KPIが生む採用規律と年4回賞与・平均年収2,178万円の仕組み（特大1行スタンプ2回目）", "start": 651.93, "end": 771.87}, {"idx": 13, "id": "S10", "title": "第5章前半（動く仕組み図解⑥）：海外売上比率69.2%と海外の一人当たり生産性", "start": 771.87, "end": 877.23}, {"idx": 14, "id": "S11", "title": "第5章後半：光と影 — 3兆円キャッシュとROE13.5%の議論、男女賃金差異、創業者退任後の試練", "start": 877.23, "end": 988.33}, {"idx": 15, "id": "S12", "title": "結び：「目に見えない付加価値」を社長だけでなく現場全員の文化へ — 次回 FILE #07 予告", "start": 988.33, "end": 1072.5}];
+const TOTAL_DUR = 1072.50;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<section id="cc-photo-credits" style="max-width:1180px;margin:18px auto 32px;padding:14px 18px;background:#181b24;border:1px solid #2e3446;border-radius:10px;color:#cbd5e1;font-size:13px;line-height:1.6;"><div style="font-weight:700;color:#f8fafc;margin-bottom:6px;">写真素材クレジット（Wikimedia Commons / CC・Public Domain）</div><ul style="margin:0;padding-left:18px;"><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3AEPROM_Microchip_SuperMacro.jpg" target="_blank" rel="noopener" style="color:#fde047;">EPROM_Microchip_SuperMacro.jpg</a> — Zephyris (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3AMama_instant_noodle_block.jpg" target="_blank" rel="noopener" style="color:#fde047;">Mama_instant_noodle_block.jpg</a> — Takeaway (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: Resized, cropped, and overlaid with illustrative 0.1mm laser thickness sensor graphic</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3A2010.07.21.153958_Deckel_Abf%C3%BCllanlage_Gerolstein.jpg" target="_blank" rel="noopener" style="color:#fde047;">2010.07.21.153958 Deckel Abfüllanlage Gerolstein.jpg</a> — Hermann Luyken (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: Cropped, resized, and overlaid with illustrative inspection reticle</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3AOsaka_Castle_03bs3200.jpg" target="_blank" rel="noopener" style="color:#fde047;">Osaka_Castle_03bs3200.jpg</a> — 663highland (<a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY 2.5</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3A2023-04-02_Blade_of_a_wind_turbine_02.jpg" target="_blank" rel="noopener" style="color:#fde047;">2023-04-02 Blade of a wind turbine 02.jpg</a> — Bärbel Miemietz (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3ALithium-Ion_Battery_for_BMW_i3_-_Battery_Pack.JPG" target="_blank" rel="noopener" style="color:#fde047;">Lithium-Ion Battery for BMW i3 - Battery Pack.JPG</a> — RudolfSimon (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3ACookie_stack.jpg" target="_blank" rel="noopener" style="color:#fde047;">Cookie stack.jpg</a> — Lisa Fotios (<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener" style="color:#93c5fd;">CC0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File%3ABeveled_tip_of_a_hypodermic_needle_20090714_005.JPG" target="_blank" rel="noopener" style="color:#fde047;">Beveled tip of a hypodermic needle 20090714 005.JPG</a> — Politikaner (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: Resized, cropped, and overlaid with illustrative inspection reticle</li></ul></section>
+</body>
+</html>
+<!-- 確認ページを公開 20261225051328762921 -->
