@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files — FILE #08：トヨタ自動車（冒頭約2分15秒パイロット・動く実車映像版）｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files — FILE #08：トヨタ自動車（冒頭約2分15秒パイロット・動く実車映像版）</h1>
+      <div class="en-ttl">Why Toyota Bet on Hybrids While the World Rushed to EVs（本編尺 2:15）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar" data-video-speed-controls="1">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">2:15</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">1:48</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">1:30</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">1:17</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">1:07</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">0:54</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">0:45</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 1:30</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep8_pilot_overview.jpg">
+            <source src="ep8-pilot.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 2:15</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">In fiscal 2026, Toyota hit 50.68 trillion yen in revenue. Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全5場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="9.20" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:09（9秒）</span>
+              </div>
+              <div class="ch-title">連結営業収益50.7兆円・中間電動車比率55.6%の衝撃</div>
+              <div class="ch-ja">EVへの移行が大きく注目されるなか、トヨタ自動車は2026年3月期に連結営業収益50兆6,849億円へ達し、2026年4〜9月中間期には電動車比率を前年同期の46.7%から55.6%へ引き上げた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In fiscal 2026, Toyota hit 50.68 trillion yen in revenue. Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="9.20" data-end="20.70" onclick="jumpToSec(9.20)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:09 – 0:20（12秒）</span>
+              </div>
+              <div class="ch-title">米国関税1.4兆円を受けながら3.77兆円の営業利益、通期予想は3.9兆円へ引き上げ</div>
+              <div class="ch-ja">2026年3月期は米国関税で約1.4兆円の逆風を受けながらも営業利益3兆7,662億円を確保し、2027年3月期の通期営業利益予想は前回から5,000億円引き上げられ3兆9,000億円となった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Despite roughly 1.4 trillion yen in U.S. tariffs, fiscal 2026 operating profit hit 3.77 trillion yen. Its November 2026 forecast raised fiscal 2027 profit by 500 billion to 3.9 trillion yen.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="20.70" data-end="44.30" onclick="jumpToSec(20.70)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:20 – 0:44（24秒）</span>
+              </div>
+              <div class="ch-title">導入フック③（核心到達）：なぜEV移行が注目される世界で複数の選択肢を維持し、BEVも2.3倍へ伸ばせたのか</div>
+              <div class="ch-ja">EVへの移行が世界で注目されるなか、なぜトヨタはハイブリッド車を大きな柱にした全方位の「マルチパスウェイ戦略」を維持したのか。最新の決算を開くと、ハイブリッドが販売を支えるなかでトヨタ全体として巨大な利益とキャッシュを確保しつつ、純EV販売も前年同期比で約2.3倍へ伸ばしている現実が見えてくる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">As the auto industry focused on battery-electric vehicles, why did Toyota hold fast to its multi-pathway strategy anchored by hybrids? Open its latest Japanese filings and a clear picture appears. Hybrids anchor global sales volume while Toyota as a whole generates massive profit and cash, and pure battery-electric sales rose to about 2.3 times the same period a year earlier.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="44.30" data-end="88.33" onclick="jumpToSec(44.30)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:44 – 1:28（44秒）</span>
+              </div>
+              <div class="ch-title">導入フック④（実物翻訳ブリッジ VQ-06・オーナー一次体験）：ドバイの酷暑と日本のタワマン充電問題が教える「ハイブリッドの現実解」</div>
+              <div class="ch-ja">数字を解剖する前に、海外と日本の両方で暮らす私自身の体験から見ておきたい。私が住むドバイでは、私自身もトヨタのハイランダーに乗っており、ボディの剛性感とコストパフォーマンスを大変気に入っている。酷暑のドバイではランドクルーザーに乗る人が非常に多く、私が移住直後の数ヶ月に利用していたUberやCareemでも、配車される車は驚くほどレクサスばかりだった。一方で私自身、レンタカーでテスラに乗ったことがあり、その乗り心地と未来感は大好きで、2台目を持てるならぜひ欲しいと思っている。それでも、充電設備が限られる日本のタワーマンション等の駐車環境や、子供の送り迎えを担う手堅い1台目を考えると、給油だけで安心できるハイブリッドの現実解が際立つのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Before dissecting the numbers, let&#x27;s start with my own experience living between Dubai and Japan. In Dubai, I drive a Toyota Highlander myself, and I genuinely like its solid feel and value for money. In that intense desert heat, Land Cruisers are everywhere. During my first months after moving there, a surprising share of the Uber and Careem rides I booked turned out to be Lexuses. At the same time, I have rented a Tesla and loved its smooth ride and futuristic feel. If I could own a second car, I would gladly pick one. Yet in Japanese high-rise apartments with limited home charging, a dependable primary car for school runs matters. For my family, a hybrid offers peace of mind because you can simply fill up and go.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="88.33" data-end="135.73" onclick="jumpToSec(88.33)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:28 – 2:15（47秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤（動く仕組み図解①）：50兆円を支える「4つのマルチパスウェイ・エンジン」・FILE #08 開幕</div>
+              <div class="ch-ja">この番組では、トヨタの逆張り戦略を4つのエンジンで分解する。第1に、国ごとの電力とインフラから逆算する「マルチパスウェイ設計」。第2に、ハイブリッドを柱に純EVも伸ばす「多層ポートフォリオ」。第3に、世界の保有1.5億台から稼ぐ「バリューチェーン収益」。そして第4に、年間1.52兆円の研究開発で次世代車へ張る「両利き投資」だ。日本の有価証券報告書、最新の2026年11月決算資料、そしてドバイと日本を知る経営者の実体験から、トヨタの本当の強さと課題を解き明かす。Japan Business Files へようこそ。FILE 08 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In this episode, we break Toyota&#x27;s contrarian strategy into four engines. First, multi-pathway design built backward from each region&#x27;s power grid and charging reality. Second, a layered electrified lineup growing hybrids and battery-electric models side by side. Third, value-chain earnings flowing from 150 million Toyota vehicles on global roads. And fourth, investing in tomorrow&#x27;s technology while earning money today, backed by 1.52 trillion yen in annual R&amp;D. Using Toyota&#x27;s Japanese securities report, its November 2026 earnings filings, and a business owner&#x27;s real-world perspective from Dubai and Japan, let&#x27;s examine both Toyota&#x27;s strengths and its vulnerabilities. Welcome to Japan Business Files. Opening File Zero Eight.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 3.86, "ja": "2026年3月期、トヨタ自動車の連結営業収益は50兆6,849億円（50.68兆円）に達した。", "en": "In fiscal 2026, Toyota hit 50.68 trillion yen in revenue."}, {"chapter_index": 1, "chapter_id": "B1", "start": 3.86, "end": 9.1, "ja": "2026年4〜9月中間期、トヨタ・レクサス小売販売の電動車比率は前年同期の46.7%から55.6%へ跳ね上がった。", "en": "Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent."}, {"chapter_index": 2, "chapter_id": "B2", "start": 9.2, "end": 14.94, "ja": "米国関税で約1.4兆円の逆風を受けながらも、2026年3月期の営業利益は3兆7,662億円（3.77兆円）を確保した。", "en": "Despite roughly 1.4 trillion yen in U.S. tariffs, fiscal 2026 operating profit hit 3.77 trillion yen."}, {"chapter_index": 2, "chapter_id": "B2", "start": 14.94, "end": 20.55, "ja": "さらに2026年11月5日開示の予想では、2027年3月期の通期営業利益予想を前回から5,000億円引き上げ3兆9,000億円とした。", "en": "Its November 2026 forecast raised fiscal 2027 profit by 500 billion to 3.9 trillion yen."}, {"chapter_index": 3, "chapter_id": "B3", "start": 20.7, "end": 28.62, "ja": "自動車業界が純EVへ注目するなか、なぜトヨタはハイブリッド車を軸にした「マルチパスウェイ戦略」を貫いたのか。", "en": "As the auto industry focused on battery-electric vehicles, why did Toyota hold fast to its multi-pathway strategy anchored by hybrids?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 28.62, "end": 32.58, "ja": "日本の最新決算資料を開くと、その全体像がくっきりと見えてくる。", "en": "Open its latest Japanese filings and a clear picture appears."}, {"chapter_index": 3, "chapter_id": "B3", "start": 32.58, "end": 38.74, "ja": "ハイブリッド車が世界の販売台数を支えるなかで、トヨタ全体として巨大な利益とキャッシュを生み出している。", "en": "Hybrids anchor global sales volume while Toyota as a whole generates massive profit and cash,"}, {"chapter_index": 3, "chapter_id": "B3", "start": 38.74, "end": 44.15, "ja": "しかも純EV（BEV）の販売も、前年同期比で約2.3倍へと急拡大しているのだ。", "en": "and pure battery-electric sales rose to about 2.3 times the same period a year earlier."}, {"chapter_index": 4, "chapter_id": "B4", "start": 44.3, "end": 49.46, "ja": "数字を解剖する前に、ドバイと日本の両方で暮らす私自身の体験から見ておきたい。", "en": "Before dissecting the numbers, let's start with my own experience living between Dubai and Japan."}, {"chapter_index": 4, "chapter_id": "B4", "start": 49.46, "end": 55.56, "ja": "ドバイでは私自身もトヨタのハイランダーに乗っており、ボディの剛性感とコストパフォーマンスを心から気に入っている。", "en": "In Dubai, I drive a Toyota Highlander myself, and I genuinely like its solid feel and value for money."}, {"chapter_index": 4, "chapter_id": "B4", "start": 55.56, "end": 59.54, "ja": "あの酷暑の砂漠都市では、ランドクルーザーが街の至る所を走っている。", "en": "In that intense desert heat, Land Cruisers are everywhere."}, {"chapter_index": 4, "chapter_id": "B4", "start": 59.54, "end": 66.78, "ja": "移住直後の数ヶ月に利用していたUberやCareemでも、配車される車は驚くほどレクサスばかりだった。", "en": "During my first months after moving there, a surprising share of the Uber and Careem rides I booked turned out to be Lexuses."}, {"chapter_index": 4, "chapter_id": "B4", "start": 66.78, "end": 73.24, "ja": "一方で私自身、レンタカーでテスラに乗ったことがあり、その滑らかな乗り心地と未来感が大好きになった。", "en": "At the same time, I have rented a Tesla and loved its smooth ride and futuristic feel."}, {"chapter_index": 4, "chapter_id": "B4", "start": 73.24, "end": 76.62, "ja": "もし2台目を持てるなら、喜んでテスラを選びたいと思うほどだ。", "en": "If I could own a second car, I would gladly pick one."}, {"chapter_index": 4, "chapter_id": "B4", "start": 76.62, "end": 83.3, "ja": "それでも自宅充電が限られる日本のタワーマンション等では、子供の送り迎えを担う手堅い1台目が欠かせない。", "en": "Yet in Japanese high-rise apartments with limited home charging, a dependable primary car for school runs matters."}, {"chapter_index": 4, "chapter_id": "B4", "start": 83.3, "end": 88.2, "ja": "給油するだけでそのまま走れるハイブリッドの安心感が、家族にとって際立つのである。", "en": "For my family, a hybrid offers peace of mind because you can simply fill up and go."}, {"chapter_index": 5, "chapter_id": "B5", "start": 88.33, "end": 92.35, "ja": "この番組では、トヨタの逆張り戦略を4つのエンジンで分解する。", "en": "In this episode, we break Toyota's contrarian strategy into four engines."}, {"chapter_index": 5, "chapter_id": "B5", "start": 92.35, "end": 98.71, "ja": "第1に、国や地域ごとの電力網と充電現実から逆算する「マルチパスウェイ設計」。", "en": "First, multi-pathway design built backward from each region's power grid and charging reality."}, {"chapter_index": 5, "chapter_id": "B5", "start": 98.71, "end": 104.29, "ja": "第2に、ハイブリッドと純EVを同時拡大する「多層電動車ポートフォリオ」。", "en": "Second, a layered electrified lineup growing hybrids and battery-electric models side by side."}, {"chapter_index": 5, "chapter_id": "B5", "start": 104.29, "end": 109.57, "ja": "第3に、世界で走る保有1.5億台から生み出す「バリューチェーン収益」。", "en": "Third, value-chain earnings flowing from 150 million Toyota vehicles on global roads."}, {"chapter_index": 5, "chapter_id": "B5", "start": 109.57, "end": 117.99, "ja": "第4に、年間1.52兆円の研究開発に支えられた「今日稼ぎながら明日の技術へ張る投資」だ。", "en": "And fourth, investing in tomorrow's technology while earning money today, backed by 1.52 trillion yen in annual R&D."}, {"chapter_index": 5, "chapter_id": "B5", "start": 117.99, "end": 131.29, "ja": "日本の有価証券報告書、最新の2026年11月決算資料、そしてドバイと日本を知る経営者の実体験から、トヨタの強さと弱点の両面を解き明かす。", "en": "Using Toyota's Japanese securities report, its November 2026 earnings filings, and a business owner's real-world perspective from Dubai and Japan, let's examine both Toyota's strengths and its vulnerabilities."}, {"chapter_index": 5, "chapter_id": "B5", "start": 131.29, "end": 135.65, "ja": "Japan Business Files へようこそ。FILE 08 を開く。", "en": "Welcome to Japan Business Files. Opening File Zero Eight."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "連結営業収益50.7兆円・中間電動車比率55.6%の衝撃", "start": 0.0, "end": 9.2}, {"idx": 2, "id": "B2", "title": "米国関税1.4兆円を受けながら3.77兆円の営業利益、通期予想は3.9兆円へ引き上げ", "start": 9.2, "end": 20.7}, {"idx": 3, "id": "B3", "title": "導入フック③（核心到達）：なぜEV移行が注目される世界で複数の選択肢を維持し、BEVも2.3倍へ伸ばせたのか", "start": 20.7, "end": 44.3}, {"idx": 4, "id": "B4", "title": "導入フック④（実物翻訳ブリッジ VQ-06・オーナー一次体験）：ドバイの酷暑と日本のタワマン充電問題が教える「ハイブリッドの現実解」", "start": 44.3, "end": 88.33}, {"idx": 5, "id": "B5", "title": "導入フック⑤（動く仕組み図解①）：50兆円を支える「4つのマルチパスウェイ・エンジン」・FILE #08 開幕", "start": 88.33, "end": 135.73}];
+const TOTAL_DUR = 135.73;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<section class="cc-attribution" style="max-width:1280px;margin:24px auto;padding:18px 22px;background:#0c2234;border:1px solid #36566b;border-radius:10px;color:#b0c6d5;font-size:13px;line-height:1.7;"><h3 style="margin:0 0 10px;color:#ffcd72;font-size:15px;">使用した実写動画・写真のライセンス帰属表記（Creative Commons Attribution）</h3><p style="margin:0 0 6px;color:#6de0ce;font-weight:bold;">動く実車・走行映像（CC BY 3.0・音声除去済み）</p><ul style="margin:0 0 12px;padding-left:20px;"><li><strong>clip_prius_ext</strong> — <a href="https://www.youtube.com/watch?v=fGAs__D_GBg" target="_blank" rel="noopener">2024 Toyota Prius Night [2.0 Hybrid Plug-in 223HP] | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_hilux_ext</strong> — <a href="https://www.youtube.com/watch?v=qGsslq9g5O0" target="_blank" rel="noopener">2025 Toyota Hilux GR Sport (2.8 D-4D 204 hp) | POV Test Drive #2327</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_hilux_hwy</strong> — <a href="https://www.youtube.com/watch?v=qGsslq9g5O0" target="_blank" rel="noopener">2025 Toyota Hilux GR Sport (2.8 D-4D 204 hp) | POV Test Drive #2327</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:03:40-00:03:58 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_rav4_ext</strong> — <a href="https://www.youtube.com/watch?v=2Ogmr-bIW3Y" target="_blank" rel="noopener">2026 Toyota RAV4 | 2.5L Hybrid 194 HP | POV Test Drive #2821</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_highlander_ext</strong> — <a href="https://www.youtube.com/watch?v=1En2jBVchpw" target="_blank" rel="noopener">NEW Toyota Highlander Luxury 2024 [2.5 248hp] | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_landcruiser_ext</strong> — <a href="https://www.youtube.com/watch?v=TLU62XjVEwg" target="_blank" rel="noopener">NEW Toyota Land Cruiser VIII 2.8 D-4D 204 HP (2025) | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:01:12-00:01:30 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_dubai_szr</strong> — <a href="https://www.youtube.com/watch?v=EZSph0C5-n0" target="_blank" rel="noopener">4K Driving under Dubai skyscrapers Sheikh Zayed Rd</a> / Creator: Driving Roadshow / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:02:00-00:02:18 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_lexus_ext</strong> — <a href="https://www.youtube.com/watch?v=I5RFiiKODF4" target="_blank" rel="noopener">2023 Lexus NX II [2.5 350h 243HP] | POV Test Drive #1728</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li><li><strong>clip_tesla_ext</strong> — <a href="https://www.youtube.com/watch?v=DRRn6vKY6-s" target="_blank" rel="noopener">NEW Tesla Model 3 2024 [498 HP] | POV Test Drive #1898</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped to remove lower text overlays, resized to 1080p)</li></ul><p style="margin:0 0 6px;color:#6de0ce;font-weight:bold;">実物写真（Wikimedia Commons）</p><ul style="margin:0;padding-left:20px;"><li><strong>ev_charger</strong> — <a href="https://commons.wikimedia.org/wiki/File%3A2015-12-30_Tesla-Supercharger-Stecker.jpg" target="_blank" rel="noopener">File:2015-12-30 Tesla-Supercharger-Stecker.jpg</a> / Author: Hadhuey / License: <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> / Modifications: Resized, cropped, and overlaid with illustrative graphics</li></ul></section>
+</body>
+</html>
+<!-- 確認ページを公開 20261226140441316120 -->
