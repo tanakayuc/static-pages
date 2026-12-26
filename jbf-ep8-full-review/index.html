@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>FILE #08 トヨタ自動車｜フル本編完成版（16分40秒・38カット）｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>FILE #08 トヨタ自動車｜フル本編完成版（16分40秒・38カット）</h1>
+      <div class="en-ttl">Why Toyota Bet on Hybrids While the World Rushed to EVs（本編尺 16:40）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar" data-video-speed-controls="1">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">16:40</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">13:20</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">11:06</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">9:31</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">8:20</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">6:40</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">5:33</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 11:06</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep8_full_overview.jpg">
+            <source src="ep8-full.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 16:40</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">In fiscal 2026, Toyota hit 50.68 trillion yen in revenue. Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="10.13" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:10（10秒）</span>
+              </div>
+              <div class="ch-title">連結営業収益50.7兆円・中間電動車比率55.6%の衝撃</div>
+              <div class="ch-ja">EVへの移行が大きく注目されるなか、トヨタ自動車は2026年3月期に連結営業収益50兆6,849億円へ達し、2026年4〜9月中間期には電動車比率を前年同期の46.7%から55.6%へ引き上げた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In fiscal 2026, Toyota hit 50.68 trillion yen in revenue. Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="10.13" data-end="21.63" onclick="jumpToSec(10.13)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:10 – 0:21（12秒）</span>
+              </div>
+              <div class="ch-title">米国関税1.4兆円を受けながら3.77兆円の営業利益、通期予想は3.9兆円へ引き上げ</div>
+              <div class="ch-ja">2026年3月期は米国関税で約1.4兆円の逆風を受けながらも営業利益3兆7,662億円を確保し、2027年3月期の通期営業利益予想は前回から5,000億円引き上げられ3兆9,000億円となった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Despite roughly 1.4 trillion yen in U.S. tariffs, fiscal 2026 operating profit hit 3.77 trillion yen. Its November 2026 forecast raised fiscal 2027 profit by 500 billion to 3.9 trillion yen.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="21.63" data-end="45.23" onclick="jumpToSec(21.63)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:21 – 0:45（24秒）</span>
+              </div>
+              <div class="ch-title">導入フック③（核心到達）：なぜEV移行が注目される世界で複数の選択肢を維持し、BEVも2.3倍へ伸ばせたのか</div>
+              <div class="ch-ja">EVへの移行が世界で注目されるなか、なぜトヨタはハイブリッド車を大きな柱にした全方位の「マルチパスウェイ戦略」を維持したのか。最新の決算を開くと、ハイブリッドが販売を支えるなかでトヨタ全体として巨大な利益とキャッシュを確保しつつ、純EV販売も前年同期比で約2.3倍へ伸ばしている現実が見えてくる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">As the auto industry focused on battery-electric vehicles, why did Toyota hold fast to its multi-pathway strategy anchored by hybrids? Open its latest Japanese filings and a clear picture appears. Hybrids anchor global sales volume while Toyota as a whole generates massive profit and cash, and pure battery-electric sales rose to about 2.3 times the same period a year earlier.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="45.23" data-end="89.27" onclick="jumpToSec(45.23)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:45 – 1:29（44秒）</span>
+              </div>
+              <div class="ch-title">導入フック④（実物翻訳ブリッジ VQ-06・オーナー一次体験）：ドバイの酷暑と日本のタワマン充電問題が教える「ハイブリッドの現実解」</div>
+              <div class="ch-ja">数字を解剖する前に、海外と日本の両方で暮らす私自身の体験から見ておきたい。私が住むドバイでは、私自身もトヨタのハイランダーに乗っており、ボディの剛性感とコストパフォーマンスを大変気に入っている。酷暑のドバイではランドクルーザーに乗る人が非常に多く、私が移住直後の数ヶ月に利用していたUberやCareemでも、配車される車は驚くほどレクサスばかりだった。一方で私自身、レンタカーでテスラに乗ったことがあり、その乗り心地と未来感は大好きで、2台目を持てるならぜひ欲しいと思っている。それでも、充電設備が限られる日本のタワーマンション等の駐車環境や、子供の送り迎えを担う手堅い1台目を考えると、給油だけで安心できるハイブリッドの現実解が際立つのである。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Before dissecting the numbers, let&#x27;s start with my own experience living between Dubai and Japan. In Dubai, I drive a Toyota Highlander myself, and I genuinely like its solid feel and value for money. In that intense desert heat, Land Cruisers are everywhere. During my first months after moving there, a surprising share of the Uber and Careem rides I booked turned out to be Lexuses. At the same time, I have rented a Tesla and loved its smooth ride and futuristic feel. If I could own a second car, I would gladly pick one. Yet in Japanese high-rise apartments with limited home charging, a dependable primary car for school runs matters. For my family, a hybrid offers peace of mind because you can simply fill up and go.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="89.27" data-end="136.67" onclick="jumpToSec(89.27)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:29 – 2:16（47秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤（動く仕組み図解①）：50兆円を支える「4つのマルチパスウェイ・エンジン」・FILE #08 開幕</div>
+              <div class="ch-ja">この番組では、トヨタの逆張り戦略を4つのエンジンで分解する。第1に、国ごとの電力とインフラから逆算する「マルチパスウェイ設計」。第2に、ハイブリッドを柱に純EVも伸ばす「多層ポートフォリオ」。第3に、世界の保有1.5億台から稼ぐ「バリューチェーン収益」。そして第4に、年間1.52兆円の研究開発で次世代車へ張る「両利き投資」だ。日本の有価証券報告書、最新の2026年11月決算資料、そしてドバイと日本を知る経営者の実体験から、トヨタの本当の強さと課題を解き明かす。Japan Business Files へようこそ。FILE 08 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In this episode, we break Toyota&#x27;s contrarian strategy into four engines. First, multi-pathway design built backward from each region&#x27;s power grid and charging reality. Second, a layered electrified lineup growing hybrids and battery-electric models side by side. Third, value-chain earnings flowing from 150 million Toyota vehicles on global roads. And fourth, investing in tomorrow&#x27;s technology while earning money today, backed by 1.52 trillion yen in annual R&amp;D. Using Toyota&#x27;s Japanese securities report, its November 2026 earnings filings, and a business owner&#x27;s real-world perspective from Dubai and Japan, let&#x27;s examine both Toyota&#x27;s strengths and its vulnerabilities. Welcome to Japan Business Files. Opening File Zero Eight.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="136.67" data-end="207.07" onclick="jumpToSec(136.67)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">2:16 – 3:27（70秒）</span>
+              </div>
+              <div class="ch-title">第1章：1933年自動織機からの挑戦と、トレンドに流されない80年超のモノづくり土台</div>
+              <div class="ch-ja">トヨタの原点は、最初から自動車会社だったわけではない。第122期有価証券報告書の沿革によると、1933年9月に豊田自動織機製作所の社内で自動車研究を始め、1935年11月にトラック、1936年9月に乗用車を発売し、1937年8月にトヨタ自動車工業として分離独立した。同報告書が掲げるグループビジョン「次の道を発明しよう」にも、豊田佐吉の木製人力織機と豊田喜一郎の国産乗用車づくりという発明の原点が刻まれている。1957年には米国トヨタ自動車販売を設立し、1984年のGMとの米国合弁NUMMI、1986年1月の米国およびカナダでの製造会社設立を通じて現地生産を広げた。そして1997年12月に世界初の量産ハイブリッド乗用車「プリウス」を発売して以降、30年近くハイブリッド技術を磨き続けてきたのである。日本の他の自動車メーカーが苦戦を強いられるなか、私自身の経営者としての視点から見ても、世間のトレンドに流されず自社の強みを貫き通すトヨタの我慢強さは際立っていると感じる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Toyota did not begin as an automaker. According to its fiscal 2026 securities report, automotive research started inside Toyoda Automatic Loom Works in September 1933. It launched its first truck in November 1935, its first passenger car in September 1936, and spun off as Toyota Motor Company in August 1937. Its group vision—Inventing our path forward, together—traces directly back to Sakichi Toyoda&#x27;s wooden handloom and Kiichiro Toyoda&#x27;s push to build a domestic passenger car. Toyota established Toyota Motor Sales U.S.A. in October 1957. In February 1984, it formed the NUMMI joint venture with General Motors. In January 1986, it established manufacturing companies in the United States and Canada. Then, in December 1997, Toyota launched the Prius, the world&#x27;s first mass-produced hybrid passenger car, and spent nearly three decades refining hybrid engineering. As a business owner, I see other Japanese automakers struggling today. What strikes me about Toyota is its patience in sticking to its core strengths without chasing every trend.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="207.07" data-end="273.40" onclick="jumpToSec(207.07)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">3:27 – 4:33（66秒）</span>
+              </div>
+              <div class="ch-title">第2章前半（動く仕組み図解②）：なぜ「EV一択」へ絞らなかったのか — 有報1.5℃シナリオ分析と世界のインフラ現実</div>
+              <div class="ch-ja">なぜトヨタは、EV移行への関心が世界で大きく高まるなかでも、単一のパワートレーンへ絞り込まなかったのか。答えは、第122期有価証券報告書のサステナビリティ開示にある「1.5℃シナリオ分析」に明確に書かれている。同報告書は、パリ協定の1.5℃目標を実現するための経路は地域ごとに多様であり、それぞれに実現条件や社会的課題が存在すると指摘する。その上で、単一の施策や技術に特化・限定せず、さまざまな経路や不確実性に対応できる多様な選択肢を提供するマルチパスウェイ戦略が有効であると再認識し、分析したあらゆるシナリオが描く世界観で高いレジリエンスを示したと説明している。実際、私自身の日本での検討環境を振り返ってもその違いは鮮明だった。日本のタワーマンション等では駐車や充電のスペースが限られ、一戸建てで電気工事ができる環境でないとテスラ所有は難しいと痛感して断念した。現在はドバイで、酷暑の環境でも品質とコストパフォーマンスに優れたトヨタのハイランダーを選んでいる。顧客の住む場所やインフラを無視して一択を押し付けない現実主義が、マルチパスウェイの核心にある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why did Toyota refuse to bet everything on one powertrain even as global attention turned to electric vehicles? The answer appears directly in the 1.5-degree scenario analysis inside its fiscal 2026 securities report. The filing notes that paths toward the Paris Agreement&#x27;s 1.5-degree goal vary widely by region, each carrying distinct local conditions and social hurdles. Rather than locking into one technology, Toyota concluded that offering diverse options through its multi-pathway strategy remained effective and proved highly resilient across every scenario it modeled. My own experience considering an EV in Japan makes that gap concrete. In Japanese high-rise apartment towers, parking and charging bays are tight. Without a detached house for electrical installation, owning a Tesla felt impractical, so I gave up on buying one. Today in Dubai, I drive a Toyota Highlander that delivers solid build quality and value even in extreme heat. Matching the car to local infrastructure instead of forcing one answer sits at the heart of Toyota&#x27;s approach.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="273.40" data-end="370.83" onclick="jumpToSec(273.40)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">4:33 – 6:10（97秒）</span>
+              </div>
+              <div class="ch-title">第2章後半（動く仕組み図解③）：電動車比率55.6%の中身 — HEV 245万台とBEV 2.3倍の同時拡大</div>
+              <div class="ch-ja">ここで誤解してはならないのは、トヨタが「EVを捨てた会社」ではないという事実だ。2026年5月開示の2026年3月期決算プレゼンを見ると、トヨタ・レクサス小売販売1,047.7万台のうち電動車は504.0万台で比率は48.1%だった。内訳はHEVが462.0万台（前期比104.4%）、PHEVが17.5万台（108.6%）、BEVが24.3万台（168.4%）、FCEVが1千台である。そして2026年11月5日開示の2027年3月期第2四半期（2026年4〜9月）では、小売販売505.9万台のうち電動車が281.1万台となり、比率は前年同期の46.7%から55.6%へ上昇して半期累計で過半を超えた。HEVが245.0万台（前年同期比108.3%）と底堅く伸びただけでなく、PHEVは13.0万台（同133.2%）、BEVは23.1万台（同227.4%）と前年の2倍超へ急拡大している。さらに2026年11月5日時点の2027年3月期通期予想では、小売1,030万台のうち電動車574.1万台（比率55.7%）、内訳としてHEV 500.8万台、PHEV 26.9万台、BEV 46.3万台、FCEV 1千台を見込んでいる。ハイブリッドで今すぐ確実な販売台数とCO2削減を積み上げつつ、市場が熟した地域ではBEVも倍増ペースで広げる二段構えなのだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Make no mistake: Toyota has not abandoned electric vehicles. In its May 2026 full-year presentation for fiscal 2026, electrified vehicles accounted for 5.04 million of its 10.48 million Toyota and Lexus retail sales, or 48.1 percent. That included 4.62 million hybrids, 175,000 plug-in hybrids, 243,000 battery-electric vehicles—up 68.4 percent—and 1,000 fuel-cell vehicles. Then came the six months ended September 2026. Electrified sales reached 2.81 million out of 5.06 million retail units, crossing the halfway mark at 55.6 percent versus 46.7 percent a year earlier. Hybrids rose steadily to 2.45 million units, up 8.3 percent. Plug-in hybrids jumped 33.2 percent to 130,000, while pure battery-electric vehicles surged 127.4 percent—more than doubling to 231,000 units. For full-year fiscal 2027, Toyota&#x27;s November 5, 2026 forecast projects 5.741 million electrified vehicles, or 55.7 percent of 10.30 million retail sales. That forecast includes 5.008 million hybrids, 269,000 plug-in hybrids, 463,000 battery-electric vehicles, and 1,000 fuel-cell vehicles. Hybrids deliver scale and immediate emissions cuts today, while pure EVs scale rapidly where markets are ready.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="370.83" data-end="459.00" onclick="jumpToSec(370.83)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">6:10 – 7:39（88秒）</span>
+              </div>
+              <div class="ch-title">第3章前半（動く仕組み図解④）：売って終わりではない「保有1.5億台のバリューチェーン収益」とカミソリの替刃構造</div>
+              <div class="ch-ja">トヨタの収益構造には、新車販売の台数だけでは語れないもう1つの柱がある。決算資料が何度も強調する「バリューチェーン収益」だ。第122期有価証券報告書によると、トヨタは世界中に約1.5億台の保有台数を持つ。新車を売って終わりではなく、販売金融、補給部品・用品、中古車流通、コネクティッドサービスまでを生涯にわたって繋ぐ仕組みである。2026年3月期の営業利益増減要因を見ると、バリューチェーン収益だけで前期比1,650億円の増益（うち金融事業500億円増、補給・用品・中古車・コネクティッドほか1,150億円増）を生み、金融セグメント単体の営業利益は金利スワップ評価損益を除いても7,098億円（スワップ込み8,517億円）に達した。2026年4〜9月中間期でもバリューチェーンはさらに前年同期比700億円の増益を記録している。マーケティングと事業設計の視点から見ると、今後の自動車業界は、本体を買ってもらった後に継続収益が積み上がる「カミソリの替刃」やサブスクリプションに近いモデルへ移行していくと私は考えている。ただし私の見立てでは、車を「走るスマホ」として捉えソフトウェア面の継続収益で現状もっとも先行しているのはテスラだ。トヨタがこの1.5億台という巨大な土台の上で、替刃モデルをどう進化させられるかが次の勝敗を分ける。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Toyota&#x27;s profit engine relies on a second pillar beyond showroom deliveries: value-chain earnings. According to its fiscal 2026 securities report, roughly 150 million Toyota vehicles are operating on roads worldwide. Rather than ending the relationship at purchase, Toyota links each vehicle across its lifecycle to auto financing, replacement parts and accessories, used-car networks, and connected services. In fiscal 2026, value-chain expansion alone added 165 billion yen to operating profit—50 billion yen from financial services and 115 billion yen from parts, accessories, used cars, and connected operations. Financial services operating profit reached 709.8 billion yen excluding valuation gains and losses on interest-rate swaps and similar instruments. Including those effects, it reached 851.7 billion yen. In the first half of fiscal 2027, value-chain earnings added another 70 billion yen year over year. From a marketing and business-design standpoint, I believe the auto industry is moving toward a razor-and-blade or subscription model, where recurring income builds after the initial sale. In my view, however, Tesla currently leads in treating the car as a smartphone on wheels for recurring software revenue. How Toyota evolves its recurring model across 150 million vehicles will shape the next round.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="459.00" data-end="537.47" onclick="jumpToSec(459.00)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">7:39 – 8:57（78秒）</span>
+              </div>
+              <div class="ch-title">第3章後半（動く仕組み図解⑤）：年間1.52兆円の研究開発と「稼ぎながら次へ張る」両利き投資</div>
+              <div class="ch-ja">トヨタ全体が営業活動で生み出す莫大なキャッシュは、ただ金庫に眠っているわけではない。第122期有価証券報告書によると、2026年3月期の連結研究開発支出は年間1兆5,228億8,100万円にのぼる。2020年4月にパナソニックと設立した車載用角形電池の合弁会社プライムプラネットエナジー＆ソリューションズに加え、米国ノースカロライナ州にはトヨタ・バッテリー・マニュファクチャリングを展開している。ソフトウェア面でも、2026年3月期には6代目となる新型RAV4へ、ソフトウェア開発基盤「Arene（アリーン）」を初めて搭載した。中国市場では現地の嗜好に合わせて開発したBEV「bZ5」を投入し、保有1.5億台のデータを活かしたAIエージェントやSDV基盤づくりを進めている。さらに2026年11月5日の決算説明会質疑応答で、宮崎洋一副社長CFOはウーブン・キャピタルやトヨタ・ベンチャーズを通じた探索と並び、既存の製造技術を掛け合わせたロボティクス事業化へ言及し、現在1台で1つの作業を担うロボットが3つ、4つの仕事をこなせるようになることがトヨタにとって重要だと述べた。私自身の経営視点でも、自社の強みでしっかり利益とキャッシュを蓄えているからこそ、こうした次の巨大投資にも耐えられる構造だと感じる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The massive cash Toyota generates across its business does not sit idle. According to its fiscal 2026 securities report, Toyota spent approximately 1.52 trillion yen on research and development across the group. On batteries, Toyota operates Prime Planet Energy and Solutions, its prismatic battery joint venture formed with Panasonic in April 2020, alongside Toyota Battery Manufacturing in North Carolina. On software, fiscal 2026 marked the first rollout of its Arene software development platform inside the sixth-generation RAV4. In China, Toyota launched the locally developed bZ5 battery-electric vehicle, while building software-defined vehicle foundations and AI agents linked to its 150-million-car base. During the November 5, 2026 earnings Q&amp;A, CFO Yoichi Miyazaki noted Toyota&#x27;s exploration through Woven Capital and Toyota Ventures alongside commercializing robotics by combining existing manufacturing know-how. He explained that robots currently handling one task need to perform three or four, which is essential for Toyota. From my perspective as a business owner, earning steady profit and cash from core strengths is exactly what lets a company absorb future bets of this scale.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="537.47" data-end="650.77" onclick="jumpToSec(537.47)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">8:57 – 10:50（113秒）</span>
+              </div>
+              <div class="ch-title">第4章前半：50.7兆円決算と12.6兆円手元資金の解剖（特大1行ルーペ証拠スタンプ1回目）</div>
+              <div class="ch-ja">ここで、トヨタの財務の厚みを2026年5月および11月開示のIFRS連結決算で正確に確認しよう。2026年3月期は、連結営業収益が前期比5.5%増の50兆6,849億5,200万円（約50.7兆円）へ達した。米国関税影響（増減要因内訳で1兆3,800億円の減益要因、サマリー表記では約1.4兆円）や労務費・研究開発費増を受け、営業利益は前期の4兆7,955億円から3兆7,662億1,600万円（営業利益率7.4%）へ減益となったものの、販売台数増・価格改定・バリューチェーン拡大で利益を守り切った。しかも営業キャッシュ・フローは年間5兆4,729億2,000万円にのぼり、期末の現金及び現金同等物は12兆6,596億2,200万円、資産合計は105兆5,223億円に達する。有価証券報告書は、金融危機や東日本大震災の教訓から、自動車事業の固定費の半年分程度と金融事業の再調達額の半年分程度に相当する手元資金を確保していると明記している。そして2026年4〜9月中間期は営業収益26兆9,624億円（前年同期比9.5%増）、営業利益2兆1,911億円（同9.2%増、利益率8.1%）へ反発し、2026年11月5日時点の2027年3月期通期予想では、営業収益53兆5,000億円、営業利益予想を前回から5,000億円引き上げ3兆9,000億円（前期比約0.1兆円の増益予想）、年間配当予想100円、自己株式取得枠の上限1.3兆円を掲げている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Let&#x27;s check Toyota&#x27;s financial cushion directly in its IFRS consolidated filings released in May and November 2026. In fiscal 2026, consolidated revenue grew 5.5 percent to 50.68 trillion yen. U.S. tariffs subtracted 1.38 trillion yen in the profit bridge—roughly 1.4 trillion yen in the summary—alongside higher labor and R&amp;D costs. Operating profit stepped down from 4.80 trillion yen to 3.77 trillion yen, a 7.4 percent margin. Even so, higher volume, pricing adjustments, and value-chain growth protected earnings. Operating cash flow reached 5.47 trillion yen, closing cash and cash equivalents stood at 12.66 trillion yen, and total assets topped 105.5 trillion yen. Toyota notes in its filing that lessons from the financial crisis and the 2011 Great East Japan Earthquake guide its liquidity policy. It holds cash covering roughly six months of automotive fixed costs plus six months of financial refinancing needs. Momentum returned in the six months ended September 2026, with revenue up 9.5 percent to 26.96 trillion yen and operating profit up 9.2 percent to 2.19 trillion yen, an 8.1 percent margin. As of November 5, 2026, Toyota&#x27;s fiscal 2027 forecast projects 53.5 trillion yen in revenue and 3.9 trillion yen in operating profit. That profit outlook is up 500 billion yen from its prior forecast and roughly 100 billion yen above fiscal 2026. Toyota also forecasts an annual dividend of 100 yen per share. Its share buyback program carries a ceiling of 1.3 trillion yen.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="650.77" data-end="763.33" onclick="jumpToSec(650.77)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">10:50 – 12:43（113秒）</span>
+              </div>
+              <div class="ch-title">第4章後半：所在地別利益のリアル — 北米黒字回復・アジア9.3%・ドバイと新興国の強み</div>
+              <div class="ch-ja">トヨタのもう1つの強みは、特定の一国へ依存しない世界分散の収益構造だ。2026年3月期の通期では、北米が関税逆風などを受けて金利スワップ評価損益除きで2,986億円の営業赤字へ沈んだ一方、日本が2兆3,307億円（営業利益率10.6%）、中国持分法会社を除くアジアが8,723億円（9.4%）、欧州が3,308億円（4.9%）、中南米・オセアニア・アフリカ・中東などのその他地域が3,078億円（6.5%）を稼ぎ出し、中国事業も連結子会社1,975億円・持分法投資損益1,082億円と底堅く支えた。さらに2026年4〜9月中間期には、北米が前年同期の1,341億円の赤字から1,320億円の黒字（利益率1.1%）へ回復し、日本1兆2,572億円（10.7%）、アジア4,340億円（9.3%）、その他地域2,158億円（8.6%）、欧州2,077億円（6.2%）と全5地域が黒字を計上した。一方、2026年4〜9月のトヨタ・レクサス小売台数は中国需要減退と中東情勢の影響で前年同期比96.0%の505.9万台となった。私自身がドバイで暮らして感じるのも、住む地域によって車の選ばれ方は全く違うという現実だ。日本国内での圧倒的な信頼に加え、中東のような過酷な暑さの地域や、これから経済成長が加速する新興国では、品質が高く壊れにくいトヨタ車が強い支持を受け続けると感じている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Another key strength is a globally balanced profit footprint that never depends on a single country. In full-year fiscal 2026, tariff pressure pushed North America to a 298.6-billion-yen operating loss excluding swap valuation effects. Yet Japan earned 2.33 trillion yen at a 10.6 percent margin, and Asia excluding China equity-method affiliates earned 872.3 billion yen at 9.4 percent. Europe added 330.8 billion yen, while other regions—Latin America, Oceania, Africa, and the Middle East—contributed 307.8 billion yen. China also held firm with 197.5 billion yen in subsidiary operating profit and 108.2 billion yen in equity-method earnings. In the six months ended September 2026, all five regions reported operating profits excluding swap valuation effects. North America returned to profitability, swinging from a 134.1-billion-yen loss to a 132.0-billion-yen profit. Japan earned 1.26 trillion yen. Asia, excluding Chinese equity-method affiliates, earned 434.0 billion yen at a 9.3 percent margin. Other regions earned 215.8 billion yen, and Europe earned 207.7 billion yen. Still, softer Chinese demand and Middle East disruptions trimmed half-year Toyota and Lexus retail volume to 5.06 million units, or 96 percent of the prior year. Living in Dubai reinforces that cars are chosen differently in every region. Alongside deep trust in Japan, I feel durable, dependable Toyotas hold enduring appeal across harsh Middle Eastern heat and fast-growing emerging markets.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="763.33" data-end="848.57" onclick="jumpToSec(763.33)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">12:43 – 14:08（85秒）</span>
+              </div>
+              <div class="ch-title">第5章前半：連結39万人の組織基盤、単体平均年収1,006万円と近健太新社長体制（特大1行ルーペ証拠スタンプ2回目）</div>
+              <div class="ch-ja">この地球規模の事業を支える組織規模も桁違いだ。第122期有価証券報告書（2026年3月31日現在）によると、トヨタグループは子会社602社、関連会社および共同支配企業159社で構成され、連結就業人員は390,927人（ほかに臨時従業員の年間平均99,032人）にのぼる。また、提出会社であるトヨタ自動車単体の就業人員は73,133人（臨時平均16,689人）、平均年齢40.5歳、平均勤続年数15.1年、平均年間給与は賞与および基準外賃金を含めて1,006万464円（前年比2.4%増）である。なお、この1,006万円は連結39万人全体ではなく、日本本社の提出会社単体の開示値だ。さらに2026年4月1日には、日野自動車が三菱ふそうトラック・バスとの経営統合に伴いトヨタの連結子会社から除外されるなど、グループ再編も動いている。経営陣も、2026年11月開示の2027年3月期中間決算短信では近健太氏が取締役社長として代表者に名を連ね、豊田章男会長や佐藤恒治副会長（Chief Industry Officer）らと役割分担しながら次の時代へ舵を切っている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The organization behind this global network is equally vast. As of March 31, 2026, Toyota&#x27;s securities report shows the group comprises 602 subsidiaries and 159 affiliates and joint ventures, employing 390,927 consolidated staff worldwide plus an annual average of 99,032 temporary workers. The Japanese parent company reported 73,133 employees, plus an annual average of 16,689 temporary workers. There, the average age is 40.5, average tenure is 15.1 years, and average annual pay reached 10.06 million yen, up 2.4 percent including bonuses and overtime. Note that this figure covers the Japanese parent company only, not the entire 390,927-person global workforce. Group structure is also shifting: on April 1, 2026, Hino Motors ceased to be a consolidated subsidiary of Toyota following its business integration with Mitsubishi Fuso Truck and Bus. Leadership has evolved as well, with Kenta Kon serving as President on the November 2026 interim filing, dividing responsibilities alongside Chairman Akio Toyoda and Vice Chairman Koji Sato as Chief Industry Officer.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="848.57" data-end="921.57" onclick="jumpToSec(848.57)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">14:08 – 15:21（73秒）</span>
+              </div>
+              <div class="ch-title">第5章後半：光と影 — ソフトウェアと純EVの遅れ懸念、中国競争、関税と法令遵守リスク</div>
+              <div class="ch-ja">もちろん、50兆円企業の未来が約束されているわけではない。第122期有価証券報告書の「事業等のリスク」は、関税・輸入規制・金利・燃料価格による需要変動リスクに加え、市場構造が急激に変化するなかで、お客様の価値観やニーズの急速な変化に対応した新型車および新機能を適時・適切にかつ魅力ある価格で投入することが重要であり、対応できなければシェアと利益率が低下するリスクを正面から記している。さらにグループ会社や仕入先を含めた法令遵守の徹底とブランド・イメージの維持も重要リスクとして明記されている。私自身の率直な見立てとしても、トヨタには明確な影と課題があると感じている。ソフトウェアや純EVの領域では、やはりテスラや中国勢に対して乗り遅れている面が否めない。全員がEVへ移るわけではない前提はあるものの、先進国を中心とする海外市場で今後どこまで売上比率を伸ばし切れるのかという超長期の不安は残るのだ。また、私の見立てでは、車を「走るスマホ」やサブスクリプションの替刃モデルとして捉えたとき、現状で最も先を行くのはテスラである。目先の圧倒的な高収益と、超長期のソフトウェア・EV転換の間で、トヨタがどう未来を選択し舵を切るのかが今まさに問われている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Of course, even a 50-trillion-yen giant has no guaranteed future. Toyota&#x27;s fiscal 2026 securities report flags serious business risks. Demand can swing sharply with tariffs, import rules, interest rates, and fuel prices. As the industry transforms, the filing warns that failing to launch innovative, competitively priced new models and features in time could erode market share and profit margins. It also highlights strict regulatory compliance across group firms and suppliers, along with protecting brand trust. In my candid view, I see clear vulnerabilities in Toyota&#x27;s strategy. In software and pure battery-electric vehicles, it still appears to lag behind Tesla and leading Chinese automakers. I don&#x27;t expect every driver to switch to an EV. Still, I wonder how much Toyota can increase the proportion of its sales coming from developed overseas markets over the long run. And when you view a car as a smartphone on wheels built for recurring software subscriptions, in my view Tesla still sets the pace today. Balancing strong near-term profits against a generational shift in software and electric cars is the defining test ahead for Toyota.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="921.57" data-end="1000.37" onclick="jumpToSec(921.57)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">15:21 – 16:40（79秒）</span>
+              </div>
+              <div class="ch-title">結び：流行に流されない我慢強さと「稼ぎながら次へ張る」両利き経営 — 次回 FILE #09 ソニー予告</div>
+              <div class="ch-ja">EVへの移行が大きく注目されるなかで、1.5℃シナリオ分析と顧客のインフラ現実を根拠にマルチパスウェイ戦略を維持し、2026年3月期に連結営業収益50兆6,849億円（約50.7兆円）、2026年4〜9月中間期に電動車比率55.6%を記録し、2027年3月期通期営業利益予想を前回から5,000億円引き上げ3兆9,000億円としたトヨタ自動車。最後に、事業を営む経営者としての私の視点から、トヨタの意思決定が突きつける最大の教訓を挙げたい。それは、日本の他の自動車メーカーが苦戦するなかでも、世間の大きなトレンドに安易に流されず、自社の強みを貫き通す「我慢強さ」だ。そして決して新しい波（EVやソフトウェア）を完全に捨てているわけではない。自社の強みでしっかりと利益とキャッシュを蓄え続けることで、初めて次の時代へ向けた年間1.5兆円規模の新しい投資にも踏み出せる。流行の掛け声に踊らされて本業の収益源を手放すのではなく、目の前の顧客が本当に求める現実解で稼ぎながら、次の未来へ静かに布石を打ち続ける。トヨタの挑戦は、不確実な時代を生き抜くすべての経営者への重い問いかけである。次回 FILE 09 はソニーグループ：かつて巨額赤字に苦しんだ家電の巨人が、いかにしてエンターテインメントとイメージセンサーの帝国へ生まれ変わったのか（Sony: How an Electronics Giant Rebuilt Around Entertainment and Sensors）。チャンネル登録をして、次のファイルを開いてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">While global attention rushed toward electric vehicles, Toyota grounded its multi-pathway strategy in its 1.5-degree scenario analysis and real-world infrastructure. Fiscal 2026 revenue reached 50.68 trillion yen, and first-half fiscal 2027 electrified share rose to 55.6 percent. On November 5, 2026, Toyota raised its operating profit forecast for the fiscal year ending March 2027 by 500 billion yen to 3.9 trillion yen. As a business owner, I take one lesson above all others from Toyota&#x27;s decisions: patience. Even while rival Japanese automakers struggle, Toyota refused to abandon its core strength to chase a passing wave. Nor did it walk away from the future of EVs and software. By earning steady profit and cash from what customers need today, it funds 1.5 trillion yen a year in bets on tomorrow. That discipline—protecting the core engine while quietly preparing for the next generation of technology—offers a lasting challenge for every leader navigating uncertainty. Next on File Zero Nine: Sony—how an electronics giant once battered by losses rebuilt itself around entertainment and image sensors. Subscribe now, and open the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 4.24, "ja": "2026年3月期、トヨタ自動車の連結営業収益は50.68兆円に達した。", "en": "In fiscal 2026, Toyota hit 50.68 trillion yen in revenue."}, {"chapter_index": 1, "chapter_id": "B1", "start": 4.24, "end": 10.01, "ja": "2026年4〜9月中間期、トヨタ・レクサス小売販売の電動車比率は46.7%から55.6%へ跳ね上がった。", "en": "Its half-year Toyota and Lexus electrified share jumped from 46.7 to 55.6 percent."}, {"chapter_index": 2, "chapter_id": "B2", "start": 10.13, "end": 15.87, "ja": "米国関税で約1.4兆円の逆風を受けながらも、2026年3月期の営業利益は3.77兆円を確保した。", "en": "Despite roughly 1.4 trillion yen in U.S. tariffs, fiscal 2026 operating profit hit 3.77 trillion yen."}, {"chapter_index": 2, "chapter_id": "B2", "start": 15.87, "end": 21.51, "ja": "2026年11月の予想では、2027年3月期の営業利益見通しを前回から5,000億円引き上げ3.9兆円とした。", "en": "Its November 2026 forecast raised fiscal 2027 profit by 500 billion to 3.9 trillion yen."}, {"chapter_index": 3, "chapter_id": "B3", "start": 21.63, "end": 29.55, "ja": "自動車業界が純EVへ注目するなか、なぜトヨタはハイブリッド車を軸にした「マルチパスウェイ戦略」を貫いたのか。", "en": "As the auto industry focused on battery-electric vehicles, why did Toyota hold fast to its multi-pathway strategy anchored by hybrids?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 29.55, "end": 33.51, "ja": "日本の最新決算資料を開くと、その全体像がくっきりと見えてくる。", "en": "Open its latest Japanese filings and a clear picture appears."}, {"chapter_index": 3, "chapter_id": "B3", "start": 33.51, "end": 45.11, "ja": "ハイブリッド車が世界の販売台数を支えるなかでトヨタ全体が巨大な利益とキャッシュを生み、純EV販売も前年同期比で約2.3倍へ伸びている。", "en": "Hybrids anchor global sales volume while Toyota as a whole generates massive profit and cash, and pure battery-electric sales rose to about 2.3 times the same period a year earlier."}, {"chapter_index": 4, "chapter_id": "B4", "start": 45.23, "end": 50.39, "ja": "数字を解剖する前に、ドバイと日本の両方で暮らす私自身の体験から見ておきたい。", "en": "Before dissecting the numbers, let's start with my own experience living between Dubai and Japan."}, {"chapter_index": 4, "chapter_id": "B4", "start": 50.39, "end": 56.49, "ja": "ドバイでは私自身もトヨタのハイランダーに乗っており、ボディの剛性感とコストパフォーマンスを心から気に入っている。", "en": "In Dubai, I drive a Toyota Highlander myself, and I genuinely like its solid feel and value for money."}, {"chapter_index": 4, "chapter_id": "B4", "start": 56.49, "end": 60.47, "ja": "あの酷暑の砂漠都市では、ランドクルーザーが街の至る所を走っている。", "en": "In that intense desert heat, Land Cruisers are everywhere."}, {"chapter_index": 4, "chapter_id": "B4", "start": 60.47, "end": 67.71, "ja": "移住直後の数ヶ月に利用していたUberやCareemでも、配車される車は驚くほどレクサスばかりだった。", "en": "During my first months after moving there, a surprising share of the Uber and Careem rides I booked turned out to be Lexuses."}, {"chapter_index": 4, "chapter_id": "B4", "start": 67.71, "end": 74.17, "ja": "一方で私自身、レンタカーでテスラに乗ったことがあり、その滑らかな乗り心地と未来感が大好きになった。", "en": "At the same time, I have rented a Tesla and loved its smooth ride and futuristic feel."}, {"chapter_index": 4, "chapter_id": "B4", "start": 74.17, "end": 77.55, "ja": "もし2台目を持てるなら、喜んでテスラを選びたいと思うほどだ。", "en": "If I could own a second car, I would gladly pick one."}, {"chapter_index": 4, "chapter_id": "B4", "start": 77.55, "end": 82.87, "ja": "それでも自宅充電が限られる日本のタワーマンション等では、子供の送り迎えを担う手堅い1台目が欠かせない。", "en": "Yet in Japanese high-rise apartments with limited home charging, a dependable primary car for school runs matters."}, {"chapter_index": 4, "chapter_id": "B4", "start": 82.87, "end": 89.15, "ja": "給油するだけでそのまま走れるハイブリッドの安心感が、家族にとって際立つのである。", "en": "For my family, a hybrid offers peace of mind because you can simply fill up and go."}, {"chapter_index": 5, "chapter_id": "B5", "start": 89.27, "end": 93.29, "ja": "この番組では、トヨタの逆張り戦略を4つのエンジンで分解する。", "en": "In this episode, we break Toyota's contrarian strategy into four engines."}, {"chapter_index": 5, "chapter_id": "B5", "start": 93.29, "end": 99.65, "ja": "第1に、国や地域ごとの電力網と充電現実から逆算する「マルチパスウェイ設計」。", "en": "First, multi-pathway design built backward from each region's power grid and charging reality."}, {"chapter_index": 5, "chapter_id": "B5", "start": 99.65, "end": 105.23, "ja": "第2に、ハイブリッドと純EVを同時拡大する「多層電動車ラインナップ」。", "en": "Second, a layered electrified lineup growing hybrids and battery-electric models side by side."}, {"chapter_index": 5, "chapter_id": "B5", "start": 105.23, "end": 110.51, "ja": "第3に、世界で走る保有1.5億台から生み出す「バリューチェーン収益」。", "en": "Third, value-chain earnings flowing from 150 million Toyota vehicles on global roads."}, {"chapter_index": 5, "chapter_id": "B5", "start": 110.51, "end": 118.93, "ja": "第4に、年間1.52兆円の研究開発に支えられた「今日稼ぎながら明日の技術へ張る投資」だ。", "en": "And fourth, investing in tomorrow's technology while earning money today, backed by 1.52 trillion yen in annual R&D."}, {"chapter_index": 5, "chapter_id": "B5", "start": 118.93, "end": 132.23, "ja": "日本の有価証券報告書、最新の2026年11月決算資料、そしてドバイと日本を知る経営者の実体験から、トヨタの強さと弱点の両面を解き明かす。", "en": "Using Toyota's Japanese securities report, its November 2026 earnings filings, and a business owner's real-world perspective from Dubai and Japan, let's examine both Toyota's strengths and its vulnerabilities."}, {"chapter_index": 5, "chapter_id": "B5", "start": 132.23, "end": 134.49, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 134.49, "end": 136.55, "ja": "FILE 08 を開く。", "en": "Opening File Zero Eight."}, {"chapter_index": 6, "chapter_id": "S03", "start": 136.67, "end": 138.55, "ja": "トヨタの原点は、最初から自動車メーカーだったわけではない。", "en": "Toyota did not begin as an automaker."}, {"chapter_index": 6, "chapter_id": "S03", "start": 138.55, "end": 147.27, "ja": "2026年3月期の有価証券報告書によると、自動車研究は1933年9月に豊田自動織機製作所の社内で始まった。", "en": "According to its fiscal 2026 securities report, automotive research started inside Toyoda Automatic Loom Works in September 1933."}, {"chapter_index": 6, "chapter_id": "S03", "start": 147.27, "end": 157.57, "ja": "1935年11月に初のトラック、1936年9月に初の乗用車を発売し、1937年8月にトヨタ自動車工業として分離独立した。", "en": "It launched its first truck in November 1935, its first passenger car in September 1936, and spun off as Toyota Motor Company in August 1937."}, {"chapter_index": 6, "chapter_id": "S03", "start": 157.57, "end": 166.53, "ja": "グループビジョン「次の道を発明しよう」は、豊田佐吉の木製人力織機と豊田喜一郎の国産乗用車づくりに直結している。", "en": "Its group vision—Inventing our path forward, together—traces directly back to Sakichi Toyoda's wooden handloom and Kiichiro Toyoda's push to build a domestic passenger car."}, {"chapter_index": 6, "chapter_id": "S03", "start": 166.53, "end": 171.73, "ja": "トヨタは1957年10月に米国トヨタ自動車販売を設立した。", "en": "Toyota established Toyota Motor Sales U.S.A. in October 1957."}, {"chapter_index": 6, "chapter_id": "S03", "start": 171.73, "end": 178.85, "ja": "1984年2月にはゼネラルモーターズとの合弁会社NUMMIを設立。", "en": "In February 1984, it formed the NUMMI joint venture with General Motors."}, {"chapter_index": 6, "chapter_id": "S03", "start": 178.85, "end": 184.33, "ja": "1986年1月には米国とカナダに製造会社を設立した。", "en": "In January 1986, it established manufacturing companies in the United States and Canada."}, {"chapter_index": 6, "chapter_id": "S03", "start": 184.33, "end": 195.83, "ja": "そして1997年12月、世界初の量産ハイブリッド乗用車「プリウス」を発売し、30年近くハイブリッド技術を磨き続けてきた。", "en": "Then, in December 1997, Toyota launched the Prius, the world's first mass-produced hybrid passenger car, and spent nearly three decades refining hybrid engineering."}, {"chapter_index": 6, "chapter_id": "S03", "start": 195.83, "end": 200.67, "ja": "経営者として見ると、現在ほかの日本の自動車メーカーが苦戦している姿が目に映る。", "en": "As a business owner, I see other Japanese automakers struggling today."}, {"chapter_index": 6, "chapter_id": "S03", "start": 200.67, "end": 206.95, "ja": "トヨタで際立っているのは、流行に飛びつかず自社の強みを貫き通す我慢強さだと感じる。", "en": "What strikes me about Toyota is its patience in sticking to its core strengths without chasing every trend."}, {"chapter_index": 7, "chapter_id": "S04", "start": 207.07, "end": 213.79, "ja": "世界の関心が電気自動車へ向かうなか、なぜトヨタは単一のパワートレーンへすべてを賭けなかったのか。", "en": "Why did Toyota refuse to bet everything on one powertrain even as global attention turned to electric vehicles?"}, {"chapter_index": 7, "chapter_id": "S04", "start": 213.79, "end": 221.57, "ja": "その答えは、2026年3月期の有価証券報告書にある「1.5℃シナリオ分析」に直接記されている。", "en": "The answer appears directly in the 1.5-degree scenario analysis inside its fiscal 2026 securities report."}, {"chapter_index": 7, "chapter_id": "S04", "start": 221.57, "end": 231.39, "ja": "同報告書は、パリ協定の1.5℃目標へ向けた経路は地域ごとに大きく異なり、それぞれ固有の条件や社会的課題があると指摘する。", "en": "The filing notes that paths toward the Paris Agreement's 1.5-degree goal vary widely by region, each carrying distinct local conditions and social hurdles."}, {"chapter_index": 7, "chapter_id": "S04", "start": 231.39, "end": 244.23, "ja": "単一の技術へ絞り込まず多様な選択肢を提供するマルチパスウェイ戦略が有効であり、分析したあらゆるシナリオで高いレジリエンスを示したと結論づけた。", "en": "Rather than locking into one technology, Toyota concluded that offering diverse options through its multi-pathway strategy remained effective and proved highly resilient across every scenario it modeled."}, {"chapter_index": 7, "chapter_id": "S04", "start": 244.23, "end": 246.19, "ja": "私自身が日本でEV購入を検討した実体験でも、その差ははっきりと表れていた。", "en": "My own experience considering an EV in Japan makes that gap concrete."}, {"chapter_index": 7, "chapter_id": "S04", "start": 246.19, "end": 254.11, "ja": "日本のタワーマンションでは駐車や充電のスペースが限られている。", "en": "In Japanese high-rise apartment towers, parking and charging bays are tight."}, {"chapter_index": 7, "chapter_id": "S04", "start": 254.11, "end": 260.69, "ja": "電気工事ができる一戸建てでないとテスラ所有は現実的でないと痛感し、購入を断念した。", "en": "Without a detached house for electrical installation, owning a Tesla felt impractical, so I gave up on buying one."}, {"chapter_index": 7, "chapter_id": "S04", "start": 260.69, "end": 267.17, "ja": "現在ドバイでは、酷暑でも堅牢な品質とコストパフォーマンスを発揮するトヨタのハイランダーに乗っている。", "en": "Today in Dubai, I drive a Toyota Highlander that delivers solid build quality and value even in extreme heat."}, {"chapter_index": 7, "chapter_id": "S04", "start": 267.17, "end": 273.28, "ja": "一つの答えを押し付けず現地のインフラへ車を合わせる現実主義こそ、トヨタの核心である。", "en": "Matching the car to local infrastructure instead of forcing one answer sits at the heart of Toyota's approach."}, {"chapter_index": 8, "chapter_id": "S05", "start": 273.4, "end": 277.2, "ja": "誤解してはならないのは、トヨタが電気自動車を捨てたわけではないという点だ。", "en": "Make no mistake: Toyota has not abandoned electric vehicles."}, {"chapter_index": 8, "chapter_id": "S05", "start": 277.2, "end": 291.86, "ja": "2026年5月開示の2026年3月期決算プレゼンでは、トヨタ・レクサス小売販売1,048万台のうち電動車が504万台（48.1%）を占めた。", "en": "In its May 2026 full-year presentation for fiscal 2026, electrified vehicles accounted for 5.04 million of its 10.48 million Toyota and Lexus retail sales, or 48.1 percent."}, {"chapter_index": 8, "chapter_id": "S05", "start": 291.86, "end": 304.68, "ja": "内訳はハイブリッド462万台、プラグインハイブリッド17.5万台、純EV（BEV）24.3万台（前年比68.4%増）、燃料電池車1,000台だ。", "en": "That included 4.62 million hybrids, 175,000 plug-in hybrids, 243,000 battery-electric vehicles—up 68.4 percent—and 1,000 fuel-cell vehicles."}, {"chapter_index": 8, "chapter_id": "S05", "start": 304.68, "end": 307.86, "ja": "続いて2026年9月までの6ヶ月間（中間期）の結果を見てみよう。", "en": "Then came the six months ended September 2026."}, {"chapter_index": 8, "chapter_id": "S05", "start": 307.86, "end": 319.3, "ja": "電動車販売は小売506万台のうち281万台に達し、比率は前年同期の46.7%から55.6%へ上昇して過半を超えた。", "en": "Electrified sales reached 2.81 million out of 5.06 million retail units, crossing the halfway mark at 55.6 percent versus 46.7 percent a year earlier."}, {"chapter_index": 8, "chapter_id": "S05", "start": 319.3, "end": 324.84, "ja": "ハイブリッドは前年同期比8.3%増の245万台へと着実に伸長した。", "en": "Hybrids rose steadily to 2.45 million units, up 8.3 percent."}, {"chapter_index": 8, "chapter_id": "S05", "start": 324.84, "end": 337.02, "ja": "プラグインハイブリッドは33.2%増の13万台へ急増し、純EVは127.4%増の23.1万台と2倍超へ拡大した。", "en": "Plug-in hybrids jumped 33.2 percent to 130,000, while pure battery-electric vehicles surged 127.4 percent—more than doubling to 231,000 units."}, {"chapter_index": 8, "chapter_id": "S05", "start": 337.02, "end": 350.52, "ja": "2027年3月期通期について、2026年11月5日時点の会社予想は小売1,030万台のうち電動車574.1万台（55.7%）を見込む。", "en": "For full-year fiscal 2027, Toyota's November 5, 2026 forecast projects 5.741 million electrified vehicles, or 55.7 percent of 10.30 million retail sales."}, {"chapter_index": 8, "chapter_id": "S05", "start": 350.52, "end": 363.52, "ja": "内訳予想はハイブリッド500.8万台、プラグインハイブリッド26.9万台、純EV46.3万台、燃料電池車1,000台である。", "en": "That forecast includes 5.008 million hybrids, 269,000 plug-in hybrids, 463,000 battery-electric vehicles, and 1,000 fuel-cell vehicles."}, {"chapter_index": 8, "chapter_id": "S05", "start": 363.52, "end": 370.71, "ja": "ハイブリッドで今すぐ規模とCO2削減を積み上げつつ、市場が熟した地域で純EVを急拡大させる二段構えなのだ。", "en": "Hybrids deliver scale and immediate emissions cuts today, while pure EVs scale rapidly where markets are ready."}, {"chapter_index": 9, "chapter_id": "S06", "start": 370.83, "end": 376.51, "ja": "トヨタの収益エンジンは、新車販売の台数だけでなく「バリューチェーン収益」という第2の柱に支えられている。", "en": "Toyota's profit engine relies on a second pillar beyond showroom deliveries: value-chain earnings."}, {"chapter_index": 9, "chapter_id": "S06", "start": 376.51, "end": 384.79, "ja": "2026年3月期の有価証券報告書によると、世界で約1.5億台のトヨタ車が稼働している。", "en": "According to its fiscal 2026 securities report, roughly 150 million Toyota vehicles are operating on roads worldwide."}, {"chapter_index": 9, "chapter_id": "S06", "start": 384.79, "end": 397.57, "ja": "新車を売って終わりにせず、販売金融、補給部品・用品、中古車網、コネクティッドサービスまで車両の生涯を通じて繋ぐ仕組みだ。", "en": "Rather than ending the relationship at purchase, Toyota links each vehicle across its lifecycle to auto financing, replacement parts and accessories, used-car networks, and connected services."}, {"chapter_index": 9, "chapter_id": "S06", "start": 397.57, "end": 413.02, "ja": "2026年3月期はバリューチェーン拡大だけで営業利益を1,650億円押し上げた（金融事業500億円増、補給・中古車・コネクティッドほか1,150億円増）。", "en": "In fiscal 2026, value-chain expansion alone added 165 billion yen to operating profit—50 billion yen from financial services and 115 billion yen from parts, accessories, used cars, and connected operations."}, {"chapter_index": 9, "chapter_id": "S06", "start": 413.02, "end": 422.39, "ja": "金融セグメントの営業利益は、金利スワップ等の評価損益を除いても7,098億円に達した。", "en": "Financial services operating profit reached 709.8 billion yen excluding valuation gains and losses on interest-rate swaps and similar instruments."}, {"chapter_index": 9, "chapter_id": "S06", "start": 422.39, "end": 427.73, "ja": "その評価損益を含めると8,517億円にのぼる。", "en": "Including those effects, it reached 851.7 billion yen."}, {"chapter_index": 9, "chapter_id": "S06", "start": 427.73, "end": 434.54, "ja": "2027年3月期の上期でも、バリューチェーン収益は前年同期比でさらに700億円の増益を加えた。", "en": "In the first half of fiscal 2027, value-chain earnings added another 70 billion yen year over year."}, {"chapter_index": 9, "chapter_id": "S06", "start": 434.54, "end": 445.02, "ja": "マーケティングと事業設計の視点から、自動車業界は販売後に継続収益が積み上がる「カミソリの替刃」やサブスク型へ移ると私は見ている。", "en": "From a marketing and business-design standpoint, I believe the auto industry is moving toward a razor-and-blade or subscription model, where recurring income builds after the initial sale."}, {"chapter_index": 9, "chapter_id": "S06", "start": 445.02, "end": 452.28, "ja": "ただし私の見立てでは、車を「走るスマホ」として捉えソフトウェア継続収益で現在先行しているのはテスラだ。", "en": "In my view, however, Tesla currently leads in treating the car as a smartphone on wheels for recurring software revenue."}, {"chapter_index": 9, "chapter_id": "S06", "start": 452.28, "end": 458.88, "ja": "トヨタが保有1.5億台の上で継続収益モデルをどう進化させるかが、次の勝負を左右する。", "en": "How Toyota evolves its recurring model across 150 million vehicles will shape the next round."}, {"chapter_index": 10, "chapter_id": "S07", "start": 459.0, "end": 463.46, "ja": "トヨタが事業全体で生み出す莫大なキャッシュは、ただ眠っているわけではない。", "en": "The massive cash Toyota generates across its business does not sit idle."}, {"chapter_index": 10, "chapter_id": "S07", "start": 463.46, "end": 470.12, "ja": "2026年3月期の有価証券報告書によると、グループ全体の年間研究開発支出は約1.52兆円にのぼった。", "en": "According to its fiscal 2026 securities report, Toyota spent approximately 1.52 trillion yen on research and development across the group."}, {"chapter_index": 10, "chapter_id": "S07", "start": 470.12, "end": 484.52, "ja": "電池では2020年4月にパナソニックと設立した角形電池合弁「プライムプラネット」に加え、米国ノースカロライナ州の電池工場を展開している。", "en": "On batteries, Toyota operates Prime Planet Energy and Solutions, its prismatic battery joint venture formed with Panasonic in April 2020, alongside Toyota Battery Manufacturing in North Carolina."}, {"chapter_index": 10, "chapter_id": "S07", "start": 484.52, "end": 494.21, "ja": "ソフトウェア面では、2026年3月期に6代目新型RAV4へソフトウェア開発基盤「Arene（アリーン）」を初めて搭載した。", "en": "On software, fiscal 2026 marked the first rollout of its Arene software development platform inside the sixth-generation RAV4."}, {"chapter_index": 10, "chapter_id": "S07", "start": 494.21, "end": 505.48, "ja": "中国では現地開発の純EV「bZ5」を投入し、保有1.5億台の基盤に結びつくSDV基盤やAIエージェント構築を進めている。", "en": "In China, Toyota launched the locally developed bZ5 battery-electric vehicle, while building software-defined vehicle foundations and AI agents linked to its 150-million-car base."}, {"chapter_index": 10, "chapter_id": "S07", "start": 505.48, "end": 521.22, "ja": "2026年11月5日の決算質疑応答で、宮崎洋一CFOはウーブン・キャピタルやトヨタ・ベンチャーズでの探索と並び、既存製造技術を活かしたロボティクス事業化へ言及した。", "en": "During the November 5, 2026 earnings Q&A, CFO Yoichi Miyazaki noted Toyota's exploration through Woven Capital and Toyota Ventures alongside commercializing robotics by combining existing manufacturing know-how."}, {"chapter_index": 10, "chapter_id": "S07", "start": 521.22, "end": 527.48, "ja": "現在1台で1つの作業を担うロボットが3つ、4つの仕事をこなせるようになることがトヨタにとって不可欠だと説明した。", "en": "He explained that robots currently handling one task need to perform three or four, which is essential for Toyota."}, {"chapter_index": 10, "chapter_id": "S07", "start": 527.48, "end": 537.35, "ja": "経営者の視点でも、本業の強みで安定した利益とキャッシュを稼ぐからこそ、この規模の未来投資に耐えられると感じる。", "en": "From my perspective as a business owner, earning steady profit and cash from core strengths is exactly what lets a company absorb future bets of this scale."}, {"chapter_index": 11, "chapter_id": "S08", "start": 537.47, "end": 542.27, "ja": "トヨタの財務の厚みを、2026年5月および11月開示のIFRS連結決算で直接確認しよう。", "en": "Let's check Toyota's financial cushion directly in its IFRS consolidated filings released in May and November 2026."}, {"chapter_index": 11, "chapter_id": "S08", "start": 542.27, "end": 552.99, "ja": "2026年3月期の連結営業収益は前期比5.5%増の50.68兆円へ成長した。", "en": "In fiscal 2026, consolidated revenue grew 5.5 percent to 50.68 trillion yen."}, {"chapter_index": 11, "chapter_id": "S08", "start": 552.99, "end": 562.57, "ja": "米国関税が増減要因で1.38兆円（サマリー表記で約1.4兆円）を押し下げ、労務費や研究開発費も増加した。", "en": "U.S. tariffs subtracted 1.38 trillion yen in the profit bridge—roughly 1.4 trillion yen in the summary—alongside higher labor and R&D costs."}, {"chapter_index": 11, "chapter_id": "S08", "start": 562.57, "end": 570.61, "ja": "営業利益は4.80兆円から3.77兆円（営業利益率7.4%）へ減益となった。", "en": "Operating profit stepped down from 4.80 trillion yen to 3.77 trillion yen, a 7.4 percent margin."}, {"chapter_index": 11, "chapter_id": "S08", "start": 570.61, "end": 576.21, "ja": "それでも販売台数増・価格改定・バリューチェーン成長が利益を守り切った。", "en": "Even so, higher volume, pricing adjustments, and value-chain growth protected earnings."}, {"chapter_index": 11, "chapter_id": "S08", "start": 576.21, "end": 589.91, "ja": "営業キャッシュ・フローは5.47兆円、期末の現金及び現金同等物は12.66兆円、総資産は105.5兆円を超えた。", "en": "Operating cash flow reached 5.47 trillion yen, closing cash and cash equivalents stood at 12.66 trillion yen, and total assets topped 105.5 trillion yen."}, {"chapter_index": 11, "chapter_id": "S08", "start": 589.91, "end": 598.63, "ja": "有価証券報告書は、金融危機と2011年東日本大震災の教訓が流動性方針の指針になっていると記す。", "en": "Toyota notes in its filing that lessons from the financial crisis and the 2011 Great East Japan Earthquake guide its liquidity policy."}, {"chapter_index": 11, "chapter_id": "S08", "start": 598.63, "end": 605.51, "ja": "自動車事業の固定費の約半年分と、金融事業の再調達額の約半年分に相当する手元資金を確保している。", "en": "It holds cash covering roughly six months of automotive fixed costs plus six months of financial refinancing needs."}, {"chapter_index": 11, "chapter_id": "S08", "start": 605.51, "end": 621.49, "ja": "2026年9月までの6ヶ月間は勢いが戻り、収益は9.5%増の26.96兆円、営業利益は9.2%増の2.19兆円（利益率8.1%）となった。", "en": "Momentum returned in the six months ended September 2026, with revenue up 9.5 percent to 26.96 trillion yen and operating profit up 9.2 percent to 2.19 trillion yen, an 8.1 percent margin."}, {"chapter_index": 11, "chapter_id": "S08", "start": 621.49, "end": 633.99, "ja": "2026年11月5日時点の2027年3月期予想は、営業収益53.5兆円、営業利益3.9兆円を見込む。", "en": "As of November 5, 2026, Toyota's fiscal 2027 forecast projects 53.5 trillion yen in revenue and 3.9 trillion yen in operating profit."}, {"chapter_index": 11, "chapter_id": "S08", "start": 633.99, "end": 641.65, "ja": "この利益予想は前回予想から5,000億円の上方修正であり、2026年3月期実績を約1,000億円上回る水準だ。", "en": "That profit outlook is up 500 billion yen from its prior forecast and roughly 100 billion yen above fiscal 2026."}, {"chapter_index": 11, "chapter_id": "S08", "start": 641.65, "end": 646.41, "ja": "トヨタは年間配当1株当たり100円の予想も掲げている。", "en": "Toyota also forecasts an annual dividend of 100 yen per share."}, {"chapter_index": 11, "chapter_id": "S08", "start": 646.41, "end": 650.65, "ja": "また自己株式取得枠には上限1.3兆円を設定している。", "en": "Its share buyback program carries a ceiling of 1.3 trillion yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 650.77, "end": 656.29, "ja": "もう一つの大きな強みは、特定の一国に依存しない世界分散の収益基盤である。", "en": "Another key strength is a globally balanced profit footprint that never depends on a single country."}, {"chapter_index": 12, "chapter_id": "S09", "start": 656.29, "end": 667.69, "ja": "2026年3月期通期では、関税圧力により北米がスワップ評価損益除きで2,986億円の営業赤字となった。", "en": "In full-year fiscal 2026, tariff pressure pushed North America to a 298.6-billion-yen operating loss excluding swap valuation effects."}, {"chapter_index": 12, "chapter_id": "S09", "start": 667.69, "end": 679.43, "ja": "一方で日本が営業利益率10.6%で2.33兆円、中国持分法会社を除くアジアが利益率9.4%で8,723億円を稼ぎ出した。", "en": "Yet Japan earned 2.33 trillion yen at a 10.6 percent margin, and Asia excluding China equity-method affiliates earned 872.3 billion yen at 9.4 percent."}, {"chapter_index": 12, "chapter_id": "S09", "start": 679.43, "end": 691.51, "ja": "欧州は3,308億円を加え、中南米・オセアニア・アフリカ・中東などのその他地域も3,078億円を貢献した。", "en": "Europe added 330.8 billion yen, while other regions—Latin America, Oceania, Africa, and the Middle East—contributed 307.8 billion yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 691.51, "end": 700.19, "ja": "中国も連結子会社営業利益1,975億円、持分法投資損益1,082億円と底堅く支えた。", "en": "China also held firm with 197.5 billion yen in subsidiary operating profit and 108.2 billion yen in equity-method earnings."}, {"chapter_index": 12, "chapter_id": "S09", "start": 700.19, "end": 709.43, "ja": "続く2026年9月までの6ヶ月間では、スワップ評価損益除きで全5地域が営業黒字を計上した。", "en": "In the six months ended September 2026, all five regions reported operating profits excluding swap valuation effects."}, {"chapter_index": 12, "chapter_id": "S09", "start": 709.43, "end": 718.83, "ja": "北米は1,341億円の赤字から1,320億円の黒字へと収益回復を果たした。", "en": "North America returned to profitability, swinging from a 134.1-billion-yen loss to a 132.0-billion-yen profit."}, {"chapter_index": 12, "chapter_id": "S09", "start": 718.83, "end": 721.71, "ja": "日本は1.26兆円を稼ぎ出した。", "en": "Japan earned 1.26 trillion yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 721.71, "end": 730.15, "ja": "中国持分法会社を除くアジアは、営業利益率9.3%で4,340億円を計上した。", "en": "Asia, excluding Chinese equity-method affiliates, earned 434.0 billion yen at a 9.3 percent margin."}, {"chapter_index": 12, "chapter_id": "S09", "start": 730.15, "end": 736.41, "ja": "その他地域は2,158億円、欧州は2,077億円の営業利益となった。", "en": "Other regions earned 215.8 billion yen, and Europe earned 207.7 billion yen."}, {"chapter_index": 12, "chapter_id": "S09", "start": 736.41, "end": 748.61, "ja": "一方、中国需要の鈍化と中東情勢の影響で、上期のトヨタ・レクサス小売販売は前年同期比96%の506万台となった。", "en": "Still, softer Chinese demand and Middle East disruptions trimmed half-year Toyota and Lexus retail volume to 5.06 million units, or 96 percent of the prior year."}, {"chapter_index": 12, "chapter_id": "S09", "start": 748.61, "end": 753.47, "ja": "ドバイで暮らしていても、車の選ばれ方は地域によって全く異なることを実感する。", "en": "Living in Dubai reinforces that cars are chosen differently in every region."}, {"chapter_index": 12, "chapter_id": "S09", "start": 753.47, "end": 763.21, "ja": "日本での深い信頼に加え、中東の過酷な暑さや成長著しい新興国では、壊れにくいトヨタ車が強い支持を受け続けると感じている。", "en": "Alongside deep trust in Japan, I feel durable, dependable Toyotas hold enduring appeal across harsh Middle Eastern heat and fast-growing emerging markets."}, {"chapter_index": 13, "chapter_id": "S10", "start": 763.33, "end": 766.94, "ja": "この世界網を支える組織規模も同じく桁違いだ。", "en": "The organization behind this global network is equally vast."}, {"chapter_index": 13, "chapter_id": "S10", "start": 766.94, "end": 787.97, "ja": "2026年3月31日現在の有価証券報告書によると、子会社602社・関連会社等159社で構成され、連結従業員390,927人（ほか臨時平均99,032人）を擁する。", "en": "As of March 31, 2026, Toyota's securities report shows the group comprises 602 subsidiaries and 159 affiliates and joint ventures, employing 390,927 consolidated staff worldwide plus an annual average of 99,032 temporary workers."}, {"chapter_index": 13, "chapter_id": "S10", "start": 787.97, "end": 798.69, "ja": "日本本社の提出会社単体では、従業員73,133人（ほか臨時平均16,689人）が報告されている。", "en": "The Japanese parent company reported 73,133 employees, plus an annual average of 16,689 temporary workers."}, {"chapter_index": 13, "chapter_id": "S10", "start": 798.69, "end": 810.85, "ja": "単体の平均年齢は40.5歳、平均勤続年数は15.1年、平均年間給与は賞与・基準外賃金込みで前年比2.4%増の1,006万円に達した。", "en": "There, the average age is 40.5, average tenure is 15.1 years, and average annual pay reached 10.06 million yen, up 2.4 percent including bonuses and overtime."}, {"chapter_index": 13, "chapter_id": "S10", "start": 810.85, "end": 819.89, "ja": "なお、この給与水準は連結39万人全体ではなく、日本本社の提出会社単体のみの数値である点に注意したい。", "en": "Note that this figure covers the Japanese parent company only, not the entire 390,927-person global workforce."}, {"chapter_index": 13, "chapter_id": "S10", "start": 819.89, "end": 833.57, "ja": "グループ再編も動いており、2026年4月1日に日野自動車は三菱ふそうトラック・バスとの経営統合に伴い連結子会社から除外された。", "en": "Group structure is also shifting: on April 1, 2026, Hino Motors ceased to be a consolidated subsidiary of Toyota following its business integration with Mitsubishi Fuso Truck and Bus."}, {"chapter_index": 13, "chapter_id": "S10", "start": 833.57, "end": 848.45, "ja": "経営体制も刷新され、2026年11月の中間決算短信では近健太氏が社長として代表者に就き、豊田章男会長・佐藤恒治副会長（CIO）と役割分担している。", "en": "Leadership has evolved as well, with Kenta Kon serving as President on the November 2026 interim filing, dividing responsibilities alongside Chairman Akio Toyoda and Vice Chairman Koji Sato as Chief Industry Officer."}, {"chapter_index": 14, "chapter_id": "S11", "start": 848.57, "end": 852.93, "ja": "もちろん、50兆円企業であっても未来が保証されているわけではない。", "en": "Of course, even a 50-trillion-yen giant has no guaranteed future."}, {"chapter_index": 14, "chapter_id": "S11", "start": 852.93, "end": 857.55, "ja": "2026年3月期の有価証券報告書は、重要な事業リスクを正面から掲げている。", "en": "Toyota's fiscal 2026 securities report flags serious business risks."}, {"chapter_index": 14, "chapter_id": "S11", "start": 857.55, "end": 862.61, "ja": "関税・輸入規制・金利・燃料価格によって需要は大きく変動し得る。", "en": "Demand can swing sharply with tariffs, import rules, interest rates, and fuel prices."}, {"chapter_index": 14, "chapter_id": "S11", "start": 862.61, "end": 873.31, "ja": "業界構造が変わるなか、革新的で価格競争力ある新型車や新機能を適時に投入できなければ、シェアと利益率が低下すると警告する。", "en": "As the industry transforms, the filing warns that failing to launch innovative, competitively priced new models and features in time could erode market share and profit margins."}, {"chapter_index": 14, "chapter_id": "S11", "start": 873.31, "end": 880.53, "ja": "さらにグループ会社や仕入先を含めた厳格な法令遵守とブランド信頼の維持も強調している。", "en": "It also highlights strict regulatory compliance across group firms and suppliers, along with protecting brand trust."}, {"chapter_index": 14, "chapter_id": "S11", "start": 880.53, "end": 883.57, "ja": "私自身の率直な見立てでも、トヨタの戦略には明確な課題が見える。", "en": "In my candid view, I see clear vulnerabilities in Toyota's strategy."}, {"chapter_index": 14, "chapter_id": "S11", "start": 883.57, "end": 892.85, "ja": "ソフトウェアと純EVの領域では、テスラや中国大手に対して依然として遅れがあるように映る。", "en": "In software and pure battery-electric vehicles, it still appears to lag behind Tesla and leading Chinese automakers."}, {"chapter_index": 14, "chapter_id": "S11", "start": 892.85, "end": 895.93, "ja": "すべてのドライバーがEVへ切り替えるとは思っていない。", "en": "I don't expect every driver to switch to an EV."}, {"chapter_index": 14, "chapter_id": "S11", "start": 895.93, "end": 904.29, "ja": "それでも、先進国を中心とする海外市場で売上構成比を長期的にどこまで伸ばせるのかという疑問は残る。", "en": "Still, I wonder how much Toyota can increase the proportion of its sales coming from developed overseas markets over the long run."}, {"chapter_index": 14, "chapter_id": "S11", "start": 904.29, "end": 913.29, "ja": "そして車をソフトウェア継続課金向けの「走るスマホ」と捉えるなら、現状で先頭を走るのはテスラだと私は見ている。", "en": "And when you view a car as a smartphone on wheels built for recurring software subscriptions, in my view Tesla still sets the pace today."}, {"chapter_index": 14, "chapter_id": "S11", "start": 913.29, "end": 921.45, "ja": "目先の力強い利益と、ソフトウェア・EVの世代交代をどう両立するかが、トヨタの今後を決める試練である。", "en": "Balancing strong near-term profits against a generational shift in software and electric cars is the defining test ahead for Toyota."}, {"chapter_index": 15, "chapter_id": "S12", "start": 921.57, "end": 931.61, "ja": "世界が電気自動車へ急ぐなか、トヨタは1.5℃シナリオ分析と現地のインフラ現実に根ざしてマルチパスウェイ戦略を貫いた。", "en": "While global attention rushed toward electric vehicles, Toyota grounded its multi-pathway strategy in its 1.5-degree scenario analysis and real-world infrastructure."}, {"chapter_index": 15, "chapter_id": "S12", "start": 931.61, "end": 941.89, "ja": "2026年3月期の営業収益は50.68兆円に達し、2027年3月期上期の電動車比率は55.6%へ上昇した。", "en": "Fiscal 2026 revenue reached 50.68 trillion yen, and first-half fiscal 2027 electrified share rose to 55.6 percent."}, {"chapter_index": 15, "chapter_id": "S12", "start": 941.89, "end": 954.17, "ja": "2026年11月5日には、2027年3月期の通期営業利益予想を前回から5,000億円引き上げ3.9兆円とした。", "en": "On November 5, 2026, Toyota raised its operating profit forecast for the fiscal year ending March 2027 by 500 billion yen to 3.9 trillion yen."}, {"chapter_index": 15, "chapter_id": "S12", "start": 954.17, "end": 959.31, "ja": "経営者としてトヨタの意思決定から私が受け取る最大の教訓は「我慢強さ」だ。", "en": "As a business owner, I take one lesson above all others from Toyota's decisions: patience."}, {"chapter_index": 15, "chapter_id": "S12", "start": 959.31, "end": 966.21, "ja": "他の日本の自動車メーカーが苦戦するなかでも、トヨタは一過性の波を追って自社の強みを手放すことを拒んだ。", "en": "Even while rival Japanese automakers struggle, Toyota refused to abandon its core strength to chase a passing wave."}, {"chapter_index": 15, "chapter_id": "S12", "start": 966.21, "end": 969.37, "ja": "かといってEVやソフトウェアの未来から背を向けたわけでもない。", "en": "Nor did it walk away from the future of EVs and software."}, {"chapter_index": 15, "chapter_id": "S12", "start": 969.37, "end": 976.71, "ja": "今日お客様が求める車から安定した利益とキャッシュを稼ぎ、年間1.5兆円を明日への布石に投じている。", "en": "By earning steady profit and cash from what customers need today, it funds 1.5 trillion yen a year in bets on tomorrow."}, {"chapter_index": 15, "chapter_id": "S12", "start": 976.71, "end": 987.41, "ja": "中核の収益源を守りながら次世代技術へ静かに備える規律は、不確実な時代を進むすべてのリーダーへの重い問いかけだ。", "en": "That discipline—protecting the core engine while quietly preparing for the next generation of technology—offers a lasting challenge for every leader navigating uncertainty."}, {"chapter_index": 15, "chapter_id": "S12", "start": 987.41, "end": 996.79, "ja": "次回 FILE 09 はソニー：かつて巨額赤字に苦しんだ家電の巨人が、いかにしてエンターテインメントとイメージセンサーで再生したのか。", "en": "Next on File Zero Nine: Sony—how an electronics giant once battered by losses rebuilt itself around entertainment and image sensors."}, {"chapter_index": 15, "chapter_id": "S12", "start": 996.79, "end": 1000.25, "ja": "チャンネル登録をして、次のファイルを開いてほしい。", "en": "Subscribe now, and open the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "連結営業収益50.7兆円・中間電動車比率55.6%の衝撃", "start": 0.0, "end": 10.13}, {"idx": 2, "id": "B2", "title": "米国関税1.4兆円を受けながら3.77兆円の営業利益、通期予想は3.9兆円へ引き上げ", "start": 10.13, "end": 21.63}, {"idx": 3, "id": "B3", "title": "導入フック③（核心到達）：なぜEV移行が注目される世界で複数の選択肢を維持し、BEVも2.3倍へ伸ばせたのか", "start": 21.63, "end": 45.23}, {"idx": 4, "id": "B4", "title": "導入フック④（実物翻訳ブリッジ VQ-06・オーナー一次体験）：ドバイの酷暑と日本のタワマン充電問題が教える「ハイブリッドの現実解」", "start": 45.23, "end": 89.27}, {"idx": 5, "id": "B5", "title": "導入フック⑤（動く仕組み図解①）：50兆円を支える「4つのマルチパスウェイ・エンジン」・FILE #08 開幕", "start": 89.27, "end": 136.67}, {"idx": 6, "id": "S03", "title": "第1章：1933年自動織機からの挑戦と、トレンドに流されない80年超のモノづくり土台", "start": 136.67, "end": 207.07}, {"idx": 7, "id": "S04", "title": "第2章前半（動く仕組み図解②）：なぜ「EV一択」へ絞らなかったのか — 有報1.5℃シナリオ分析と世界のインフラ現実", "start": 207.07, "end": 273.4}, {"idx": 8, "id": "S05", "title": "第2章後半（動く仕組み図解③）：電動車比率55.6%の中身 — HEV 245万台とBEV 2.3倍の同時拡大", "start": 273.4, "end": 370.83}, {"idx": 9, "id": "S06", "title": "第3章前半（動く仕組み図解④）：売って終わりではない「保有1.5億台のバリューチェーン収益」とカミソリの替刃構造", "start": 370.83, "end": 459.0}, {"idx": 10, "id": "S07", "title": "第3章後半（動く仕組み図解⑤）：年間1.52兆円の研究開発と「稼ぎながら次へ張る」両利き投資", "start": 459.0, "end": 537.47}, {"idx": 11, "id": "S08", "title": "第4章前半：50.7兆円決算と12.6兆円手元資金の解剖（特大1行ルーペ証拠スタンプ1回目）", "start": 537.47, "end": 650.77}, {"idx": 12, "id": "S09", "title": "第4章後半：所在地別利益のリアル — 北米黒字回復・アジア9.3%・ドバイと新興国の強み", "start": 650.77, "end": 763.33}, {"idx": 13, "id": "S10", "title": "第5章前半：連結39万人の組織基盤、単体平均年収1,006万円と近健太新社長体制（特大1行ルーペ証拠スタンプ2回目）", "start": 763.33, "end": 848.57}, {"idx": 14, "id": "S11", "title": "第5章後半：光と影 — ソフトウェアと純EVの遅れ懸念、中国競争、関税と法令遵守リスク", "start": 848.57, "end": 921.57}, {"idx": 15, "id": "S12", "title": "結び：流行に流されない我慢強さと「稼ぎながら次へ張る」両利き経営 — 次回 FILE #09 ソニー予告", "start": 921.57, "end": 1000.37}];
+const TOTAL_DUR = 1000.37;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<section class="cc-attribution" style="max-width:1280px;margin:24px auto;padding:18px 22px;background:#0c2234;border:1px solid #36566b;border-radius:10px;color:#b0c6d5;font-size:13px;line-height:1.7;"><h3 style="margin:0 0 10px;color:#ffcd72;font-size:15px;">使用した実写動画・写真のライセンス帰属表記（Creative Commons Attribution）</h3><p style="margin:0 0 6px;color:#6de0ce;font-weight:bold;">動く実車・走行映像 12本（CC BY 3.0・音声除去済み）</p><ul style="margin:0 0 12px;padding-left:20px;"><li><strong>clip_prius_ext</strong> — <a href="https://www.youtube.com/watch?v=fGAs__D_GBg" target="_blank" rel="noopener">2024 Toyota Prius Night [2.0 Hybrid Plug-in 223HP] | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>clip_hilux_ext</strong> — <a href="https://www.youtube.com/watch?v=qGsslq9g5O0" target="_blank" rel="noopener">2025 Toyota Hilux GR Sport (2.8 D-4D 204 hp) | POV Test Drive #2327</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>clip_hilux_hwy</strong> — <a href="https://www.youtube.com/watch?v=qGsslq9g5O0" target="_blank" rel="noopener">2025 Toyota Hilux GR Sport (2.8 D-4D 204 hp) | POV Test Drive #2327</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:03:40-00:03:58 (Muted, cropped, resized to 1080p)</li><li><strong>clip_rav4_ext</strong> — <a href="https://www.youtube.com/watch?v=2Ogmr-bIW3Y" target="_blank" rel="noopener">2026 Toyota RAV4 | 2.5L Hybrid 194 HP | POV Test Drive #2821</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>clip_highlander_ext</strong> — <a href="https://www.youtube.com/watch?v=1En2jBVchpw" target="_blank" rel="noopener">NEW Toyota Highlander Luxury 2024 [2.5 248hp] | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>clip_landcruiser_ext</strong> — <a href="https://www.youtube.com/watch?v=TLU62XjVEwg" target="_blank" rel="noopener">NEW Toyota Land Cruiser VIII 2.8 D-4D 204 HP (2025) | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:01:12-00:01:30 (Muted, cropped, resized to 1080p)</li><li><strong>clip_dubai_szr</strong> — <a href="https://www.youtube.com/watch?v=EZSph0C5-n0" target="_blank" rel="noopener">4K Driving under Dubai skyscrapers Sheikh Zayed Rd</a> / Creator: Driving Roadshow / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:02:00-00:02:18 (Muted, cropped, resized to 1080p)</li><li><strong>clip_lexus_ext</strong> — <a href="https://www.youtube.com/watch?v=I5RFiiKODF4" target="_blank" rel="noopener">2023 Lexus NX II [2.5 350h 243HP] | POV Test Drive #1728</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>clip_tesla_ext</strong> — <a href="https://www.youtube.com/watch?v=DRRn6vKY6-s" target="_blank" rel="noopener">NEW Tesla Model 3 2024 [498 HP] | POV Test Drive #1898</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:00:11-00:00:29 (Muted, cropped, resized to 1080p)</li><li><strong>full_landcruiser_offroad</strong> — <a href="https://www.youtube.com/watch?v=TLU62XjVEwg" target="_blank" rel="noopener">NEW Toyota Land Cruiser VIII 2.8 D-4D 204 HP (2025) | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:10:40-00:10:58 (Muted, cropped, resized to 1080p)</li><li><strong>full_prius_night_drive</strong> — <a href="https://www.youtube.com/watch?v=fGAs__D_GBg" target="_blank" rel="noopener">2024 Toyota Prius Night [2.0 Hybrid Plug-in 223HP] | POV Test Drive</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:03:00-00:03:18 (Muted, cropped, resized to 1080p)</li><li><strong>full_tesla_hwy</strong> — <a href="https://www.youtube.com/watch?v=DRRn6vKY6-s" target="_blank" rel="noopener">NEW Tesla Model 3 2024 [498 HP] | POV Test Drive #1898</a> / Creator: Joe Black / License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> / Excerpt: 00:08:35-00:08:53 (Muted, cropped, resized to 1080p)</li></ul><p style="margin:0 0 6px;color:#6de0ce;font-weight:bold;">実物写真（Wikimedia Commons）</p><ul style="margin:0;padding-left:20px;"><li><strong>prius_1998</strong> — <a href="https://commons.wikimedia.org/wiki/File%3A1998_Toyota_Prius_NHW10_Silver_Strara_Metallic_%281%29_%28cropped%29.jpg" target="_blank" rel="noopener">File:1998 Toyota Prius NHW10 Silver Strara Metallic (1) (cropped).jpg</a> / Author: Damian B Oh / License: <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> / Modifications: Resized, cropped, and overlaid with illustrative graphics</li><li><strong>land_cruiser</strong> — <a href="https://commons.wikimedia.org/wiki/File%3A2021_Toyota_Land_Cruiser_300_%28Russia%29_front_view.jpg" target="_blank" rel="noopener">File:2021 Toyota Land Cruiser 300 (Russia) front view.jpg</a> / Author: Авто Плюс Новости / License: <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a> / Modifications: Resized, cropped, and overlaid with illustrative graphics</li><li><strong>ev_charger</strong> — <a href="https://commons.wikimedia.org/wiki/File%3A2015-12-30_Tesla-Supercharger-Stecker.jpg" target="_blank" rel="noopener">File:2015-12-30 Tesla-Supercharger-Stecker.jpg</a> / Author: Hadhuey / License: <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a> / Modifications: Resized, cropped, and overlaid with illustrative graphics</li></ul></section>
+</body>
+</html>
+<!-- 確認ページを公開 20261226171111930409 -->
