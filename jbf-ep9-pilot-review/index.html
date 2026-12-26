@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files — FILE #09：ソニーグループ 冒頭パイロット｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files — FILE #09：ソニーグループ 冒頭パイロット</h1>
+      <div class="en-ttl">Sony: How a Fallen Electronics Giant Became an IP Empire（本編尺 2:09）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar" data-video-speed-controls="1">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">2:09</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">1:43</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">1:26</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">1:13</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">1:04</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">0:51</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">0:43</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 1:26</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep9_pilot_overview.jpg">
+            <source src="ep9-pilot.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 2:09</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">If you still picture Sony as a Walkman and TV maker, that image is outdated.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全5場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="8.90" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:08（9秒）</span>
+              </div>
+              <div class="ch-title">「家電のソニー」は過去の姿 — 5セグメント利益の約9割は家電ではない</div>
+              <div class="ch-ja">ソニーをウォークマンやテレビの家電メーカーだと思っているなら、その記憶はもう古い。2025年度の主要5事業合計利益のうち、家電部門はわずか約1割にすぎない。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">If you still picture Sony as a Walkman and TV maker, that image is outdated. In fiscal 2025, consumer electronics generated just over ten percent of its five-segment operating income.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="8.90" data-end="19.93" onclick="jumpToSec(8.90)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:08 – 0:19（11秒）</span>
+              </div>
+              <div class="ch-title">スマホ競争で押された会社が、半年で営業利益1.10兆円・センサー利益率25.4%へ</div>
+              <div class="ch-ja">最新の2026年度上期、ソニーは半年だけで営業利益1兆988億円、営業利益率17.5%を叩き出した。中でもカメラ用半導体は利益率25.4%に達している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In the first half of fiscal 2026 alone, Sony posted 1.099 trillion yen in operating income at a 17.5 percent margin. Its camera sensor division reached 25.4 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="19.93" data-end="40.70" onclick="jumpToSec(19.93)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:19 – 0:40（21秒）</span>
+              </div>
+              <div class="ch-title">導入フック③（核心到達）：なぜ家電の敗者が世界のエンタメとスマホの「目」を握れたのか</div>
+              <div class="ch-ja">iPodやiPhone、韓国勢のテレビ攻勢で家電の主役から押し出されたソニーは、どうやってここまで生まれ変わったのか。答えは、過去の成功体験だけでなく、総資産の半分以上を占めていた金融事業まで切り離した徹底的な事業転換にある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Pushed out of center stage in consumer hardware by the iPod, the iPhone, and Korean flat-screen rivals, how did Sony reinvent itself so completely? The answer lies in a structural pivot so thorough that Sony did not only leave past hardware habits behind. It even spun off the financial arm that had made up more than half of its total assets.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="40.70" data-end="85.93" onclick="jumpToSec(40.70)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:40 – 1:25（45秒）</span>
+              </div>
+              <div class="ch-title">導入フック④（CMOSイメージセンサーの実物翻訳ブリッジ VQ-06＋オーナー原体験）：スマホの奥に潜む「数ミリの目」とPlayStation世代の実感</div>
+              <div class="ch-ja">本題に入る前に、今のソニーを象徴する部品を見てほしい。スマホカメラの奥には、光を電気信号へ変える「CMOSイメージセンサー」という数ミリ角の半導体が入っている。自社スマホでは押されたソニーが、世界のスマホの「目」を供給する黒子へ回ったのだ。私自身、完全にPlayStation世代で、MDプレイヤーやウォークマン、テレビに親しみ、社会人になってからはVAIOを使ってきたため「ソニーといえば家電」という記憶が強い。けれど近年は映画の冒頭でソニーのロゴを見る機会が増え、ゲームの稼ぎ方も激変した。時代に合わせて変わり続ける会社だと実感している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Before we open the financial filings, look at one component that defines modern Sony. Behind a smartphone camera lens sits a tiny silicon chip called a CMOS image sensor, which turns light into digital signals. Even as Sony&#x27;s own phones lost ground, it became a behind-the-scenes supplier providing the eyes for smartphones worldwide. I grew up squarely in the PlayStation generation, surrounded by MiniDisc players, Walkmans, and Sony TVs, and I used a VAIO computer when I started working. To me, Sony clearly meant consumer electronics. Lately, though, I see the Sony logo opening far more global movies, and gaming makes money in a completely different way. It feels like a company that keeps reshaping itself to match each era.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="85.93" data-end="129.43" onclick="jumpToSec(85.93)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:25 – 2:09（44秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤（動く仕組み図解①）：家電の巨人をIP・センサー帝国へ変えた「4つの転換エンジン」・FILE #09 開幕</div>
+              <div class="ch-ja">この番組では、ソニー復活の設計図を4つの視点から分解する。多くのスマホブランドへ部品を売る黒子半導体、ハード売り切りから脱却したエンタメIPの積み上げ構造、巨大な金融事業を切り離した選択と集中、そしてEV発売中止を含む最新のリスクだ。米国SECに提出された最新のIFRS決算書類、2025年10月のスピンオフ開示、ソニー公式の半導体技術史、そして経営者の実感から、この帝国の正体を解き明かす。Japan Business Files へようこそ。FILE 09 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In this episode, we break Sony&#x27;s reinvention into four parts. First, the behind-the-scenes semiconductor business supplying camera sensors across major smartphone brands. Second, an entertainment IP engine built on recurring revenue rather than one-off hardware sales. Third, the bold spin-off of its massive financial division. And fourth, the latest risks, including the cancellation of the joint venture&#x27;s electric vehicle launch. Drawing on SEC IFRS filings, the October 2025 spin-off disclosure, Sony&#x27;s official semiconductor history, and a business owner&#x27;s perspective, let&#x27;s examine how this empire works. Welcome to Japan Business Files. Opening File Zero Nine.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 3.4, "ja": "ソニーをウォークマンやテレビの家電メーカーだと思っているなら、その記憶はもう古い。", "en": "If you still picture Sony as a Walkman and TV maker, that image is outdated."}, {"chapter_index": 1, "chapter_id": "B1", "start": 3.4, "end": 8.75, "ja": "2025年度の主要5事業合計利益のうち、家電部門はわずか1割強にすぎない。", "en": "In fiscal 2025, consumer electronics generated just over ten percent of its five-segment operating income."}, {"chapter_index": 2, "chapter_id": "B2", "start": 8.9, "end": 17.28, "ja": "最新の2026年度上期、ソニーは半年だけで営業利益1兆988億円、営業利益率17.5%を叩き出した。", "en": "In the first half of fiscal 2026 alone, Sony posted 1.099 trillion yen in operating income at a 17.5 percent margin."}, {"chapter_index": 2, "chapter_id": "B2", "start": 17.28, "end": 19.8, "ja": "中でもカメラ用半導体は利益率25.4%に達している。", "en": "Its camera sensor division reached 25.4 percent."}, {"chapter_index": 3, "chapter_id": "B3", "start": 19.93, "end": 29.23, "ja": "iPodやiPhone、韓国勢のテレビ攻勢で家電の主役から押し出されたソニーは、どうやってここまで生まれ変わったのか。", "en": "Pushed out of center stage in consumer hardware by the iPod, the iPhone, and Korean flat-screen rivals, how did Sony reinvent itself so completely?"}, {"chapter_index": 3, "chapter_id": "B3", "start": 29.23, "end": 40.55, "ja": "答えは、過去の成功体験だけでなく、総資産の半分以上を占めていた金融事業まで切り離した徹底的な事業転換にある。", "en": "The answer lies in a structural pivot so thorough that Sony did not only leave past hardware habits behind. It even spun off the financial arm that had made up more than half of its total assets."}, {"chapter_index": 4, "chapter_id": "B4", "start": 40.7, "end": 45.12, "ja": "本題に入る前に、今のソニーを象徴する部品を見てほしい。", "en": "Before we open the financial filings, look at one component that defines modern Sony."}, {"chapter_index": 4, "chapter_id": "B4", "start": 45.12, "end": 53.34, "ja": "スマホカメラの奥には、光を電気信号へ変える「CMOSイメージセンサー」という小さな半導体チップが入っている。", "en": "Behind a smartphone camera lens sits a tiny silicon chip called a CMOS image sensor, which turns light into digital signals."}, {"chapter_index": 4, "chapter_id": "B4", "start": 53.34, "end": 60.2, "ja": "自社スマホでは押されたソニーが、世界のスマホの「目」を供給する黒子へ回ったのだ。", "en": "Even as Sony's own phones lost ground, it became a behind-the-scenes supplier providing the eyes for smartphones worldwide."}, {"chapter_index": 4, "chapter_id": "B4", "start": 60.2, "end": 69.94, "ja": "私自身、完全にPlayStation世代で、MDやウォークマン、テレビに親しみ、社会人になってからはVAIOのパソコンを使ってきた。", "en": "I grew up squarely in the PlayStation generation, surrounded by MiniDisc players, Walkmans, and Sony TVs, and I used a VAIO computer when I started working."}, {"chapter_index": 4, "chapter_id": "B4", "start": 69.94, "end": 73.88, "ja": "だから「ソニーといえば家電」という記憶がはっきりとある。", "en": "To me, Sony clearly meant consumer electronics."}, {"chapter_index": 4, "chapter_id": "B4", "start": 73.88, "end": 81.16, "ja": "けれど近年は世界の映画の冒頭でソニーのロゴを見る機会が増え、ゲームの稼ぎ方もまったく別物に変わった。", "en": "Lately, though, I see the Sony logo opening far more global movies, and gaming makes money in a completely different way."}, {"chapter_index": 4, "chapter_id": "B4", "start": 81.16, "end": 85.78, "ja": "時代に合わせて姿を変え続ける会社だと実感している。", "en": "It feels like a company that keeps reshaping itself to match each era."}, {"chapter_index": 5, "chapter_id": "B5", "start": 85.93, "end": 89.33, "ja": "この番組では、ソニー復活の設計図を4つの視点から分解する。", "en": "In this episode, we break Sony's reinvention into four parts."}, {"chapter_index": 5, "chapter_id": "B5", "start": 89.33, "end": 95.93, "ja": "第1に、主要スマホブランドへカメラセンサーを供給する黒子半導体。", "en": "First, the behind-the-scenes semiconductor business supplying camera sensors across major smartphone brands."}, {"chapter_index": 5, "chapter_id": "B5", "start": 95.93, "end": 101.95, "ja": "第2に、ハード売り切りから脱却した積み上げ型エンタメIPの構造。", "en": "Second, an entertainment IP engine built on recurring revenue rather than one-off hardware sales."}, {"chapter_index": 5, "chapter_id": "B5", "start": 101.95, "end": 105.61, "ja": "第3に、巨大な金融事業を切り離した大胆なスピンオフ。", "en": "Third, the bold spin-off of its massive financial division."}, {"chapter_index": 5, "chapter_id": "B5", "start": 105.61, "end": 111.27, "ja": "第4に、合弁会社のEV発売中止を含む最新のリスクだ。", "en": "And fourth, the latest risks, including the cancellation of the joint venture's electric vehicle launch."}, {"chapter_index": 5, "chapter_id": "B5", "start": 111.27, "end": 124.87, "ja": "SEC提出のIFRS決算、2025年10月のスピンオフ開示、公式半導体技術史、そして経営者の実感から、この帝国の正体を解き明かす。", "en": "Drawing on SEC IFRS filings, the October 2025 spin-off disclosure, Sony's official semiconductor history, and a business owner's perspective, let's examine how this empire works."}, {"chapter_index": 5, "chapter_id": "B5", "start": 124.87, "end": 129.3, "ja": "Japan Business Files へようこそ。FILE 09 を開く。", "en": "Welcome to Japan Business Files. Opening File Zero Nine."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "「家電のソニー」は過去の姿 — 5セグメント利益の約9割は家電ではない", "start": 0.0, "end": 8.9}, {"idx": 2, "id": "B2", "title": "スマホ競争で押された会社が、半年で営業利益1.10兆円・センサー利益率25.4%へ", "start": 8.9, "end": 19.93}, {"idx": 3, "id": "B3", "title": "導入フック③（核心到達）：なぜ家電の敗者が世界のエンタメとスマホの「目」を握れたのか", "start": 19.93, "end": 40.7}, {"idx": 4, "id": "B4", "title": "導入フック④（CMOSイメージセンサーの実物翻訳ブリッジ VQ-06＋オーナー原体験）：スマホの奥に潜む「数ミリの目」とPlayStation世代の実感", "start": 40.7, "end": 85.93}, {"idx": 5, "id": "B5", "title": "導入フック⑤（動く仕組み図解①）：家電の巨人をIP・センサー帝国へ変えた「4つの転換エンジン」・FILE #09 開幕", "start": 85.93, "end": 129.43}];
+const TOTAL_DUR = 129.43;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<section id="cc-photo-credits" style="max-width:1180px;margin:18px auto 32px;padding:14px 18px;background:#181b24;border:1px solid #2e3446;border-radius:10px;color:#cbd5e1;font-size:13px;line-height:1.6;"><div style="font-weight:700;color:#f8fafc;margin-bottom:6px;">写真素材クレジット（Wikimedia Commons / CC・Public Domain）</div><ul style="margin:0;padding-left:18px;"><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:CMOS_Image-Sensor_Big_%2835mm%29_and_Small.jpg" target="_blank" rel="noopener" style="color:#fde047;">CMOS Image-Sensor Big (35mm) and Small.jpg</a> — Kotaro Negawa (根川孝太郎) (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:PSX-Console-wController.png" target="_blank" rel="noopener" style="color:#fde047;">PSX-Console-wController.png</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: Resized, framed, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:FM-AM_Stereo_Walkman_SRF-A1_%281983%29.jpg" target="_blank" rel="noopener" style="color:#fde047;">FM-AM Stereo Walkman SRF-A1 (1983).jpg</a> — Dillan Payne (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Sony_CRT_TV.jpg" target="_blank" rel="noopener" style="color:#fde047;">Sony CRT TV.jpg</a> — El Ivan Greco (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Architectural_Detail_with_Sony_Pictures_Water_Tower_-_Culver_City_-_Los_Angeles_-_California_-_USA_%2833296058728%29.jpg" target="_blank" rel="noopener" style="color:#fde047;">Architectural Detail with Sony Pictures Water Tower - Culver City - Los Angeles - California - USA (33296058728).jpg</a> — Adam Jones (<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 2.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Sony-Alpha-A700-Front.jpg" target="_blank" rel="noopener" style="color:#fde047;">Sony-Alpha-A700-Front.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Nbf_osaki_building_2014.jpg" target="_blank" rel="noopener" style="color:#fde047;">Nbf osaki building 2014.jpg</a> — Kentin (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: Resized, cropped, and overlaid with illustrative graphics</li></ul></section>
+</body>
+</html>
+<!-- 確認ページを公開 20261226171433657631 -->
