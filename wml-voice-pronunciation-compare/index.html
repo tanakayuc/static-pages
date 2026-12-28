@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>クローン音声 発音調整・比較検証レポート（希少性・ファネル）</title>
+  <style>
+    :root {
+      --bg: #F0FAF8;
+      --surface: #FFFFFF;
+      --text: #243B36;
+      --muted: #4E6761;
+      --green: #2CB596;
+      --green-sub: #189B7D;
+      --green-deep: #0B7564;
+      --line: #D7ECE5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      font-size: 18px;
+      line-height: 1.9;
+      padding: 36px 18px 64px;
+    }
+    .shell {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 18px 55px rgba(21,102,83,.09);
+      padding: 36px 34px 44px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--green-deep);
+      background: #E6F7F3;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.82rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    .lead {
+      color: var(--muted);
+      margin: 0 0 26px;
+      max-width: 42em;
+    }
+    h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      border-left: 5px solid var(--green);
+      background: linear-gradient(90deg, #EAF8F4 0%, rgba(234,248,244,0) 100%);
+      padding: 8px 14px;
+      margin: 34px 0 16px;
+      border-radius: 0 10px 10px 0;
+    }
+    p { max-width: 42em; margin: 0.95rem 0; }
+    .sample-row {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 14px 0;
+      background: #FAFEFD;
+    }
+    .sample-row.adopted {
+      border-color: var(--green);
+      background: #F4FCF9;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .badge-adopted { background: var(--green-deep); color: #fff; }
+    .badge-old { background: #E2ECE9; color: #324B44; }
+    .sample-title { font-weight: 700; font-size: 1.04rem; margin-bottom: 6px; }
+    .sample-note { font-size: 0.92rem; color: var(--muted); margin: 4px 0 10px; }
+    audio { width: 100%; height: 42px; margin-top: 4px; }
+    .speed-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 16px 0 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .speed-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      min-height: 44px;
+      min-width: 54px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: var(--green-deep);
+      color: #fff;
+      border-color: var(--green-deep);
+    }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 520px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    th { background: #F3FBF8; color: var(--green-deep); font-weight: 700; }
+    @media (max-width: 860px) {
+      body { font-size: 16.5px; padding: 18px 12px 44px; }
+      .shell { padding: 24px 18px 30px; }
+      h1 { font-size: 1.48rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <span class="eyebrow">REPORT / VOICE QA</span>
+    <h1>クローン音声 発音比較・読み辞書ルール検証レポート</h1>
+    <p class="lead">字幕の表示テキストはそのまま保持し、音声エンジンへ渡す読み上げテキストの表記ルールを最適化した前後の比較サンプルです（ボタンを押すまで再生されません）。</p>
+
+    <div class="speed-bar" aria-label="再生速度切替">
+      <span>全サンプル一括速度：</span>
+      <button type="button" class="speed-btn active" data-rate="1">1x</button>
+      <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+      <button type="button" class="speed-btn" data-rate="2">2x</button>
+      <button type="button" class="speed-btn" data-rate="2.5">2.5x</button>
+      <button type="button" class="speed-btn" data-rate="3">3x</button>
+    </div>
+
+    <h2>1. Day6「希少性」の部分差し替え前後比較（全5区間反映済み）</h2>
+    <p>旧版では読み辞書で「希少性 → きしょうせい」とひらがなに開いていたため、「きしょう（304Hz）」から「せい（120Hz）」へ1オクターブ急落し「気象性」のように分断されていました。漢字のまま「希少性」を渡すことで、自然な平板アクセント（298Hz→270Hz→251Hz→235Hz）に改善しています。</p>
+
+    <div class="sample-row adopted">
+      <div class="sample-title"><span class="badge badge-adopted">採用・Day6差し替え済</span>修正後：漢字「希少性」のまま送信</div>
+      <div class="sample-note">実測ピッチ：希（298Hz）→ 少（270Hz）→ 性（251Hz）→ を（235Hz）｜急落なしの自然な平板型</div>
+      <audio controls preload="none" src="kishousei_after_kanji.mp3"></audio>
+    </div>
+
+    <div class="sample-row">
+      <div class="sample-title"><span class="badge badge-old">修正前（旧版）</span>旧設定：ひらがな「きしょうせい」に展開して送信</div>
+      <div class="sample-note">実測ピッチ：しょ（304Hz）→ せ（167Hz）→ い（120Hz）｜「気象＋性」のように途中で急落</div>
+      <audio controls preload="none" src="kishousei_before_hiragana.mp3"></audio>
+    </div>
+
+    <h2>2. 全動画共通「ファネル」の表記比較と共通辞書反映</h2>
+    <p>ご本人の実録音音声を波形計測したところ、「ファネル」は助詞まで音が落ちない平板型（210〜230Hz維持）で発音されていました。カタカナ「ファネル」では「ネ（338Hz）→を（150Hz）」と中高の急落が起きるため、助詞まで滑らかにつながる「ふぁねる」を共通辞書へ登録しました。</p>
+
+    <div class="sample-row adopted">
+      <div class="sample-title"><span class="badge badge-adopted">共通辞書へ採用</span>ひらがな表記「ふぁねる」（字幕は「ファネル」のまま表示）</div>
+      <div class="sample-note">例文：「今日はこのファネルを作るために、セールスファネルの全体像を解説します。」（助詞「を」206Hz維持）</div>
+      <audio controls preload="none" src="funnel_02_hiragana_adopted.mp3"></audio>
+    </div>
+
+    <div class="sample-row">
+      <div class="sample-title"><span class="badge badge-old">従来（未変換）</span>カタカナ表記「ファネル」</div>
+      <div class="sample-note">「ネ（338Hz）」で跳ね上がり、助詞「を（150Hz）」へ急落する揺れが発生</div>
+      <audio controls preload="none" src="funnel_01_katakana.mp3"></audio>
+    </div>
+
+    <div class="sample-row">
+      <div class="sample-title"><span class="badge badge-old">比較除外</span>英語表記「Funnel」</div>
+      <div class="sample-note">「ファンネル」と撥音（ン）が混入するため不採用</div>
+      <audio controls preload="none" src="funnel_03_english.mp3"></audio>
+    </div>
+
+    <h2>3. 再発防止として組み込んだ読み辞書ルール</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>区分</th>
+            <th>辞書登録ルール</th>
+            <th>具体例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>漢字のまま渡す語（ひらがな展開禁止）</td>
+            <td>誤読の恐れがない一般音読み熟語（「〜性」「〜化」「〜観」「〜意識」「〜本能」等）は漢字のまま送信し、自動検査で不要なひらがな展開を拒否</td>
+            <td>希少性、優位性、希薄化、先入観、潜在意識</td>
+          </tr>
+          <tr>
+            <td>辞書で読みを固定する語</td>
+            <td>英字略語、数値＋助数詞の音便、人名、多義・難読語、および波形検証済みの外来語アクセント補正のみ登録</td>
+            <td>LP→エルピー、定石→じょうせき、紙幅→しふく、ファネル→ふぁねる</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script>
+    (function() {
+      var btns = document.querySelectorAll('.speed-btn');
+      var audios = document.querySelectorAll('audio');
+      btns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var r = parseFloat(btn.getAttribute('data-rate') || '1');
+          btns.forEach(function(b) { b.classList.toggle('active', b === btn); });
+          audios.forEach(function(a) { a.playbackRate = r; a.defaultPlaybackRate = r; });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+<!-- 確認ページを公開 20261228151507269799 -->
