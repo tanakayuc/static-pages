@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>@thetanakayuichi 海外ダークUIリール編集｜坂本さんFB文＆Claude Codeスキル仕様書</title>
+<style>
+  :root {
+    --bg: #F0FAF8;
+    --panel: #FFFFFF;
+    --line: #D7ECE5;
+    --text: #243B36;
+    --muted: #4D6A63;
+    --green-main: #2CB596;
+    --green-sub: #189B7D;
+    --green-deep: #0B7564;
+    --code-bg: #F6FBF9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 16px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
+    font-size: 18px;
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 18px 55px rgba(21, 102, 83, 0.09);
+    padding: 40px 44px 48px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--green-deep);
+    background: #E6F7F2;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.48;
+    color: #162B26;
+    margin: 0 0 14px;
+  }
+  .lead {
+    font-size: 0.96rem;
+    color: var(--muted);
+    margin: 0 0 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--green-deep);
+    margin: 40px 0 16px;
+    padding: 10px 16px;
+    border-left: 4px solid var(--green-main);
+    background: linear-gradient(90deg, #ECF9F5 0%, rgba(236, 249, 245, 0) 100%);
+    border-radius: 0 10px 10px 0;
+    line-height: 1.5;
+  }
+  h3 {
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #1B352F;
+    margin: 28px 0 10px;
+    padding-left: 12px;
+    border-left: 3px solid var(--line);
+    line-height: 1.55;
+  }
+  p {
+    margin: 1rem 0;
+    max-width: 44em;
+  }
+  .note {
+    font-size: 0.9rem;
+    color: var(--muted);
+    background: #F4FBF8;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0 18px;
+  }
+  ul, ol {
+    margin: 0.8rem 0 1.2rem;
+    padding-left: 1.4rem;
+  }
+  li {
+    margin: 0.45rem 0;
+  }
+  .copy-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 16px 0 10px;
+  }
+  .copy-label {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--green-deep);
+  }
+  .copy-btn {
+    appearance: none;
+    border: 1px solid var(--green-sub);
+    background: linear-gradient(135deg, #2CB596 0%, #0B7564 100%);
+    color: #FFFFFF;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: opacity 0.18s ease;
+  }
+  .copy-btn:hover { opacity: 0.9; }
+  pre.copy-box {
+    margin: 0 0 24px;
+    padding: 20px 22px;
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    font-family: "Hiragino Sans", "Noto Sans JP", monospace;
+    font-size: 0.92rem;
+    line-height: 1.82;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1E3530;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 16px 0 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 0.85rem;
+    line-height: 1.62;
+  }
+  th, td {
+    padding: 10px 10px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    background: #EFFAF6;
+    color: var(--green-deep);
+    font-weight: 700;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #FAFDFC; }
+  code {
+    background: #EDF7F4;
+    color: #0B5E50;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.88em;
+  }
+  @media (max-width: 860px) {
+    body {
+      font-size: 16.5px;
+      padding: 16px 10px 44px;
+    }
+    .container {
+      padding: 24px 18px 32px;
+      border-radius: 16px;
+    }
+    h1 { font-size: 1.42rem; }
+    h2 { font-size: 1.15rem; padding: 8px 12px; }
+    pre.copy-box { padding: 14px 14px; font-size: 0.88rem; }
+  }
+  .table-wrap, table, tbody, tr, td { display:block; min-width:0; overflow-wrap:anywhere }
+  .table-wrap {border:0; overflow:visible}
+  thead {display:none}
+  tbody {display:grid; gap:18px}
+  tr {border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  td, tr:last-child td {display:flex; gap:12px; padding:12px 16px; font-size:15px; line-height:1.75; border-bottom:1px solid var(--line)}
+  td:before {flex:0 0 180px;content:attr(data-label); color:var(--green-deep); font-size:13px; font-weight:bold}
+  td:first-child, tr:nth-child(even) td:first-child {background:#e6f6ef; font-weight:bold}
+  td:last-child {color:#084c41; font-weight:600}
+  @media(max-width:640px){td,tr:last-child td{display:block;padding:10px 12px} td:before{display:block;margin-bottom:4px} .copy-header{flex-wrap:wrap;gap:8px}}
+  h1 {text-wrap:balance}
+  .keep {white-space:nowrap}
+  .container {overflow-wrap:anywhere}
+  hr {border:0;border-top:1px solid var(--line);margin:2rem 0}
+  footer {color:var(--muted);font-size:.87rem;line-height:1.85}
+  h1 code, h2 code {font:inherit;background:none;padding:0;color:inherit}
+  li::marker {color:var(--green-deep);font-weight:bold}
+  li li {margin:.45rem 0}
+  @media(max-width:640px){ul,ol{padding-left:1.3em} pre.copy-box{padding:14px}}
+</style>
+</head>
+<body>
+<main class="container">
+  <span class="eyebrow">INSTAGRAM REELS SPECIFICATION</span>
+<h1><code>@thetanakayuichi</code> 海外ダークUIハイブリッド編集：<span class="keep">坂本さん</span>FB案・V007再構成案・<span class="keep">Claude Code</span>スキル仕様書</h1>
+<p class="lead">対象アカウント：Instagram 表メインアカウント <code>@thetanakayuichi</code>（<span class="keep">田中祐一</span>｜ドバイ在住 累計80億円マーケター）<br />
+対象動画：V007（2026-11-17撮影素材／シナリオ19「CPAが上がったら、下げるよりLTVを上げろ」）<br />
+過去納品4本の実測尺　No.1「CPAは下げるな」109.0秒（1:49）・No.2「広告の数値は3つだけ」131.0秒（2:11）・No.3「広告ターゲットのズレ」122.3秒（2:02）・No.4「広告費は家賃です」124.4秒（2:04、実測124.37秒）。4本平均は121.7秒（2:02）。</p>
+<hr />
+<h2>1. <span class="keep">坂本さん</span>へのChatwork返信文（そのまま送付用）</h2>
+<div class="copy-header">
+    <span class="copy-label">Chatwork送付用メッセージ</span>
+    <button type="button" class="copy-btn" data-target="cw-reply">返信文をコピー</button>
+  </div>
+<pre class="copy-box" id="cw-reply">[To:7384226]<span class="keep">坂本有紀さん</span>
+CC [To:2150037]<span class="keep">葉山ゆりえさん</span>
+
+V007の初稿、そして自主的な修正版（v6）までありがとうございます！
+Premiere Proを使わず、初めて<span class="keep">Claude Code</span>だけでここまで形にしてくださったこと、さらにマイクアームの補完や音声カットまで粘り強く改善してくださったこと、本当に素晴らしいチャレンジだと思います。
+
+この表アカウント（@thetanakayuichi）は僕の一番メインのインスタなので、今後「日本の解説リール」ではなく、「海外のトップマーケターや海外AI系クリエイター（Alex Hormoziの本質トーク × ダークUIの洗練されたモーション図解）」のような、知的でカッコいい世界観にアップデートしていきたいと考えています。
+
+その視点で今回の動画と過去納品4本（平均2分02秒）を見比べたとき、<span class="keep">Claude Code</span>の強みを一番活かせる「新フォーマット」へ次の4点を切り替えたいです！
+
+━━━━━━━━━━━━━━━━
+■ 今回のV007（＆今後の<span class="keep">Claude Code</span>スキル）の4つの変更点
+━━━━━━━━━━━━━━━━
+
+① 白いAI手書きホワイトボード（上下2分割）を廃止し、ダーク世界観で統一する
+過去4本が自然だったのは「手元で実際にiPadにApple Pencilで書いている実写」があったからでした。
+今回のように手元iPadの実写がない素材で白い手書き風ボードを2分割で入れると、どうしても作り物感が出て、せっかくの「黒T×青バックライト×SHUREマイク」の海外ポッドキャストっぽい重厚な画角が半分潰れてしまいます（マイクアームのAI補完も大変になります）。
+→ 実写iPadがない回は上下2分割をやめ、「9:16フル画面の本人トーク」をベースにします。
+
+② 「一律1.15倍速で3分30秒」をやめ、「1.00〜1.05倍速 × 85秒への構成カット」にする
+今回は前置きや補足（「当然人によっては〜」など）を残したまま1.15倍速で圧縮しているため、全体の尺は3分半と長く感じる一方で、1文ごとの「間（余韻）」が詰まってCPA・LTV・ROASなどの専門用語が頭に入りづらくなっています。
+→ 再生速度は1.00〜1.05倍の落ち着いた地声に戻し、大事な数字や結論の直後はあえて「0.3秒の間」を残してください。その代わり、前置き・言い換え・補足説明は文ごとバッサリ構成カットして「85秒（1分25秒）」に凝縮したいです。
+
+③ 専門用語（CPA・LTV・ROAS）は、頭上の暗い余白に「ダークグラスの翻訳ピル」を添える
+トーク自体は経営者向けに専門用語を使ってOKなのですが、耳だけだと視聴者の計算が追いつきません。
+過去の1本目（CPAは下げるな）で、ボード上部に「例）メールアドレス取得単価」「個別相談取得単価」と日本語の見出しを常時固定していたのがとても分かりやすかったので、これを海外風に進化させます。
+→ 用語が出た場面では、本人フル画面のまま頭上の暗い余白（y=320〜460付近）に、半透明ダークガラス風の小さなバッジで
+・CPA ｜ 1リスト獲得コスト
+・ROAS ｜ 広告費の回収率
+・LTV ｜ 1顧客あたりの累計売上
+のように短い翻訳アンカーをスッと浮かべてください（下部テロップと同じ文言の重複はNGで、用語の意味だけを小さく添えます）。
+
+④ 計算の山場・合計約25秒間（全体の約3割）だけ「黒マット全画面モーション図解」に切り替え、テロップはマイク下へ置く
+本人映像は59秒（69.4%）、黒マット図解は0:30〜0:48と0:58〜1:06の計26秒（30.6%）です。
+・どちらの画面でもテロップは、SHUREマイクの白いロゴと被らないよう「マイクの下（テーブル位置・y=1360〜1440）」へ下げ、極太ゴシック（1行4〜10字・有効幅950px以内）で発話を一語一句省略せず短いチャンクに切ってください。地の文は基準88px（88〜92px）、重要語1か所のみ金 #F5C542 で112〜120pxに拡大強調してください。強調語を含む行も「地の文字数×88px＋強調文字数×112〜120px＋フチ10px ≤ 有効幅950px」（例：地の文6字×88px［528px］＋強調3.5字×116px［406px］＋フチ10px＝944px ≤ 950px）を満たすよう機械検算し、影込みの実ピクセル幅が950pxを超える行は文節で2行に分けるか、行全体を比率維持で縮小（最小64px以上）して、左右実ピクセル余白65px以上を保ってください。
+・計算が続く山場（基準の売上100万から次の提案で150万へ伸びる場面と、許容CPA 7,500円を比べる場面）だけは、白いボードではなく「黒マット背景（#080C14）× 白とゴールドの全画面ミニマル図解アニメーション」へパッと切り替えます。毎回図を作り直すのではなく、1つの棒グラフが「ROAS 200%（100万円）→ 300%（150万円）」へニョキッと伸びる動きで見せると、<span class="keep">Claude Code</span>のコード描画の強みが活きます！
+・2回目は、目標ROAS 200%を保てる上限を横棒で比較してください。1リスト売上が1万円のライバルは5,000円、1.5万円のこちらは7,500円です。数字が下段に出ている間は、図では棒の長さと目標線で見せてください。
+
+━━━━━━━━━━━━━━━━
+
+手元で「V007を85秒に凝縮する場合のカット構成表」と、そのまま<span class="keep">Claude Code</span>に読み込ませてスキルを更新できる「海外ダークUIハイブリッド編集の仕様書」をまとめましたので、あわせて共有します。
+
+まずはこの仕様をベースに、V007の「冒頭〜計算パート（約45〜60秒分、または85秒全編）」を新スタイルで一度試作してみていただけますでしょうか？
+よろしくお願いいたします！</pre>
+
+<hr />
+<h2>2. V007（CPA×LTV回）85秒の再編集タイムライン</h2>
+<p>全5シーンで85秒（1:25）。前置きや重複を文単位で外す。モードAは59秒（69.4%・約70%）。モードBは合計26秒（30.6%・約25秒、全体の約30%）。1回8〜18秒で、0:30〜0:48の18秒と0:58〜1:06の8秒（計26秒・30.6%）に限定する。</p>
+<p>「下段フルテロップ分割」欄は全発話を39枚・47行に分割（1枚平均約2.18秒）。「 / 」はカード内改行、「 → 」は次のカード。区切りを外すと「残すトークの核」欄の発話に一致する。句読点を外し、行末の記号は疑問符「？」のみ可。1枚1〜2行、1行4〜10字。半角英数字は0.5字、その他は1字で数える。カナは全角で統一する。直接話法は「」付きで地の文から独立した1枚にする。冒頭は基本パターン17に従い、引用全体を囲む一対のかぎ括弧をカード枠に半角幅で描く。本文は「CPAが上がったら / どう下げますか？」の2行。この枠は本文と別に一体で描き、本文中の括弧は途中で改行しない。</p>
+<p>以下はシナリオ19に基づく編集案。実装時は採用音声と一語一句照合し、発話が違えば両列を更新する。図解欄の数値は描画の設計値。同時刻の字幕と図解・ピルで連続4文字以上または2桁以上の数値が重なれば、字幕を残して図側の文字を隠す。数値はバーの長さ、目標は基準線で示す。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>時間</th>
+<th>シーン</th>
+<th>画面モード</th>
+<th>残すトークの核</th>
+<th>頭上ARピル／中央モーション図解</th>
+<th>下段フルテロップ分割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="時間">0:00〜0:08（8秒）</td>
+<td data-label="シーン">Scene 1　質問と結論</td>
+<td data-label="画面モード">0:00〜0:08 モードA（8秒）</td>
+<td data-label="残すトークの核">「CPAが上がったらどう下げますか？」と相談されたんですが結論CPAは下げないでくださいLTVを上げてください</td>
+<td data-label="頭上ARピル／中央モーション図解">冒頭3秒以内に天秤を表示。結論でLTV側へ傾け、本人に108%寄り。低音SEを添える。</td>
+<td data-label="下段フルテロップ分割">「CPAが上がったら / どう下げますか？」 → と相談されたんですが → 結論CPAは → 下げないでください → LTVを上げてください</td>
+</tr>
+<tr>
+<td data-label="時間">0:08〜0:26（18秒）</td>
+<td data-label="シーン">Scene 2　基準のROAS</td>
+<td data-label="画面モード">0:08〜0:26 モードA（18秒）</td>
+<td data-label="残すトークの核">例えば広告で100リスト集めて2人が50万円の商品を買えば売上100万円CPA 5,000円なら広告費は50万円なのでROASは200%です</td>
+<td data-label="頭上ARピル／中央モーション図解">頭上ARピルで「CPA ｜ 1リスト獲得コスト」「ROAS ｜ 広告費の回収率」を表示。基準値（100リスト・2人購入で売上100万円・広告費50万円・ROAS 200%）はトークと下段字幕で提示する。</td>
+<td data-label="下段フルテロップ分割">例えば広告で / 100リスト集めて → 2人が50万円の商品を → 買えば売上100万円 → CPA 5,000円なら → 広告費は50万円なので → ROASは200%です</td>
+</tr>
+<tr>
+<td data-label="時間">0:26〜0:48（22秒）</td>
+<td data-label="シーン">Scene 3　既存客の再購入</td>
+<td data-label="画面モード">0:26〜0:30 モードA（4秒・本人110%寄り）／0:30〜0:48 モードB（18秒・黒マット図解①）</td>
+<td data-label="残すトークの核">ここで次の提案をして2人のうち1人が50万円の商品を買ってくれたら売上は150万円広告費は50万円のまま増えていないので長い目で見るとROASは300%になります</td>
+<td data-label="頭上ARピル／中央モーション図解">黒マット図解①で100人中2人を点灯。基準の広告費50万円の白い棒と売上100万円の金の棒を比較（ROAS 200%）。購入者2人のうち1人が再購入。広告費50万円を固定し、売上に50万円を積み増して金の棒を150万円へ伸長。ROASは200%から300%へ。「300%になります」の発話と結論後0.3秒の間まで表示する。</td>
+<td data-label="下段フルテロップ分割">ここで次の提案をして → 2人のうち1人が → 50万円の商品を → 買ってくれたら → 売上は150万円 → 広告費は50万円のまま → 増えていないので → 長い目で見るとROASは → 300%になります</td>
+</tr>
+<tr>
+<td data-label="時間">0:48〜1:14（26秒）</td>
+<td data-label="シーン">Scene 4　許容CPAの比較</td>
+<td data-label="画面モード">0:48〜0:58 モードA（10秒）／0:58〜1:06 モードB（8秒・黒マット図解②）／1:06〜1:14 モードA（8秒・本人断言＋結論後0.3秒の間）</td>
+<td data-label="残すトークの核">同じROAS200%でよければ1リストに7,500円まで払えるライバルは1リスト売上が1万円のままなら7,500円を払うとROAS 133%で目標の200%には届かないんですよこっちは7,500円を払っても200%を保てるライバルが入ってこられないほど強いLTVを作って払える広告費を上げていくこれも一つの戦略です</td>
+<td data-label="頭上ARピル／中央モーション図解">黒マット図解②。目標ROAS 200%での上限を横棒で比較。ライバルは上限¥5,000。1リスト売上1万円のまま¥7,500払うとROAS 133%で目標200%に届かない。あなたは1リスト売上1.5万円で上限¥7,500。ROAS 200%を保てる。結論後0.3秒の間。</td>
+<td data-label="下段フルテロップ分割">同じROAS200%で / よければ → 1リストに / 7,500円まで払える → ライバルは / 1リスト売上が → 1万円のままなら → 7,500円を払うと → ROAS 133%で → 目標の200%には → 届かないんですよ → こっちは7,500円を → 払っても / 200%を保てる → ライバルが / 入ってこられないほど → 強いLTVを作って → 払える広告費を → 上げていく → これも一つの戦略です</td>
+</tr>
+<tr>
+<td data-label="時間">1:14〜1:25（11秒）</td>
+<td data-label="シーン">Scene 5　コメント誘導</td>
+<td data-label="画面モード">1:14〜1:25 モードA（11秒）</td>
+<td data-label="残すトークの核">あなたはCPAを下げる派ですかLTVを上げる派ですかコメントで教えてください</td>
+<td data-label="頭上ARピル／中央モーション図解">本人100%の画角に戻す。頭上に吹き出しのアイコンを1つ出し、回答を促す。</td>
+<td data-label="下段フルテロップ分割">あなたはCPAを / 下げる派ですか → LTVを上げる派ですか → コメントで → 教えてください</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>3. <span class="keep">Claude Code</span> 実装用スキル仕様書（<code>@thetanakayuichi</code> 海外ダークUIハイブリッド型 v1.0）</h2>
+<p><span class="keep">坂本さん</span>が <span class="keep">Claude Code</span> のスキルフォルダ（<code>SKILL.md</code> および描画設定JSON）にそのまま組み込める技術・デザイン仕様です。</p>
+<h3>3-1. 世界観・ベンチマーク定義</h3>
+<ul>
+<li><strong>アカウントの立ち位置</strong>：ドバイ在住・累計80億円マーケターによる、年商3,000万〜数億円の経営者・コンテンツホルダー向け「広告×ファネル×経営数学」専門メディア。</li>
+<li><strong>ビジュアル参照軸（海外ハイブリッド）</strong>：<ol>
+<li><strong>トークの重厚感・構成</strong>：Alex Hormozi / Sabri Suby / Nick Theriot（結論即断・経営数学の証明・早口ジェットカットに頼らない重みのある間）。</li>
+<li><strong>ダークUIモーション・図解演出</strong>：海外AI・SaaSトップクリエイター（Roberto Nickson <code>@rpn</code> / Riley Brown <code>@rileybrown.ai</code> / Maverick <code>@maverickgpt</code> / Linear・Screen Studio・Manim・<span class="keep">Claude Code</span>×Remotion系ダークグラス＆ベクターモーション）。</li>
+<li><strong>追加リファレンス差し込み枠（<code>custom_reference_urls</code>）</strong>：特定の海外AIクリエイター動画URLを指定した場合は、その動画の「背景輝度・アクセント色・イージング速度・フォントウェイト」を最優先でオーバーライドする。</li>
+</ol>
+</li>
+<li><strong>絶対NG表現</strong>：<ul>
+<li>手元実写のない状態での「白い手書き風ホワイトボード上下2分割」</li>
+<li>日本のバラエティ風カラフル座布団テロップ、虹色グラデーション、明朝とゴシックの頻繁な混在</li>
+<li>「ピョイーン」「シャキーン」等の軽いポップ効果音</li>
+<li>下段テロップと画面上部／中央図解での同一フレーズのオウム返し（2重・3重表示の禁止）</li>
+<li>ROAS（売上回収率）の比較において根拠なく「赤字」と断定する表記（正本どおり「目標のROASを保てない」「目標200%に届かない」と表記する）</li>
+</ul>
+</li>
+</ul>
+<h3>3-2. 映像レイアウト・座標規格（1080×1920 / 9:16）</h3>
+<p>モードAは59秒（69.4%・約70%）。モードBは合計26秒（30.6%・約25秒、全体の約30%）。1回8〜18秒で、0:30〜0:48の18秒と0:58〜1:06の8秒（計26秒・30.6%）に限定する。</p>
+<p>10秒あたり2.6〜4.2カット。V007は85秒で計23〜30カットとし、モードA⇄B切替、100%⇄108%/112%の寄り切替、頭上ARピルの出現転換を含める。最初の視覚切替は3.0秒以内。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>要素</th>
+<th>座標・安全域</th>
+<th>規定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="要素">モードA・本人映像</td>
+<td data-label="座標・安全域">1080×1920、9:16。4:5安全域はy=300〜1550</td>
+<td data-label="規定">59秒（69.4%）。暗い背景と青い光を生かし、周辺減光15%。強調時は108〜112%に寄る。</td>
+</tr>
+<tr>
+<td data-label="要素">頭上ARピル</td>
+<td data-label="座標・安全域">y=320〜460、左右80px以上</td>
+<td data-label="規定">背景rgba(12,18,30,0.78)、細い金枠、36〜42px。初出用語の意味だけを短く添える。</td>
+</tr>
+<tr>
+<td data-label="要素">モードB・黒マット図解</td>
+<td data-label="座標・安全域">背景 #080C14、x=72〜1008、y=320〜1260</td>
+<td data-label="規定">26秒（30.6%）。Canvas 2D / Remotionで30fpsまたは60fps。棒の伸長、目標線、数値の変化で示す。同時刻の字幕と図解・ピルで連続4文字以上または2桁以上の数値が重なれば、字幕を残して図側の文字を隠す。数値はバーの長さ、目標は基準線で示す。</td>
+</tr>
+<tr>
+<td data-label="要素">下段フルテロップ</td>
+<td data-label="座標・安全域">マイク下、中心y=1360〜1440。2行は中心y=1400を基本とし図解・ロゴを避ける</td>
+<td data-label="規定">全編1〜2行。ヒラギノ角ゴ W8/W9、白 #FFFFFF、黒フチ5px＋影。地の文は基準88px（88〜92px）、重要語1か所のみ金 #F5C542 で112〜120pxに拡大強調する。1行4〜10字。半角英数字は0.5字、その他は1字で数え、カナは全角で統一する。地の文だけの行は88px × 10字 + フチ10px = 890px ≤ 有効幅950px。強調語を含む行も「地の文字数×88px＋強調文字数×112〜120px＋フチ10px ≤ 有効幅950px」（例：地の文6字×88px［528px］＋強調3.5字×116px［406px］＋フチ10px＝944px ≤ 950px）を満たすよう機械検算し、影込みの実ピクセル幅が950pxを超える行は文節で2行に分けるか、行全体を比率維持で縮小（最小64px以上）して左右実ピクセル余白65px以上を保証する。要約・空白・1〜3文字の切れ端・0.6秒未満・声との差0.6秒超・行末句読点・語中／連体修飾／補助動詞／括弧の途中分断は全て0件。専門用語は英語正式表記。</td>
+</tr>
+<tr>
+<td data-label="要素">音声と動き</td>
+<td data-label="座標・安全域">48kHz、-14 LUFS前後、TP -1dB以下、bt709</td>
+<td data-label="規定">SEは3〜4回以内。動きは発話に同期し先出し禁止。cubic-bezier(0.22, 1, 0.36, 1) で220〜320ms。</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3-3. カラーパレット＆タイポグラフィ規定</h3>
+<ul>
+<li><strong>ベース背景（モードB）</strong>：<code>#080C14</code>（ディープオブシディアン）〜 <code>#0F172A</code>（ダークスレート）</li>
+<li><strong>カード／ピル面</strong>：<code>rgba(15, 23, 42, 0.78)</code> ＋ 境界線 <code>rgba(255, 255, 255, 0.12)</code></li>
+<li><strong>文字・図解の3色制限（1画面最大3色まで）</strong>：<ol>
+<li>メインテキスト・基準値：<code>#FFFFFF</code>（ピュアホワイト）</li>
+<li>最重要キーワード・伸びる成果値：<strong><code>#F5C542</code></strong>（シャンパンゴールド。ぼかし発光を強くしすぎずエッジをシャープに出す）</li>
+<li>比較対象のライバル・抑制要素：<code>#64748B</code>（ミュートスレートグレー）または <code>#EF4444</code>（NGマーク1点のみ）</li>
+</ol>
+</li>
+<li><strong>テロップ分割・表記の絶対ルール（機械検査項目）</strong>：<ol>
+<li><strong>要約テロップ禁止</strong>：発話音声を一語一句省略せずそのままフルテロップ化する（無テロップ時間0秒、発話開始との時刻差 <code>0.6秒</code> 超が0枚）。</li>
+<li><strong>行末句読点の全面禁止</strong>：すべてのテロップ行の行末（1行・複数行の1行目・最終行すべて）に句点「。」・読点「、」を付けない（文末記号は「？」のみ可）。</li>
+<li><strong>短尺・切れ端の禁止</strong>：1〜3文字だけの切れ端テロップ、表示 <code>0.6秒</code> 未満の一瞬テロップを出さない。</li>
+<li><strong>語中・文節分断の禁止</strong>：形態素の語中（<code>マーケテ｜ィング</code>）、連体修飾（<code>受講生の｜方</code>）、補助動詞、かっこの途中での改行・カード跨ぎ分割を禁止する。</li>
+<li><strong>正式英語表記の徹底</strong>：専門用語・製品名は正式な英語表記（<code>CPA</code>・<code>CPO</code>・<code>LTV</code>・<code>ROAS</code>・<code>CPM</code>・<code>CTR</code>・<code>CVR</code>・<code>Meta</code>・<code><span class="keep">Claude Code</span></code>）で統一し、カタカナ表記にしない。</li>
+<li><strong>読み上げ用表記の露出禁止（U52）</strong>：音声合成用のカナ・ひらがな書き下しを画面テロップや図解ラベルに出さない。「プレップ法」は「PREP法」、「まるまるではなく、さんかくだ」は「●●ではなく、△△だ」と表示する。表示テキストは正規表記のまま保持し、発音だけを読み辞書（<code>reading_dict.json</code> 等）で変換する。</li>
+</ol>
+</li>
+</ul>
+<h3>3-4. 音声・テンポ・アニメーション同期規定</h3>
+<ol>
+<li><strong>構成カット優先・等速重厚トーン</strong>：<ul>
+<li>先に文字起こしから「前置き・留保・重複説明・言い直し前の失敗テイク」を文単位で除外（DROP）し、目標完成尺 <strong>85秒（1:25）</strong> の台本骨格を作る。</li>
+<li>共通ゲートの既定は1.12〜1.15倍。表アカウント @thetanakayuichi は「インスタ戦略ナレッジベース_2026.md」第4節（早口のジェットカット禁止、間を恐れず低めのトーンでゆっくり断言）と今回の<span class="keep">田中祐一</span>本人の合意に基づき、固有仕様の1.00〜1.05倍を採用する。構成カットで85秒に凝縮し、結論後は0.3秒の余韻を残す。</li>
+<li>10秒あたり2.6〜4.2カット。V007は85秒で計23〜30カットとし、モードA⇄B切替、100%⇄108%/112%の寄り切替、頭上ARピルの出現転換を含める。最初の視覚切替は3.0秒以内。</li>
+<li>文中の不要な無音（<code>-38dB</code> 以下・<code>0.28秒</code> 以上）は <code>0.08秒</code> に詰めつつ、<strong>結論・重要数字の言い切り直後には <code>0.3秒</code> の「余韻の間」を意図的に残す</strong>。</li>
+</ul>
+</li>
+<li><strong>発話タイムスタンプ完全同期（フライング0秒）</strong>：<ul>
+<li>図解バーが伸びる瞬間、AR翻訳ピルが出る瞬間、ゴールド強調語が点灯する瞬間は、カット尺の雑な割合（50%など）ではなく、<code>faster-whisper</code> / <code>mlx-whisper</code> の単語タイムスタンプ実測値に <code>±0.1秒</code> 以内で一致させる。</li>
+<li>イージングは等速（<code>linear</code>）を禁止し、海外UIモーション標準のカスタムベジェ <code>cubic-bezier(0.22, 1, 0.36, 1)</code>（素早く立ち上がり滑らかにピタッと止まるバネ減速、所要 <code>220〜320ms</code>）を使う。</li>
+</ul>
+</li>
+<li><strong>音響設計</strong>：<ul>
+<li>ラウドネス：<strong><code>-14.0 LUFS</code></strong> 前後、True Peak <strong><code>-1.0 dBFS</code></strong> 以下、サンプリングレート <code>48kHz</code>、映像 <code>yuv420p(tv)</code>・<code>bt709</code>。</li>
+<li>SE（効果音）：1本あたり山場 <strong>3〜4回以内</strong>（冒頭結論の低音 <code>Sub-bass thud</code>、モードB図解切替時の低い <code>Soft whoosh</code>、ROAS 300%到達時の控えめな <code>Clean tick/chime</code>）。声より <code>-12dB</code> 下げる。BGMは原則なし、または <code>-24dB</code> 以下の極小アンビエントローファイのみ。</li>
+</ul>
+</li>
+</ol>
+<h3>3-5. <span class="keep">Claude Code</span> への指示プロンプト雛形（<span class="keep">坂本さん</span>コピペ実行用）</h3>
+<div class="copy-header">
+    <span class="copy-label"><span class="keep">Claude Code</span> スキル実行・登録用プロンプト</span>
+    <button type="button" class="copy-btn" data-target="cc-prompt">プロンプトをコピー</button>
+  </div>
+<pre class="copy-box" id="cc-prompt">この動画素材を、@thetanakayuichi 専用の「海外ダークUIハイブリッド仕様（v1.0）」で編集してください。
+
+【厳守する編集ルール】
+1. 構成と尺：まず文字起こし全文から「前置き・留保（当然人によっては〜等）・繰り返し・言い直し」を文単位で除外し、結論→数字の証明→参入障壁の結論→CTAの85秒の構成案（JSON）を先に出して確認を取ること。共通ゲートの既定は1.12〜1.15倍。表アカウント @thetanakayuichi は「インスタ戦略ナレッジベース_2026.md」第4節（早口のジェットカット禁止、間を恐れず低めのトーンでゆっくり断言）と今回の<span class="keep">田中祐一</span>本人の合意に基づき、固有仕様の1.00〜1.05倍を採用する。構成カットで85秒に凝縮し、結論後は0.3秒の余韻を残す。ROASの比較では「赤字」と断定せず「目標ROAS 200%に届かない（前提：ライバルの1リスト売上1万円のまま）」と正確に表現すること。
+2. 画面モード：白い手書き風ホワイトボードの上下2分割は使わない。モードAは59秒（69.4%・約70%）。モードBは合計26秒（30.6%・約25秒、全体の約30%）。1回8〜18秒で、0:30〜0:48の18秒と0:58〜1:06の8秒（計26秒・30.6%）に限定する。
+   - 10秒あたり2.6〜4.2カット。V007は85秒で計23〜30カットとし、モードA⇄B切替、100%⇄108%/112%の寄り切替、頭上ARピルの出現転換を含める。最初の視覚切替は3.0秒以内。
+   - モードA（通常）：9:16フル画面の本人映像（周辺ビネット15%）。SHUREマイクを避け、下段 y=1360〜1440（左右実ピクセル余白65px以上・有効幅950px以内）に極太ゴシック（白文字＋黒フチ5px。地の文は基準88px（88〜92px）、重要語1か所のみ金 #F5C542 で112〜120pxに拡大強調する）で、発話を一語一句省略しない完全フルテロップ（1〜2行・1行4〜10字・要約字幕禁止）を出す。
+   - 頭上AR翻訳ピル：CPA・LTV・ROAS等の専門用語が初出する区間では、頭上の暗い余白（y=320〜460・左右80px以上内側）にダークグラス調ピル（rgba(12,18,30,0.78)＋細金枠）で「CPA ｜ 1リスト獲得コスト」等の辞書ラベルをピン留めする（下段テロップと同じ文言の重複は禁止）。
+   - モードB（計算の山場、計26秒）：背景 #080C14 の黒マット全画面モーション図解（HTML Canvas / Remotion 30fps）へハードカット切替。1枚のグラフを消さずに育て（例：広告費50万固定のまま売上バーが100万［ROAS 200%］→150万［ROAS 300%］へcubic-bezier(0.22,1,0.36,1)で伸長）、発話タイムスタンプに0.1秒単位で完全同期させる。
+   - 既存購入者2人のうち1人の再購入を図解①で示す。図解②はライバル上限¥5,000（1リスト売上1万円で¥7,500払うとROAS 133%）、あなた上限¥7,500（同1.5万円でROAS 200%）の比較。
+   - 同時刻の字幕と図解・ピルで連続4文字以上または2桁以上の数値が重なれば、字幕を残して図側の文字を隠す。数値はバーの長さ、目標は基準線で示す。
+   - モードA・B共通で字幕を維持する。地の文は基準88px（88〜92px）、重要語1か所のみ金 #F5C542 で112〜120pxに拡大強調する。1行4〜10字。半角英数字は0.5字、その他は1字で数え、カナは全角で統一する。地の文だけの行は88px × 10字 + フチ10px = 890px ≤ 有効幅950px。強調語を含む行も「地の文字数×88px＋強調文字数×112〜120px＋フチ10px ≤ 有効幅950px」（例：地の文6字×88px［528px］＋強調3.5字×116px［406px］＋フチ10px＝944px ≤ 950px）を満たすよう機械検算し、影込みの実ピクセル幅が950pxを超える行は文節で2行に分けるか、行全体を比率維持で縮小（最小64px以上）して左右実ピクセル余白65px以上を保証する。
+3. 書き出し前検品（すべて違反0件を機械確認してから書き出すこと）：
+   - 全テロップ行（1行・複数行の1行目・最終行すべて）の行末における句点「。」・読点「、」が0件であること
+   - 1〜3文字の切れ端テロップ、表示0.6秒未満の一瞬テロップ、声との時刻差0.6秒超のテロップが0件であること
+   - 形態素の語中（マーケテ｜ィング）・連体修飾（受講生の｜方）・補助動詞・かっこの途中での改行およびカード分断が0件であること
+   - 専門用語・製品名が英語正式表記（CPA・CPO・LTV・ROAS・CPM・CTR・CVR・Meta・<span class="keep">Claude Code</span>）に統一されカタカナ化していないこと
+   - 左右実ピクセル余白65px以上（有効幅950px以内）・縦y=300〜1550の4:5フィード安全域内であり、テロップと図解／ARピルの文字重複およびマイク白ロゴとの重なりが0件であることを全カット静止画タイルで確認すること。
+
+【テロップ検品ゲート全18項目・完成後の照合を含む】
+①〜③ 発話中の無字幕は0秒。1〜3文字の切れ端、切り残しのダミー字幕、0.6秒未満のカードは0件。1枚4秒未満、平均1.4〜2.2秒。
+④ 個人の実績紹介は本編にない。別素材で扱う場合は許諾済みの事実と個人差の注記を中央カードに表示。
+⑤〜⑦ 次の語を先出しせず、重要語は1か所だけ金色にする。1つの語は1枚にだけ割り当てる。時刻が壊れた部分は再度書き起こす。全行の実幅を測り、はみ出し0件。
+⑧〜⑪ 語中カット禁止。0.3秒以下の間でも語中は切らず、不要な息や相づち、言い直しを除き、実績カードがあれば完成尺で5秒表示。括弧内の途中改行やカード跨ぎは禁止。
+⑫〜⑭ 全時間で字幕と図解・見出し・出典・キャラクター・他の字幕・ロゴの重なりを機械検査し、1件でもあれば書き出しを止める。完成音声を再度書き起こし、発話開始との差が0.6秒超の字幕は0枚。照合不能分は時刻付きで一覧にし、1枚ずつ0.6秒以内と確認するまで保留。端末では再生せず、完成音声を解析できるAIで口音・雑音の時刻と種類を特定して修正し、直前0.12秒が-50dB未満の発話には20msの立ち上がりをかける。
+⑮〜⑱ 行末の「。」「、」は全行禁止。文末記号は「？」のみ。語中・連体修飾・形式名詞・補助動詞・単独助詞の分断を改行とカード境界の両方でWML検査。ト書きを除く。直接話法は「」付きで地の文から独立した1枚にする。冒頭は基本パターン17に従い、引用全体を囲む一対のかぎ括弧をカード枠に半角幅で描く。本文は「CPAが上がったら / どう下げますか？」の2行。この枠は本文と別に一体で描き、本文中の括弧は途中で改行しない。
+⑱（U52）音声合成用のカナ・ひらがな書き下しを画面テロップや図解ラベルに出さない。「プレップ法」は「PREP法」、「まるまるではなく、さんかくだ」は「●●ではなく、△△だ」と表示する。表示テキストは正規表記のまま保持し、発音だけを読み辞書（reading_dict.json 等）で変換する。</pre>
+<hr>
+<footer>Produced by KATSUO MARKETING<br>
+Version: 1.0 (2026-12-29)<br>
+Licensed to: KATSUO MARKETING Community Member<br>
+Security Trace ID: I04QYABT<br>
+Generated by: <span class="keep">田中祐一</span>（Gemini）／R7改訂 Codex</footer>
+<hr>
+</main>
+<script>
+  document.querySelectorAll(".copy-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var id = btn.getAttribute("data-target");
+      var el = document.getElementById(id);
+      if (!el) return;
+      var text = el.textContent || "";
+      var orig = btn.textContent;
+      function done() {
+        btn.textContent = "コピーしました";
+        setTimeout(function() { btn.textContent = orig; }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() {
+          fallbackCopy(text, done);
+        });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  });
+  function fallbackCopy(text, cb) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); cb(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261229155135515892 -->
