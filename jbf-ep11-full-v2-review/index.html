@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Japan Business Files / FILE #11 任天堂（Nintendo） V2 全15章｜倍速＆日本語字幕連動 通し確認プレイヤー</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #181b24;
+    --panel-2: #212634;
+    --border: #2e3446;
+    --gold: #facc15;
+    --gold-bg: rgba(250, 204, 21, 0.14);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    line-height: 1.6;
+  }
+  header {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 10px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  h1 { margin: 0; font-size: 20px; color: var(--gold); font-weight: 800; }
+  .en-ttl { font-size: 13.5px; color: var(--muted); }
+  .qa-meta { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  .layout {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 14px 20px 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(340px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; padding: 10px 12px 28px; }
+  }
+
+  .player-col {
+    position: sticky;
+    top: 10px;
+  }
+  @media (max-width: 1080px) {
+    .player-col { position: static; }
+  }
+
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  }
+  .stage-box:fullscreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #000;
+    border: none;
+    border-radius: 0;
+  }
+
+  .speed-bar {
+    padding: 10px 14px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .speed-lbl {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-right: 4px;
+  }
+  .sp-btn {
+    background: #141720;
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+    transition: all 0.12s ease;
+  }
+  .sp-btn:hover { border-color: var(--gold); }
+  .sp-btn.active {
+    background: var(--gold);
+    color: #111827;
+    border-color: var(--gold);
+  }
+  .sp-sub { font-size: 10.5px; font-weight: 600; opacity: 0.82; }
+
+  .util-bar {
+    margin-left: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .u-btn {
+    background: #141720;
+    color: #cbd5e1;
+    border: 1px solid #3b4256;
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .u-btn:hover { border-color: #94a3b8; color: #fff; }
+  .remain-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fde047;
+    background: rgba(250, 204, 21, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: Menlo, Monaco, monospace;
+  }
+
+  .video-wrap {
+    width: 100%;
+    background: #000;
+    position: relative;
+  }
+  video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    display: block;
+    background: #000;
+  }
+  .stage-box:fullscreen video {
+    max-height: 76vh;
+  }
+
+  .sub-dock {
+    background: #12151e;
+    border-top: 2px solid var(--gold);
+    padding: 13px 18px 14px;
+    min-height: 98px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sub-dock.hidden { display: none; }
+  .sub-chap-tag {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-ja {
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+  .sub-en {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #94a3b8;
+    line-height: 1.45;
+  }
+  @media (max-width: 680px) {
+    .sub-ja { font-size: 17px; }
+  }
+
+  .memo-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .memo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .memo-ttl { font-size: 13.5px; font-weight: 800; color: #e2e8f0; }
+  .memo-actions { display: flex; gap: 6px; }
+  .m-btn {
+    background: var(--gold);
+    color: #111827;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .m-btn.sec {
+    background: var(--panel-2);
+    color: #e2e8f0;
+    border: 1px solid #3b4256;
+  }
+  textarea {
+    width: 100%;
+    min-height: 68px;
+    background: #10131b;
+    color: #f8fafc;
+    border: 1px solid #2e3446;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    resize: vertical;
+  }
+  .shortcut-hint {
+    margin-top: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .list-col {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    max-height: calc(100vh - 28px);
+    overflow-y: auto;
+  }
+  @media (max-width: 1080px) {
+    .list-col { max-height: none; }
+  }
+  .list-head {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .ch-item {
+    background: #131620;
+    border: 1px solid #282e3f;
+    border-radius: 10px;
+    padding: 11px 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .ch-item:hover { border-color: #4b5563; }
+  .ch-item.current {
+    border: 2px solid var(--gold);
+    background: var(--gold-bg);
+  }
+  .ch-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .ch-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .ch-time {
+    font-family: Menlo, Monaco, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .ch-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .ch-ja {
+    font-size: 13px;
+    color: #e2e8f0;
+    line-height: 1.62;
+  }
+  .ch-en-wrap {
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .ch-en-wrap summary { cursor: pointer; user-select: none; }
+  .ch-en {
+    margin-top: 5px;
+    padding: 8px 10px;
+    background: #0e1017;
+    border-radius: 6px;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+</style>
+<style id="v2-mobile-touch-fix">
+body {overflow-wrap:anywhere}
+.sp-sub,.sp-btn span,.sp-btn small,.sp-btn sup,.speed-lbl,.remain-pill,.shortcut-hint,.sub-chap-tag,.ch-badge,.ch-time {font-size:12px!important}
+button,summary,#cc-photo-credits a,.v2-overview{min-height:44px;min-width:44px;box-sizing:border-box}
+summary,#cc-photo-credits a,.v2-overview {display:inline-flex;align-items:center;max-width:100%}
+#cc-photo-credits a {word-break:break-word}
+#cc-photo-credits,.v2-gallery{width:calc(100% - 32px);box-sizing:border-box}
+.v2-gallery{max-width:1180px;margin:24px auto;color:#e2e8f0}
+.v2-gallery img{width:100%;max-width:1008px;display:block;margin:16px auto;height:auto}
+.v2-overview {color:#93c5fd}
+@media(max-width:800px){
+.layout,.player-col,.list-col,.stage-box,.memo-box,.memo-actions,.util-bar,.speed-bar,.ch-item,.sub-dock{min-width:0;max-width:100%;box-sizing:border-box}
+.speed-bar,.util-bar,.memo-actions,.memo-head,.ch-top{flex-wrap:wrap}
+.util-bar{width:100%}
+button.sp-btn{flex:1 1 45px;padding:5px 3px}
+button.u-btn,button.m-btn{white-space:normal;max-width:100%}
+.stage-box,.player-col{position:static}
+.sub-ja,.sub-en{max-height:24vh;overflow:auto}
+}
+</style></head>
+<body>
+  <header>
+    <div>
+      <h1>Japan Business Files / FILE #11 任天堂（Nintendo） V2 全15章</h1>
+      <div class="en-ttl">Why Nintendo Quit the Console War—And Won Record Cash（本編尺 14:48）</div>
+    </div>
+    <div style="font-size:12.5px;color:#cbd5e1;">① 倍速を選ぶ → ② 動画の ▶ 再生を押すだけで日本語字幕が自動連動します</div>
+    
+  </header>
+
+  <div class="layout">
+    <div class="player-col">
+      <div class="stage-box" id="stageBox">
+        <div class="speed-bar" data-video-speed-controls="1">
+          <span class="speed-lbl">再生速度:</span>
+          <button type="button" class="sp-btn" data-rate="1.0" data-video-speed="1.0" onclick="setSpeed(1.0)">1x<span class="sp-sub">14:48</span></button><button type="button" class="sp-btn" data-rate="1.25" data-video-speed="1.25" onclick="setSpeed(1.25)">1.25x<span class="sp-sub">11:50</span></button><button type="button" class="sp-btn active" data-rate="1.5" data-video-speed="1.5" onclick="setSpeed(1.5)">1.5x ★<span class="sp-sub">9:52</span></button><button type="button" class="sp-btn" data-rate="1.75" data-video-speed="1.75" onclick="setSpeed(1.75)">1.75x<span class="sp-sub">8:27</span></button><button type="button" class="sp-btn" data-rate="2.0" data-video-speed="2.0" onclick="setSpeed(2.0)">2x ★<span class="sp-sub">7:24</span></button><button type="button" class="sp-btn" data-rate="2.5" data-video-speed="2.5" onclick="setSpeed(2.5)">2.5x<span class="sp-sub">5:55</span></button><button type="button" class="sp-btn" data-rate="3.0" data-video-speed="3.0" onclick="setSpeed(3.0)">3x<span class="sp-sub">4:56</span></button>
+          <div class="util-bar">
+            <span class="remain-pill" id="remainPill">1.5x選択中｜実質 9:52</span>
+            <button type="button" class="u-btn" onclick="skipSec(-5)">⏪ 5秒</button>
+            <button type="button" class="u-btn" onclick="skipSec(10)">10秒 ⏩</button>
+            <button type="button" class="u-btn" id="subToggleBtn" onclick="toggleSubDock()">字幕: ON</button>
+            <button type="button" class="u-btn" onclick="toggleStageFullscreen()">字幕つき拡大</button>
+          </div>
+        </div>
+
+        <div class="video-wrap">
+          <video id="v" controls preload="none" playsinline poster="ep11_poster.png">
+            <source src="ep11-full-v2.mp4" type="video/mp4" />
+            
+            <track kind="subtitles" srclang="ja" label="日本語訳字幕" src="subtitles_ja.vtt" />
+          </video>
+        </div>
+
+        <div class="sub-dock" id="subDock">
+          <div class="sub-chap-tag">
+            <span id="subChapName">場面 01 (B1)｜導入フック①</span>
+            <span id="subTimeCode">0:00 / 14:48</span>
+          </div>
+          <div class="sub-ja" id="subJa">動画の ▶ 再生ボタンを押すと、今話している英語に対応する日本語訳がここにリアルタイム表示されます（初期設定：1.5倍速・いつでも上のボタンで1.0x〜3.0xに切替可能）。</div>
+          <div class="sub-en" id="subEn">While Sony and Microsoft spend heavily on cutting-edge chips and graphics, one extraordinary Japanese company quit that race: Nintendo.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <div class="memo-head">
+          <span class="memo-ttl">気になる箇所メモ（通し視聴しながらワンクリックで秒数を記録できます）</span>
+          <div class="memo-actions">
+            <button type="button" class="m-btn" onclick="stampCurrentTime()">＋ 今の秒数をメモに挿入</button>
+            <button type="button" class="m-btn sec" id="copyMemoBtn" onclick="copyMemo()">メモをコピー</button>
+          </div>
+        </div>
+        <textarea id="memoArea" placeholder="「＋ 今の秒数をメモに挿入」を押すと [03:42 場面09(S06)] のように時刻が入ります。そのまま修正指示を書いてコピーし、チャットへ貼れます。"></textarea>
+        <div class="shortcut-hint">キーボード操作：← / → で5秒戻し・送り ｜ [ / ] で速度0.25x調整 ｜ 数字の 1＝1.0x、5＝1.5x、2＝2.0x、3＝3.0x</div>
+      </div>
+    </div>
+
+    <div class="list-col" id="listCol">
+      <div class="list-head">
+        <span>全15場面 日本語対訳＆目次（クリックでその場面へ移動）</span>
+        <span style="font-size:11.5px;color:#94a3b8;font-weight:600;">現在地を自動追従</span>
+      </div>
+      
+            <div class="ch-item" id="ch-card-1" data-idx="1" data-start="0.00" data-end="10.67" onclick="jumpToSec(0.00)">
+              <div class="ch-top">
+                <span class="ch-badge">01 (B1)</span>
+                <span class="ch-time">0:00 – 0:10（11秒）</span>
+              </div>
+              <div class="ch-title">最先端グラフィック戦争から降りた京都企業「任天堂」が、売上2兆3,130億円へほぼ倍増</div>
+              <div class="ch-ja">ソニーとマイクロソフトが最先端のチップとグラフィックに巨費を投じる一方で、その競争から降りた特別な日本企業がある。任天堂だ。2026年3月期、任天堂の売上高はほぼ倍増し、2兆3,130億円に達した。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">While Sony and Microsoft spend heavily on cutting-edge chips and graphics, one extraordinary Japanese company quit that race: Nintendo. In fiscal 2026, Nintendo&#x27;s sales nearly doubled to 2.31 trillion yen.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-2" data-idx="2" data-start="10.67" data-end="20.93" onclick="jumpToSec(10.67)">
+              <div class="ch-top">
+                <span class="ch-badge">02 (B2)</span>
+                <span class="ch-time">0:10 – 0:20（10秒）</span>
+              </div>
+              <div class="ch-title">売上高が減った最新半期決算でも、粗利率50.4%・営業利益49.1%増へ急伸</div>
+              <div class="ch-ja">直近の半期決算では、売上高は12%減少した。それでも、ソフトと関税還付が後押しとなり、売上総利益率は50.4%へ上がり、営業利益は49.1%増えた。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In its latest half, sales fell 12 percent. Yet software and a tariff refund helped lift gross margin to 50.4 percent and operating profit by 49.1 percent.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-3" data-idx="3" data-start="20.93" data-end="46.67" onclick="jumpToSec(20.93)">
+              <div class="ch-top">
+                <span class="ch-badge">03 (B3)</span>
+                <span class="ch-time">0:20 – 0:46（26秒）</span>
+              </div>
+              <div class="ch-title">導入フック③（核心到達）：なぜ「1世代こなれた技術」の任天堂が、期末過去最高の現預金1兆7,918億円を築けたのか</div>
+              <div class="ch-ja">任天堂はなぜ、最新チップの追求を拒みながら、これほど高い利益率を保てたのか。2026年3月末時点の現金及び預金は1兆7,918億円と、期末残高として過去最高だった。短期有価証券を含めると、合計は2兆円を超える。私たちの見立てでは、答えは137年の歴史に根ざした「他社と同じ土俵では決して戦わない」という冷徹なポジショニングの選択にある。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">How did Nintendo refuse to chase the newest chips and still keep margins this high? By the end of March 2026, it held 1.792 trillion yen in cash and deposits, a fiscal-year-end record. With short-term securities, the total tops 2 trillion. In our view, the answer is a cold-eyed positioning choice rooted in its 137-year history: never fight on the same ground as everyone else.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-4" data-idx="4" data-start="46.67" data-end="91.87" onclick="jumpToSec(46.67)">
+              <div class="ch-top">
+                <span class="ch-badge">04 (B4)</span>
+                <span class="ch-time">0:46 – 1:31（45秒）</span>
+              </div>
+              <div class="ch-title">導入フック④（花札の実物翻訳ブリッジ VQ-06＋オーナー原体験）：1889年の「花札」からNINTENDO 64・ポケモンブームまで、仲間を巻き込む娯楽の原風景</div>
+              <div class="ch-ja">まず、「花札」をご存知だろうか。1889年に京都で作られた、任天堂の最初の商品だ。数字の代わりに松や桜、月が描かれた、手のひらサイズの日本のカードだ。任天堂はそこから、人と人が顔を合わせて楽しむ娯楽を作り続けてきた。小中学生の頃、私はまさにファミコン、ゲームボーイ、スーパーファミコン、NINTENDO 64の世代だった。初期のスマッシュブラザーズやマリオカートで、友達と延々と対戦したことを今も覚えている。小学6年生の時にポケモンが登場し、日本中で大ブームになった。私にとって、PlayStationはどちらかといえば一人で極めるものだった。任天堂は、家族や友達を巻き込んで一緒に遊ぶものだった。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">First, have you ever heard of hanafuda? It was Nintendo&#x27;s very first product, made in Kyoto in 1889. These palm-sized Japanese cards show pine trees, cherry blossoms, and the moon instead of numbers. From there, Nintendo kept building entertainment that brings people together face to face. In elementary and junior high school, I was squarely in the generation of the Famicom, Game Boy, Super Famicom, and Nintendo 64. I still remember endless matches of early Smash Bros. and Mario Kart with friends. When I was in sixth grade, Pokémon arrived and became a huge craze across Japan. To me, PlayStation felt more like something you mastered alone. Nintendo was about pulling in family and friends to play together.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-5" data-idx="5" data-start="91.87" data-end="128.70" onclick="jumpToSec(91.87)">
+              <div class="ch-top">
+                <span class="ch-badge">05 (B5)</span>
+                <span class="ch-time">1:31 – 2:08（37秒）</span>
+              </div>
+              <div class="ch-title">導入フック⑤（動く仕組み図解①）：任天堂を勝たせる「4つの逆張り設計」・FILE #11 開幕</div>
+              <div class="ch-ja">私たちは、任天堂の利益を生む仕組みを4つに分けて見ていく。第一に、天井のないグラフィック競争を追わない商品設計。第二に、新旧Switchの両機種合計で年間1億人超のプレイユーザーを維持する世代移行の設計。第三に、マリオ映画2作の興行収入が20億ドルを超えたIP帝国と、まだ開拓されていない地域。第四に、過去最高の現預金を冬の時代への備えに使う財務哲学だ。情報源は、最新の決算資料、経営方針説明会、そして日本とドバイから見た経営者の視点だ。Japan Business Files へようこそ。FILE 11 を開く。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">We&#x27;ll break Nintendo&#x27;s profit engine into four parts. First, product design that refuses to chase a graphics race with no ceiling. Second, a transition design maintaining over 100 million annual players across both Switch systems. Third, an IP empire whose two Mario films passed 2 billion dollars at the box office, and the regions still untapped. Fourth, a financial philosophy that uses record cash to prepare for winter. Our sources are the latest earnings filings, the management briefing, and a business owner&#x27;s view from Japan and Dubai. Welcome to Japan Business Files. Opening File Eleven.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-6" data-idx="6" data-start="128.70" data-end="193.37" onclick="jumpToSec(128.70)">
+              <div class="ch-top">
+                <span class="ch-badge">06 (S03)</span>
+                <span class="ch-time">2:08 – 3:13（65秒）</span>
+              </div>
+              <div class="ch-title">第1章：1889年京都の花札屋からゲームボーイへ — 「娯楽は他と違うからこそ価値がある」</div>
+              <div class="ch-ja">任天堂の公式沿革によると、1889年、山内房治郎が京都の下京区で花札の製造を始めた。1902年には、日本初となる西洋式トランプを製造した。1953年には、日本初のプラスチック製トランプの量産を始めた。そして1959年には、ディズニーキャラクターのトランプを発売した。キャラクターが家族の娯楽を広げうることを示す、早い時期の兆しだった。1973年にレーザークレー射撃システムに挑んだ後、任天堂は1980年に携帯型ゲーム機「ゲーム＆ウオッチ」を発売した。同じ年に、ニューヨークに米国子会社を設立した。続いて1983年にファミコン、1985年に『スーパーマリオブラザーズ』、1989年にゲームボーイが登場した。当チャンネルの視点では、ゲームボーイはある設計思想を象徴していた。高価な最先端部品よりも、手頃な価格でどこでも遊べることを優先する思想だ。任天堂の2026年の株主向け報告書には、「娯楽は他と違うからこそ価値がある」という独創の精神が記されている。私たちは、その考え方が137年の歴史全体を貫いていると見ている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">According to Nintendo&#x27;s official history, Fusajiro Yamauchi began making hanafuda cards in Kyoto&#x27;s Shimogyo ward in 1889. In 1902 came Japan&#x27;s first production of Western-style playing cards. In 1953, the company began mass-producing Japan&#x27;s first plastic playing cards. Then, in 1959, it released Disney character cards, an early hint of how characters could widen family entertainment. After trying a laser clay shooting system in 1973, Nintendo launched the handheld Game &amp; Watch in 1980. That same year, it set up a U.S. subsidiary in New York. The Famicom followed in 1983, Super Mario Bros. in 1985, and the Game Boy in 1989. From our channel&#x27;s perspective, the Game Boy stood for a design philosophy. It put affordable play, anywhere, ahead of expensive, cutting-edge parts. Nintendo&#x27;s 2026 shareholder report describes a spirit of originality: entertainment has value precisely because it is different. We see that idea running through all 137 years.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-7" data-idx="7" data-start="193.37" data-end="255.70" onclick="jumpToSec(193.37)">
+              <div class="ch-top">
+                <span class="ch-badge">07 (S04)</span>
+                <span class="ch-time">3:13 – 4:15（62秒）</span>
+              </div>
+              <div class="ch-title">第2章前半（動く仕組み図解②＋オーナー視点）：なぜ「映像の綺麗さ」で勝負しないのか — 上書きされない価値の選び方</div>
+              <div class="ch-ja">なぜ任天堂は今も、PlayStation 5や高性能ゲーミングPCとのフォトリアル競争に加わらないのか。FortniteのSwitch版とPS5版のグラフィックを比較したある動画は、350万回以上再生されている。そのコメント欄の「Switchで遊んでいるけれど、草が本来あんな見た目だなんて知らなかった（笑）」という一言には、1万4,000件を超える高評価が集まっている。プレイヤーが夢中になっているとき、ゲームを面白くしているのは草の細かさではない。マーケターとして、私はここに鮮明なポジショニングの教訓を見る。私の視点では、映像の美しさには天井がない。Final Fantasyのように、圧倒的なグラフィックで知られるゲームには独自の魅力がある。しかし映像を主な武器にすると、チップの世代が新しくなるたびに、築いた価値が上書きされかねない。だからこそ私は、何で勝負し、何で勝負しないのかについて、任天堂が引く明確な一線を評価している。任天堂は最先端チップのコスト競争から離れ、独占キャラクターに集中した。株主向け報告書は、その目標を「ご家族が安心して楽しむことができ、リビングの中心にあっても違和感のないような娯楽」と表現している。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why does Nintendo still sit out the photorealism contest with PlayStation 5 and high-end gaming PCs? One video comparing Fortnite graphics on Switch and PS5 has over 3.5 million views. A comment there, &quot;As a switch player I didn’t even know that the grass was supposed to look like that lol&quot;, has drawn more than 14,000 likes. When players are absorbed, detail in the grass is not what makes a game fun. As a marketer, I see a sharp positioning lesson here. From my perspective, visual beauty has no ceiling. Games known for stunning graphics, like Final Fantasy, have their own appeal. But if visuals are your main weapon, each new chip generation can overwrite the value you built. That is why I value the firm line Nintendo draws between what it competes on and what it does not. It left the cost race for cutting-edge chips and focused on exclusive characters. Its shareholder report describes the goal: entertainment families can enjoy with peace of mind, and that belongs in the center of the living room.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-8" data-idx="8" data-start="255.70" data-end="373.17" onclick="jumpToSec(255.70)">
+              <div class="ch-top">
+                <span class="ch-badge">08 (S05)</span>
+                <span class="ch-time">4:15 – 6:13（117秒）</span>
+              </div>
+              <div class="ch-title">第2章後半（特大1行ルーペ証拠スタンプ1回目・3.5秒＋動く仕組み図解③）：Switch 2初年度1,986万台と、2年目上期「粗利率50.4%」の正確な内訳</div>
+              <div class="ch-ja">Nintendo Switch 2は2025年6月に発売され、2026年3月に終わる会計年度である2026年3月期に1,986万台を販売した。同時発売の『マリオカート ワールド』は1,470万本を販売した。Switch 2の累計販売台数は、2026年9月末までに2,635万台に達した。消費者への実売は、10月末までに2,500万台を超えた。2027年3月期の上期にあたる2026年4月から9月は、発売初年度の急増の後で、売上高が12.1%減の9,660億円となった。それでも売上総利益率は36.2%から50.4%へ上昇し、営業利益は49.1%増の2,165億円となった。ただし、その一部は一時的な要因によるものだ。第1四半期に、約3億ドルの米国IEEPA関税の還付が売上原価を押し下げた。期中平均レートの1ドル159.29円で換算すると、当チャンネルの試算では、還付額はおよそ478億円になる。これは営業利益の増加額713億円の約3分の2にあたる。この還付を除くと、私たちの試算では売上総利益率は約45.4%、営業利益は約1,687億円で、なお前年同期比約16%増となっている。より深いポイントは売上構成にある。ゲーム専用機の売上に占めるハードの比率は54.5%へ下がった。ソフトの中では自社タイトルの比率が76.6%へ上がり、デジタル売上は60.7%、金額で2,496億円に達した。Switch 2では、累計1億5,720万台を販売した初代Switch向けのゲームも、一部のタイトルを除いて遊べる。この連続性が、毎年1億3,000万人近くが遊び続ける一助となっている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Nintendo Switch 2 launched in June 2025 and sold 19.86 million units in fiscal 2026, the year ended March 2026. Mario Kart World, released alongside it, sold 14.70 million copies. Cumulative Switch 2 sales reached 26.35 million units by the end of September 2026. Sell-through to consumers topped 25 million by the end of October. From April to September 2026, the first half of fiscal 2027, sales fell 12.1 percent to 966.0 billion yen after the launch-year surge. Yet gross margin rose from 36.2 to 50.4 percent, and operating profit climbed 49.1 percent to 216.5 billion yen. But part of that is one-time. In the first quarter, a U.S. IEEPA tariff refund of about 300 million dollars reduced cost of sales. At the period&#x27;s average rate of 159.29 yen per dollar, our channel estimates the refund at roughly 47.8 billion yen. That is about two-thirds of the 71.3 billion yen increase in operating profit. Excluding it, we estimate gross margin at about 45.4 percent and operating profit at about 168.7 billion yen, still up roughly 16 percent. The deeper story is mix. Hardware fell to 54.5 percent of dedicated platform sales. Within software, Nintendo&#x27;s own titles rose to 76.6 percent, and digital reached 60.7 percent, or 249.6 billion yen. Switch 2 also plays games made for the original Switch, which has sold 157.20 million units, with exceptions for certain titles. That continuity helps keep nearly 130 million people playing each year.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-9" data-idx="9" data-start="373.17" data-end="461.90" onclick="jumpToSec(373.17)">
+              <div class="ch-top">
+                <span class="ch-badge">09 (S06)</span>
+                <span class="ch-time">6:13 – 7:41（89秒）</span>
+              </div>
+              <div class="ch-title">第3章前半（動く仕組み図解④＋オーナー視点）：「スマホに倒される」という脅威を越え、マリオ映画2作20億ドル超のIP帝国へ</div>
+              <div class="ch-ja">スマートフォンゲームが急拡大した頃、任天堂は何度も存続を疑問視された。日本で、任天堂の倒し方を知っているという話をする人たちがいたことを、私は覚えている。代わりに任天堂は、スマートフォンも映画も新しいファンを獲得する手段へと変えた。2026年11月の経営方針説明会によると、モバイルのダウンロード数は、専用機が届きにくい地域も含め、164の国と地域で9億8,000万を超えている。映画では、『ミニオンズ』のスタジオであるイルミネーションの創業者兼CEO、クリス・メレダンドリ氏が、2021年6月から任天堂の社外取締役を務めている。『ザ・スーパーマリオブラザーズ・ムービー』と『ザ・スーパーマリオギャラクシー・ムービー』は、合わせて世界興行収入20億ドルを突破した。『ギャラクシー』の映画も後押しとなり、2027年3月期上期のIP関連収入等は87.9%増の627億円となった。株式会社ポケモンなどの関連会社は、2026年3月期通期の827億円に続き、この上期に608億円の持分法投資利益をもたらした。『ゼルダの伝説』の実写映画は2027年に公開予定だ。私の子どももマリオの映画が大好きだ。経営者でありマーケターである私は、ゲームはIPをゼロから生み出す媒体として際立って優れていると感じる。何十時間も自分の手でキャラクターを動かすから、愛着は深くなる。私はそれを高い参入障壁だと見ている。映画やメディア展開がさらに増えれば、ディズニーやソニーのようなIPの強さを、ゲーム体験と結びついた形で引き出せる可能性があると私は思う。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">When smartphone games took off, Nintendo&#x27;s survival was questioned again and again. I remember people in Japan talking about knowing how to beat Nintendo. Instead, Nintendo turned phones and films into ways to win new fans. Its November 2026 management briefing puts mobile downloads above 980 million across 164 countries and regions, including places its consoles struggle to reach. In film, Chris Meledandri, founder and CEO of Minions studio Illumination, has been an outside director of Nintendo since June 2021. The Super Mario Bros. Movie and The Super Mario Galaxy Movie have together passed 2 billion dollars at the global box office. The Galaxy film helped lift IP-related revenue 87.9 percent to 62.7 billion yen in the first half of fiscal 2027. Affiliates such as The Pokémon Company added 60.8 billion yen in equity-method profit in that half, after 82.7 billion in all of fiscal 2026. A live-action Legend of Zelda film is scheduled for release in 2027. My own child loves the Mario movies. As a business owner and marketer, I feel games are an exceptionally good medium for creating IP from scratch. You move a character with your own hands for dozens of hours, so the attachment runs deep. I see that as a high barrier to entry. More films and media projects could, I think, bring out IP strength like Disney&#x27;s or Sony&#x27;s, tied to gameplay.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-10" data-idx="10" data-start="461.90" data-end="545.27" onclick="jumpToSec(461.90)">
+              <div class="ch-top">
+                <span class="ch-badge">10 (S07)</span>
+                <span class="ch-time">7:41 – 9:05（83秒）</span>
+              </div>
+              <div class="ch-title">第3章後半（動く仕組み図解⑤＋ドバイ現地オーナー視点）：海外売上78.9%の内訳と、ドバイ現地の実感から見た中東・新興圏の伸びしろ</div>
+              <div class="ch-ja">ドバイに暮らす私には、英語圏の報道が見落としがちだと感じる、もう一つの好機が見えている。2027年3月期上期、任天堂の売上高の78.9%は日本国外からのものだった。内訳は米大陸が43.4%、欧州が21.5%、日本が21.1%だ。残る14.0%は「その他」と区分され、主に日本を除くアジアとオセアニアを指す。中東の売上高は個別には開示されていない。マリオとポケモンは世界的に有名だ。しかし私の経験では、中東には任天堂の世界に実際に足を踏み入れられる場所がまだごくわずかしかない。2025年5月7日、ディズニーとアブダビの開発会社ミラルは、ヤス島に7番目のディズニー・テーマパーク・リゾートを造る計画を発表した。ここで暮らしていて、私は今もディズニーの方が存在感が強いと感じる。とはいえ、任天堂も拡大している。経営方針説明会によると、「その他」地域全体のゲーム専用機売上高は、2017年3月期の249億円から2026年3月期の2,895億円へ、約11.6倍に伸びた。シンガポールとタイで事業体制の強化も進め、フィリピンにはeショップを展開しつつある。それでも、私が暮らすドバイから見ると、中東をはじめとする豊かな新興市場はまだ手薄に見える。私には、巨大なフロンティアがまだ開かれていることを示しているように思える。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Living in Dubai, I see another opening that I feel English-language coverage tends to miss. In the first half of fiscal 2027, 78.9 percent of Nintendo&#x27;s sales came from outside Japan. The Americas made up 43.4 percent, Europe 21.5 percent, and Japan 21.1 percent. The remaining 14.0 percent is labeled Other, mainly Asia and Oceania excluding Japan. Middle East sales are not separately disclosed. Mario and Pokémon are world famous. But in my experience, the Middle East still has very few places where you can physically step into Nintendo&#x27;s world. On May 7, 2025, Disney and Abu Dhabi developer Miral announced plans for Disney&#x27;s seventh theme park resort, on Yas Island. Living here, I feel Disney still has the stronger presence. Nintendo is expanding, though. Its management briefing shows dedicated platform sales across the whole Other region grew roughly 11.6-fold, from 24.9 billion yen in fiscal 2017 to 289.5 billion in fiscal 2026. It is also building up operations in Singapore and Thailand, and bringing its eShop to the Philippines. Still, from where I live in Dubai, the Middle East and other wealthy emerging markets look thinly covered. To me, that suggests a huge frontier is still open.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-11" data-idx="11" data-start="545.27" data-end="640.53" onclick="jumpToSec(545.27)">
+              <div class="ch-top">
+                <span class="ch-badge">11 (S08)</span>
+                <span class="ch-time">9:05 – 10:40（95秒）</span>
+              </div>
+              <div class="ch-title">第4章前半（特大1行ルーペ証拠スタンプ2回目・3.5秒）：自己資本比率77.6%・期末過去最高の現預金1兆7,918億円 — 半年で受取利息267億円を生む現金要塞</div>
+              <div class="ch-ja">投資家の目を釘付けにするのは、バランスシートだ。2026年3月時点で、任天堂の総資産は3兆8,053億円、純資産は2兆9,551億円だった。自己資本比率は77.6%で、貸借対照表に借入金や社債の計上はない。2026年9月時点では、総資産3兆9,364億円に対し、自己資本比率は75.8%だった。現金に関する3つの数字は混同しやすい。第一に、キャッシュ・フロー計算書の「現金及び現金同等物」は、2026年3月時点で1兆3,166億円と、前年の1兆4,141億円から減少した。この指標には、3か月を超える定期預金は含まれない。第二に、貸借対照表の「現金及び預金」は1兆7,918億円で、期末残高として過去最高だ。これは、WiiとDSのブームのさなかだった2008年3月の8,992億円や、2025年3月の1兆5,862億円を上回る。第三に、4,250億円の短期有価証券を加えると、手元流動性は2兆2,168億円になる。この広い意味での合計は、2024年3月の方がやや多く、2兆2,527億円だった。任天堂がSwitch 2の在庫を積み増した後の2026年9月には、1兆9,284億円となった。受取利息だけでも、2026年3月期は460億円、2027年3月期上期は267億円となった。これは営業利益の外に計上されている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">What makes investors stare is the balance sheet. In March 2026, Nintendo had total assets of 3.805 trillion yen and net assets of 2.955 trillion. Its equity ratio was 77.6 percent, and its balance sheet lists no borrowings or bonds. By September 2026, that ratio was 75.8 percent on assets of 3.936 trillion. Three cash figures are easy to mix up. First, the cash flow statement shows cash and cash equivalents of 1.317 trillion yen in March 2026, down from 1.414 trillion a year earlier. That measure leaves out time deposits longer than three months. Second, the balance sheet shows cash and deposits of 1.792 trillion yen, a fiscal-year-end record. That beats 899.3 billion in March 2008, during the Wii and DS boom, and 1.586 trillion in March 2025. Third, add 425.1 billion yen of short-term securities, and liquid funds come to 2.217 trillion. That broader total was slightly higher in March 2024, at 2.253 trillion yen. By September 2026, after Nintendo built up Switch 2 inventory, it stood at 1.928 trillion. Interest income alone came to 46.0 billion yen in fiscal 2026, and 26.7 billion in the first half of fiscal 2027. That sits outside operating profit.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-12" data-idx="12" data-start="640.53" data-end="719.80" onclick="jumpToSec(640.53)">
+              <div class="ch-top">
+                <span class="ch-badge">12 (S09)</span>
+                <span class="ch-time">10:40 – 11:59（79秒）</span>
+              </div>
+              <div class="ch-title">第4章後半（社長説明とチャンネル分析・オーナー経営視点）：なぜ巨額の現預金を持つのか — 冬の時代を耐え抜く「品質と人材の装甲」</div>
+              <div class="ch-ja">なぜこれほど多くの現金を持つのか。11月の説明会で、古川俊太郎社長はその理由を3つの観点から説明した。第一は、財務基盤だ。娯楽は予測が難しく、業績はハードの世代ごとに変動する。任天堂は、品質と面白さに確信が持てるまで商品を磨き上げ、浮き沈みがあっても開発を続けるための土台が必要だとしている。私たちの見立てでは、過去の販売実績がその言葉に重みを与えている。2012年発売の「Wii U」は、生涯販売1,356万台にとどまった。私たちの読み解きでは、この財務基盤が、Switchで巻き返すまで開発を支え続けた。2026年9月末時点の任天堂の連結従業員数は8,964名である。株主還元も拡大している。2026年3月期から、配当は営業利益の40%または配当性向60%のいずれか高い方を基準としている。同期の配当総額は2,529億円、自己株式の取得は約999億円だった。経営者として、これほど大きな会社で自己資本比率が77.6%というのは並外れていると私は感じる。ハードのサイクルが終われば冬が来ることもあり、任天堂は先の読めない事業で守りの資本を積み上げ続けている。私の視点では、その慎重な経営は非常に信頼できる。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Why hold so much cash? At the November briefing, President Shuntaro Furukawa explained it from three angles. The first is a financial foundation. Entertainment is hard to predict, and earnings swing with each hardware generation. Nintendo says it needs a base to keep developing through the ups and downs, refining products until it is confident in their quality and fun. Past sales give those words weight, in our view. The Wii U, released in 2012, sold only 13.56 million units in its lifetime. In our reading, that base kept development alive until Switch turned things around. Nintendo had 8,964 consolidated employees as of September 2026. Shareholder returns have grown too. From fiscal 2026, the dividend is based on 40 percent of operating profit or a 60 percent payout ratio, whichever is higher. Dividends for the year totaled 252.9 billion yen, and share buybacks came to about 99.9 billion. As a business owner, I find a 77.6 percent equity ratio at a company this large extraordinary. Winter can come when a hardware cycle ends, and Nintendo keeps building defensive capital in an unpredictable business. From my perspective, that careful management is highly trustworthy.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-13" data-idx="13" data-start="719.80" data-end="773.27" onclick="jumpToSec(719.80)">
+              <div class="ch-top">
+                <span class="ch-badge">13 (S10)</span>
+                <span class="ch-time">11:59 – 12:53（53秒）</span>
+              </div>
+              <div class="ch-title">第5章前半（光と影①＋オーナー懸念）：2026年Switch 2価格改定と部材・関税コスト1,000億円 — 「手軽な娯楽」から遠ざかるリスク</div>
+              <div class="ch-ja">それでも、正面から見るべき2つの影がある。1つ目は、コストと価格の上昇だ。任天堂の2027年3月期通期予想は、売上高2兆500億円、営業利益3,700億円、純利益3,100億円だ。この予想には、メモリを中心とする部品価格の上昇と関税による、約1,000億円のコスト影響が織り込まれている。Switch 2の価格も、日本では2026年5月に、その他の地域では同年9月に改定された。ある英語のビジネス動画のコメント欄では、価格は上がるのに給料は横ばいだという不満に、数千件の高評価が集まっている。私の視点では、本体とソフトの価格が上がるまさにその時に、デジタル決済がお金を使い続けることを容易にしている。ゲームは、子どもや家族が気軽に手に取れるものであるべきだ。もし高価な趣味になってしまえば、裾野を広げるうえで深刻な問題になると私は見ている。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">Two shadows still deserve a direct look. The first is rising costs and prices. Nintendo&#x27;s full-year forecast for fiscal 2027 calls for sales of 2.05 trillion yen, operating profit of 370 billion, and net profit of 310 billion. The forecast builds in about 100 billion yen of cost impact from pricier components, mainly memory, along with tariffs. Switch 2 prices were also revised in Japan in May 2026, and in other regions that September. Under an English-language business video, complaints that prices are up while pay stays flat have drawn thousands of likes. From my perspective, digital payments make it easy to keep spending just as console and software prices go up. Games should be something children and families can pick up casually. If they become an expensive hobby, I see a serious problem for widening the audience.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-14" data-idx="14" data-start="773.27" data-end="832.87" onclick="jumpToSec(773.27)">
+              <div class="ch-top">
+                <span class="ch-badge">14 (S11)</span>
+                <span class="ch-time">12:53 – 13:52（60秒）</span>
+              </div>
+              <div class="ch-title">第5章後半（光と影②）：可処分時間の奪い合いと、宮本茂フェロー世代からの「任天堂DNA」継承</div>
+              <div class="ch-ja">2つ目の影は、人々の時間の奪い合いと、伝説的クリエイターからの世代交代だ。いまの若い世代は、ショート動画と基本無料のオンラインゲームに時間を振り分けている。開発も長期化し、複雑になっている。任天堂の研究開発費は2027年3月期上期に962億円に達し、通期予想は1,900億円だ。そして、マリオとゼルダの生みの親で、1952年生まれの宮本茂氏がいる。宮本氏は今も代表取締役フェローとして、映画やテーマパークまで統括している。世代交代は避けられない。11月の説明会で古川社長は、任天堂がDNAと呼ぶ「独創・柔軟・誠実」を受け継いでいくと強調した。私たちの見立てでは、約9,000名のこの組織にとって最大の試練は、他社のスペック競争に加わることなく、その異端の創造力を次の30年も守り抜くことだ。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">The second shadow is the fight for people&#x27;s time, and the handover from legendary creators. Young people now split their hours among short videos and free-to-play online games. Development is also growing longer and more complex. Nintendo&#x27;s research and development spending reached 96.2 billion yen in the first half of fiscal 2027, and its full-year forecast is 190 billion. Then there is Shigeru Miyamoto, the creator of Mario and Zelda, born in 1952. Miyamoto is still Representative Director and Fellow, overseeing even films and theme parks. A generational handover cannot be avoided. At the November briefing, President Furukawa stressed that Nintendo would pass on what it calls its DNA: originality, flexibility, and sincerity. In our view, the biggest test for this organization of about 9,000 is protecting its unusual creativity for another 30 years, without joining everyone else&#x27;s spec race.</div>
+              </details>
+            </div>
+            
+            <div class="ch-item" id="ch-card-15" data-idx="15" data-start="832.87" data-end="888.17" onclick="jumpToSec(832.87)">
+              <div class="ch-top">
+                <span class="ch-badge">15 (S12)</span>
+                <span class="ch-time">13:52 – 14:48（55秒）</span>
+              </div>
+              <div class="ch-title">結び：スペックではなく「笑顔と信頼」に賭けた137年企業・次回 FILE #12 予告</div>
+              <div class="ch-ja">1889年、京都の小さな店が花札を作っていた。その店は、スペック競争から降りることで、世界有数のエンターテインメント帝国になった。家族や友人がリビングで分かち合う体験と、世代を超えるキャラクターに賭けた。そして、期末残高として過去最高となる1兆7,918億円の現金及び預金という財務の装甲で、冬の時代にも開発を守っている。何で勝負し、何で勝負しないかを決める勇気。私たちの見立てでは、それこそが任天堂の137年を支えてきた本当の武器である。あなたはどう思うだろうか。本体価格が上がり、無料のモバイルゲームとの時間の奪い合いが続く中で、任天堂はSwitch 2と映画IPでどこまで走り続けられるだろうか。コメント欄で聞かせてほしい。次回の Japan Business Files では、常識を覆すもう一つの日本の巨大企業の開示資料を開く。チャンネル登録をして、次のファイルを待っていてほしい。</div>
+              <details class="ch-en-wrap" onclick="event.stopPropagation()">
+                <summary>英語原文を表示</summary>
+                <div class="ch-en">In 1889, a small Kyoto shop was making hanafuda cards. It became a world-leading entertainment empire by stepping out of the spec race. It bet on experiences families and friends share in the living room, and on characters that cross generations. And it guards development through the winters with financial armor: a fiscal-year-end record of 1.792 trillion yen in cash and deposits. The courage to decide what you compete on, and what you don&#x27;t. That, in our view, is the real weapon behind Nintendo&#x27;s 137 years. So what do you think? With console prices rising and free mobile games competing for time, how far can Nintendo run on Switch 2 and its movie IP? Tell us in the comments. Next time on Japan Business Files, we&#x27;ll open the filings of another Japanese giant that defies conventional wisdom. Subscribe, and watch for the next file.</div>
+              </details>
+            </div>
+            
+    </div>
+  </div>
+
+<script>
+const CUES = [{"chapter_index": 1, "chapter_id": "B1", "start": 0.0, "end": 4.74, "ja": "ソニーとマイクロソフトが最先端のチップとグラフィックに巨費を投じる一方で、その競争から降りた特別な日本企業がある。", "en": "While Sony and Microsoft spend heavily on cutting-edge chips and graphics, one extraordinary Japanese company quit that race:"}, {"chapter_index": 1, "chapter_id": "B1", "start": 4.74, "end": 5.8, "ja": "任天堂だ。", "en": "Nintendo."}, {"chapter_index": 1, "chapter_id": "B1", "start": 5.8, "end": 10.59, "ja": "2026年3月期、任天堂の売上高はほぼ倍増し、2兆3,130億円に達した。", "en": "In fiscal 2026, Nintendo's sales nearly doubled to 2.31 trillion yen."}, {"chapter_index": 2, "chapter_id": "B2", "start": 10.67, "end": 12.79, "ja": "直近の半期決算では、売上高は12%減少した。", "en": "In its latest half, sales fell 12 percent."}, {"chapter_index": 2, "chapter_id": "B2", "start": 12.79, "end": 20.86, "ja": "それでも、ソフトと関税還付が後押しとなり、売上総利益率は50.4%へ上がり、営業利益は49.1%増えた。", "en": "Yet software and a tariff refund helped lift gross margin to 50.4 percent and operating profit by 49.1 percent."}, {"chapter_index": 3, "chapter_id": "B3", "start": 20.93, "end": 38.19, "ja": "任天堂はなぜ、最新チップの追求を拒みながら、これほど高い利益率を保てたのか。2026年3月末時点の現金及び預金は1兆7,918億円と、期末残高として過去最高だった。短期有価証券を含めると、合計は2兆円を超える。", "en": "How did Nintendo refuse to chase the newest chips and still keep margins this high? By the end of March 2026, it held 1.792 trillion yen in cash and deposits, a fiscal-year-end record. With short-term securities, the total tops 2 trillion."}, {"chapter_index": 3, "chapter_id": "B3", "start": 38.19, "end": 46.58, "ja": "私たちの見立てでは、答えは137年の歴史に根ざした「他社と同じ土俵では決して戦わない」という冷徹なポジショニングの選択にある。", "en": "In our view, the answer is a cold-eyed positioning choice rooted in its 137-year history: never fight on the same ground as everyone else."}, {"chapter_index": 4, "chapter_id": "B4", "start": 46.67, "end": 53.99, "ja": "まず、「花札」をご存知だろうか。1889年に京都で作られた、任天堂の最初の商品だ。", "en": "First, have you ever heard of hanafuda? It was Nintendo's very first product, made in Kyoto in 1889."}, {"chapter_index": 4, "chapter_id": "B4", "start": 53.99, "end": 60.23, "ja": "数字の代わりに松や桜、月が描かれた、手のひらサイズの日本のカードだ。", "en": "These palm-sized Japanese cards show pine trees, cherry blossoms, and the moon instead of numbers."}, {"chapter_index": 4, "chapter_id": "B4", "start": 60.23, "end": 64.89, "ja": "任天堂はそこから、人と人が顔を合わせて楽しむ娯楽を作り続けてきた。", "en": "From there, Nintendo kept building entertainment that brings people together face to face."}, {"chapter_index": 4, "chapter_id": "B4", "start": 64.89, "end": 79.53, "ja": "小中学生の頃、私はまさにファミコン、ゲームボーイ、スーパーファミコン、NINTENDO 64の世代だった。初期のスマッシュブラザーズやマリオカートで、友達と延々と対戦したことを今も覚えている。", "en": "In elementary and junior high school, I was squarely in the generation of the Famicom, Game Boy, Super Famicom, and Nintendo 64. I still remember endless matches of early Smash Bros. and Mario Kart with friends."}, {"chapter_index": 4, "chapter_id": "B4", "start": 79.53, "end": 84.57, "ja": "小学6年生の時にポケモンが登場し、日本中で大ブームになった。", "en": "When I was in sixth grade, Pokémon arrived and became a huge craze across Japan."}, {"chapter_index": 4, "chapter_id": "B4", "start": 84.57, "end": 91.79, "ja": "私にとって、PlayStationはどちらかといえば一人で極めるものだった。任天堂は、家族や友達を巻き込んで一緒に遊ぶものだった。", "en": "To me, PlayStation felt more like something you mastered alone. Nintendo was about pulling in family and friends to play together."}, {"chapter_index": 5, "chapter_id": "B5", "start": 91.87, "end": 94.83, "ja": "私たちは、任天堂の利益を生む仕組みを4つに分けて見ていく。", "en": "We'll break Nintendo's profit engine into four parts."}, {"chapter_index": 5, "chapter_id": "B5", "start": 94.83, "end": 117.95, "ja": "第一に、天井のないグラフィック競争を追わない商品設計。第二に、新旧Switchの両機種合計で年間1億人超のプレイユーザーを維持する世代移行の設計。第三に、マリオ映画2作の興行収入が20億ドルを超えたIP帝国と、まだ開拓されていない地域。第四に、過去最高の現預金を冬の時代への備えに使う財務哲学だ。", "en": "First, product design that refuses to chase a graphics race with no ceiling. Second, a transition design maintaining over 100 million annual players across both Switch systems. Third, an IP empire whose two Mario films passed 2 billion dollars at the box office, and the regions still untapped. Fourth, a financial philosophy that uses record cash to prepare for winter."}, {"chapter_index": 5, "chapter_id": "B5", "start": 117.95, "end": 124.95, "ja": "情報源は、最新の決算資料、経営方針説明会、そして日本とドバイから見た経営者の視点だ。", "en": "Our sources are the latest earnings filings, the management briefing, and a business owner's view from Japan and Dubai."}, {"chapter_index": 5, "chapter_id": "B5", "start": 124.95, "end": 126.95, "ja": "Japan Business Files へようこそ。", "en": "Welcome to Japan Business Files."}, {"chapter_index": 5, "chapter_id": "B5", "start": 126.95, "end": 128.62, "ja": "FILE 11 を開く。", "en": "Opening File Eleven."}, {"chapter_index": 6, "chapter_id": "S03", "start": 128.7, "end": 137.14, "ja": "任天堂の公式沿革によると、1889年、山内房治郎が京都の下京区で花札の製造を始めた。", "en": "According to Nintendo's official history, Fusajiro Yamauchi began making hanafuda cards in Kyoto's Shimogyo ward in 1889."}, {"chapter_index": 6, "chapter_id": "S03", "start": 137.14, "end": 146.96, "ja": "1902年には、日本初となる西洋式トランプを製造した。1953年には、日本初のプラスチック製トランプの量産を始めた。", "en": "In 1902 came Japan's first production of Western-style playing cards. In 1953, the company began mass-producing Japan's first plastic playing cards."}, {"chapter_index": 6, "chapter_id": "S03", "start": 146.96, "end": 153.22, "ja": "そして1959年には、ディズニーキャラクターのトランプを発売した。キャラクターが家族の娯楽を広げうることを示す、早い時期の兆しだった。", "en": "Then, in 1959, it released Disney character cards, an early hint of how characters could widen family entertainment."}, {"chapter_index": 6, "chapter_id": "S03", "start": 153.22, "end": 164.22, "ja": "1973年にレーザークレー射撃システムに挑んだ後、任天堂は1980年に携帯型ゲーム機「ゲーム＆ウオッチ」を発売した。同じ年に、ニューヨークに米国子会社を設立した。", "en": "After trying a laser clay shooting system in 1973, Nintendo launched the handheld Game & Watch in 1980. That same year, it set up a U.S. subsidiary in New York."}, {"chapter_index": 6, "chapter_id": "S03", "start": 164.22, "end": 171.56, "ja": "続いて1983年にファミコン、1985年に『スーパーマリオブラザーズ』、1989年にゲームボーイが登場した。", "en": "The Famicom followed in 1983, Super Mario Bros. in 1985, and the Game Boy in 1989."}, {"chapter_index": 6, "chapter_id": "S03", "start": 171.56, "end": 181.66, "ja": "当チャンネルの視点では、ゲームボーイはある設計思想を象徴していた。高価な最先端部品よりも、手頃な価格でどこでも遊べることを優先する思想だ。", "en": "From our channel's perspective, the Game Boy stood for a design philosophy. It put affordable play, anywhere, ahead of expensive, cutting-edge parts."}, {"chapter_index": 6, "chapter_id": "S03", "start": 181.66, "end": 193.29, "ja": "任天堂の2026年の株主向け報告書には、「娯楽は他と違うからこそ価値がある」という独創の精神が記されている。私たちは、その考え方が137年の歴史全体を貫いていると見ている。", "en": "Nintendo's 2026 shareholder report describes a spirit of originality: entertainment has value precisely because it is different. We see that idea running through all 137 years."}, {"chapter_index": 7, "chapter_id": "S04", "start": 193.37, "end": 199.29, "ja": "なぜ任天堂は今も、PlayStation 5や高性能ゲーミングPCとのフォトリアル競争に加わらないのか。", "en": "Why does Nintendo still sit out the photorealism contest with PlayStation 5 and high-end gaming PCs?"}, {"chapter_index": 7, "chapter_id": "S04", "start": 199.29, "end": 214.45, "ja": "FortniteのSwitch版とPS5版のグラフィックを比較したある動画は、350万回以上再生されている。そのコメント欄の「Switchで遊んでいるけれど、草が本来あんな見た目だなんて知らなかった（笑）」という一言には、1万4,000件を超える高評価が集まっている。", "en": "One video comparing Fortnite graphics on Switch and PS5 has over 3.5 million views. A comment there, \"As a switch player I didn’t even know that the grass was supposed to look like that lol\", has drawn more than 14,000 likes."}, {"chapter_index": 7, "chapter_id": "S04", "start": 214.45, "end": 219.21, "ja": "プレイヤーが夢中になっているとき、ゲームを面白くしているのは草の細かさではない。", "en": "When players are absorbed, detail in the grass is not what makes a game fun."}, {"chapter_index": 7, "chapter_id": "S04", "start": 219.21, "end": 221.91, "ja": "マーケターとして、私はここに鮮明なポジショニングの教訓を見る。", "en": "As a marketer, I see a sharp positioning lesson here."}, {"chapter_index": 7, "chapter_id": "S04", "start": 221.91, "end": 225.81, "ja": "私の視点では、映像の美しさには天井がない。", "en": "From my perspective, visual beauty has no ceiling."}, {"chapter_index": 7, "chapter_id": "S04", "start": 225.81, "end": 236.25, "ja": "Final Fantasyのように、圧倒的なグラフィックで知られるゲームには独自の魅力がある。しかし映像を主な武器にすると、チップの世代が新しくなるたびに、築いた価値が上書きされかねない。", "en": "Games known for stunning graphics, like Final Fantasy, have their own appeal. But if visuals are your main weapon, each new chip generation can overwrite the value you built."}, {"chapter_index": 7, "chapter_id": "S04", "start": 236.25, "end": 241.67, "ja": "だからこそ私は、何で勝負し、何で勝負しないのかについて、任天堂が引く明確な一線を評価している。", "en": "That is why I value the firm line Nintendo draws between what it competes on and what it does not."}, {"chapter_index": 7, "chapter_id": "S04", "start": 241.67, "end": 255.62, "ja": "任天堂は最先端チップのコスト競争から離れ、独占キャラクターに集中した。株主向け報告書は、その目標を「ご家族が安心して楽しむことができ、リビングの中心にあっても違和感のないような娯楽」と表現している。", "en": "It left the cost race for cutting-edge chips and focused on exclusive characters. Its shareholder report describes the goal: entertainment families can enjoy with peace of mind, and that belongs in the center of the living room."}, {"chapter_index": 8, "chapter_id": "S05", "start": 255.7, "end": 271.96, "ja": "Nintendo Switch 2は2025年6月に発売され、2026年3月に終わる会計年度である2026年3月期に1,986万台を販売した。同時発売の『マリオカート ワールド』は1,470万本を販売した。", "en": "Nintendo Switch 2 launched in June 2025 and sold 19.86 million units in fiscal 2026, the year ended March 2026. Mario Kart World, released alongside it, sold 14.70 million copies."}, {"chapter_index": 8, "chapter_id": "S05", "start": 271.96, "end": 281.94, "ja": "Switch 2の累計販売台数は、2026年9月末までに2,635万台に達した。消費者への実売は、10月末までに2,500万台を超えた。", "en": "Cumulative Switch 2 sales reached 26.35 million units by the end of September 2026. Sell-through to consumers topped 25 million by the end of October."}, {"chapter_index": 8, "chapter_id": "S05", "start": 281.94, "end": 305.34, "ja": "2027年3月期の上期にあたる2026年4月から9月は、発売初年度の急増の後で、売上高が12.1%減の9,660億円となった。それでも売上総利益率は36.2%から50.4%へ上昇し、営業利益は49.1%増の2,165億円となった。", "en": "From April to September 2026, the first half of fiscal 2027, sales fell 12.1 percent to 966.0 billion yen after the launch-year surge. Yet gross margin rose from 36.2 to 50.4 percent, and operating profit climbed 49.1 percent to 216.5 billion yen."}, {"chapter_index": 8, "chapter_id": "S05", "start": 305.34, "end": 307.16, "ja": "ただし、その一部は一時的な要因によるものだ。", "en": "But part of that is one-time."}, {"chapter_index": 8, "chapter_id": "S05", "start": 307.16, "end": 330.36, "ja": "第1四半期に、約3億ドルの米国IEEPA関税の還付が売上原価を押し下げた。期中平均レートの1ドル159.29円で換算すると、当チャンネルの試算では、還付額はおよそ478億円になる。これは営業利益の増加額713億円の約3分の2にあたる。", "en": "In the first quarter, a U.S. IEEPA tariff refund of about 300 million dollars reduced cost of sales. At the period's average rate of 159.29 yen per dollar, our channel estimates the refund at roughly 47.8 billion yen. That is about two-thirds of the 71.3 billion yen increase in operating profit."}, {"chapter_index": 8, "chapter_id": "S05", "start": 330.36, "end": 341.84, "ja": "この還付を除くと、私たちの試算では売上総利益率は約45.4%、営業利益は約1,687億円で、なお前年同期比約16%増となっている。", "en": "Excluding it, we estimate gross margin at about 45.4 percent and operating profit at about 168.7 billion yen, still up roughly 16 percent."}, {"chapter_index": 8, "chapter_id": "S05", "start": 341.84, "end": 357.98, "ja": "より深いポイントは売上構成にある。ゲーム専用機の売上に占めるハードの比率は54.5%へ下がった。ソフトの中では自社タイトルの比率が76.6%へ上がり、デジタル売上は60.7%、金額で2,496億円に達した。", "en": "The deeper story is mix. Hardware fell to 54.5 percent of dedicated platform sales. Within software, Nintendo's own titles rose to 76.6 percent, and digital reached 60.7 percent, or 249.6 billion yen."}, {"chapter_index": 8, "chapter_id": "S05", "start": 357.98, "end": 373.09, "ja": "Switch 2では、累計1億5,720万台を販売した初代Switch向けのゲームも、一部のタイトルを除いて遊べる。この連続性が、毎年1億3,000万人近くが遊び続ける一助となっている。", "en": "Switch 2 also plays games made for the original Switch, which has sold 157.20 million units, with exceptions for certain titles. That continuity helps keep nearly 130 million people playing each year."}, {"chapter_index": 9, "chapter_id": "S06", "start": 373.17, "end": 376.87, "ja": "スマートフォンゲームが急拡大した頃、任天堂は何度も存続を疑問視された。", "en": "When smartphone games took off, Nintendo's survival was questioned again and again."}, {"chapter_index": 9, "chapter_id": "S06", "start": 376.87, "end": 380.77, "ja": "日本で、任天堂の倒し方を知っているという話をする人たちがいたことを、私は覚えている。", "en": "I remember people in Japan talking about knowing how to beat Nintendo."}, {"chapter_index": 9, "chapter_id": "S06", "start": 380.77, "end": 384.93, "ja": "代わりに任天堂は、スマートフォンも映画も新しいファンを獲得する手段へと変えた。", "en": "Instead, Nintendo turned phones and films into ways to win new fans."}, {"chapter_index": 9, "chapter_id": "S06", "start": 384.93, "end": 395.15, "ja": "2026年11月の経営方針説明会によると、モバイルのダウンロード数は、専用機が届きにくい地域も含め、164の国と地域で9億8,000万を超えている。", "en": "Its November 2026 management briefing puts mobile downloads above 980 million across 164 countries and regions, including places its consoles struggle to reach."}, {"chapter_index": 9, "chapter_id": "S06", "start": 395.15, "end": 412.05, "ja": "映画では、『ミニオンズ』のスタジオであるイルミネーションの創業者兼CEO、クリス・メレダンドリ氏が、2021年6月から任天堂の社外取締役を務めている。『ザ・スーパーマリオブラザーズ・ムービー』と『ザ・スーパーマリオギャラクシー・ムービー』は、合わせて世界興行収入20億ドルを突破した。", "en": "In film, Chris Meledandri, founder and CEO of Minions studio Illumination, has been an outside director of Nintendo since June 2021. The Super Mario Bros. Movie and The Super Mario Galaxy Movie have together passed 2 billion dollars at the global box office."}, {"chapter_index": 9, "chapter_id": "S06", "start": 412.05, "end": 422.29, "ja": "『ギャラクシー』の映画も後押しとなり、2027年3月期上期のIP関連収入等は87.9%増の627億円となった。", "en": "The Galaxy film helped lift IP-related revenue 87.9 percent to 62.7 billion yen in the first half of fiscal 2027."}, {"chapter_index": 9, "chapter_id": "S06", "start": 422.29, "end": 437.57, "ja": "株式会社ポケモンなどの関連会社は、2026年3月期通期の827億円に続き、この上期に608億円の持分法投資利益をもたらした。『ゼルダの伝説』の実写映画は2027年に公開予定だ。", "en": "Affiliates such as The Pokémon Company added 60.8 billion yen in equity-method profit in that half, after 82.7 billion in all of fiscal 2026. A live-action Legend of Zelda film is scheduled for release in 2027."}, {"chapter_index": 9, "chapter_id": "S06", "start": 437.57, "end": 446.05, "ja": "私の子どももマリオの映画が大好きだ。経営者でありマーケターである私は、ゲームはIPをゼロから生み出す媒体として際立って優れていると感じる。", "en": "My own child loves the Mario movies. As a business owner and marketer, I feel games are an exceptionally good medium for creating IP from scratch."}, {"chapter_index": 9, "chapter_id": "S06", "start": 446.05, "end": 454.25, "ja": "何十時間も自分の手でキャラクターを動かすから、愛着は深くなる。私はそれを高い参入障壁だと見ている。", "en": "You move a character with your own hands for dozens of hours, so the attachment runs deep. I see that as a high barrier to entry."}, {"chapter_index": 9, "chapter_id": "S06", "start": 454.25, "end": 461.82, "ja": "映画やメディア展開がさらに増えれば、ディズニーやソニーのようなIPの強さを、ゲーム体験と結びついた形で引き出せる可能性があると私は思う。", "en": "More films and media projects could, I think, bring out IP strength like Disney's or Sony's, tied to gameplay."}, {"chapter_index": 10, "chapter_id": "S07", "start": 461.9, "end": 466.1, "ja": "ドバイに暮らす私には、英語圏の報道が見落としがちだと感じる、もう一つの好機が見えている。", "en": "Living in Dubai, I see another opening that I feel English-language coverage tends to miss."}, {"chapter_index": 10, "chapter_id": "S07", "start": 466.1, "end": 490.38, "ja": "2027年3月期上期、任天堂の売上高の78.9%は日本国外からのものだった。内訳は米大陸が43.4%、欧州が21.5%、日本が21.1%だ。残る14.0%は「その他」と区分され、主に日本を除くアジアとオセアニアを指す。中東の売上高は個別には開示されていない。", "en": "In the first half of fiscal 2027, 78.9 percent of Nintendo's sales came from outside Japan. The Americas made up 43.4 percent, Europe 21.5 percent, and Japan 21.1 percent. The remaining 14.0 percent is labeled Other, mainly Asia and Oceania excluding Japan. Middle East sales are not separately disclosed."}, {"chapter_index": 10, "chapter_id": "S07", "start": 490.38, "end": 499.02, "ja": "マリオとポケモンは世界的に有名だ。しかし私の経験では、中東には任天堂の世界に実際に足を踏み入れられる場所がまだごくわずかしかない。", "en": "Mario and Pokémon are world famous. But in my experience, the Middle East still has very few places where you can physically step into Nintendo's world."}, {"chapter_index": 10, "chapter_id": "S07", "start": 499.02, "end": 511.46, "ja": "2025年5月7日、ディズニーとアブダビの開発会社ミラルは、ヤス島に7番目のディズニー・テーマパーク・リゾートを造る計画を発表した。ここで暮らしていて、私は今もディズニーの方が存在感が強いと感じる。", "en": "On May 7, 2025, Disney and Abu Dhabi developer Miral announced plans for Disney's seventh theme park resort, on Yas Island. Living here, I feel Disney still has the stronger presence."}, {"chapter_index": 10, "chapter_id": "S07", "start": 511.46, "end": 529.2, "ja": "とはいえ、任天堂も拡大している。経営方針説明会によると、「その他」地域全体のゲーム専用機売上高は、2017年3月期の249億円から2026年3月期の2,895億円へ、約11.6倍に伸びた。", "en": "Nintendo is expanding, though. Its management briefing shows dedicated platform sales across the whole Other region grew roughly 11.6-fold, from 24.9 billion yen in fiscal 2017 to 289.5 billion in fiscal 2026."}, {"chapter_index": 10, "chapter_id": "S07", "start": 529.2, "end": 535.4, "ja": "シンガポールとタイで事業体制の強化も進め、フィリピンにはeショップを展開しつつある。", "en": "It is also building up operations in Singapore and Thailand, and bringing its eShop to the Philippines."}, {"chapter_index": 10, "chapter_id": "S07", "start": 535.4, "end": 545.19, "ja": "それでも、私が暮らすドバイから見ると、中東をはじめとする豊かな新興市場はまだ手薄に見える。私には、巨大なフロンティアがまだ開かれていることを示しているように思える。", "en": "Still, from where I live in Dubai, the Middle East and other wealthy emerging markets look thinly covered. To me, that suggests a huge frontier is still open."}, {"chapter_index": 11, "chapter_id": "S08", "start": 545.27, "end": 547.65, "ja": "投資家の目を釘付けにするのは、バランスシートだ。", "en": "What makes investors stare is the balance sheet."}, {"chapter_index": 11, "chapter_id": "S08", "start": 547.65, "end": 570.63, "ja": "2026年3月時点で、任天堂の総資産は3兆8,053億円、純資産は2兆9,551億円だった。自己資本比率は77.6%で、貸借対照表に借入金や社債の計上はない。2026年9月時点では、総資産3兆9,364億円に対し、自己資本比率は75.8%だった。", "en": "In March 2026, Nintendo had total assets of 3.805 trillion yen and net assets of 2.955 trillion. Its equity ratio was 77.6 percent, and its balance sheet lists no borrowings or bonds. By September 2026, that ratio was 75.8 percent on assets of 3.936 trillion."}, {"chapter_index": 11, "chapter_id": "S08", "start": 570.63, "end": 573.29, "ja": "現金に関する3つの数字は混同しやすい。", "en": "Three cash figures are easy to mix up."}, {"chapter_index": 11, "chapter_id": "S08", "start": 573.29, "end": 605.01, "ja": "第一に、キャッシュ・フロー計算書の「現金及び現金同等物」は、2026年3月時点で1兆3,166億円と、前年の1兆4,141億円から減少した。この指標には、3か月を超える定期預金は含まれない。第二に、貸借対照表の「現金及び預金」は1兆7,918億円で、期末残高として過去最高だ。これは、WiiとDSのブームのさなかだった2008年3月の8,992億円や、2025年3月の1兆5,862億円を上回る。", "en": "First, the cash flow statement shows cash and cash equivalents of 1.317 trillion yen in March 2026, down from 1.414 trillion a year earlier. That measure leaves out time deposits longer than three months. Second, the balance sheet shows cash and deposits of 1.792 trillion yen, a fiscal-year-end record. That beats 899.3 billion in March 2008, during the Wii and DS boom, and 1.586 trillion in March 2025."}, {"chapter_index": 11, "chapter_id": "S08", "start": 605.01, "end": 627.57, "ja": "第三に、4,250億円の短期有価証券を加えると、手元流動性は2兆2,168億円になる。この広い意味での合計は、2024年3月の方がやや多く、2兆2,527億円だった。任天堂がSwitch 2の在庫を積み増した後の2026年9月には、1兆9,284億円となった。", "en": "Third, add 425.1 billion yen of short-term securities, and liquid funds come to 2.217 trillion. That broader total was slightly higher in March 2024, at 2.253 trillion yen. By September 2026, after Nintendo built up Switch 2 inventory, it stood at 1.928 trillion."}, {"chapter_index": 11, "chapter_id": "S08", "start": 627.57, "end": 640.46, "ja": "受取利息だけでも、2026年3月期は460億円、2027年3月期上期は267億円となった。これは営業利益の外に計上されている。", "en": "Interest income alone came to 46.0 billion yen in fiscal 2026, and 26.7 billion in the first half of fiscal 2027. That sits outside operating profit."}, {"chapter_index": 12, "chapter_id": "S09", "start": 640.53, "end": 642.01, "ja": "なぜこれほど多くの現金を持つのか。", "en": "Why hold so much cash?"}, {"chapter_index": 12, "chapter_id": "S09", "start": 642.01, "end": 647.67, "ja": "11月の説明会で、古川俊太郎社長はその理由を3つの観点から説明した。", "en": "At the November briefing, President Shuntaro Furukawa explained it from three angles."}, {"chapter_index": 12, "chapter_id": "S09", "start": 647.67, "end": 661.81, "ja": "第一は、財務基盤だ。娯楽は予測が難しく、業績はハードの世代ごとに変動する。任天堂は、品質と面白さに確信が持てるまで商品を磨き上げ、浮き沈みがあっても開発を続けるための土台が必要だとしている。", "en": "The first is a financial foundation. Entertainment is hard to predict, and earnings swing with each hardware generation. Nintendo says it needs a base to keep developing through the ups and downs, refining products until it is confident in their quality and fun."}, {"chapter_index": 12, "chapter_id": "S09", "start": 661.81, "end": 664.61, "ja": "私たちの見立てでは、過去の販売実績がその言葉に重みを与えている。", "en": "Past sales give those words weight, in our view."}, {"chapter_index": 12, "chapter_id": "S09", "start": 664.61, "end": 683.01, "ja": "2012年発売の「Wii U」は、生涯販売1,356万台にとどまった。私たちの読み解きでは、この財務基盤が、Switchで巻き返すまで開発を支え続けた。2026年9月末時点の任天堂の連結従業員数は8,964名である。", "en": "The Wii U, released in 2012, sold only 13.56 million units in its lifetime. In our reading, that base kept development alive until Switch turned things around. Nintendo had 8,964 consolidated employees as of September 2026."}, {"chapter_index": 12, "chapter_id": "S09", "start": 683.01, "end": 702.03, "ja": "株主還元も拡大している。2026年3月期から、配当は営業利益の40%または配当性向60%のいずれか高い方を基準としている。同期の配当総額は2,529億円、自己株式の取得は約999億円だった。", "en": "Shareholder returns have grown too. From fiscal 2026, the dividend is based on 40 percent of operating profit or a 60 percent payout ratio, whichever is higher. Dividends for the year totaled 252.9 billion yen, and share buybacks came to about 99.9 billion."}, {"chapter_index": 12, "chapter_id": "S09", "start": 702.03, "end": 708.97, "ja": "経営者として、これほど大きな会社で自己資本比率が77.6%というのは並外れていると私は感じる。", "en": "As a business owner, I find a 77.6 percent equity ratio at a company this large extraordinary."}, {"chapter_index": 12, "chapter_id": "S09", "start": 708.97, "end": 719.72, "ja": "ハードのサイクルが終われば冬が来ることもあり、任天堂は先の読めない事業で守りの資本を積み上げ続けている。私の視点では、その慎重な経営は非常に信頼できる。", "en": "Winter can come when a hardware cycle ends, and Nintendo keeps building defensive capital in an unpredictable business. From my perspective, that careful management is highly trustworthy."}, {"chapter_index": 13, "chapter_id": "S10", "start": 719.8, "end": 721.9, "ja": "それでも、正面から見るべき2つの影がある。", "en": "Two shadows still deserve a direct look."}, {"chapter_index": 13, "chapter_id": "S10", "start": 721.9, "end": 724.68, "ja": "1つ目は、コストと価格の上昇だ。", "en": "The first is rising costs and prices."}, {"chapter_index": 13, "chapter_id": "S10", "start": 724.68, "end": 744.72, "ja": "任天堂の2027年3月期通期予想は、売上高2兆500億円、営業利益3,700億円、純利益3,100億円だ。この予想には、メモリを中心とする部品価格の上昇と関税による、約1,000億円のコスト影響が織り込まれている。", "en": "Nintendo's full-year forecast for fiscal 2027 calls for sales of 2.05 trillion yen, operating profit of 370 billion, and net profit of 310 billion. The forecast builds in about 100 billion yen of cost impact from pricier components, mainly memory, along with tariffs."}, {"chapter_index": 13, "chapter_id": "S10", "start": 744.72, "end": 750.68, "ja": "Switch 2の価格も、日本では2026年5月に、その他の地域では同年9月に改定された。", "en": "Switch 2 prices were also revised in Japan in May 2026, and in other regions that September."}, {"chapter_index": 13, "chapter_id": "S10", "start": 750.68, "end": 757.5, "ja": "ある英語のビジネス動画のコメント欄では、価格は上がるのに給料は横ばいだという不満に、数千件の高評価が集まっている。", "en": "Under an English-language business video, complaints that prices are up while pay stays flat have drawn thousands of likes."}, {"chapter_index": 13, "chapter_id": "S10", "start": 757.5, "end": 773.19, "ja": "私の視点では、本体とソフトの価格が上がるまさにその時に、デジタル決済がお金を使い続けることを容易にしている。ゲームは、子どもや家族が気軽に手に取れるものであるべきだ。もし高価な趣味になってしまえば、裾野を広げるうえで深刻な問題になると私は見ている。", "en": "From my perspective, digital payments make it easy to keep spending just as console and software prices go up. Games should be something children and families can pick up casually. If they become an expensive hobby, I see a serious problem for widening the audience."}, {"chapter_index": 14, "chapter_id": "S11", "start": 773.27, "end": 778.37, "ja": "2つ目の影は、人々の時間の奪い合いと、伝説的クリエイターからの世代交代だ。", "en": "The second shadow is the fight for people's time, and the handover from legendary creators."}, {"chapter_index": 14, "chapter_id": "S11", "start": 778.37, "end": 783.37, "ja": "いまの若い世代は、ショート動画と基本無料のオンラインゲームに時間を振り分けている。", "en": "Young people now split their hours among short videos and free-to-play online games."}, {"chapter_index": 14, "chapter_id": "S11", "start": 783.37, "end": 797.39, "ja": "開発も長期化し、複雑になっている。任天堂の研究開発費は2027年3月期上期に962億円に達し、通期予想は1,900億円だ。", "en": "Development is also growing longer and more complex. Nintendo's research and development spending reached 96.2 billion yen in the first half of fiscal 2027, and its full-year forecast is 190 billion."}, {"chapter_index": 14, "chapter_id": "S11", "start": 797.39, "end": 812.02, "ja": "そして、マリオとゼルダの生みの親で、1952年生まれの宮本茂氏がいる。宮本氏は今も代表取締役フェローとして、映画やテーマパークまで統括している。世代交代は避けられない。", "en": "Then there is Shigeru Miyamoto, the creator of Mario and Zelda, born in 1952. Miyamoto is still Representative Director and Fellow, overseeing even films and theme parks. A generational handover cannot be avoided."}, {"chapter_index": 14, "chapter_id": "S11", "start": 812.02, "end": 832.79, "ja": "11月の説明会で古川社長は、任天堂がDNAと呼ぶ「独創・柔軟・誠実」を受け継いでいくと強調した。私たちの見立てでは、約9,000名のこの組織にとって最大の試練は、他社のスペック競争に加わることなく、その異端の創造力を次の30年も守り抜くことだ。", "en": "At the November briefing, President Furukawa stressed that Nintendo would pass on what it calls its DNA: originality, flexibility, and sincerity. In our view, the biggest test for this organization of about 9,000 is protecting its unusual creativity for another 30 years, without joining everyone else's spec race."}, {"chapter_index": 15, "chapter_id": "S12", "start": 832.87, "end": 857.89, "ja": "1889年、京都の小さな店が花札を作っていた。その店は、スペック競争から降りることで、世界有数のエンターテインメント帝国になった。家族や友人がリビングで分かち合う体験と、世代を超えるキャラクターに賭けた。そして、期末残高として過去最高となる1兆7,918億円の現金及び預金という財務の装甲で、冬の時代にも開発を守っている。", "en": "In 1889, a small Kyoto shop was making hanafuda cards. It became a world-leading entertainment empire by stepping out of the spec race. It bet on experiences families and friends share in the living room, and on characters that cross generations. And it guards development through the winters with financial armor: a fiscal-year-end record of 1.792 trillion yen in cash and deposits."}, {"chapter_index": 15, "chapter_id": "S12", "start": 857.89, "end": 861.63, "ja": "何で勝負し、何で勝負しないかを決める勇気。", "en": "The courage to decide what you compete on, and what you don't."}, {"chapter_index": 15, "chapter_id": "S12", "start": 861.63, "end": 866.89, "ja": "私たちの見立てでは、それこそが任天堂の137年を支えてきた本当の武器である。", "en": "That, in our view, is the real weapon behind Nintendo's 137 years."}, {"chapter_index": 15, "chapter_id": "S12", "start": 866.89, "end": 876.79, "ja": "あなたはどう思うだろうか。本体価格が上がり、無料のモバイルゲームとの時間の奪い合いが続く中で、任天堂はSwitch 2と映画IPでどこまで走り続けられるだろうか。", "en": "So what do you think? With console prices rising and free mobile games competing for time, how far can Nintendo run on Switch 2 and its movie IP?"}, {"chapter_index": 15, "chapter_id": "S12", "start": 876.79, "end": 878.79, "ja": "コメント欄で聞かせてほしい。", "en": "Tell us in the comments."}, {"chapter_index": 15, "chapter_id": "S12", "start": 878.79, "end": 885.59, "ja": "次回の Japan Business Files では、常識を覆すもう一つの日本の巨大企業の開示資料を開く。", "en": "Next time on Japan Business Files, we'll open the filings of another Japanese giant that defies conventional wisdom."}, {"chapter_index": 15, "chapter_id": "S12", "start": 885.59, "end": 888.09, "ja": "チャンネル登録をして、次のファイルを待っていてほしい。", "en": "Subscribe, and watch for the next file."}];
+const CHAPTERS = [{"idx": 1, "id": "B1", "title": "最先端グラフィック戦争から降りた京都企業「任天堂」が、売上2兆3,130億円へほぼ倍増", "start": 0.0, "end": 10.67}, {"idx": 2, "id": "B2", "title": "売上高が減った最新半期決算でも、粗利率50.4%・営業利益49.1%増へ急伸", "start": 10.67, "end": 20.93}, {"idx": 3, "id": "B3", "title": "導入フック③（核心到達）：なぜ「1世代こなれた技術」の任天堂が、期末過去最高の現預金1兆7,918億円を築けたのか", "start": 20.93, "end": 46.67}, {"idx": 4, "id": "B4", "title": "導入フック④（花札の実物翻訳ブリッジ VQ-06＋オーナー原体験）：1889年の「花札」からNINTENDO 64・ポケモンブームまで、仲間を巻き込む娯楽の原風景", "start": 46.67, "end": 91.87}, {"idx": 5, "id": "B5", "title": "導入フック⑤（動く仕組み図解①）：任天堂を勝たせる「4つの逆張り設計」・FILE #11 開幕", "start": 91.87, "end": 128.7}, {"idx": 6, "id": "S03", "title": "第1章：1889年京都の花札屋からゲームボーイへ — 「娯楽は他と違うからこそ価値がある」", "start": 128.7, "end": 193.37}, {"idx": 7, "id": "S04", "title": "第2章前半（動く仕組み図解②＋オーナー視点）：なぜ「映像の綺麗さ」で勝負しないのか — 上書きされない価値の選び方", "start": 193.37, "end": 255.7}, {"idx": 8, "id": "S05", "title": "第2章後半（特大1行ルーペ証拠スタンプ1回目・3.5秒＋動く仕組み図解③）：Switch 2初年度1,986万台と、2年目上期「粗利率50.4%」の正確な内訳", "start": 255.7, "end": 373.17}, {"idx": 9, "id": "S06", "title": "第3章前半（動く仕組み図解④＋オーナー視点）：「スマホに倒される」という脅威を越え、マリオ映画2作20億ドル超のIP帝国へ", "start": 373.17, "end": 461.9}, {"idx": 10, "id": "S07", "title": "第3章後半（動く仕組み図解⑤＋ドバイ現地オーナー視点）：海外売上78.9%の内訳と、ドバイ現地の実感から見た中東・新興圏の伸びしろ", "start": 461.9, "end": 545.27}, {"idx": 11, "id": "S08", "title": "第4章前半（特大1行ルーペ証拠スタンプ2回目・3.5秒）：自己資本比率77.6%・期末過去最高の現預金1兆7,918億円 — 半年で受取利息267億円を生む現金要塞", "start": 545.27, "end": 640.53}, {"idx": 12, "id": "S09", "title": "第4章後半（社長説明とチャンネル分析・オーナー経営視点）：なぜ巨額の現預金を持つのか — 冬の時代を耐え抜く「品質と人材の装甲」", "start": 640.53, "end": 719.8}, {"idx": 13, "id": "S10", "title": "第5章前半（光と影①＋オーナー懸念）：2026年Switch 2価格改定と部材・関税コスト1,000億円 — 「手軽な娯楽」から遠ざかるリスク", "start": 719.8, "end": 773.27}, {"idx": 14, "id": "S11", "title": "第5章後半（光と影②）：可処分時間の奪い合いと、宮本茂フェロー世代からの「任天堂DNA」継承", "start": 773.27, "end": 832.87}, {"idx": 15, "id": "S12", "title": "結び：スペックではなく「笑顔と信頼」に賭けた137年企業・次回 FILE #12 予告", "start": 832.87, "end": 888.17}];
+const TOTAL_DUR = 888.17;
+
+const vid = document.getElementById("v");
+const subJa = document.getElementById("subJa");
+const subEn = document.getElementById("subEn");
+const subChapName = document.getElementById("subChapName");
+const subTimeCode = document.getElementById("subTimeCode");
+const remainPill = document.getElementById("remainPill");
+const memoArea = document.getElementById("memoArea");
+const subDock = document.getElementById("subDock");
+const subToggleBtn = document.getElementById("subToggleBtn");
+const stageBox = document.getElementById("stageBox");
+
+let currentRate = 1.5;
+let lastChapterIdx = -1;
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m + ":" + (r < 10 ? "0" + r : r);
+}
+
+function applyPitchPreserve() {
+  if ("preservesPitch" in vid) vid.preservesPitch = true;
+  if ("webkitPreservesPitch" in vid) vid.webkitPreservesPitch = true;
+  if ("mozPreservesPitch" in vid) vid.mozPreservesPitch = true;
+}
+
+function updateRemainDisplay() {
+  const cur = vid.currentTime || 0;
+  const rem = Math.max(0, (TOTAL_DUR - cur) / currentRate);
+  remainPill.textContent = currentRate + "x｜残り実時間 " + fmtTime(rem);
+}
+
+function setSpeed(rate) {
+  currentRate = Math.round(rate * 100) / 100;
+  applyPitchPreserve();
+  vid.defaultPlaybackRate = currentRate;
+  vid.playbackRate = currentRate;
+  try { localStorage.setItem("jbf_review_speed", String(currentRate)); } catch (e) {}
+  document.querySelectorAll(".sp-btn").forEach(btn => {
+    const r = parseFloat(btn.getAttribute("data-rate"));
+    btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+  });
+  updateRemainDisplay();
+}
+
+function skipSec(delta) {
+  const next = Math.min(TOTAL_DUR, Math.max(0, (vid.currentTime || 0) + delta));
+  vid.currentTime = next;
+  syncSubtitles();
+}
+
+function jumpToSec(sec) {
+  vid.currentTime = Math.max(0, sec + 0.05);
+  vid.playbackRate = currentRate;
+  syncSubtitles();
+}
+
+function toggleSubDock() {
+  const hidden = subDock.classList.toggle("hidden");
+  subToggleBtn.textContent = hidden ? "字幕: OFF" : "字幕: ON";
+}
+
+function toggleStageFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen();
+  } else if (stageBox.requestFullscreen) {
+    stageBox.requestFullscreen();
+  }
+}
+
+function findCurrentChapter(t) {
+  for (let i = CHAPTERS.length - 1; i >= 0; i--) {
+    if (t >= CHAPTERS[i].start - 0.05) return CHAPTERS[i];
+  }
+  return CHAPTERS[0];
+}
+
+function findCurrentCue(t) {
+  for (let i = CUES.length - 1; i >= 0; i--) {
+    if (t >= CUES[i].start - 0.05) return CUES[i];
+  }
+  return CUES[0];
+}
+
+function syncSubtitles() {
+  const t = vid.currentTime || 0;
+  subTimeCode.textContent = fmtTime(t) + " / " + fmtTime(TOTAL_DUR);
+  updateRemainDisplay();
+
+  const ch = findCurrentChapter(t);
+  if (ch) {
+    subChapName.textContent = "場面 " + String(ch.idx).padStart(2, "0") + " (" + ch.id + ")｜" + ch.title;
+    if (ch.idx !== lastChapterIdx) {
+      lastChapterIdx = ch.idx;
+      document.querySelectorAll(".ch-item").forEach(el => {
+        el.classList.toggle("current", parseInt(el.getAttribute("data-idx"), 10) === ch.idx);
+      });
+      const activeCard = document.getElementById("ch-card-" + ch.idx);
+      if (activeCard && window.innerWidth > 1080) {
+        activeCard.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
+  }
+
+  const cue = findCurrentCue(t);
+  if (cue) {
+    subJa.textContent = cue.ja;
+    subEn.textContent = cue.en;
+  }
+}
+
+function stampCurrentTime() {
+  const t = vid.currentTime || 0;
+  const ch = findCurrentChapter(t);
+  const tag = "[" + fmtTime(t) + (ch ? " 場面" + String(ch.idx).padStart(2, "0") + "(" + ch.id + ")" : "") + "] ";
+  const prefix = memoArea.value && !memoArea.value.endsWith("\n") ? "\n" : "";
+  memoArea.value += prefix + tag;
+  memoArea.focus();
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+}
+
+function copyMemo() {
+  navigator.clipboard.writeText(memoArea.value || "").then(() => {
+    const btn = document.getElementById("copyMemoBtn");
+    const orig = btn.textContent;
+    btn.textContent = "コピーしました！";
+    setTimeout(() => { btn.textContent = orig; }, 1600);
+  });
+}
+
+vid.addEventListener("loadedmetadata", () => {
+  applyPitchPreserve();
+  vid.playbackRate = currentRate;
+  updateRemainDisplay();
+});
+vid.addEventListener("play", () => {
+  applyPitchPreserve();
+  if (Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    vid.playbackRate = currentRate;
+  }
+});
+vid.addEventListener("ratechange", () => {
+  if (vid.playbackRate && Math.abs(vid.playbackRate - currentRate) > 0.01) {
+    currentRate = Math.round(vid.playbackRate * 100) / 100;
+    document.querySelectorAll(".sp-btn").forEach(btn => {
+      const r = parseFloat(btn.getAttribute("data-rate"));
+      btn.classList.toggle("active", Math.abs(r - currentRate) < 0.01);
+    });
+    updateRemainDisplay();
+  }
+});
+vid.addEventListener("timeupdate", syncSubtitles);
+vid.addEventListener("seeking", syncSubtitles);
+
+memoArea.addEventListener("input", () => {
+  try { localStorage.setItem("jbf_review_memo_" + TOTAL_DUR, memoArea.value); } catch (e) {}
+});
+
+document.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowLeft") { e.preventDefault(); skipSec(-5); }
+  else if (e.key === "ArrowRight") { e.preventDefault(); skipSec(5); }
+  else if (e.key === "j" || e.key === "J") { e.preventDefault(); skipSec(-10); }
+  else if (e.key === "l" || e.key === "L") { e.preventDefault(); skipSec(10); }
+  else if (e.key === "[") { e.preventDefault(); setSpeed(Math.max(0.75, currentRate - 0.25)); }
+  else if (e.key === "]") { e.preventDefault(); setSpeed(Math.min(3.0, currentRate + 0.25)); }
+  else if (e.key === "1") { setSpeed(1.0); }
+  else if (e.key === "5") { setSpeed(1.5); }
+  else if (e.key === "2") { setSpeed(2.0); }
+  else if (e.key === "3") { setSpeed(3.0); }
+});
+
+(function init() {
+  try {
+    const saved = parseFloat(localStorage.getItem("jbf_review_speed") || "1.5");
+    if (!isNaN(saved) && saved >= 0.5 && saved <= 3.5) {
+      setSpeed(saved);
+    } else {
+      setSpeed(1.5);
+    }
+    const savedMemo = localStorage.getItem("jbf_review_memo_" + TOTAL_DUR);
+    if (savedMemo) memoArea.value = savedMemo;
+  } catch (e) {
+    setSpeed(1.5);
+  }
+})();
+</script>
+
+<section class="v2-gallery"><h2>サムネイル3案とスマホ表示</h2>
+ <img src="ep11_v2_thumbs_sheet.jpg" alt="A Switch、B 京都本社、C 花札。右列は320×180の表示">
+ <p>A は2026年3月期売上高、B は同年3月末の現金及び預金の期末最高額、C は2027年3月期上期の売上総利益率です。</p>
+ <a class="v2-overview" href="ep11_full_v2_overview.jpg">本編全71カットの総点検シートを開く</a></section><section id="cc-photo-credits" style="max-width:1180px;margin:18px auto 32px;padding:14px 18px;background:#181b24;border:1px solid #2e3446;border-radius:10px;color:#cbd5e1;font-size:13px;line-height:1.6;"><div style="font-weight:700;color:#f8fafc;margin-bottom:6px;">写真素材クレジット（Wikimedia Commons / CC・Public Domain・全13枚）</div><ul style="margin:0;padding-left:18px;"><li style="margin:4px 0;">サムネ C・本編 / <a href="https://commons.wikimedia.org/wiki/File:Hanafuda_Koi-Koi_Setup_1.jpg" target="_blank" rel="noopener" style="color:#fde047;">Hanafuda Koi-Koi Setup.jpg</a> — Marcus Richert (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY 2.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;">サムネ B・本編 / <a href="https://commons.wikimedia.org/wiki/File:Nintendo_Headquarters_in_Kyoto.jpg" target="_blank" rel="noopener" style="color:#fde047;">Nintendo Headquarters in Kyoto.jpg</a> — Insightwm (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Nintendo-Famicom-Console-Set-FL.jpg" target="_blank" rel="noopener" style="color:#fde047;">Nintendo-Famicom-Console-Set-FL.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg" target="_blank" rel="noopener" style="color:#fde047;">Game-Boy-FL.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Nintendo-Super-Famicom-Set-FL.jpg" target="_blank" rel="noopener" style="color:#fde047;">Nintendo-Super-Famicom-Set-FL.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:N64-Console-Set.jpg" target="_blank" rel="noopener" style="color:#fde047;">N64-Console-Set.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;">サムネ A・本編 / <a href="https://commons.wikimedia.org/wiki/File:Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg" target="_blank" rel="noopener" style="color:#fde047;">Nintendo-Switch-wJoyCons-BlRd-Standing-FL.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Game%26watch-donkey-kong-2.jpg" target="_blank" rel="noopener" style="color:#fde047;">Game&amp;watch-donkey-kong-2.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Wii-console.jpg" target="_blank" rel="noopener" style="color:#fde047;">Wii-console.jpg</a> — Evan-Amos (<a href="https://creativecommons.org/publicdomain/mark/1.0/" target="_blank" rel="noopener" style="color:#93c5fd;">Public domain</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Wii_U_Console_and_Gamepad.png" target="_blank" rel="noopener" style="color:#fde047;">Wii U Console and Gamepad.png</a> — Takimata (edited by:Tokyoship) (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 3.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Kyoto_Station_November_2016_-02.jpg" target="_blank" rel="noopener" style="color:#fde047;">Kyoto Station November 2016 -02.jpg</a> — Martin Falbisoner (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY-SA 4.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Burj_Khalifa_Night_View_01.jpg" target="_blank" rel="noopener" style="color:#fde047;">Burj Khalifa Night View 01.jpg</a> — Sergei Gussev (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY 2.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li><li style="margin:4px 0;"><a href="https://commons.wikimedia.org/wiki/File:Shigeru_Miyamoto_20150610_(cropped).jpg" target="_blank" rel="noopener" style="color:#fde047;">Shigeru Miyamoto 20150610 (cropped).jpg</a> — Minister&#x27;s Secretariat Personnel Division (<a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener" style="color:#93c5fd;">CC BY 4.0</a>) / 加工: トリミング、拡大、明暗調整、文字の追加。CC BY-SA の加工写真は原版と同じ条件で提供。</li></ul></section>
+</body>
+</html>
+<!-- 確認ページを公開 20261229123201125866 -->
