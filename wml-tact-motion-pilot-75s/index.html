@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WML 75秒試作比較｜タクト／FR0M CREATE式 AI自動モーション vs 現行V12</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #1a2433;
+    --muted: #5a677a;
+    --line: #dfe5ee;
+    --navy: #13294b;
+    --blue: #2563eb;
+    --red: #dc2626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+  .header {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    line-height: 1.35;
+  }
+  .lead {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.9;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(19, 41, 75, 0.05);
+  }
+  .panel.new {
+    border: 2px solid var(--blue);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .badge.new { background: #dbeafe; color: #1d4ed8; }
+  .badge.old { background: #e5e7eb; color: #374151; }
+  .panel h2 {
+    margin: 0 0 10px;
+    font-size: 17px;
+  }
+  video {
+    width: 100%;
+    border-radius: 10px;
+    background: #0b1526;
+    display: block;
+  }
+  .meta {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+  }
+  .section h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    color: var(--navy);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f1f5f9;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .point-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+  .point-list li { margin-bottom: 6px; }
+</style>
+<style data-video-speed-controls="style">.thelead-speed-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:6px 10px;background:#f4f7f6;border:1px solid #d5e0dc;border-radius:10px;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+.thelead-speed-label{font-size:12px;font-weight:700;color:#475569;margin-right:4px;white-space:nowrap}
+.thelead-speed-bar button.thelead-speed-btn{width:auto;min-width:46px;min-height:32px;margin:0;padding:4px 10px;border:1px solid #cbd5e1;border-radius:999px;background:#ffffff;color:#1f2937;font-size:12px;font-weight:700;line-height:1.2;cursor:pointer;transition:background-color .12s,color .12s,border-color .12s}
+.thelead-speed-bar button.thelead-speed-btn:hover{border-color:#0f766e;color:#0f766e}
+.thelead-speed-bar button.thelead-speed-btn[aria-pressed="true"]{background:#0f766e;border-color:#0f766e;color:#ffffff}</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="eyebrow">WEBマーケターの学校｜AI自動モーション検証パイロット（2026-12-31）</div>
+    <h1>タクト／FR0M CREATE式 AI試作（75秒） vs 現行V12 比較確認</h1>
+    <p class="lead">まったく同じ音声（Day8『仮説思考』1.10x 冒頭0:00〜1:15・結論まで）を使い、映像と効果音だけを「タクト／FR0M CREATE式の段階出現モーション」へ自動生成し直した実物比較です。</p>
+  </div>
+
+  <div class="grid">
+    <div class="panel new">
+      <span class="badge new">NEW｜AI完全自動生成（Playwright 30fps＋SE同期）</span>
+      <h2>新：タクト／FR0M CREATE式 段階モーション試作</h2>
+      <video id="vid-new" controls preload="metadata" playsinline src="WML_Day08_タクト式モーション試作_75秒.mp4"></video>
+      <div class="meta">空箱「？」ゼロ／上部チャプター帯＋進行バー／SVG矢印伸長・赤バッジ・取り消し線／田中さん丸ワイプ（声に連動して枠発光）／動きに同期した控えめSE</div>
+    </div>
+
+    <div class="panel">
+      <span class="badge old">BEFORE｜現行WML Day8 V12（比較用）</span>
+      <h2>旧：現行WML Day8 V12（同じ音声・冒頭75秒）</h2>
+      <video id="vid-old" controls preload="metadata" playsinline src="WML_Day08_現行V12比較用_75秒.mp4"></video>
+      <div class="meta">0:00〜破線「？」空箱プレースホルダー表示／白角丸フレーム反復／ワイプなし／下黒帯テロップ</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>どこをどう変えたか（実測比較）</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">項目</th>
+          <th style="width:36%;">旧：現行WML V12</th>
+          <th style="width:42%;">新：タクト／FR0M CREATE式 AI試作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>0:00〜0:10 冒頭フック</strong></td>
+          <td>0:00が真っ白背景＋灰色「？」箱1個からスタート</td>
+          <td>0:00から内田氏アイコン＋見出し＋3ヶ月バーが伸び「最初の2週間（1/6）」が赤ハイライト点灯</td>
+        </tr>
+        <tr>
+          <td><strong>待ち時間と「？」空箱</strong></td>
+          <td>ネタバレ防止の灰色破線「？」空箱が6〜24秒並ぶ</td>
+          <td>空箱「？」を全廃。発話の瞬間にカード・SVG矢印・積み上げタスクがバネ弾性で段階出現</td>
+        </tr>
+        <tr>
+          <td><strong>場面転換の強弱</strong></td>
+          <td>全編ほぼ同じ白角丸1枠レイアウト</td>
+          <td>白キャンバス図解 → 濃紺全画面オーバーレイ（書影出現）→ 濃紺キネティック「この本の結論」反転 → 赤斜線「錯覚!!」スタンプ</td>
+        </tr>
+        <tr>
+          <td><strong>人間味・現在地</strong></td>
+          <td>常時ワイプなし／チャプター進行バーなし</td>
+          <td>右下に田中祐一さん実写丸ワイプ（声の振幅に連動して枠発光）＋最上部にステップ名＆進行バー</td>
+        </tr>
+        <tr>
+          <td><strong>効果音（SE）</strong></td>
+          <td>BGM＋音声中心</td>
+          <td>要素出現・矢印伸長・赤スタンプに同期した控えめなUI効果音（pop / whoosh / chime / slam）を自動合成</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <h3>この試作から分かった「Day11・Day12フル本番」への展開性</h3>
+    <ul class="point-list">
+      <li><strong>再現度</strong>：FR0M CREATE／タクト式の「上部帯・白地段階図解・キネティック反転・丸ワイプ・紺帯テロップ・同期SE」は、手作業の動画編集ソフトなしで <strong>100%コード自動生成</strong> できることを実物で実証しました。</li>
+      <li><strong>制作コストと速度</strong>：今回の75秒（1080p 30fps）は Mac mini ローカルのみで約1〜2分で書き出し完了。Day11『アイデアのちから』・Day12『顧客起点マーケティング』の本編（15〜20分）も、部品テンプレート化すれば1本あたり15〜25分程度で全編レンダリングできます。</li>
+      <li><strong>次の判断</strong>：この試作映像を見て「WMLのDay11・Day12をこのスタイルでフル制作するか」「丸ワイプの有無・色味・テロップデザインなど微調整したい点があるか」をお知らせください。</li>
+    </ul>
+  </div>
+</div>
+
+<script data-video-speed-controls="script">(function(){
+  if (window.__theleadVideoSpeedInit) { window.__theleadVideoSpeedInit(); return; }
+  var RATES = [1, 1.5, 2, 2.5, 3];
+  var KEY = "thelead_video_playback_rate";
+  function readSaved() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      var num = Number(raw);
+      return RATES.indexOf(num) >= 0 ? num : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+  function saveRate(rate) {
+    try { window.localStorage.setItem(KEY, String(rate)); } catch (e) {}
+  }
+  function updateButtons(bar, rate) {
+    bar.querySelectorAll("button[data-video-speed]").forEach(function(btn){
+      var v = Number(btn.getAttribute("data-video-speed"));
+      btn.setAttribute("aria-pressed", Math.abs(v - rate) < 0.01 ? "true" : "false");
+    });
+  }
+  function applyRateToVideo(video, rate) {
+    video.defaultPlaybackRate = rate;
+    try { video.playbackRate = rate; } catch (e) {}
+    if (video.__theleadSpeedBar) updateButtons(video.__theleadSpeedBar, rate);
+  }
+  function syncAllVideos(rate, persist) {
+    if (persist) saveRate(rate);
+    document.querySelectorAll("video").forEach(function(v){
+      if (v.dataset && v.dataset.speedManaged === "react") return;
+      applyRateToVideo(v, rate);
+    });
+  }
+  function findAnchor(video) {
+    var parent = video.parentElement;
+    if (parent && parent.classList && (parent.classList.contains("video-frame") || parent.classList.contains("reels-phone"))) {
+      return parent;
+    }
+    return video;
+  }
+  function attachOne(video) {
+    if (!video || (video.dataset && (video.dataset.speedAttached === "1" || video.dataset.speedManaged === "react"))) return;
+    if (video.dataset) video.dataset.speedAttached = "1";
+    var bar = document.createElement("div");
+    bar.className = "thelead-speed-bar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "再生速度");
+    bar.setAttribute("data-video-speed-controls", "bar");
+    var label = document.createElement("span");
+    label.className = "thelead-speed-label";
+    label.textContent = "再生速度";
+    bar.appendChild(label);
+    var saved = readSaved();
+    RATES.forEach(function(rate){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thelead-speed-btn";
+      btn.setAttribute("data-video-speed", String(rate));
+      btn.setAttribute("aria-pressed", Math.abs(rate - saved) < 0.01 ? "true" : "false");
+      btn.textContent = rate + "x";
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        syncAllVideos(rate, true);
+      });
+      bar.appendChild(btn);
+    });
+    video.__theleadSpeedBar = bar;
+    var anchor = findAnchor(video);
+    if (anchor.parentNode) anchor.insertAdjacentElement("afterend", bar);
+    applyRateToVideo(video, saved);
+    video.addEventListener("loadedmetadata", function(){ applyRateToVideo(video, readSaved()); });
+    video.addEventListener("play", function(){
+      var want = readSaved();
+      if (Math.abs((video.playbackRate || 1) - want) > 0.01) applyRateToVideo(video, want);
+    });
+    video.addEventListener("ratechange", function(){
+      updateButtons(bar, video.playbackRate || 1);
+    });
+  }
+  function attachAll() {
+    document.querySelectorAll("video").forEach(attachOne);
+  }
+  window.__theleadVideoSpeedInit = attachAll;
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", attachAll, { once: true });
+  } else {
+    attachAll();
+  }
+})();</script>
+</body>
+</html>
+<!-- 確認ページを公開 20261231100027149206 -->
